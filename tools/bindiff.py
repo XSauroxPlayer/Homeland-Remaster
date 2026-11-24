@@ -1,4 +1,4 @@
-"""Match the functions of 1.03z with those of our build and list the ones that differ.
+r"""Match the functions of 1.03z with those of our build and list the ones that differ.
 
 Inputs are the JSON-lines files written by tools/ghidra/ExportFeatures.java, plus our
 linker map for names. Build ours with VC6-like code generation so the code is
