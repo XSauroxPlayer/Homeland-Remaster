@@ -136,6 +136,7 @@ def main():
     ap.add_argument("--map")
     ap.add_argument("--dlls", action="store_true")
     ap.add_argument("--cwd")
+    ap.add_argument("--stack-on", help="regex: print the stack when a debug string matches")
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     syms = load_map(a.map)
@@ -167,6 +168,9 @@ def main():
             s = read_mem(pi.hProcess, d.lpDebugStringData, n)
             s = s.decode("utf-16le" if d.fUnicode else "latin1", "replace").rstrip("\0\r\n")
             print(f"{t} DBG  {s}")
+            if a.stack_on and re.search(a.stack_on, s) and ev.dwThreadId in threads:
+                for fr in read_stack(pi.hProcess, threads[ev.dwThreadId], syms):
+                    print(f"           {fr}")
         elif code == EXCEPTION_DEBUG_EVENT:
             r = ev.u.Exception.ExceptionRecord
             ec = r.ExceptionCode

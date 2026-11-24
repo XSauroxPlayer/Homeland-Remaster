@@ -132,8 +132,9 @@ BOOL CMIDIStream::Create(UINT uiResID, HMODULE hmod)
 	// Initialize the buffer data
 	InitBuffers(pImageData, dwImageLen);
 
-	// Free the stream image data
-	::FreeResource(::GlobalHandle(pImageData));
+	// The stream image is part of the loaded module: Win32 resources need no freeing.
+	// (The old FreeResource(GlobalHandle(pImageData)) passed GlobalHandle a pointer
+	// into the image, which the heap reports as an invalid address.)
 
 	return TRUE;
 }
