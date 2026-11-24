@@ -2,10 +2,15 @@
 
 Inputs are the JSON-lines files written by tools/ghidra/ExportFeatures.java, plus our
 linker map for names. Build ours with VC6-like code generation so the code is
-comparable: _CL_="-Ob1 -arch:IA32" into build/Cmp (see re/README or the commit).
+comparable: Release with _CL_="-Ob1 -arch:IA32", OutDir build\Cmp\ and IntDir build\obj\Cmp\.
 
-Matching: unique sets of referenced strings first, then call-graph propagation
-(aligned callee lists of matched pairs), repeated until nothing new matches.
+Matching: vtable slots of classes found in both exes first, then unique sets of
+referenced strings, then call-graph propagation (aligned callee lists of matched
+pairs), repeated until nothing new matches.
+
+Most reported differences are inlining (VC6 inlined CArchive operators, small
+getters and base constructors) or tiny functions matched wrongly: read the
+decompile before porting anything.
 
 Usage: python -I tools/bindiff.py re/decomp/feat_103z.jsonl re/decomp/feat_cmp.jsonl build/Cmp/Homeland.map \
        re/bin/Homeland_103z.exe build/Cmp/Homeland.exe > out.txt
