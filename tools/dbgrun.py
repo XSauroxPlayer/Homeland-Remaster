@@ -106,7 +106,7 @@ def read_mem(hproc, addr, size):
     return buf.raw[:n.value]
 
 
-def read_stack(hproc, hthread, syms, depth=24):
+def read_stack(hproc, hthread, syms, depth=24, size=4096):
     """Best-effort: scan the 32-bit stack for return addresses inside the image."""
 
     class WOW64_CONTEXT(ctypes.Structure):
@@ -118,7 +118,7 @@ def read_stack(hproc, hthread, syms, depth=24):
     ctx.ContextFlags = 0x00010001 | 0x00010002  # CONTROL | INTEGER
     if not k32.Wow64GetThreadContext(hthread, ctypes.byref(ctx)):
         return []
-    raw = read_mem(hproc, ctx.Esp, 4096)
+    raw = read_mem(hproc, ctx.Esp, size)
     lo, hi = (syms[0][0], syms[-1][0] + 0x10000) if syms else (0x400000, 0x2000000)
     out = []
     for i in range(0, len(raw) - 3, 4):
@@ -137,6 +137,8 @@ def main():
     ap.add_argument("--dlls", action="store_true")
     ap.add_argument("--cwd")
     ap.add_argument("--stack-on", help="regex: print the stack when a debug string matches")
+    ap.add_argument("--stack-at", type=float, action="append", default=[],
+                    help="seconds: print the main thread's stack then (repeatable)")
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     syms = load_map(a.map)
@@ -153,6 +155,13 @@ def main():
     ev = DEBUG_EVENT()
     killed = False
     while True:
+        while a.stack_at and time.time() - start > a.stack_at[0]:
+            a.stack_at.pop(0)
+            k32.SuspendThread(pi.hThread)
+            print(f"{time.time() - start:7.2f} STACK main thread")
+            for fr in read_stack(pi.hProcess, pi.hThread, syms, depth=400, size=65536):
+                print(f"           {fr}")
+            k32.ResumeThread(pi.hThread)
         if not k32.WaitForDebugEvent(ctypes.byref(ev), 500):
             if time.time() - start > a.timeout and not killed:
                 print(f"[timeout {a.timeout}s: still running, terminating]")
