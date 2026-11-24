@@ -1,0 +1,3563 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#endif\r\n"
+    "#include ""afxres.rc""         // Standard components\r\n"
+    "#include ""afxprint.rc""       // printing/print preview resources\r\n"
+    "#endif\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+AFX_IDI_STD_MDIFRAME    ICON    DISCARDABLE     "res\\idr_main.ico"
+IDR_MAINFRAME           ICON    DISCARDABLE     "res\\idr_main.ico"
+IDI_PLAYER              ICON    DISCARDABLE     "res\\player.ico"
+IDI_GROUP               ICON    DISCARDABLE     "res\\group.ico"
+IDR_HOMELATYPE          ICON    DISCARDABLE     "res\\HomelandDoc.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_GRASS               BITMAP  DISCARDABLE     "res\\Grass.bmp"
+IDB_DIRT                BITMAP  DISCARDABLE     "res\\dirt.bmp"
+IDB_GROUP               BITMAP  DISCARDABLE     "res\\group.bmp"
+IDB_SHIELD              BITMAP  DISCARDABLE     "res\\shield.bmp"
+IDB_CROP                BITMAP  DISCARDABLE     "res\\crop.bmp"
+IDB_GOLD                BITMAP  DISCARDABLE     "res\\gold.bmp"
+IDB_DAGGER              BITMAP  DISCARDABLE     "res\\dagger.bmp"
+IDB_PEG_WOOD            BITMAP  DISCARDABLE     "res\\PegWood.bmp"
+IDB_FRONT_WALL_OB       BITMAP  DISCARDABLE     "res\\FWallObstacle.bmp"
+IDB_SIDE_WALL_OB        BITMAP  DISCARDABLE     "res\\SWallObstacle.bmp"
+IDB_PEG_OB              BITMAP  DISCARDABLE     "res\\PegObstacle.bmp"
+IDB_LEVER_2STATE        BITMAP  DISCARDABLE     "res\\lever.bmp"
+IDB_BRICK_TILE          BITMAP  DISCARDABLE     "res\\brick_tile.bmp"
+IDB_GOBLIN              BITMAP  DISCARDABLE     "res\\Gob2.bmp"
+IDB_ARROW               BITMAP  DISCARDABLE     "res\\arrow.bmp"
+IDB_CHEST               BITMAP  DISCARDABLE     "res\\chest.bmp"
+IDB_SIGN                BITMAP  DISCARDABLE     "res\\sign.bmp"
+IDB_CALTROPS            BITMAP  DISCARDABLE     "res\\caltrop.bmp"
+IDB_CALTROPS1           BITMAP  DISCARDABLE     "res\\caltrop_ob.bmp"
+IDB_MUSHROOM_GREY       BITMAP  DISCARDABLE     "res\\mroomg.bmp"
+IDB_MUSHROOM_WHITE      BITMAP  DISCARDABLE     "res\\mroomw.bmp"
+IDB_MUSHROOM_RED        BITMAP  DISCARDABLE     "res\\mroomr.bmp"
+IDB_MISSILE_SHOOTER     BITMAP  DISCARDABLE     "res\\MissileShooter.bmp"
+IDB_GEL                 BITMAP  DISCARDABLE     "res\\Gel.bmp"
+IDB_NIGHTRUNNER         BITMAP  DISCARDABLE     "res\\nightrun.bmp"
+IDB_FLOATING_EYE        BITMAP  DISCARDABLE     "res\\FloatingEye.bmp"
+IDB_OBJECT              BITMAP  DISCARDABLE     "res\\object.bmp"
+IDB_WHIP_BARBED         BITMAP  DISCARDABLE     "res\\whip_bar.bmp"
+IDB_WHIP                BITMAP  DISCARDABLE     "res\\whip.bmp"
+IDB_FLAIL               BITMAP  DISCARDABLE     "res\\dagger1.bmp"
+IDB_BOW                 BITMAP  DISCARDABLE     "res\\bow.bmp"
+IDB_SWORD               BITMAP  DISCARDABLE     "res\\sword.bmp"
+IDB_SWORD_LONG          BITMAP  DISCARDABLE     "res\\sword_lo.bmp"
+IDB_MACE                BITMAP  DISCARDABLE     "res\\mace.bmp"
+IDB_SCYTHE              BITMAP  DISCARDABLE     "res\\scythe.bmp"
+IDB_SPEAR               BITMAP  DISCARDABLE     "res\\spear.bmp"
+IDB_MOUNTAIN            BITMAP  DISCARDABLE     "res\\mountain.bmp"
+IDB_SNAKE_HUGE          BITMAP  DISCARDABLE     "res\\snake_hu.bmp"
+IDB_AXE                 BITMAP  DISCARDABLE     "res\\axe.bmp"
+IDB_AXE_BATTLE          BITMAP  DISCARDABLE     "res\\axe_batt.bmp"
+IDB_HAMMER_FORGE        BITMAP  DISCARDABLE     "res\\hammer_f.bmp"
+IDB_HAMMER_WAR          BITMAP  DISCARDABLE     "res\\hammer_w.bmp"
+IDB_PITCHFORK           BITMAP  DISCARDABLE     "res\\Pitchfork.bmp"
+IDB_SNAKESKIN           BITMAP  DISCARDABLE     "res\\snakeski.bmp"
+IDB_GEM                 BITMAP  DISCARDABLE     "res\\gem.bmp"
+IDB_SHAMBLES            BITMAP  DISCARDABLE     "res\\shambles.bmp"
+IDB_BOOTS               BITMAP  DISCARDABLE     "res\\boots.bmp"
+IDB_CAPE                BITMAP  DISCARDABLE     "res\\cape.bmp"
+IDB_DOG_ARMOUR          BITMAP  DISCARDABLE     "res\\dog_armo.bmp"
+IDB_GLOVES              BITMAP  DISCARDABLE     "res\\gloves.bmp"
+IDB_HELM                BITMAP  DISCARDABLE     "res\\helm.bmp"
+IDB_LEGGINGS            BITMAP  DISCARDABLE     "res\\leggings.bmp"
+IDB_SHIRT               BITMAP  DISCARDABLE     "res\\shirt.bmp"
+IDB_GIANT_CHILD         BITMAP  DISCARDABLE     "res\\giant_ch.bmp"
+IDB_MAGIC_DARTS         BITMAP  DISCARDABLE     "res\\arrow1.bmp"
+IDB_THUMBNAIL           BITMAP  DISCARDABLE     "res\\Thumbnail.bmp"
+IDB_BANDAID             BITMAP  DISCARDABLE     "res\\bandaid.bmp"
+IDB_SIDE_DOOR_OB1       BITMAP  DISCARDABLE     "res\\side_doo.bmp"
+IDB_FRONT_DOOR_OB1      BITMAP  DISCARDABLE     "res\\front_do.bmp"
+IDB_BED                 BITMAP  DISCARDABLE     "res\\bed.bmp"
+IDB_BOOKCASE            BITMAP  DISCARDABLE     "res\\bookcase.bmp"
+IDB_STAIRS_DOWN         BITMAP  DISCARDABLE     "res\\stairs.bmp"
+IDB_CAVE                BITMAP  DISCARDABLE     "res\\cave.bmp"
+IDB_BOOK                BITMAP  DISCARDABLE     "res\\book.bmp"
+IDB_TRASH               BITMAP  DISCARDABLE     "res\\trash.bmp"
+IDB_BED_OB              BITMAP  DISCARDABLE     "res\\bed_ob.bmp"
+IDB_BOOKCASE_OB         BITMAP  DISCARDABLE     "res\\bookcase_ob.bmp"
+IDB_TRASH_OB            BITMAP  DISCARDABLE     "res\\trash_ob.bmp"
+IDB_CHEST_OB            BITMAP  DISCARDABLE     "res\\chest_ob.bmp"
+IDB_NEWHUMAN_NPC1       BITMAP  DISCARDABLE     "res\\NPC1.bmp"
+IDB_LOGO_RED_DRAGON     BITMAP  DISCARDABLE     "res\\logo_rd.bmp"
+IDB_LOGO_PRESENT        BITMAP  DISCARDABLE     "res\\logo_pre.bmp"
+IDB_LOGO_HOMELAND       BITMAP  DISCARDABLE     "res\\logo2.bmp"
+IDB_PINE_LIVE_SMALL_CLEAR BITMAP  DISCARDABLE     "res\\pinelsc.bmp"
+IDB_BRIDGE_WE_OPEN      BITMAP  DISCARDABLE     "res\\bridge_we_open.bmp"
+IDB_BRIDGE_WE_OB        BITMAP  DISCARDABLE     "res\\bridge_we_ob.bmp"
+IDB_BRIDGE_NS_OB        BITMAP  DISCARDABLE     "res\\bridge_ns_ob.bmp"
+IDB_BRIDGE_NS_OPEN      BITMAP  DISCARDABLE     "res\\bridge_ns_open.bmp"
+IDB_DEAD                BITMAP  DISCARDABLE     "res\\dead.bmp"
+IDB_FRONT_DOOR          BITMAP  DISCARDABLE     "res\\FDoor.bmp"
+IDB_SIDE_DOOR           BITMAP  DISCARDABLE     "res\\SideDoor.bmp"
+IDB_TORCH               BITMAP  DISCARDABLE     "res\\torch.bmp"
+IDB_BACKGROUND_OPTIONS  BITMAP  DISCARDABLE     "res\\BackgroundOptions.bmp"
+IDB_SOUNDON_NORM        BITMAP  DISCARDABLE     "res\\SoundOnNorm.bmp"
+IDB_SOUNDON_MOUSE       BITMAP  DISCARDABLE     "res\\SoundOnMouse.bmp"
+IDB_SOUNDOFF_NORM       BITMAP  DISCARDABLE     "res\\SoundOffNorm.bmp"
+IDB_SOUNDOFF_MOUSE      BITMAP  DISCARDABLE     "res\\SoundOffMouse.bmp"
+IDB_MUSICON_NORM        BITMAP  DISCARDABLE     "res\\MusicOnNorm.bmp"
+IDB_MUSICON_MOUSE       BITMAP  DISCARDABLE     "res\\MusicOnMouse.bmp"
+IDB_MUSICOFF_NORM       BITMAP  DISCARDABLE     "res\\MusicOffNorm.bmp"
+IDB_MUSICOFF_MOUSE      BITMAP  DISCARDABLE     "res\\MusicOffMouse.bmp"
+IDB_INV_BUTTON          BITMAP  DISCARDABLE     "res\\inv_butt.bmp"
+IDB_INV_BUTTON1         BITMAP  DISCARDABLE     "res\\InvButton1.bmp"
+IDB_BAG                 BITMAP  DISCARDABLE     "res\\bag.bmp"
+IDB_CANCEL2U            BITMAP  DISCARDABLE     "res\\cancel2u.bmp"
+IDB_OK2U                BITMAP  DISCARDABLE     "res\\ok2u.bmp"
+IDB_CANCEL2D            BITMAP  DISCARDABLE     "res\\cancel2d.bmp"
+IDB_OK2D                BITMAP  DISCARDABLE     "res\\ok2d.bmp"
+IDB_KORR                BITMAP  DISCARDABLE     "res\\korr_stand.BMP"
+IDB_CANCEL_NORM         BITMAP  DISCARDABLE     "res\\cancel2_org.BMP"
+IDB_CANCEL_MOUSE        BITMAP  DISCARDABLE     "res\\cancel2.BMP"
+IDB_EXIT_NORM           BITMAP  DISCARDABLE     "res\\mm_exit.bmp"
+IDB_EXIT_MOUSE          BITMAP  DISCARDABLE     "res\\mm_exit_selected.bmp"
+IDB_LOAD_GAME_MOUSE     BITMAP  DISCARDABLE     "res\\mm_loadgame_selected.bmp"
+IDB_LOAD_GAME_NORM      BITMAP  DISCARDABLE     "res\\mm_loadgame.bmp"
+IDB_SAVE_GAME_NORM      BITMAP  DISCARDABLE     "res\\savegame2_org.bmp"
+IDB_SAVE_GAME_MOUSE     BITMAP  DISCARDABLE     "res\\savegame2.bmp"
+IDB_OK_NORM             BITMAP  DISCARDABLE     "res\\ok2_org.BMP"
+IDB_OK_MOUSE            BITMAP  DISCARDABLE     "res\\ok2.BMP"
+IDB_INV_DOGPACK         BITMAP  DISCARDABLE     "res\\inv_dogp.bmp"
+IDB_INV_CHEST           BITMAP  DISCARDABLE     "res\\inv_ches.bmp"
+IDB_CUR_SR_OFF          BITMAP  DISCARDABLE     "res\\CurSROff.bmp"
+IDB_CUR_SR_ON           BITMAP  DISCARDABLE     "res\\CurSROn.bmp"
+IDB_CUR_LR_ON           BITMAP  DISCARDABLE     "res\\CurLROn.bmp"
+IDB_CUR_LR_OFF          BITMAP  DISCARDABLE     "res\\CurLROff.bmp"
+IDB_CUR_MV_ON           BITMAP  DISCARDABLE     "res\\CurMvOn.bmp"
+IDB_CUR_MV_OFF          BITMAP  DISCARDABLE     "res\\CurMvOff.bmp"
+IDB_CUR_WT_OFF          BITMAP  DISCARDABLE     "res\\CurWtOff.bmp"
+IDB_CUR_WT_ON           BITMAP  DISCARDABLE     "res\\CurWtOn.bmp"
+IDB_CUR1                BITMAP  DISCARDABLE     "res\\cur1.bmp"
+IDB_CUR2                BITMAP  DISCARDABLE     "res\\dagger2.bmp"
+IDB_CUR3                BITMAP  DISCARDABLE     "res\\dagger3.bmp"
+IDB_CUR4                BITMAP  DISCARDABLE     "res\\dagger4.bmp"
+IDB_CUR5                BITMAP  DISCARDABLE     "res\\dagger5.bmp"
+IDB_CUR6                BITMAP  DISCARDABLE     "res\\dagger6.bmp"
+IDB_CUR7                BITMAP  DISCARDABLE     "res\\dagger7.bmp"
+IDB_CUR8                BITMAP  DISCARDABLE     "res\\dagger8.bmp"
+IDB_INVULNERABLE        BITMAP  DISCARDABLE     "res\\Invulnerable.bmp"
+IDB_HEARTH              BITMAP  DISCARDABLE     "res\\hearth.bmp"
+IDB_REORDER_NORM        BITMAP  DISCARDABLE     "res\\ReorderNorm.BMP"
+IDB_REORDER_MOUSE       BITMAP  DISCARDABLE     "res\\ReorderMouse.bmp"
+IDB_FORMATION_NORM      BITMAP  DISCARDABLE     "res\\FormationNorm.BMP"
+IDB_FORMATION_MOUSE     BITMAP  DISCARDABLE     "res\\FormationMouse.bmp"
+IDB_FACE2               BITMAP  DISCARDABLE     "res\\face2.bmp"
+IDB_CHATBAR             BITMAP  DISCARDABLE     "res\\Dialog_Chat.bmp"
+IDB_CHAT_TOBE           BITMAP  DISCARDABLE     "res\\Portrate_Tobe.bmp"
+IDB_INV_DEAD            BITMAP  DISCARDABLE     "res\\inv_dead.bmp"
+IDB_CHATRESPONSES       BITMAP  DISCARDABLE     "res\\chatresp.bmp"
+IDB_POTION              BITMAP  DISCARDABLE     "res\\potion.bmp"
+IDB_SCROLL              BITMAP  DISCARDABLE     "res\\scroll.bmp"
+IDB_PALETTE_WINDOWS     BITMAP  DISCARDABLE     "res\\Palletw.bmp"
+IDB_TRADE               BITMAP  DISCARDABLE     "res\\Dialog_Trade.bmp"
+IDB_BUT_STAT_SEL        BITMAP  DISCARDABLE     "res\\StatusSelected.bmp"
+IDB_BUT_SKILLS_SEL      BITMAP  DISCARDABLE     "res\\Skills_Selected.bmp"
+IDB_MENU_ACTION         BITMAP  DISCARDABLE     "res\\menu.bmp"
+IDB_BUT_STAT_NORM       BITMAP  DISCARDABLE     "res\\Status.bmp"
+IDB_BUT_SKILLS_NORM     BITMAP  DISCARDABLE     "res\\Skills.bmp"
+IDB_BUT_EQUIP_NORM      BITMAP  DISCARDABLE     "res\\Equipment.bmp"
+IDB_BUT_SPELLS_NORM     BITMAP  DISCARDABLE     "res\\Cast_Spells.bmp"
+IDB_ALPHABET3           BITMAP  DISCARDABLE     "res\\Alphabet_13x13_Bold_Ariel.BMP"
+IDB_DARKPATCH1          BITMAP  DISCARDABLE     "res\\Grass_Darkpatch.BMP"
+IDB_DARKPATCH2          BITMAP  DISCARDABLE     "res\\Grass_Darkpatch2.BMP"
+IDB_DARKPATCH3          BITMAP  DISCARDABLE     "res\\Grass_Darkpatch3.BMP"
+IDB_BUT_EQUIP_SEL       BITMAP  DISCARDABLE     "res\\Equipment_Selected.bmp"
+IDB_ROCKS1              BITMAP  DISCARDABLE     "res\\Stones.bmp"
+IDB_ROCKS2              BITMAP  DISCARDABLE     "res\\Stones2.bmp"
+IDB_INV_SACK_SMALL      BITMAP  DISCARDABLE     "res\\Small_Pouch.bmp"
+IDB_INV_BACKPACK        BITMAP  DISCARDABLE     "res\\Backpack.bmp"
+IDB_INV_SACK            BITMAP  DISCARDABLE     "res\\inv_sack.bmp"
+IDB_INV_BLUESTONE       BITMAP  DISCARDABLE     "res\\BluestoneInv.BMP"
+IDB_INV_BOOTS           BITMAP  DISCARDABLE     "res\\inv_boot.bmp"
+IDB_INV_DAGGER          BITMAP  DISCARDABLE     "res\\InvDagger.bmp"
+IDB_SLIDER              BITMAP  DISCARDABLE     "res\\slider.bmp"
+IDB_FLOWER              BITMAP  DISCARDABLE     "res\\flower.bmp"
+IDB_FLOWERS             BITMAP  DISCARDABLE     "res\\flowers.bmp"
+IDB_INV_HUNTING_DAGGER  BITMAP  DISCARDABLE     "res\\Hunting_Dagger.bmp"
+IDB_CUR9                BITMAP  DISCARDABLE     "res\\Pointer_Normal.bmp"
+IDB_CHAT_DEFAULT        BITMAP  DISCARDABLE     "res\\chat_def.bmp"
+IDB_CHAT_GHARRY         BITMAP  DISCARDABLE     "res\\Portrate_Garry.bmp"
+IDB_FACE_KEEGAN_OFF     BITMAP  DISCARDABLE     "res\\FaceKeeganOff.bmp"
+IDB_FACE_KEEGAN_ON      BITMAP  DISCARDABLE     "res\\FaceKeeganOn.bmp"
+IDB_FACE_KORR_OFF       BITMAP  DISCARDABLE     "res\\Korr_Port.bmp"
+IDB_FACE_KORR_ON        BITMAP  DISCARDABLE     "res\\Korr_Port_Selected.bmp"
+IDB_CHAT_TAVISH         BITMAP  DISCARDABLE     "res\\Portrate_Tavish.bmp"
+IDB_FACE_DOG_OFF        BITMAP  DISCARDABLE     "res\\face_dog.bmp"
+IDB_FACE_DOG_ON         BITMAP  DISCARDABLE     "res\\bmp00010.bmp"
+IDB_INV_SHOES           BITMAP  DISCARDABLE     "res\\Shoes.bmp"
+IDB_SHRUB1              BITMAP  DISCARDABLE     "res\\shrub1.bmp"
+IDB_SHRUB2              BITMAP  DISCARDABLE     "res\\shrub2.bmp"
+IDB_SHRUB3              BITMAP  DISCARDABLE     "res\\shrub3.bmp"
+IDB_SHRUB4              BITMAP  DISCARDABLE     "res\\shrub4.bmp"
+IDB_SHRUB5              BITMAP  DISCARDABLE     "res\\shrub5.bmp"
+IDB_WALLTORCH           BITMAP  DISCARDABLE     "res\\Wall_Torch.bmp"
+IDB_INV_TORCH           BITMAP  DISCARDABLE     "res\\InvTorch.bmp"
+IDB_INV_TORCH_LIT       BITMAP  DISCARDABLE     "res\\InvTorch_Lit.bmp"
+IDB_INV_BACKGROUND      BITMAP  DISCARDABLE     "res\\inv_back.bmp"
+IDB_LOGO_DLORE          BITMAP  DISCARDABLE     "res\\logo_dlo.bmp"
+IDB_POWERCUBE           BITMAP  DISCARDABLE     "res\\PowerCube.bmp"
+IDB_POWERCUBESTAND      BITMAP  DISCARDABLE     "res\\PowerCubStand.bmp"
+IDB_INV_PANTS           BITMAP  DISCARDABLE     "res\\Pants.bmp"
+IDB_INV_BOOK1           BITMAP  DISCARDABLE     "res\\Book1.bmp"
+IDB_INV_BOOK2           BITMAP  DISCARDABLE     "res\\Book2.bmp"
+IDB_INV_KEY             BITMAP  DISCARDABLE     "res\\Key2.bmp"
+IDB_CUR10               BITMAP  DISCARDABLE     "res\\Pointer_RightClick.bmp"
+IDB_TABLE2              BITMAP  DISCARDABLE     "res\\Table.BMP"
+IDB_TABLE_OB2           BITMAP  DISCARDABLE     "res\\table_ob.bmp"
+IDB_CLEAR               BITMAP  DISCARDABLE     "res\\clear.bmp"
+IDB_CHAT_DEFAULT1       BITMAP  DISCARDABLE     "res\\ChatDefault.bmp"
+IDB_FORMATION           BITMAP  DISCARDABLE     "res\\Form.bmp"
+IDB_OK_OFF              BITMAP  DISCARDABLE     "res\\ok_off.bmp"
+IDB_SAVE_GAME_OFF       BITMAP  DISCARDABLE     "res\\save_gam.bmp"
+IDB_LOAD_GAME_OFF       BITMAP  DISCARDABLE     "res\\load_gam.bmp"
+IDB_INV_SPELLS_FIRE     BITMAP  DISCARDABLE     "res\\SpellsFire.bmp"
+IDB_INV_SPELLS_EARTH    BITMAP  DISCARDABLE     "res\\SpellsEarth.bmp"
+IDB_INV_SPELLS_AIR      BITMAP  DISCARDABLE     "res\\SpellsAir.bmp"
+IDB_INV_SPELLS_WATER    BITMAP  DISCARDABLE     "res\\SpellsWater.bmp"
+IDB_SPELL_HEAL          BITMAP  DISCARDABLE     "res\\spell_he.bmp"
+IDB_SPELL_HASTE         BITMAP  DISCARDABLE     "res\\spell_ha.bmp"
+IDB_SPELL_FLAMEDART     BITMAP  DISCARDABLE     "res\\spell_fl.bmp"
+IDB_SPELL_FIREBALL      BITMAP  DISCARDABLE     "res\\spell_fi.bmp"
+IDB_BACKGROUND          BITMAP  DISCARDABLE     "res\\Homeland_UI.bmp"
+IDB_BUT_SPELLS_SEL      BITMAP  DISCARDABLE     "res\\Cast_SpellsSel.bmp"
+IDB_BACKGROUND_MENU     BITMAP  DISCARDABLE     "res\\MainMenu.bmp"
+IDB_STATUS_MENU         BITMAP  DISCARDABLE     "res\\Status_Menu.bmp"
+IDB_FACE_KORR_FULL      BITMAP  DISCARDABLE     "res\\Korr_Port_Full.bmp"
+IDB_PEG_STONE           BITMAP  DISCARDABLE     "res\\PegStone.bmp"
+IDB_FLOOR_WOOD          BITMAP  DISCARDABLE     "res\\FloorTileWood.bmp"
+IDB_FLOOR_GRASS         BITMAP  DISCARDABLE     "res\\FloorTileGrass.bmp"
+IDB_FLOOR_WATER         BITMAP  DISCARDABLE     "res\\floor_wa.bmp"
+IDB_PEG_STONE_CLEAR     BITMAP  DISCARDABLE     "res\\PegStoneClear.bmp"
+IDB_PEG_STONE_TOP       BITMAP  DISCARDABLE     "res\\PegStoneTop.bmp"
+IDB_PEG_STONE_TOP_CLEAR BITMAP  DISCARDABLE     "res\\PegStoneTopClear.bmp"
+IDB_PEG_WOOD_CLEAR      BITMAP  DISCARDABLE     "res\\PegWoodClear.bmp"
+IDB_PEG_WOOD_TOP        BITMAP  DISCARDABLE     "res\\PegWoodTop.bmp"
+IDB_PEG_WOOD_TOP_CLEAR  BITMAP  DISCARDABLE     "res\\PegWoodTopClear.bmp"
+IDB_MENU2               BITMAP  DISCARDABLE     "res\\Menu02.bmp"
+IDB_MENU3               BITMAP  DISCARDABLE     "res\\Menu03.bmp"
+IDB_MENU4               BITMAP  DISCARDABLE     "res\\Menu04.bmp"
+IDB_MENU5               BITMAP  DISCARDABLE     "res\\Menu05.bmp"
+IDB_MENU6               BITMAP  DISCARDABLE     "res\\Menu06.bmp"
+IDB_MENU7               BITMAP  DISCARDABLE     "res\\Menu07.bmp"
+IDB_MENU8               BITMAP  DISCARDABLE     "res\\Menu08.bmp"
+IDB_MENU9               BITMAP  DISCARDABLE     "res\\Menu09.bmp"
+IDB_MENU10              BITMAP  DISCARDABLE     "res\\Menu10.bmp"
+IDB_MENU1               BITMAP  DISCARDABLE     "res\\Menu01.bmp"
+IDB_BACKGROUND_MENU_CLEAR BITMAP  DISCARDABLE     "res\\BackgroundMenuClear.bmp"
+IDB_MESSAGEBOX_CANCEL_DOWN BITMAP  DISCARDABLE     "res\\DialogBox_XMarkDown.bmp"
+IDB_MESSAGEBOX          BITMAP  DISCARDABLE     "res\\DialogBox_Yes.bmp"
+IDB_MESSAGEBOX_CHECK    BITMAP  DISCARDABLE     "res\\DialogBox_CheckUp.bmp"
+IDB_MESSAGEBOX_CHECK_DOWN BITMAP  DISCARDABLE     "res\\DialogBox_CheckDown.bmp"
+IDB_MESSAGEBOX_CANCEL   BITMAP  DISCARDABLE     "res\\DialogBox_XMarkUP.bmp"
+IDB_PAUSE_OUTLINE       BITMAP  DISCARDABLE     "res\\pause_ou.bmp"
+IDB_PAUSE_FILL          BITMAP  DISCARDABLE     "res\\pause_fi.bmp"
+IDB_AMULET              BITMAP  DISCARDABLE     "res\\chain.bmp"
+IDB_INV_AMULET          BITMAP  DISCARDABLE     "res\\inv_chai.bmp"
+IDB_BUT_STAT_OFF        BITMAP  DISCARDABLE     "res\\StatusOff.bmp"
+IDB_BUT_SKILLS_OFF      BITMAP  DISCARDABLE     "res\\SkillsOff.bmp"
+IDB_BUT_EQUIP_OFF       BITMAP  DISCARDABLE     "res\\EquipmentOff.bmp"
+IDB_BUT_SPELLS_OFF      BITMAP  DISCARDABLE     "res\\Cast_SpellsOff.bmp"
+IDB_COMBAT_MELEE        BITMAP  DISCARDABLE     "res\\CombatMelee.bmp"
+IDB_COMBAT_RANGE        BITMAP  DISCARDABLE     "res\\CombatRanged.bmp"
+IDB_COMBAT_MIX          BITMAP  DISCARDABLE     "res\\CombatMixed.bmp"
+IDB_COMBAT_LARGEST      BITMAP  DISCARDABLE     "res\\CombatLargest.bmp"
+IDB_COMBAT_SMALLEST     BITMAP  DISCARDABLE     "res\\CombatSmallest.bmp"
+IDB_COMBAT_STAY         BITMAP  DISCARDABLE     "res\\CombatStay.bmp"
+IDB_COMBAT_BERSERK      BITMAP  DISCARDABLE     "res\\CombatBerserk.bmp"
+IDB_COMBAT_NORMAL       BITMAP  DISCARDABLE     "res\\CombatNormal.bmp"
+IDB_COMBAT_DEFENSIVE    BITMAP  DISCARDABLE     "res\\CombatDefensive.bmp"
+IDB_BOOK_TALK           BITMAP  DISCARDABLE     "res\\book_tal.bmp"
+IDB_FLOOR_COBBLE        BITMAP  DISCARDABLE     "res\\Cobble.bmp"
+IDB_HEARTH_OB           BITMAP  DISCARDABLE     "res\\hearth1.bmp"
+IDB_CLOCK               BITMAP  DISCARDABLE     "res\\clock.bmp"
+IDB_CLOCK_OB            BITMAP  DISCARDABLE     "res\\clock_ob.bmp"
+IDB_CANDELABRA          BITMAP  DISCARDABLE     "res\\candelabra.bmp"
+IDB_CANDELABRA2         BITMAP  DISCARDABLE     "res\\candelabra2.bmp"
+IDB_STATUES_BOW         BITMAP  DISCARDABLE     "res\\StatuesBow.bmp"
+IDB_STATUES_BOW_OB      BITMAP  DISCARDABLE     "res\\statues_.bmp"
+IDB_ALTAR_LOL           BITMAP  DISCARDABLE     "res\\Altar_LOL.bmp"
+IDB_TARGET              BITMAP  DISCARDABLE     "res\\target.bmp"
+IDB_TARGET_OB           BITMAP  DISCARDABLE     "res\\target1.bmp"
+IDB_FACE_SANDRA_OFF     BITMAP  DISCARDABLE     "res\\FaceSandraOff.bmp"
+IDB_FACE_SANDRA_ON      BITMAP  DISCARDABLE     "res\\FaceSandraOn.bmp"
+IDB_BOOK_STANDING       BITMAP  DISCARDABLE     "res\\BookStanding.bmp"
+IDB_EXPLOSION           BITMAP  DISCARDABLE     "res\\explosio.bmp"
+IDB_INV_MAGELIGHT       BITMAP  DISCARDABLE     "res\\inv_mage.bmp"
+IDB_SPELL_PFF           BITMAP  DISCARDABLE     "res\\inv_fire.bmp"
+IDB_ICON_STATUS         BITMAP  DISCARDABLE     "res\\icon_fir.bmp"
+IDB_SPELL_LIGHTNING     BITMAP  DISCARDABLE     "res\\spell_li.bmp"
+IDB_SPELL_GROUNDING     BITMAP  DISCARDABLE     "res\\spell_gr.bmp"
+IDB_SPELL_CURE_POISON   BITMAP  DISCARDABLE     "res\\spell_cu.bmp"
+IDB_SPELL_STRENGTH      BITMAP  DISCARDABLE     "res\\spell_st.bmp"
+IDB_SPELL_SHOCK         BITMAP  DISCARDABLE     "res\\spell_sh.bmp"
+IDB_SPELL_LEVITATE      BITMAP  DISCARDABLE     "res\\spell_le.bmp"
+IDB_GIANT               BITMAP  DISCARDABLE     "res\\giant.bmp"
+IDB_KEY                 BITMAP  DISCARDABLE     "res\\key.bmp"
+WORLDX                  BITMAP  DISCARDABLE     "res\\worldx.bmp"
+WORLDU                  BITMAP  DISCARDABLE     "res\\Worldu.bmp"
+WORLDF                  BITMAP  DISCARDABLE     "res\\worldf.bmp"
+WORLDD                  BITMAP  DISCARDABLE     "res\\Worldd.bmp"
+PLAYERX                 BITMAP  DISCARDABLE     "res\\playerx.bmp"
+PLAYERF                 BITMAP  DISCARDABLE     "res\\playerf.bmp"
+PLAYERU                 BITMAP  DISCARDABLE     "res\\Playeru.bmp"
+PLAYERD                 BITMAP  DISCARDABLE     "res\\Playerd.bmp"
+NEW_LANDX               BITMAP  DISCARDABLE     "res\\NewLandX.bmp"
+NEW_LANDU               BITMAP  DISCARDABLE     "res\\NewLandU.bmp"
+NEW_LANDF               BITMAP  DISCARDABLE     "res\\NewLandF.bmp"
+NEW_LANDD               BITMAP  DISCARDABLE     "res\\NewLandD.bmp"
+COMBATD                 BITMAP  DISCARDABLE     "res\\CombatD.bmp"
+COMBATF                 BITMAP  DISCARDABLE     "res\\CombatF.bmp"
+COMBATU                 BITMAP  DISCARDABLE     "res\\CombatU.bmp"
+COMBATX                 BITMAP  DISCARDABLE     "res\\CombatX.bmp"
+IDB_WHISTLE             BITMAP  DISCARDABLE     "res\\Whistle.bmp"
+IDB_INV_WHISTLE         BITMAP  DISCARDABLE     "res\\InvWhistle.bmp"
+IDB_BARREL              BITMAP  DISCARDABLE     "res\\barrel.bmp"
+IDB_BARREL_OB           BITMAP  DISCARDABLE     "res\\BarrelObstacle.bmp"
+IDB_INV_BARREL          BITMAP  DISCARDABLE     "res\\InvBarrel.bmp"
+IDB_ROPE                BITMAP  DISCARDABLE     "res\\Rope.bmp"
+IDB_NET                 BITMAP  DISCARDABLE     "res\\Net.bmp"
+IDB_INV_NET             BITMAP  DISCARDABLE     "res\\InvNet.bmp"
+IDB_INV_ROPE            BITMAP  DISCARDABLE     "res\\InvRope.bmp"
+IDB_FLOOR_DIRT          BITMAP  DISCARDABLE     "res\\FloorDirt.bmp"
+IDB_RUG                 BITMAP  DISCARDABLE     "res\\rug.bmp"
+IDB_RUG_OB              BITMAP  DISCARDABLE     "res\\rug_ob.bmp"
+IDB_RUG2                BITMAP  DISCARDABLE     "res\\rug2.bmp"
+IDB_COLUMN              BITMAP  DISCARDABLE     "res\\col2.bmp"
+IDB_COFFIN              BITMAP  DISCARDABLE     "res\\coffin.bmp"
+IDB_COFFIN_OB           BITMAP  DISCARDABLE     "res\\coffin_ob.bmp"
+IDB_INV_COFFIN          BITMAP  DISCARDABLE     "res\\inv_coff.bmp"
+IDB_STAIRS_UP           BITMAP  DISCARDABLE     "res\\Stairs2.bmp"
+IDB_STAIRS_OB_DOWN      BITMAP  DISCARDABLE     "res\\stairs_o.bmp"
+IDB_STAIRS_OB_UP        BITMAP  DISCARDABLE     "res\\StairsObUp.bmp"
+IDB_INV_SWORD           BITMAP  DISCARDABLE     "res\\inv_swor.bmp"
+IDB_INV_SWORD_LONG      BITMAP  DISCARDABLE     "res\\inv_sword_long.bmp"
+IDB_BOW_LONG            BITMAP  DISCARDABLE     "res\\bow_long.bmp"
+IDB_INV_BOW_LONG        BITMAP  DISCARDABLE     "res\\inv_bow_long.bmp"
+IDB_INV_BOW             BITMAP  DISCARDABLE     "res\\inv_bow.bmp"
+IDB_BLOCKS              BITMAP  DISCARDABLE     "res\\blocks.bmp"
+IDB_PICTURE1B           BITMAP  DISCARDABLE     "res\\pic1b.bmp"
+IDB_PICTURE1            BITMAP  DISCARDABLE     "res\\pic1.bmp"
+IDB_PICTURE2            BITMAP  DISCARDABLE     "res\\pic2.bmp"
+IDB_BENCH               BITMAP  DISCARDABLE     "res\\bench.bmp"
+IDB_PICTURE2B           BITMAP  DISCARDABLE     "res\\pic2b.bmp"
+IDB_RUG3                BITMAP  DISCARDABLE     "res\\rug3.bmp"
+IDB_PICTURE4            BITMAP  DISCARDABLE     "res\\pic4.bmp"
+IDB_SHIP_WE_OPEN        BITMAP  DISCARDABLE     "res\\ShipWEOpen.bmp"
+IDB_MAST                BITMAP  DISCARDABLE     "res\\mast.bmp"
+IDB_SHIP_WE_OB          BITMAP  DISCARDABLE     "res\\ShipWEOb.bmp"
+IDB_FOUNTAIN            BITMAP  DISCARDABLE     "res\\Fountain.bmp"
+IDB_FOUNTAIN_OB         BITMAP  DISCARDABLE     "res\\FountainOb.bmp"
+IDB_FORGE               BITMAP  DISCARDABLE     "res\\Forge.bmp"
+IDB_SHIPE_OB            BITMAP  DISCARDABLE     "res\\shipe_ob.bmp"
+IDB_SHIPN_OB            BITMAP  DISCARDABLE     "res\\shipn_ob.bmp"
+IDB_SHIPS_OB            BITMAP  DISCARDABLE     "res\\ships_ob.bmp"
+IDB_SHIPW_OB            BITMAP  DISCARDABLE     "res\\shipw_ob.bmp"
+IDB_KORRL               BITMAP  DISCARDABLE     "res\\KorrL.bmp"
+IDB_KALEBL              BITMAP  DISCARDABLE     "res\\KalebL.bmp"
+IDB_KEEGAND             BITMAP  DISCARDABLE     "res\\KeeganD.bmp"
+IDB_KEEGANL             BITMAP  DISCARDABLE     "res\\KeeganL.bmp"
+IDB_KORRD               BITMAP  DISCARDABLE     "res\\KorrD.bmp"
+IDB_KALEBD              BITMAP  DISCARDABLE     "res\\KalebD.bmp"
+IDB_MWL                 BITMAP  DISCARDABLE     "res\\Mwl.bmp"
+IDB_MWD                 BITMAP  DISCARDABLE     "res\\Mwd.bmp"
+IDB_BACKGROUND_TITLE2   BITMAP  DISCARDABLE     "res\\HomelandTitle.bmp"
+IDB_FLOOR_ICE           BITMAP  DISCARDABLE     "res\\Ice.bmp"
+IDB_PEG_ICE             BITMAP  DISCARDABLE     "res\\PegIce.bmp"
+IDB_MOUNTAIN_HL         BITMAP  DISCARDABLE     "res\\MountainHL.bmp"
+IDB_MOUNTAIN_ICE        BITMAP  DISCARDABLE     "res\\MountainIce.bmp"
+IDB_PEG_ICE_CLEAR       BITMAP  DISCARDABLE     "res\\PegIceClear.bmp"
+IDB_PEG_ICE_TOP         BITMAP  DISCARDABLE     "res\\PegIceTop.bmp"
+IDB_PEG_ICE_TOP_CLEAR   BITMAP  DISCARDABLE     "res\\peg_ice_.bmp"
+IDB_INV_TOKEN           BITMAP  DISCARDABLE     "res\\TokenInv.bmp"
+IDB_TOKEN               BITMAP  DISCARDABLE     "res\\Token.bmp"
+IDB_TOKEN_TAKER         BITMAP  DISCARDABLE     "res\\TokenTaker.bmp"
+IDB_PINE_DEAD           BITMAP  DISCARDABLE     "res\\Tree2.bmp"
+IDB_PINE_LIVE           BITMAP  DISCARDABLE     "res\\PineTree.bmp"
+IDB_PINE_LIVE_CLEAR     BITMAP  DISCARDABLE     "res\\pine_cle.bmp"
+IDB_PINE_DEAD_CLEAR     BITMAP  DISCARDABLE     "res\\pine_dea.bmp"
+IDB_PINE_SMALL          BITMAP  DISCARDABLE     "res\\TreeSwoop.bmp"
+IDB_PINE_SMALL_CLEAR    BITMAP  DISCARDABLE     "res\\pine_sma.bmp"
+IDB_MOUNTAIN_ICE_CAVE   BITMAP  DISCARDABLE     "res\\MountainIceWDOOR.bmp"
+IDB_MOUNTAIN_ICE_CAVE_OB BITMAP  DISCARDABLE     "res\\MountainCaveOb.bmp"
+IDB_MOUNTAIN_ICE_CAVE2  BITMAP  DISCARDABLE     "res\\MountainIceWDOOR2.bmp"
+IDB_MOUNTAIN_ICE_CAVE2_OB BITMAP  DISCARDABLE     "res\\MountainIceCaveOb.bmp"
+IDB_MOUNTAIN_ICE_CAVE2_CLEAR BITMAP  DISCARDABLE     "res\\MountainIceCave2Clear.bmp"
+IDB_SULPHER             BITMAP  DISCARDABLE     "res\\sulpher.bmp"
+IDB_SULPHER_CHUNK       BITMAP  DISCARDABLE     "res\\SulpherChunk.bmp"
+IDB_CALTROPS2           BITMAP  DISCARDABLE     "res\\caltrops.bmp"
+IDB_KRYSTALLS           BITMAP  DISCARDABLE     "res\\Krystalls.bmp"
+IDB_SHARD               BITMAP  DISCARDABLE     "res\\Shard.bmp"
+IDB_FLOOR_BEACHW        BITMAP  DISCARDABLE     "res\\FloorBeachW.bmp"
+IDB_MOUNTAIN_SAND       BITMAP  DISCARDABLE     "res\\MountainSand.bmp"
+IDB_FLOOR_SAND          BITMAP  DISCARDABLE     "res\\FloorTileSand.bmp"
+IDB_LIGHTNING           BITMAP  DISCARDABLE     "res\\Lightning.bmp"
+IDB_OPTIONS             BITMAP  DISCARDABLE     "res\\BasicDlg.bmp"
+IDB_LOAD_GAME_UP        BITMAP  DISCARDABLE     "res\\LoadGameU.bmp"
+IDB_LOAD_GAME_DOWN      BITMAP  DISCARDABLE     "res\\LoadGameD.bmp"
+IDB_EXIT_UP             BITMAP  DISCARDABLE     "res\\ExitU.bmp"
+IDB_EXIT_DOWN           BITMAP  DISCARDABLE     "res\\ExitD.bmp"
+IDB_OPTIONS_TITLE       BITMAP  DISCARDABLE     "res\\OptionsTitle.bmp"
+IDB_CONTINUE_UP         BITMAP  DISCARDABLE     "res\\ContinueU.bmp"
+IDB_CONTINUE_DOWN       BITMAP  DISCARDABLE     "res\\ContinueD.bmp"
+IDB_CONTINUE_DIS        BITMAP  DISCARDABLE     "res\\ContinueDis.bmp"
+IDB_NEW_GAME_DOWN       BITMAP  DISCARDABLE     "res\\NewGameD.bmp"
+IDB_SAVE_GAME_UP        BITMAP  DISCARDABLE     "res\\SaveGameU.bmp"
+IDB_SAVE_GAME_DIS       BITMAP  DISCARDABLE     "res\\SaveGameDis.bmp"
+IDB_SAVE_GAME_DOWN      BITMAP  DISCARDABLE     "res\\SaveGameD.bmp"
+IDB_QUICK_LOAD_UP       BITMAP  DISCARDABLE     "res\\QuickLoadU.bmp"
+IDB_QUICK_LOAD_DOWN     BITMAP  DISCARDABLE     "res\\QuickLoadD.bmp"
+IDB_MUSIC               BITMAP  DISCARDABLE     "res\\Music.bmp"
+IDB_SOUND               BITMAP  DISCARDABLE     "res\\Sound.bmp"
+IDB_BAR                 BITMAP  DISCARDABLE     "res\\Bar.bmp"
+IDB_MUSIC_TAB           BITMAP  DISCARDABLE     "res\\MusicTab.bmp"
+IDB_SOUND_TAB           BITMAP  DISCARDABLE     "res\\SoundTab.bmp"
+IDB_MUSIC_BAR           BITMAP  DISCARDABLE     "res\\MusicBar.bmp"
+IDB_SOUND_BAR           BITMAP  DISCARDABLE     "res\\SoundBar.bmp"
+IDB_MAGIC_RECEIVER      BITMAP  DISCARDABLE     "res\\MagicDevice.bmp"
+IDB_DRAGON_STATUE       BITMAP  DISCARDABLE     "res\\DragonStatue.bmp"
+IDB_FLOATING_LIGHT      BITMAP  DISCARDABLE     "res\\FloatingLight.bmp"
+IDB_WINECASK            BITMAP  DISCARDABLE     "res\\WineCask.bmp"
+IDB_VOID                BITMAP  DISCARDABLE     "res\\Void.bmp"
+IDB_DRAGON_SCALE        BITMAP  DISCARDABLE     "res\\DragonScale.bmp"
+IDB_MAGIC_ACTIVATOR     BITMAP  DISCARDABLE     "res\\MagicThingy.bmp"
+IDB_MAGIC_ACTIVATOR_OFF BITMAP  DISCARDABLE     "res\\MagicThingyOff.bmp"
+IDB_DRAGON_SCALE_INV    BITMAP  DISCARDABLE     "res\\DragonScaleInv.bmp"
+IDB_INV_FORGE           BITMAP  DISCARDABLE     "res\\InvForge.bmp"
+IDB_FLOOR_BLACK         BITMAP  DISCARDABLE     "res\\FloorBlack.bmp"
+IDB_SPIRAL              BITMAP  DISCARDABLE     "res\\Spiral.bmp"
+IDB_PEG_WHITE_CLEAR     BITMAP  DISCARDABLE     "res\\PegWhiteClear.bmp"
+IDB_PEG_WHITE_TOP       BITMAP  DISCARDABLE     "res\\PegWhiteTop.bmp"
+IDB_PEG_WHITE_TOP_CLEAR BITMAP  DISCARDABLE     "res\\peg_whit.bmp"
+IDB_PEG_WHITE           BITMAP  DISCARDABLE     "res\\PegWhite.bmp"
+IDB_NEWGAME_OK          BITMAP  DISCARDABLE     "res\\OK.bmp"
+IDB_NEWGAME_OKDOWN      BITMAP  DISCARDABLE     "res\\OKDown.bmp"
+IDB_NEWGAME_OKINACTIVE  BITMAP  DISCARDABLE     "res\\OKInactive.bmp"
+IDB_NEWGAME_CANCEL_DOWN BITMAP  DISCARDABLE     "res\\CancelDown.bmp"
+IDB_NEWGAME_CANCEL      BITMAP  DISCARDABLE     "res\\Cancel.bmp"
+IDB_NEWGAME_NAME        BITMAP  DISCARDABLE     "res\\CharText.bmp"
+IDB_NEWGAME_BONUS       BITMAP  DISCARDABLE     "res\\Bonus.bmp"
+IDB_NEWGAME_BAR         BITMAP  DISCARDABLE     "res\\HR.bmp"
+IDB_NEWGAME_DOG         BITMAP  DISCARDABLE     "res\\DogNameTxt.bmp"
+IDB_PLUS_UP             BITMAP  DISCARDABLE     "res\\AddUp.bmp"
+IDB_PLUS_OFF            BITMAP  DISCARDABLE     "res\\AddInactive.bmp"
+IDB_PLUS_DOWN           BITMAP  DISCARDABLE     "res\\AddDown.bmp"
+IDB_MINUS_UP            BITMAP  DISCARDABLE     "res\\SubUp.bmp"
+IDB_MINUS_OFF           BITMAP  DISCARDABLE     "res\\SubInactive.bmp"
+IDB_MINUS_DOWN          BITMAP  DISCARDABLE     "res\\SubDown.bmp"
+IDB_NEWGAME_NAMEBOX_OFF BITMAP  DISCARDABLE     "res\\CharacterNameInactive.bmp"
+IDB_NEWGAME_NAMEBOX_ON  BITMAP  DISCARDABLE     "res\\CharacterNameActive.bmp"
+IDB_NEWGAME_DOGBOX_OFF  BITMAP  DISCARDABLE     "res\\DogNameInactive.bmp"
+IDB_NEWGAME_DOGBOX_ON   BITMAP  DISCARDABLE     "res\\DogNameActive.bmp"
+IDB_NEWGAME_ATT_WINDOWS BITMAP  DISCARDABLE     "res\\AttribWindows.bmp"
+IDB_NEWGAME_ATT_TXT     BITMAP  DISCARDABLE     "res\\AttribTxt.bmp"
+IDB_COMPUTER            BITMAP  DISCARDABLE     "res\\Computer.bmp"
+IDB_PIC_DRAGON          BITMAP  DISCARDABLE     "res\\PicDragon.bmp"
+IDB_GLOBE               BITMAP  DISCARDABLE     "res\\Globe.bmp"
+IDB_HIGHBOY             BITMAP  DISCARDABLE     "res\\HighBoy.bmp"
+IDB_TV                  BITMAP  DISCARDABLE     "res\\tv.bmp"
+IDB_SOFA                BITMAP  DISCARDABLE     "res\\Sofa.bmp"
+IDB_RACK                BITMAP  DISCARDABLE     "res\\TheRack.bmp"
+IDB_PIC_TOWER           BITMAP  DISCARDABLE     "res\\TowerPicSmall.bmp"
+IDB_STAR                BITMAP  DISCARDABLE     "res\\Star.bmp"
+IDB_SHRUB5_CLEAR        BITMAP  DISCARDABLE     "res\\shrub5_c.bmp"
+IDB_SHRUB4_CLEAR        BITMAP  DISCARDABLE     "res\\shrub4_c.bmp"
+IDB_SHRUB3_CLEAR        BITMAP  DISCARDABLE     "res\\shrub3_c.bmp"
+IDB_SHRUB2_CLEAR        BITMAP  DISCARDABLE     "res\\shrub2_c.bmp"
+IDB_SHRUB1_CLEAR        BITMAP  DISCARDABLE     "res\\shrub1_c.bmp"
+IDB_MOUNTAIN_FIRE       BITMAP  DISCARDABLE     "res\\MountainFire.bmp"
+IDB_FLOOR_LAVA          BITMAP  DISCARDABLE     "res\\Lava.bmp"
+IDB_ALTAR_DEAD          BITMAP  DISCARDABLE     "res\\AltarDead.bmp"
+IDB_STATUE_REAP         BITMAP  DISCARDABLE     "res\\ReapStatue.bmp"
+IDB_DISPLAY_CASE_LONG   BITMAP  DISCARDABLE     "res\\DisplayCase2.bmp"
+IDB_DISPLAY_CASE_WIDE   BITMAP  DISCARDABLE     "res\\DisplayCase.bmp"
+IDB_FLOOR_LAVA_HARD     BITMAP  DISCARDABLE     "res\\LavaHard.bmp"
+IDB_ANVIL               BITMAP  DISCARDABLE     "res\\Anvil.bmp"
+IDB_BONES               BITMAP  DISCARDABLE     "res\\Bones.bmp"
+IDB_GONG                BITMAP  DISCARDABLE     "res\\Gong.bmp"
+IDB_SEXTANT             BITMAP  DISCARDABLE     "res\\Sextant.bmp"
+IDB_HARP                BITMAP  DISCARDABLE     "res\\Harp.bmp"
+IDB_SCALES              BITMAP  DISCARDABLE     "res\\Scales.bmp"
+IDB_BOOKSHELF           BITMAP  DISCARDABLE     "res\\Bookshelf.bmp"
+IDB_DRAGON_ICON         BITMAP  DISCARDABLE     "res\\DragonIcon.bmp"
+IDB_TANNER              BITMAP  DISCARDABLE     "res\\Tanner.bmp"
+IDB_SPELL_WEAKNESS      BITMAP  DISCARDABLE     "res\\Weakness.bmp"
+IDB_SPELL_HESITATE      BITMAP  DISCARDABLE     "res\\Hesitate.bmp"
+IDB_SPELL_CONFUSED      BITMAP  DISCARDABLE     "res\\Confused.bmp"
+IDB_SPELL_FREEZE        BITMAP  DISCARDABLE     "res\\Freeze.bmp"
+IDB_SPELL_FREEZE2       BITMAP  DISCARDABLE     "res\\Freeze2.bmp"
+IDB_SPELL_CHARM         BITMAP  DISCARDABLE     "res\\Charm.bmp"
+IDB_BONES2              BITMAP  DISCARDABLE     "res\\Bones2.bmp"
+IDB_TREE_WITH_WEB_CLEAR BITMAP  DISCARDABLE     "res\\TreeWithWebClear.bmp"
+IDB_TREE_WITH_WEB       BITMAP  DISCARDABLE     "res\\TreeWithWeb.bmp"
+IDB_ROCK_BLUE           BITMAP  DISCARDABLE     "res\\Rock.bmp"
+IDB_ROCK_BLUE2          BITMAP  DISCARDABLE     "res\\Rock2.bmp"
+IDB_ROCK_FORMATION      BITMAP  DISCARDABLE     "res\\RockFormation.bmp"
+IDB_PEG_BAR             BITMAP  DISCARDABLE     "res\\Column.bmp"
+IDB_PEG_BAR_CLEAR       BITMAP  DISCARDABLE     "res\\ColumnClear.bmp"
+IDB_STATUE_CHANGELING   BITMAP  DISCARDABLE     "res\\DopStatue.bmp"
+IDB_DRAGONS_EGG         BITMAP  DISCARDABLE     "res\\DragonsEgg.bmp"
+IDB_MARKER_STONE        BITMAP  DISCARDABLE     "res\\MarkerStone.bmp"
+IDB_FAMILIAR            BITMAP  DISCARDABLE     "res\\Familiar.bmp"
+IDB_KORR_EQUIP          BITMAP  DISCARDABLE     "res\\KorrEquip.bmp"
+IDB_KEEGAN_EQUIP        BITMAP  DISCARDABLE     "res\\KeeganEquip.bmp"
+IDB_KALEB_EQUIP         BITMAP  DISCARDABLE     "res\\KalebEquip.bmp"
+IDB_MW_EQUIP            BITMAP  DISCARDABLE     "res\\MWEquip.bmp"
+IDB_ITEM_PROPERTIES     BITMAP  DISCARDABLE     "res\\ItemProperties.bmp"
+IDB_SNOWCAT_EQUIP       BITMAP  DISCARDABLE     "res\\SnowCatEquip.bmp"
+IDB_SNOWCATD            BITMAP  DISCARDABLE     "res\\SnowCatU.bmp"
+IDB_SNOWCATL            BITMAP  DISCARDABLE     "res\\SnowCatD.bmp"
+IDB_REAPD               BITMAP  DISCARDABLE     "res\\ReapU.bmp"
+IDB_REAP_EQUIP          BITMAP  DISCARDABLE     "res\\ReapEquip.bmp"
+IDB_REAPL               BITMAP  DISCARDABLE     "res\\ReapD.bmp"
+IDB_SHANTRAD            BITMAP  DISCARDABLE     "res\\ShantraU.bmp"
+IDB_SHANTRA_EQUIP       BITMAP  DISCARDABLE     "res\\ShantraEquip.bmp"
+IDB_SHANTRAL            BITMAP  DISCARDABLE     "res\\ShantraD.bmp"
+IDB_DARIEND             BITMAP  DISCARDABLE     "res\\DarienU.bmp"
+IDB_DARIEN_EQUIP        BITMAP  DISCARDABLE     "res\\DarienEquip.bmp"
+IDB_DARIENL             BITMAP  DISCARDABLE     "res\\DarienD.bmp"
+IDB_VENDEL_EQUIP        BITMAP  DISCARDABLE     "res\\VendelEquip.bmp"
+IDB_VENDELD             BITMAP  DISCARDABLE     "res\\VendelU.bmp"
+IDB_VENDELL             BITMAP  DISCARDABLE     "res\\VendelD.bmp"
+IDB_CLEARHOUNDD         BITMAP  DISCARDABLE     "res\\ClearHoundU.bmp"
+IDB_CLEARHOUNDL         BITMAP  DISCARDABLE     "res\\ClearHoundD.bmp"
+IDB_TREE_OAK            BITMAP  DISCARDABLE     "res\\TreeOak.bmp"
+IDB_GRAVESTONE9         BITMAP  DISCARDABLE     "res\\GraveStone9.bmp"
+IDB_GRAVESTONE12        BITMAP  DISCARDABLE     "res\\GraveStone12.bmp"
+IDB_GRAVESTONE3         BITMAP  DISCARDABLE     "res\\GraveStone3.bmp"
+IDB_GRAVESTONE4         BITMAP  DISCARDABLE     "res\\GraveStone4.bmp"
+IDB_GRAVESTONE6         BITMAP  DISCARDABLE     "res\\GraveStone6.bmp"
+IDB_GRAVESTONE11        BITMAP  DISCARDABLE     "res\\GraveStone11.bmp"
+IDB_EQUIP_BOX           BITMAP  DISCARDABLE     "res\\EquipBox.bmp"
+IDB_COLD_RAY            BITMAP  DISCARDABLE     "res\\ColdRay.bmp"
+IDB_SKILLS_MAGIC        BITMAP  DISCARDABLE     "res\\MagicSkills.bmp"
+IDB_SKILLS_MAIN         BITMAP  DISCARDABLE     "res\\MainSkills.bmp"
+IDB_FORMATION_UP        BITMAP  DISCARDABLE     "res\\FormationButtonUp.bmp"
+IDB_FORMATION_DOWN      BITMAP  DISCARDABLE     "res\\FormationButtonDown.bmp"
+IDB_THRONE              BITMAP  DISCARDABLE     "res\\Throne.bmp"
+IDB_STATUE_LOL          BITMAP  DISCARDABLE     "res\\WizardStatue.bmp"
+IDB_CHAT                BITMAP  DISCARDABLE     "res\\Discussion.bmp"
+IDB_PORTRAIT_BORDER     BITMAP  DISCARDABLE     "res\\PortraitBorder.bmp"
+IDB_CHAT_SCROLLBAR      BITMAP  DISCARDABLE     "res\\DiscussionScrollBar.bmp"
+IDB_CHAT_SLIDER         BITMAP  DISCARDABLE     "res\\ScrollSlider.bmp"
+IDB_CHAT_SCROLLBAR2     BITMAP  DISCARDABLE     "res\\DiscussionScrollBar2.bmp"
+IDB_RUG4                BITMAP  DISCARDABLE     "res\\rug4.bmp"
+IDB_SHIRT_SNAKE         BITMAP  DISCARDABLE     "res\\ShirtSnake.bmp"
+IDB_SHIRT_CLOTH         BITMAP  DISCARDABLE     "res\\ShirtCloth.bmp"
+IDB_SHIRT_LEATHER       BITMAP  DISCARDABLE     "res\\ShirtLeather.bmp"
+IDB_SHIRT_PLATE         BITMAP  DISCARDABLE     "res\\ShirtPlate.bmp"
+IDB_SHIRT_CHAIN         BITMAP  DISCARDABLE     "res\\ShirtChain.bmp"
+IDB_PANTS_SNAKE         BITMAP  DISCARDABLE     "res\\PantsSnake.bmp"
+IDB_PANTS_CLOTH         BITMAP  DISCARDABLE     "res\\PantsCloth.bmp"
+IDB_PANTS_LEATHER       BITMAP  DISCARDABLE     "res\\PantsLeather.bmp"
+IDB_PANTS_PLATE         BITMAP  DISCARDABLE     "res\\PantsPlate.bmp"
+IDB_PANTS_CHAIN         BITMAP  DISCARDABLE     "res\\PantsChain.bmp"
+IDB_HELM_SNAKE          BITMAP  DISCARDABLE     "res\\HelmSnake.bmp"
+IDB_HELM_CLOTH          BITMAP  DISCARDABLE     "res\\HelmCloth.bmp"
+IDB_HELM_LEATHER        BITMAP  DISCARDABLE     "res\\HelmLeather.bmp"
+IDB_HELM_PLATE          BITMAP  DISCARDABLE     "res\\HelmPlate.bmp"
+IDB_HELM_CHAIN          BITMAP  DISCARDABLE     "res\\HelmChain.bmp"
+IDB_GLOVES_SNAKE        BITMAP  DISCARDABLE     "res\\GlovesSnake.bmp"
+IDB_GLOVES_CLOTH        BITMAP  DISCARDABLE     "res\\GlovesCloth.bmp"
+IDB_GLOVES_LEATHER      BITMAP  DISCARDABLE     "res\\GlovesLeather.bmp"
+IDB_GLOVES_PLATE        BITMAP  DISCARDABLE     "res\\GlovesPlate.bmp"
+IDB_GLOVES_CHAIN        BITMAP  DISCARDABLE     "res\\GlovesChain.bmp"
+IDB_BOOTS_SNAKE         BITMAP  DISCARDABLE     "res\\BootsSnake.bmp"
+IDB_BOOTS_CLOTH         BITMAP  DISCARDABLE     "res\\BootsCloth.bmp"
+IDB_BOOTS_LEATHER       BITMAP  DISCARDABLE     "res\\BootsLeather.bmp"
+IDB_BOOTS_PLATE         BITMAP  DISCARDABLE     "res\\BootsPlate.bmp"
+IDB_BOOTS_CHAIN         BITMAP  DISCARDABLE     "res\\BootsChain.bmp"
+IDB_SHIELD_LARGE_METAL  BITMAP  DISCARDABLE     "res\\ShieldLargeMetal.bmp"
+IDB_SHIELD_LARGE_WOOD   BITMAP  DISCARDABLE     "res\\ShieldLargeWooden.bmp"
+IDB_SHIELD_SMALL_METAL  BITMAP  DISCARDABLE     "res\\ShieldSmallMetal.bmp"
+IDB_SHIELD_SMALL_WOOD   BITMAP  DISCARDABLE     "res\\ShieldSmallWood.bmp"
+IDB_SHIELD_SNAKE        BITMAP  DISCARDABLE     "res\\ShieldSnake.bmp"
+IDB_RINGS               BITMAP  DISCARDABLE     "res\\Rings.bmp"
+IDB_RING                BITMAP  DISCARDABLE     "res\\Ring.bmp"
+IDB_RING_OF_PROT        BITMAP  DISCARDABLE     "res\\RingOfProt.bmp"
+IDB_AMULET_OF_PROT      BITMAP  DISCARDABLE     "res\\Necklace4.bmp"
+IDB_NECKLACE2           BITMAP  DISCARDABLE     "res\\Necklace2.bmp"
+IDB_NECKLACE3           BITMAP  DISCARDABLE     "res\\Necklace3.bmp"
+IDB_NECKLACE            BITMAP  DISCARDABLE     "res\\Necklace1.bmp"
+IDB_POTIONS             BITMAP  DISCARDABLE     "res\\Potions2.bmp"
+IDB_POTIONS_INV         BITMAP  DISCARDABLE     "res\\Potions.bmp"
+IDB_TRADE_FRAME         BITMAP  DISCARDABLE     "res\\TradeFrame.bmp"
+IDB_TRADE_BUY_UP        BITMAP  DISCARDABLE     "res\\BuyButtonUp.bmp"
+IDB_TRADE_BUY_INACTIVE  BITMAP  DISCARDABLE     "res\\BuyButtonInactive.bmp"
+IDB_TRADE_BUY_DOWN      BITMAP  DISCARDABLE     "res\\BuyButtonDown.bmp"
+IDB_TRADE_SELL_UP       BITMAP  DISCARDABLE     "res\\SellButtonUp.bmp"
+IDB_TRADE_SELL_DOWN     BITMAP  DISCARDABLE     "res\\SellButtonDown.bmp"
+IDB_TRADE_DONE_UP       BITMAP  DISCARDABLE     "res\\TradeDoneButtonUp.bmp"
+IDB_TRADE_DONE_DOWN     BITMAP  DISCARDABLE     "res\\TradeDoneButtonDown.bmp"
+IDB_TRADE_SELL_INACTIVE BITMAP  DISCARDABLE     "res\\SellButtonInactive.bmp"
+IDB_TRADE_PORTRAIT_BORDER BITMAP  DISCARDABLE     "res\\TradePortraitBorder.bmp"
+IDB_TRADE_BUY_SCROLLBAR BITMAP  DISCARDABLE     "res\\BuyScrollBar.bmp"
+IDB_TRADE_SELL_SCROLLBAR BITMAP  DISCARDABLE     "res\\SellScrollBar.bmp"
+IDB_AXE_BATTLE2         BITMAP  DISCARDABLE     "res\\Axe_Battle.bmp"
+IDB_AXE2                BITMAP  DISCARDABLE     "res\\Axe2.bmp"
+IDB_FIRE_BOMB2          BITMAP  DISCARDABLE     "res\\FireBomb2.bmp"
+IDB_FIRE_BOMB           BITMAP  DISCARDABLE     "res\\FireBomb.bmp"
+IDB_TELEPORTER          BITMAP  DISCARDABLE     "res\\Teleporter.bmp"
+IDB_DRAKE_NEST          BITMAP  DISCARDABLE     "res\\DrakeNest.bmp"
+IDB_INV_DRAKE_NEST      BITMAP  DISCARDABLE     "res\\DrakeNestInv.bmp"
+IDB_SPELL_BLINK         BITMAP  DISCARDABLE     "res\\Blink.bmp"
+IDB_SPELL_SUNLIGHT      BITMAP  DISCARDABLE     "res\\Sunlight.bmp"
+IDB_LOAD_TITLE          BITMAP  DISCARDABLE     "res\\LoadTitle.bmp"
+IDB_SAVE_TITLE          BITMAP  DISCARDABLE     "res\\SaveTitle.bmp"
+IDB_SL_GAME_DESC        BITMAP  DISCARDABLE     "res\\SLGameDescTitle.bmp"
+IDB_LOAD_GAME_SELECT    BITMAP  DISCARDABLE     "res\\LoadGameSelectBox.bmp"
+IDB_SAVE_GAME_SELECT    BITMAP  DISCARDABLE     "res\\SaveGameSelectBox.bmp"
+IDB_SL_CANCEL_UP        BITMAP  DISCARDABLE     "res\\SLCancelButtonUp.bmp"
+IDB_SL_CANCEL_DOWN      BITMAP  DISCARDABLE     "res\\SLCancelButtonDown.bmp"
+IDB_SL_LOAD_UP          BITMAP  DISCARDABLE     "res\\SLLoadButtonUp.bmp"
+IDB_SL_LOAD_INACTIVE    BITMAP  DISCARDABLE     "res\\SLLoadButtonInactive.bmp"
+IDB_SL_LOAD_DOWN        BITMAP  DISCARDABLE     "res\\SLLoadButtonDown.bmp"
+IDB_SL_SAVE_UP          BITMAP  DISCARDABLE     "res\\SLSaveButtonUp.bmp"
+IDB_SL_SAVE_INACTIVE    BITMAP  DISCARDABLE     "res\\SLSaveButtonInactive.bmp"
+IDB_SL_SAVE_DOWN        BITMAP  DISCARDABLE     "res\\SLSaveButtonDown.bmp"
+IDB_LOAD_GAME_DESC      BITMAP  DISCARDABLE     "res\\LoadGameDesc.bmp"
+IDB_SAVE_GAME_DESC_INACTIVE BITMAP  DISCARDABLE     "res\\SaveGameDescInactive.bmp"
+IDB_SAVE_GAME_DESC      BITMAP  DISCARDABLE     "res\\SaveGameDescActive.bmp"
+IDB_G9U                 BITMAP  DISCARDABLE     "res\\Game9Used.bmp"
+IDB_G10O                BITMAP  DISCARDABLE     "res\\Game10Over.bmp"
+IDB_G10S                BITMAP  DISCARDABLE     "res\\Game10Selected.bmp"
+IDB_G10U                BITMAP  DISCARDABLE     "res\\Game10Used.bmp"
+IDB_G1E                 BITMAP  DISCARDABLE     "res\\Game1Empty.bmp"
+IDB_G1O                 BITMAP  DISCARDABLE     "res\\Game1Over.bmp"
+IDB_G1S                 BITMAP  DISCARDABLE     "res\\Game1Selected.bmp"
+IDB_G1U                 BITMAP  DISCARDABLE     "res\\Game1Used.bmp"
+IDB_G2E                 BITMAP  DISCARDABLE     "res\\Game2Empty.bmp"
+IDB_G2O                 BITMAP  DISCARDABLE     "res\\Game2Over.bmp"
+IDB_G2S                 BITMAP  DISCARDABLE     "res\\Game2Selected.bmp"
+IDB_G2U                 BITMAP  DISCARDABLE     "res\\Game2Used.bmp"
+IDB_G3E                 BITMAP  DISCARDABLE     "res\\Game3Empty.bmp"
+IDB_G3O                 BITMAP  DISCARDABLE     "res\\Game3Over.bmp"
+IDB_G3S                 BITMAP  DISCARDABLE     "res\\Game3Selected.bmp"
+IDB_G3U                 BITMAP  DISCARDABLE     "res\\Game3Used.bmp"
+IDB_G4E                 BITMAP  DISCARDABLE     "res\\Game4Empty.bmp"
+IDB_G4O                 BITMAP  DISCARDABLE     "res\\Game4Over.bmp"
+IDB_G4S                 BITMAP  DISCARDABLE     "res\\Game4Selected.bmp"
+IDB_G4U                 BITMAP  DISCARDABLE     "res\\Game4Used.bmp"
+IDB_G5E                 BITMAP  DISCARDABLE     "res\\Game5Empty.bmp"
+IDB_G5O                 BITMAP  DISCARDABLE     "res\\Game5Over.bmp"
+IDB_G5S                 BITMAP  DISCARDABLE     "res\\Game5Selected.bmp"
+IDB_G5U                 BITMAP  DISCARDABLE     "res\\Game5Used.bmp"
+IDB_G6E                 BITMAP  DISCARDABLE     "res\\Game6Empty.bmp"
+IDB_G6O                 BITMAP  DISCARDABLE     "res\\Game6Over.bmp"
+IDB_G6S                 BITMAP  DISCARDABLE     "res\\Game6Selected.bmp"
+IDB_G6U                 BITMAP  DISCARDABLE     "res\\Game6Used.bmp"
+IDB_G7E                 BITMAP  DISCARDABLE     "res\\Game7Empty.bmp"
+IDB_G7O                 BITMAP  DISCARDABLE     "res\\Game7Over.bmp"
+IDB_G7S                 BITMAP  DISCARDABLE     "res\\Game7Selected.bmp"
+IDB_G7U                 BITMAP  DISCARDABLE     "res\\Game7Used.bmp"
+IDB_G8E                 BITMAP  DISCARDABLE     "res\\Game8Empty.bmp"
+IDB_G8O                 BITMAP  DISCARDABLE     "res\\Game8Over.bmp"
+IDB_G8S                 BITMAP  DISCARDABLE     "res\\Game8Selected.bmp"
+IDB_G8U                 BITMAP  DISCARDABLE     "res\\Game8Used.bmp"
+IDB_G9E                 BITMAP  DISCARDABLE     "res\\Game9Empty.bmp"
+IDB_G9O                 BITMAP  DISCARDABLE     "res\\Game9Over.bmp"
+IDB_G9S                 BITMAP  DISCARDABLE     "res\\Game9Selected.bmp"
+IDB_G10E                BITMAP  DISCARDABLE     "res\\Game10Empty.bmp"
+IDB_GQU                 BITMAP  DISCARDABLE     "res\\GameQuickUsed.bmp"
+IDB_GQO                 BITMAP  DISCARDABLE     "res\\GameQuickOver.bmp"
+IDB_GQS                 BITMAP  DISCARDABLE     "res\\GameQuickSelected.bmp"
+IDB_GQE                 BITMAP  DISCARDABLE     "res\\GameQuickEmpty.bmp"
+IDB_SPELL_STONESKIN     BITMAP  DISCARDABLE     "res\\Stoneskin.BMP"
+IDB_SPELL_TOUGHSKIN     BITMAP  DISCARDABLE     "res\\Toughskin.bmp"
+IDB_STATUE_ARCHER       BITMAP  DISCARDABLE     "res\\Archer.bmp"
+IDB_STATUE_AXEOR        BITMAP  DISCARDABLE     "res\\Axeor.bmp"
+IDB_DRAWBRIDGE_WE       BITMAP  DISCARDABLE     "res\\DrawbridgeWE.bmp"
+IDB_STATUE_DANCER       BITMAP  DISCARDABLE     "res\\Dancer.bmp"
+IDB_DRAWBRIDGE_NS       BITMAP  DISCARDABLE     "res\\DrawbridgeNS.bmp"
+IDB_STATUS_TITLE        BITMAP  DISCARDABLE     "res\\StatusTitle.bmp"
+IDB_STATUS_NAME         BITMAP  DISCARDABLE     "res\\StatusNameBox.bmp"
+IDB_STATUS_BLAH         BITMAP  DISCARDABLE     "res\\StatusBlah.bmp"
+IDB_STATUS_FRAME        BITMAP  DISCARDABLE     "res\\StatusPortaitFrame.bmp"
+IDB_NEXT_DOWN           BITMAP  DISCARDABLE     "res\\NextDown.bmp"
+IDB_NEXT                BITMAP  DISCARDABLE     "res\\Next.bmp"
+IDB_STATUS_BACKGROUND   BITMAP  DISCARDABLE     "res\\StatusBackground.bmp"
+IDB_STATUS_MAGIC        BITMAP  DISCARDABLE     "res\\StatusResistance.bmp"
+IDB_SPELL_LIGHTNING_SHEET BITMAP  DISCARDABLE     "res\\LightningSheet.bmp"
+IDB_BLUESTONE           BITMAP  DISCARDABLE     "res\\Bluestone.BMP"
+IDB_STONEOFNIGHT        BITMAP  DISCARDABLE     "res\\StoneOfNight3.bmp"
+IDB_INV_STONEOFNIGHT    BITMAP  DISCARDABLE     "res\\StoneOfNight2.bmp"
+IDB_STATUE_MELCOR       BITMAP  DISCARDABLE     "res\\Melcor.bmp"
+IDB_STATUE_SACRIFICE    BITMAP  DISCARDABLE     "res\\Sacrifice.bmp"
+IDB_CAMPFIRE            BITMAP  DISCARDABLE     "res\\CampfireOn.bmp"
+IDB_PILLAR              BITMAP  DISCARDABLE     "res\\FirePillar.bmp"
+IDB_SPELL_MAJORHEAL     BITMAP  DISCARDABLE     "res\\SpellMajorHeal.bmp"
+IDB_SPELL_GROUPHEAL     BITMAP  DISCARDABLE     "res\\SpellGroupHeal.bmp"
+IDB_CAULDRON            BITMAP  DISCARDABLE     "res\\Cauldron.bmp"
+IDB_BUCKET              BITMAP  DISCARDABLE     "res\\Bucket.bmp"
+IDB_BROOM               BITMAP  DISCARDABLE     "res\\Broom.bmp"
+IDB_LOGS                BITMAP  DISCARDABLE     "res\\Logs.bmp"
+IDB_LOGS2               BITMAP  DISCARDABLE     "res\\Logs2.bmp"
+IDB_WEAPONRACK_WIDE     BITMAP  DISCARDABLE     "res\\WeaponRackWide.bmp"
+IDB_WEAPONRACK_LONG     BITMAP  DISCARDABLE     "res\\WeaponRackLong.bmp"
+IDB_BRAZIER             BITMAP  DISCARDABLE     "res\\Brazier.bmp"
+IDB_TRAINING_DUMMY      BITMAP  DISCARDABLE     "res\\TrainingDummy.bmp"
+IDB_CRATE               BITMAP  DISCARDABLE     "res\\Crate.bmp"
+IDB_HOURGLASS2          BITMAP  DISCARDABLE     "res\\Hourglass2.bmp"
+IDB_INV_HOURGLASS       BITMAP  DISCARDABLE     "res\\Hourglass.bmp"
+IDB_WELL                BITMAP  DISCARDABLE     "res\\Well.bmp"
+IDB_WATER_TOWER         BITMAP  DISCARDABLE     "res\\WaterTower.bmp"
+IDB_STATUE_UG           BITMAP  DISCARDABLE     "res\\ugstatue.bmp"
+IDB_STATUE_ICE_BROTHER  BITMAP  DISCARDABLE     "res\\StatueIceBrother.bmp"
+IDB_STATUE_SNOWCAT      BITMAP  DISCARDABLE     "res\\StatueSnowCat.bmp"
+IDB_COATOFARMS          BITMAP  DISCARDABLE     "res\\PictureShield.bmp"
+IDB_COATOFARMS2         BITMAP  DISCARDABLE     "res\\CoatOfArms2.bmp"
+IDB_COATOFARMS_LONG     BITMAP  DISCARDABLE     "res\\CoatOfArmsLong.bmp"
+IDB_COATOFARMS_LONG2    BITMAP  DISCARDABLE     "res\\CoatOfArmsLong2.bmp"
+IDB_MB_OK_DOWN          BITMAP  DISCARDABLE     "res\\smOKDown.bmp"
+IDB_MB_CANCEL_UP        BITMAP  DISCARDABLE     "res\\smCancel.bmp"
+IDB_MB_CANCEL_DOWN      BITMAP  DISCARDABLE     "res\\smCancelDown.bmp"
+IDB_MB_OK_UP            BITMAP  DISCARDABLE     "res\\smOK.bmp"
+IDB_MB                  BITMAP  DISCARDABLE     "res\\smBasic.bmp"
+IDB_NEW_GAME_UP2        BITMAP  DISCARDABLE     "res\\splash newgame up.bmp"
+IDB_CREDITS_MOUSE       BITMAP  DISCARDABLE     "res\\splash credits mouseover.bmp"
+IDB_CREDITS_UP          BITMAP  DISCARDABLE     "res\\splash credits up.bmp"
+IDB_EXIT_DOWN2          BITMAP  DISCARDABLE     "res\\splash exit down.bmp"
+IDB_EXIT_MOUSE2         BITMAP  DISCARDABLE     "res\\splash exit mouseover.bmp"
+IDB_EXIT_UP2            BITMAP  DISCARDABLE     "res\\splash exit up.bmp"
+IDB_VIEW_INTRO_DOWN     BITMAP  DISCARDABLE     "res\\splash intro down.bmp"
+IDB_VIEW_INTRO_MOUSE    BITMAP  DISCARDABLE     "res\\splash intro mouseover.bmp"
+IDB_VIEW_INTRO_UP       BITMAP  DISCARDABLE     "res\\splash intro up.bmp"
+IDB_LOAD_GAME_DOWN2     BITMAP  DISCARDABLE     "res\\splash loadgame down.bmp"
+IDB_LOAD_GAME_MOUSE2    BITMAP  DISCARDABLE     "res\\splash loadgame mouseover.bmp"
+IDB_LOAD_GAME_UP2       BITMAP  DISCARDABLE     "res\\splash loadgame up.bmp"
+IDB_NEW_GAME_DOWN2      BITMAP  DISCARDABLE     "res\\splash newgame down.bmp"
+IDB_NEW_GAME_MOUSE2     BITMAP  DISCARDABLE     "res\\splash newgame mouseover.bmp"
+IDB_CREDITS_DOWN        BITMAP  DISCARDABLE     "res\\splash credits down.bmp"
+IDB_NEW_GAME_UP         BITMAP  DISCARDABLE     "res\\NewGameU.bmp"
+IDB_SLEEP_SCREEN        BITMAP  DISCARDABLE     "res\\SleepScreen.bmp"
+IDB_XFER_SCREEN         BITMAP  DISCARDABLE     "res\\TransferScreen.bmp"
+IDB_BLANK               BITMAP  DISCARDABLE     "res\\Blank.bmp"
+IDB_TABLE_DINNER        BITMAP  DISCARDABLE     "res\\TableDinner.bmp"
+IDB_TABLE_DESK          BITMAP  DISCARDABLE     "res\\TableDesk.bmp"
+IDB_SHIPW               BITMAP  DISCARDABLE     "res\\GalleonWest.bmp"
+IDB_SHIPN               BITMAP  DISCARDABLE     "res\\GalleonNorth.bmp"
+IDB_SHIPS               BITMAP  DISCARDABLE     "res\\GalleonSouth.bmp"
+IDB_SHIPE               BITMAP  DISCARDABLE     "res\\GalleonEast.bmp"
+IDB_BUT_OPTIONS_OFF     BITMAP  DISCARDABLE     "res\\MainOptionsDisabled.bmp"
+IDB_BUT_OPTIONS_SEL     BITMAP  DISCARDABLE     "res\\MainOptionsDown.bmp"
+IDB_BUT_OPTIONS_NORM    BITMAP  DISCARDABLE     "res\\MainOptionsUp.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 177, 144
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About Homeland"
+FONT 14, "Britannic Bold", 0, 0, 0x1
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,13,16,20,20
+    LTEXT           "Homeland Alpha Version 43",IDC_STATIC_ALPHA,32,13,98,8,
+                    SS_NOPREFIX
+    LTEXT           "Copyright © 1997",IDC_STATIC,32,22,67,8
+    DEFPUSHBUTTON   "OK",IDOK,138,14,32,14,WS_GROUP
+    LTEXT           " Lead Programmer\tSteven J. Morris\n\n Art\t\t\tPendragon\r\n\t\t\tSilvermoon\r\n\t\t\tMichael F. Morris\n\n Music\t\t\tMichael F. Morris\n\t\t\tGeorge E. Nowik\n\t\t\tJustin Ohlander\n\n Storyline\t\tPieter Simoons\n\t\t\tSteven J. Morris \n",
+                    IDC_STATIC,18,34,142,103,0,WS_EX_DLGMODALFRAME | 
+                    WS_EX_CLIENTEDGE | WS_EX_STATICEDGE
+END
+
+IDD_MODIFY_LAND DIALOG DISCARDABLE  0, 0, 192, 192
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Modify Land"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,120,7,64,14
+    PUSHBUTTON      "Cancel",IDCANCEL,120,22,64,14,WS_DISABLED
+    LISTBOX         IDC_AVAILABLELAND,7,7,85,178,LBS_NOINTEGRALHEIGHT | 
+                    WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Delete Land",IDC_DELETE_LAND,120,59,64,14
+    PUSHBUTTON      "Add From File",IDC_ADD_FROM_FILE,120,122,64,14
+    PUSHBUTTON      "Move/Rename",IDC_MOVE_LAND,120,171,64,14
+    PUSHBUTTON      "Add Bitmap Land",IDC_ADD_BITMAP_LAND,120,80,64,14
+    PUSHBUTTON      "Add Walls from File",IDC_ADD_WALLS_FROM_FILE,120,140,64,
+                    14
+    PUSHBUTTON      "Create Dungeon",IDC_CREATE_DUNGEON,120,99,64,14
+    PUSHBUTTON      "Light Source",IDC_LIGHT,120,40,64,14
+END
+
+IDD_SELECTOBJECT DIALOG DISCARDABLE  0, 0, 162, 98
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Select Object"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,105,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,105,24,50,14
+    LISTBOX         IDC_OBJECTLIST,7,7,90,84,LBS_NOINTEGRALHEIGHT | 
+                    WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_GROUPTREE DIALOGEX 0, 0, 329, 221
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Dialog"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,272,7,50,14
+    CONTROL         "Tree1",IDC_GROUPTREE,"SysTreeView32",TVS_HASBUTTONS | 
+                    TVS_HASLINES | TVS_LINESATROOT | WS_BORDER | WS_TABSTOP,
+                    7,7,190,210
+    PUSHBUTTON      "Add Group",IDC_ADDGROUP,205,24,50,14,BS_NOTIFY
+    PUSHBUTTON      "Modify...",IDC_MODIFY,203,161,50,14
+    PUSHBUTTON      "Link to Player...",IDC_PLAYER_LINK,263,159,50,14
+    EDITTEXT        IDC_PLAYER_LINKED,263,178,50,14,ES_AUTOHSCROLL | 
+                    ES_READONLY
+    PUSHBUTTON      "Clear",IDC_RESET,263,200,50,14
+    GROUPBOX        "Control Player",IDC_STATIC_CP,257,143,63,77,BS_CENTER,
+                    WS_EX_DLGMODALFRAME
+    PUSHBUTTON      "Add Player",IDC_ADD_PLAYER,205,7,50,14
+    PUSHBUTTON      "Delete",IDC_DELETE,203,144,50,14
+    PUSHBUTTON      "Set",IDC_SET_LEADER,209,120,50,14
+    GROUPBOX        "Leader",IDC_STATIC,203,106,118,34,BS_CENTER,
+                    WS_EX_DLGMODALFRAME
+    PUSHBUTTON      "Clear",IDC_CLEAR_LEADER,265,120,50,14
+    GROUPBOX        "Group Name",IDC_STATIC,203,73,118,27,BS_CENTER
+    EDITTEXT        IDC_GROUP_NAME,207,82,109,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ENCOUNTER_TIME,263,178,50,14,ES_AUTOHSCROLL
+    GROUPBOX        "Encounter Time",IDC_STATIC_ET,257,143,63,77,BS_CENTER,
+                    WS_EX_DLGMODALFRAME
+    PUSHBUTTON      "Delete All",IDC_DELETE_ALL,203,178,50,14
+    COMBOBOX        IDC_PLAYER_TYPE,203,56,90,157,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Player Type",IDC_STATIC,207,44,38,8
+    LTEXT           "Amount",IDC_STATIC,298,44,24,8
+    EDITTEXT        IDC_NUMBER_OF_PLAYERS,297,56,25,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "Delete Random",IDC_DELETE_RANDOM,203,196,50,14
+END
+
+IDD_WALLIMAGE DIALOG DISCARDABLE  0, 0, 201, 217
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Wall & Door Image Selection"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "No Door",IDC_NODOOR,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,14,74,42,10
+    CONTROL         "Open",IDC_OPEN,"Button",BS_AUTORADIOBUTTON,14,84,33,10
+    CONTROL         "Closed",IDC_CLOSED,"Button",BS_AUTORADIOBUTTON,14,94,38,
+                    10
+    CONTROL         "Locked",IDC_LOCKED,"Button",BS_AUTORADIOBUTTON,14,104,
+                    38,10
+    GROUPBOX        "Lock Status",IDC_STATIC,7,14,187,42
+    LTEXT           "Key Description",IDC_STATIC,59,25,48,8
+    GROUPBOX        "Door State",IDC_STATIC,7,62,61,59
+    GROUPBOX        "Wall State",IDC_STATIC,7,127,61,42
+    EDITTEXT        IDC_DAMAGE,82,170,40,14,ES_AUTOHSCROLL | WS_DISABLED
+    GROUPBOX        "Damage",IDC_STATIC,76,160,118,29
+    LTEXT           "-1:  Indestructable\n>=0: Hit Points",IDC_STATIC,128,
+                    169,62,17
+    COMBOBOX        IDC_WALL_MATERIAL,7,198,60,66,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Wall Material",IDC_STATIC,7,187,40,8
+    LTEXT           "Store Number (Only for Counters)",IDC_STATIC,78,129,99,
+                    8
+    EDITTEXT        IDC_STORE_NUMBER,96,139,58,14,ES_AUTOHSCROLL
+    CONTROL         "Illusionary",IDC_ILLUSION,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,13,137,46,10
+    CONTROL         "Secret",IDC_SECRET,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,13,152,36,10
+    COMBOBOX        IDC_KEY_DESC,60,36,90,121,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    PUSHBUTTON      "New Key",IDC_NEW_KEY,154,34,33,14
+END
+
+IDD_SAVELOADGAME DIALOGEX 0, 0, 228, 141
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,171,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,171,24,50,14
+    CONTROL         "Game 1",IDC_GAME1,"Button",BS_AUTOCHECKBOX | BS_NOTIFY | 
+                    WS_TABSTOP,114,58,40,10
+    CONTROL         "Game 4",IDC_GAME4,"Button",BS_AUTOCHECKBOX | BS_NOTIFY | 
+                    WS_TABSTOP,114,106,40,10
+    CONTROL         "Game 3",IDC_GAME3,"Button",BS_AUTOCHECKBOX | BS_NOTIFY | 
+                    WS_TABSTOP,114,90,40,10
+    CONTROL         "Game 2",IDC_GAME2,"Button",BS_AUTOCHECKBOX | BS_NOTIFY | 
+                    WS_TABSTOP,114,74,40,10
+    CONTROL         "Game 5",IDC_GAME5,"Button",BS_AUTOCHECKBOX | BS_NOTIFY | 
+                    WS_TABSTOP,114,122,40,10
+    CONTROL         "Game 6",IDC_GAME6,"Button",BS_AUTOCHECKBOX | BS_NOTIFY | 
+                    WS_TABSTOP,168,58,40,10
+    CONTROL         "Game 7",IDC_GAME7,"Button",BS_AUTOCHECKBOX | BS_NOTIFY | 
+                    WS_TABSTOP,168,74,40,10
+    CONTROL         "Game 8",IDC_GAME8,"Button",BS_AUTOCHECKBOX | BS_NOTIFY | 
+                    WS_TABSTOP,168,90,40,10
+    CONTROL         "Game 9",IDC_GAME9,"Button",BS_AUTOCHECKBOX | BS_NOTIFY | 
+                    WS_TABSTOP,168,106,40,10
+    CONTROL         "Game 10",IDC_GAME10,"Button",BS_AUTOCHECKBOX | 
+                    BS_NOTIFY | WS_TABSTOP,168,122,43,10
+    EDITTEXT        IDC_EDIT1,7,60,87,74,ES_MULTILINE | ES_WANTRETURN,
+                    WS_EX_DLGMODALFRAME | WS_EX_STATICEDGE
+END
+
+IDD_ADDWORLD DIALOG DISCARDABLE  0, 0, 210, 95
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Add World"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,153,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,153,24,50,14
+    LTEXT           "World Name",IDC_STATIC,7,14,39,8
+    EDITTEXT        IDC_WORLDNAME,7,24,68,14,ES_AUTOHSCROLL
+    LTEXT           "X",IDC_STATIC,14,56,8,8
+    LTEXT           "Y",IDC_STATIC,68,56,8,8
+    EDITTEXT        IDC_XSize,14,67,49,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_YSIZE,68,67,49,14,ES_AUTOHSCROLL
+    GROUPBOX        "Size",IDC_STATIC,7,46,121,41
+END
+
+IDD_MAPCELL_EDIT DIALOG DISCARDABLE  0, 0, 200, 99
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Edit Map Cell"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,143,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,143,24,50,14
+    LTEXT           "Room Number",IDC_STATIC,7,7,45,8
+    EDITTEXT        IDC_SUPERCELL,7,18,40,14,ES_AUTOHSCROLL
+    LTEXT           "Image Type",IDC_STATIC,119,49,38,8
+    COMBOBOX        IDC_IMAGE_TYPE,119,64,74,92,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "X",IDC_STATIC,31,53,8,8
+    LTEXT           "Y",IDC_STATIC,75,53,8,8
+    EDITTEXT        IDC_XPOS,13,62,40,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_YPOS,59,62,40,14,ES_AUTOHSCROLL | ES_READONLY
+    GROUPBOX        "Cell Position",IDC_STATIC,7,45,99,39
+END
+
+IDD_WORLD DIALOGEX 0, 0, 207, 151
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "World"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,150,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,150,24,50,14
+    PUSHBUTTON      "Save World",IDC_SAVE_WORLD,7,7,50,14
+    PUSHBUTTON      "Load World",IDC_LOAD_WORLD,7,26,50,14
+    PUSHBUTTON      "New World",IDC_NEW_WORLD,7,45,50,14
+    EDITTEXT        IDC_LOOP_FILE_NAME,65,121,82,14,ES_AUTOHSCROLL
+    LTEXT           "Loop Filename",IDC_STATIC,66,111,46,8
+    GROUPBOX        "Training Loop",IDC_STATIC,7,103,193,40,0,
+                    WS_EX_DLGMODALFRAME | WS_EX_STATICEDGE
+    CONTROL         "Loop",IDC_TRAINING_LOOP,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,20,120,32,10
+    EDITTEXT        IDC_TIME_INC,15,80,40,14,ES_AUTOHSCROLL | ES_NUMBER
+    GROUPBOX        "Time Increment",IDC_STATIC,7,68,61,33
+    CONTROL         "Leave out Players",IDC_NO_LOAD_PLAYERS,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,71,27,70,10
+    PUSHBUTTON      "Clear Known...",IDC_CLEAR_KNOWN_WORLD,83,7,50,14
+END
+
+IDD_MODIFY_KEY DIALOGEX 0, 0, 136, 74
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_NOPARENTNOTIFY
+CAPTION "Add/Modify Key"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    LTEXT           "Key Number",IDC_STATIC,7,7,38,8
+    EDITTEXT        IDC_KEY_NUM,7,19,40,14,ES_AUTOHSCROLL
+    LTEXT           "Key Description",IDC_STATIC,7,41,48,8
+    EDITTEXT        IDC_KEY_DESC,7,53,102,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK",IDOK,79,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,79,24,50,14,WS_DISABLED
+END
+
+IDD_KEY_SELECTION DIALOG DISCARDABLE  0, 0, 187, 121
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Key Selection"
+FONT 8, "MS Sans Serif"
+BEGIN
+    PUSHBUTTON      "New",IDC_NEW_KEY,14,8,30,14
+    EDITTEXT        IDC_KEY_NUMBER,83,8,30,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_KEY_DESC,49,24,64,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Key Num",IDC_STATIC,53,11,29,8
+    LTEXT           "Key Desc",IDC_STATIC,14,27,33,8
+    EDITTEXT        IDC_NAME,56,90,59,14,ES_AUTOHSCROLL
+    LTEXT           "Key Name",IDC_STATIC,17,93,33,8
+END
+
+IDD_LEVER_2STATE DIALOG DISCARDABLE  0, 0, 209, 166
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "2 State Lever Settings"
+FONT 8, "MS Sans Serif"
+BEGIN
+    PUSHBUTTON      "New",IDC_NEW_KEY,22,22,30,14
+    EDITTEXT        IDC_KEY_NUMBER,102,22,30,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_KEY_DESC,68,38,64,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_UP_STATE,73,95,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_DOWN_STATE,73,115,40,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_UP,"Button",BS_AUTORADIOBUTTON | WS_GROUP,121,98,
+                    8,8
+    CONTROL         "",IDC_DOWN,"Button",BS_AUTORADIOBUTTON,121,115,8,10
+    LTEXT           "Key Number",IDC_STATIC,60,25,38,8
+    LTEXT           "Key Description",IDC_STATIC,16,41,48,8
+    GROUPBOX        "Key ",IDC_STATIC,7,7,133,52
+    GROUPBOX        "Control Signals",IDC_STATIC,7,63,138,74
+    LTEXT           "Lever Down Signal",IDC_STATIC,14,117,60,8
+    LTEXT           "Lever Up Signal",IDC_STATIC,13,99,55,8
+    CONTROL         "Jammed",IDC_JAMMED,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,15,79,43,10
+    CONTROL         "Jammed Str.",IDC_JAMMED_STR,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,63,79,55,10
+    LTEXT           "Acumulator",IDC_STATIC,7,142,36,8
+    EDITTEXT        IDC_ACCUMULATOR,49,137,40,14,ES_AUTOHSCROLL
+END
+
+IDD_MOVE_LAND DIALOGEX 0, 0, 218, 279
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Move Land Mass"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_NAME,14,18,90,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_XPOS,14,59,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_YPOS,63,59,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_SONG_EXPLORING,17,161,92,67,CBS_DROPDOWN | 
+                    WS_DISABLED | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SONG_COMBAT,113,161,92,67,CBS_DROPDOWN | WS_DISABLED | 
+                    WS_VSCROLL | WS_TABSTOP
+    LISTBOX         IDC_LIST_ENCOUNTER,19,193,115,68,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_DISABLED | WS_VSCROLL | 
+                    WS_TABSTOP
+    CONTROL         "None",IDC_NONE,"Button",BS_AUTORADIOBUTTON | WS_GROUP,
+                    23,89,33,10
+    CONTROL         "Forest",IDC_FOREST,"Button",BS_AUTORADIOBUTTON,23,101,
+                    35,10
+    CONTROL         "Sewers",IDC_RADIO3,"Button",BS_AUTORADIOBUTTON,23,113,
+                    39,10
+    CONTROL         "Volcano",IDC_RADIO4,"Button",BS_AUTORADIOBUTTON,23,125,
+                    42,10
+    CONTROL         "Blizzard",IDC_RADIO5,"Button",BS_AUTORADIOBUTTON,81,89,
+                    40,10
+    CONTROL         "Tomb",IDC_RADIO6,"Button",BS_AUTORADIOBUTTON,81,101,34,
+                    10
+    CONTROL         "Storm",IDC_RADIO7,"Button",BS_AUTORADIOBUTTON,81,113,34,
+                    10
+    CONTROL         "Magic",IDC_RADIO8,"Button",BS_AUTORADIOBUTTON,81,125,35,
+                    10
+    CONTROL         "Forest2",IDC_RADIO9,"Button",BS_AUTORADIOBUTTON,138,89,
+                    39,10
+    CONTROL         "Radio2",IDC_RADIO10,"Button",BS_AUTORADIOBUTTON | 
+                    WS_DISABLED,138,101,39,10
+    CONTROL         "Radio2",IDC_RADIO11,"Button",BS_AUTORADIOBUTTON | 
+                    WS_DISABLED,138,113,39,10
+    CONTROL         "Radio2",IDC_RADIO12,"Button",BS_AUTORADIOBUTTON | 
+                    WS_DISABLED,138,125,39,10
+    PUSHBUTTON      "&Add",IDC_ADD_ENCOUNTER,146,204,50,14,WS_DISABLED
+    PUSHBUTTON      "&Delete",IDC_DELETE_ENCOUNTER,146,224,50,14,WS_DISABLED
+    DEFPUSHBUTTON   "OK",IDOK,155,8,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,155,25,50,14
+    LTEXT           "X Position",IDC_STATIC,14,46,31,8
+    LTEXT           "Y Position",IDC_STATIC,63,46,31,8
+    LTEXT           "Name",IDC_STATIC,14,7,20,8
+    GROUPBOX        "Random Encounters",IDC_STATIC_RE,13,182,192,84,
+                    WS_DISABLED,WS_EX_DLGMODALFRAME
+    LTEXT           "Exploring Song",IDC_STATIC,17,148,47,8
+    LTEXT           "Combat Song",IDC_STATIC,118,148,47,8
+END
+
+IDD_NEW_WORLD DIALOG DISCARDABLE  0, 0, 115, 137
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "Homeland - World Creation"
+FONT 8, "MS Sans Serif"
+BEGIN
+    PUSHBUTTON      "Open Default World",IDC_DEFAULT_WORLD,7,40,101,14
+    PUSHBUTTON      "Create New World",IDC_NEW_WORLD,7,60,101,14
+    PUSHBUTTON      "Load World",IDC_LOAD_WORLD,7,80,101,14
+    EDITTEXT        IDC_PATH,7,116,101,14,ES_AUTOHSCROLL
+    LTEXT           "Default Path:",IDC_STATIC,7,103,39,8
+    CONTROL         "Start in Build Mode",IDC_BUILD_MODE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,7,7,72,10
+    EDITTEXT        IDC_DEFAULT_WORLD_NAME,7,21,101,14,ES_AUTOHSCROLL | 
+                    ES_READONLY
+END
+
+IDD_FSMOPTCFG DIALOG DISCARDABLE  0, 0, 324, 145
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Evolving Strategies"
+FONT 8, "MS Sans Serif"
+BEGIN
+    RTEXT           "Population:",-1,8,9,48,8
+    EDITTEXT        IDD_RAOPTCFG_POP,60,4,32,12,ES_AUTOHSCROLL
+    RTEXT           "Generations:",-1,8,25,48,8
+    EDITTEXT        IDD_RAOPTCFG_GEN,60,20,32,12,ES_AUTOHSCROLL
+    RTEXT           "Report Freq:",-1,8,41,48,8
+    EDITTEXT        IDD_RAOPTCFG_FREQ,60,36,32,12,ES_AUTOHSCROLL
+    RTEXT           "Min State:",-1,8,57,48,8
+    EDITTEXT        IDD_RAOPTCFG_MINSTATE,60,52,32,12,ES_AUTOHSCROLL
+    RTEXT           "Max States:",-1,8,72,48,8
+    EDITTEXT        IDD_RAOPTCFG_MAXSTATE,60,68,32,12,ES_AUTOHSCROLL
+    RTEXT           "Max Moves:",-1,8,88,48,8
+    EDITTEXT        IDD_RAOPTCFG_MAXMOVES,60,84,32,12,ES_AUTOHSCROLL
+    CONTROL         "Fitness Scaling",IDD_RAOPTCFG_FSCALE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,120,8,68,12
+    GROUPBOX        "Linear Norm. Parameters",111,104,28,96,60
+    RTEXT           "Base:",-1,124,40,24,8
+    EDITTEXT        IDD_RAOPTCFG_LNBASE,152,36,32,12,ES_AUTOHSCROLL
+    RTEXT           "Decrement:",-1,108,56,42,8
+    EDITTEXT        IDD_RAOPTCFG_LNDEC,152,52,32,12,ES_AUTOHSCROLL
+    RTEXT           "Min:",-1,132,72,18,8
+    EDITTEXT        IDD_RAOPTCFG_LNMIN,152,68,32,12,ES_AUTOHSCROLL
+    RTEXT           "Mutation Rate:",-1,220,9,52,8
+    EDITTEXT        IDD_RAOPTCFG_MRATE,276,4,28,12,ES_AUTOHSCROLL
+    LTEXT           "%",-1,308,9,8,8
+    GROUPBOX        "Mutation Weights",-1,212,24,104,96
+    RTEXT           "Output Symbol:",-1,216,40,56,8
+    EDITTEXT        IDD_RAOPTCFG_WTO,276,36,32,12,ES_AUTOHSCROLL
+    RTEXT           "Transition:",-1,216,56,56,8
+    EDITTEXT        IDD_RAOPTCFG_WTT,276,52,32,12,ES_AUTOHSCROLL
+    RTEXT           "Add State:",-1,216,72,56,8
+    EDITTEXT        IDD_RAOPTCFG_WTA,276,68,32,12,ES_AUTOHSCROLL
+    RTEXT           "Delete State:",-1,216,88,56,8
+    EDITTEXT        IDD_RAOPTCFG_WTD,276,84,32,12,ES_AUTOHSCROLL
+    RTEXT           "Alter Init State:",-1,220,104,52,8
+    EDITTEXT        IDD_RAOPTCFG_WTN,276,100,32,12,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK",IDOK,40,123,56,16
+    PUSHBUTTON      "Cancel",IDCANCEL,112,123,56,16
+    CONTROL         "Start From Loaded ...",IDC_FROM_LOADED,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,19,107,78,10
+END
+
+IDD_FSM_INFO_DLG DIALOGEX 0, 0, 292, 200
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Finite State Machine Evolution..."
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    PUSHBUTTON      "Start",IDC_START,7,179,50,14
+    DEFPUSHBUTTON   "Done",IDOK,83,179,50,14
+    EDITTEXT        IDC_EDIT,7,7,278,166,ES_MULTILINE | ES_AUTOVSCROLL | 
+                    ES_AUTOHSCROLL | ES_READONLY | WS_VSCROLL,
+                    WS_EX_STATICEDGE
+    PUSHBUTTON      "Save FSM",IDC_SAVE_FSM,235,179,50,14
+    PUSHBUTTON      "Load FSM",IDC_LOAD_FSM,159,179,50,14
+END
+
+IDD_TALK DIALOG DISCARDABLE  0, 0, 230, 149
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "Conversation Box"
+FONT 10, "Arial Rounded MT Bold"
+BEGIN
+    EDITTEXT        IDC_CONVERSATION,7,7,216,83,ES_MULTILINE | ES_READONLY | 
+                    WS_VSCROLL
+    LISTBOX         IDC_RESPONSES,7,95,203,47,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "T\nr\na\nd\ne\n",IDC_TRADE,213,96,9,45,BS_MULTILINE
+END
+
+IDD_GROUP_NAME DIALOG DISCARDABLE  0, 0, 223, 68
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Group Setup"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,154,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,154,24,50,14
+    EDITTEXT        IDC_NAME,6,21,134,14,ES_AUTOHSCROLL
+    LTEXT           "Group Name",IDC_STATIC,6,8,40,8
+    LTEXT           "Group Number:",IDC_STATIC,8,49,47,8
+    EDITTEXT        IDC_GROUP_NUM,58,47,40,14,ES_AUTOHSCROLL | ES_READONLY
+END
+
+IDD_SIGN DIALOG DISCARDABLE  0, 0, 187, 98
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Sign"
+FONT 10, "Arial Rounded MT Bold"
+BEGIN
+    EDITTEXT        IDC_MESSAGE,7,7,173,67,ES_MULTILINE | ES_WANTRETURN | 
+                    WS_VSCROLL
+    DEFPUSHBUTTON   "OK",IDOK,72,77,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,130,77,50,14
+    PUSHBUTTON      "Image...",IDC_CHANGE_IMAGE,7,77,50,14
+END
+
+IDD_TRAPS DIALOG DISCARDABLE  0, 0, 173, 71
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Traps Image Selection"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,116,17,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,116,37,50,14
+    EDITTEXT        IDC_IMAGENUMX,14,38,40,14,ES_AUTOHSCROLL
+    GROUPBOX        "Image Number",IDC_STATIC,7,7,103,57
+    EDITTEXT        IDC_XDESC,14,23,40,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_IMAGENUMY,61,38,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_YDESC,61,23,40,14,ES_AUTOHSCROLL | ES_READONLY
+END
+
+IDD_MISSILE_SHOOTER DIALOG DISCARDABLE  0, 0, 215, 159
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Missile Shooter Trap"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_TIME_INTERVAL,25,120,40,14,ES_AUTOHSCROLL
+    GROUPBOX        "Time Inverval",IDC_STATIC,13,104,69,40
+    CONTROL         "Straight",IDC_STRAIGHT,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,24,32,39,10
+    CONTROL         "Closest Player",IDC_CLOSEST,"Button",BS_AUTORADIOBUTTON,
+                    24,44,60,10
+    CONTROL         "Random Player",IDC_RANDOM,"Button",BS_AUTORADIOBUTTON,
+                    24,56,63,10
+    CONTROL         "Blank",IDC_BLANK,"Button",BS_AUTORADIOBUTTON | 
+                    WS_DISABLED,24,68,33,10
+    CONTROL         "Blank",IDC_BLANK2,"Button",BS_AUTORADIOBUTTON | 
+                    WS_DISABLED,24,80,33,10
+    CONTROL         "Active",IDC_ACTIVE,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,24,14,35,10
+    CONTROL         "Arrow",IDC_ARROW1,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,120,17,55,12
+    CONTROL         "Fire",IDC_ARROW2,"Button",BS_AUTORADIOBUTTON,120,28,55,
+                    12
+    CONTROL         "Water",IDC_ARROW3,"Button",BS_AUTORADIOBUTTON,120,39,55,
+                    12
+    CONTROL         "Lightning",IDC_ARROW4,"Button",BS_AUTORADIOBUTTON,120,
+                    50,55,12
+    CONTROL         "Earth",IDC_ARROW5,"Button",BS_AUTORADIOBUTTON,120,61,55,
+                    12
+    CONTROL         "Blank",IDC_ARROW6,"Button",BS_AUTORADIOBUTTON | 
+                    WS_DISABLED,120,72,55,12
+END
+
+IDD_BUILD DIALOG DISCARDABLE  0, 0, 103, 240
+STYLE DS_MODALFRAME | DS_SETFOREGROUND | WS_CHILD | WS_CAPTION | WS_SYSMENU
+CAPTION "Controls"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LISTBOX         IDC_PARTLIST,3,57,75,85,LBS_NOINTEGRALHEIGHT | NOT 
+                    WS_BORDER | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "WORLD",IDC_WORLD,"Button",BS_OWNERDRAW | WS_TABSTOP,83,
+                    44,16,14
+    CONTROL         "NEW_LAND",IDC_NEW_LAND,"Button",BS_OWNERDRAW | 
+                    WS_TABSTOP,83,25,16,14
+    CONTROL         "PLAYER",IDC_ADD_PLAYER,"Button",BS_OWNERDRAW | 
+                    WS_TABSTOP,83,63,16,14
+    PUSHBUTTON      "Peg",IDC_ADD_PEGS,83,82,16,14
+    COMBOBOX        IDC_LABEL_CELLS,4,38,73,70,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Label Cells",IDC_STATIC,4,28,35,8
+    COMBOBOX        IDC_WALL_MATERIAL,3,183,75,77,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Wall Material",IDC_STATIC,3,171,63,11
+    PUSHBUTTON      "Shop",IDC_NEW_STORE,83,7,16,14
+    COMBOBOX        IDC_LIST_CHOICE,3,158,75,77,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "List Selection",IDC_STATIC,3,149,41,8
+    PUSHBUTTON      "Event",IDC_ADD_EVENT,83,100,16,14
+    PUSHBUTTON      "Tele",IDC_TELEPORT,83,118,16,14
+    PUSHBUTTON      "Par",IDC_PARSE_MESSAGE_FILE,83,137,16,14
+    PUSHBUTTON      "Key",IDC_KEYS,83,157,16,14
+    CONTROL         "Build Mode",IDC_BUILD_MODE,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,3,14,50,10
+    PUSHBUTTON      "Time",IDC_TIME,83,177,16,14
+END
+
+IDD_COMBAT_PREF DIALOG DISCARDABLE  0, 0, 217, 176
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Combat Preferences"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Attack while Evading",IDC_EVADE,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP,13,15,78,10
+    CONTROL         "Close Combat",IDC_CLOSE_COMBAT,"Button",
+                    BS_AUTORADIOBUTTON,13,27,59,10
+    CONTROL         "Attack Evasive",IDC_WHOM_EVADE,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP,13,59,78,10
+    CONTROL         "Close Combat",IDC_WHOM_CLOSE_COMBAT,"Button",
+                    BS_AUTORADIOBUTTON,13,69,59,10
+    CONTROL         "Anyone",IDC_ANYONE,"Button",BS_AUTORADIOBUTTON,13,79,39,
+                    10
+    CONTROL         "Attack Weakest",IDC_WEAKEST,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,14,105,63,10
+    CONTROL         "Attack Strongest",IDC_STRONGEST,"Button",
+                    BS_AUTORADIOBUTTON,14,115,65,10
+    CONTROL         "Attack Nearest",IDC_NEAREST,"Button",BS_AUTORADIOBUTTON,
+                    14,125,60,10
+    CONTROL         "Attack Nearest to Another",IDC_NEARSEST_OTHER,"Button",
+                    BS_AUTORADIOBUTTON,14,135,92,10
+    CONTROL         "Attack Randomly",IDC_RANDOM,"Button",BS_AUTORADIOBUTTON,
+                    14,160,67,10
+    CONTROL         "Flee when Badly Wounded",IDC_FLEE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,111,64,97,10
+    CONTROL         "Protect Party",IDC_PROTECT,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,132,85,54,10
+    CONTROL         "Attack Enemy",IDC_ATTACK,"Button",BS_AUTORADIOBUTTON,
+                    132,95,57,10
+    CONTROL         "Balance",IDC_BALANCE,"Button",BS_AUTORADIOBUTTON,132,
+                    105,41,10
+    CONTROL         "Defensive",IDC_DEFENSIVE,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,132,137,43,11
+    CONTROL         "Normal",IDC_NORMAL,"Button",BS_AUTORADIOBUTTON,132,147,
+                    38,11
+    CONTROL         "Berserker",IDC_BERSERKER,"Button",BS_AUTORADIOBUTTON,
+                    132,157,41,11
+    DEFPUSHBUTTON   "OK",IDOK,133,13,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,133,30,50,14
+    GROUPBOX        "Attack Preference",IDC_STATIC,5,5,90,40
+    GROUPBOX        "Modes of Combat",IDC_STATIC,5,93,105,78
+    GROUPBOX        "Magic Use Priorities",IDC_STATIC,126,76,76,45
+    GROUPBOX        "Attack Whom",IDC_STATIC,5,47,90,45
+    GROUPBOX        "Attack Method",IDC_STATIC,126,129,55,40
+    COMBOBOX        IDC_WHICH_PLAYER,14,147,86,72,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_STORE_LIST DIALOG DISCARDABLE  0, 0, 206, 131
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "List of Available Stores"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,145,45,50,14
+    LISTBOX         IDC_AVAILABLE_STORES,12,23,119,65,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Available Stores",IDC_STATIC,14,12,51,8
+    PUSHBUTTON      "&New Store",IDC_NEW_STORE,13,99,50,14
+    PUSHBUTTON      "&Delete Store",IDC_DELETE_STORE,79,99,50,14
+END
+
+IDD_STORE DIALOGEX 0, 0, 268, 176
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Store"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    EDITTEXT        IDC_STORE_NAME,11,22,116,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_STORE_NUMBER,11,50,40,14,ES_AUTOHSCROLL
+    LISTBOX         IDC_FOR_SALE,11,81,111,61,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Add",IDC_ADD_FOR_SALE,11,147,50,14
+    PUSHBUTTON      "Delete",IDC_DELETE_FOR_SALE,71,147,50,14
+    LISTBOX         IDC_TO_BUY,136,81,111,61,LBS_SORT | LBS_NOINTEGRALHEIGHT | 
+                    WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Add",IDC_ADD_TO_BUY,137,147,50,14
+    PUSHBUTTON      "Delete",IDC_DELETE_TO_BUY,197,147,50,14
+    DEFPUSHBUTTON   "OK",IDOK,195,12,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,195,29,50,14
+    LTEXT           "Store Name",IDC_STATIC,11,11,37,8
+    LTEXT           "Store Number",IDC_STATIC,11,40,43,8
+    LTEXT           "For Sale",IDC_STATIC,12,73,27,8
+    LTEXT           "To Buy",IDC_STATIC,137,71,23,8
+    CTEXT           "Double-click on an Item to Change its Price.",
+                    IDC_STATIC,169,49,76,18,0,WS_EX_STATICEDGE
+END
+
+IDD_CHOOSE_ITEM DIALOG DISCARDABLE  0, 0, 187, 187
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Choose An Item"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,130,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,130,24,50,14
+    LISTBOX         IDC_PARTLIST,14,25,75,85,LBS_MULTIPLESEL | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Items Available",IDC_STATIC,14,14,47,8
+    COMBOBOX        IDC_CHOOSE_LIST,14,116,75,77,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+END
+
+IDD_PRICE DIALOG DISCARDABLE  0, 0, 130, 95
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Set Price"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_PRICE,75,65,46,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK",IDOK,75,10,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,75,27,50,14
+    LTEXT           "Item",IDC_STATIC,5,8,14,8
+    EDITTEXT        IDC_NAME,5,17,66,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Nominal Value",IDC_STATIC,9,55,45,8
+    GROUPBOX        "Price",IDC_STATIC,4,45,121,40
+    EDITTEXT        IDC_NOMINAL,9,65,46,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Set Price",IDC_STATIC,75,55,28,8
+END
+
+IDD_EVENT_LIST DIALOG DISCARDABLE  0, 0, 206, 131
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "List of Available Events"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,145,45,50,14
+    LISTBOX         IDC_AVAILABLE_EVENTS,12,23,119,65,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Available Events",IDC_STATIC,14,12,51,8
+    PUSHBUTTON      "&New Event",IDC_NEW_EVENT,13,99,50,14
+    PUSHBUTTON      "&Delete Event",IDC_DELETE_EVENT,79,99,50,14
+END
+
+IDD_RENAME DIALOG DISCARDABLE  0, 0, 145, 44
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Rename"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,84,4,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,84,21,50,14
+    LTEXT           "Name",IDC_STATIC,11,8,20,8
+    EDITTEXT        IDC_NAME,10,21,64,14,ES_AUTOHSCROLL
+END
+
+IDD_PROPPAGE1 DIALOG DISCARDABLE  0, 0, 301, 199
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "General Info"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_PLAYERNAME,8,16,109,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_HITPOINTS,163,28,28,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_XPOS,60,55,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_YPOS,106,55,37,14,ES_AUTOHSCROLL
+    CONTROL         "Alive",IDC_LIVING,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    63,99,36,10
+    LTEXT           "Player Name",IDC_STATIC,8,8,41,8
+    LTEXT           "Player Type",IDC_STATIC,7,44,38,8
+    EDITTEXT        IDC_PLAYERTYPE,7,55,40,14,ES_AUTOHSCROLL | ES_READONLY | 
+                    NOT WS_TABSTOP
+    LTEXT           "X Position",IDC_STATIC,60,44,31,8
+    LTEXT           "Y Position",IDC_STATIC,106,44,31,8
+    EDITTEXT        IDC_HIT_POINTS_TOT,163,14,28,14,ES_AUTOHSCROLL | 
+                    ES_READONLY | NOT WS_TABSTOP
+    LTEXT           "HP Tot",IDC_STATIC,141,17,22,8
+    LTEXT           "HP Rem",IDC_STATIC,135,28,27,8
+    CONTROL         "Can Name",IDC_CAN_NAME_PLAYER,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,8,78,48,10
+    CONTROL         "COMBAT",IDC_COMBAT_PREF,"Button",BS_OWNERDRAW,62,76,14,
+                    14
+    LTEXT           "Player Number",IDC_STATIC,7,96,46,8
+    EDITTEXT        IDC_PLAYER_NUM,7,108,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_MANA_TOT,238,14,28,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_MANA_REM,238,33,28,14,ES_AUTOHSCROLL
+    LTEXT           "Mana Tot",IDC_STATIC,205,17,30,8
+    LTEXT           "Mana Rem",IDC_STATIC,195,33,39,8
+    LTEXT           "Alertness",IDC_STATIC,7,129,30,8
+    EDITTEXT        IDC_ALERTNESS,7,139,40,14,ES_AUTOHSCROLL
+    CONTROL         "Hostile by Magic",IDC_HOSTILE_BY_MAGIC,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,63,135,85,10
+    CONTROL         "Inactive",IDC_INACTIVE,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,63,147,41,10
+    CONTROL         "Ghost",IDC_GHOST,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    63,111,35,10
+    CONTROL         "Ethereal",IDC_ETHEREAL,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,63,123,42,10
+    EDITTEXT        IDC_STR,188,58,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_DEX,188,74,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_INT,188,93,40,14,ES_AUTOHSCROLL
+    LTEXT           "Str",IDC_STATIC,170,60,10,8
+    LTEXT           "Dex",IDC_STATIC,170,78,14,8
+    LTEXT           "Int",IDC_STATIC,170,97,9,8
+    CONTROL         "Male",IDC_GENDER,"Button",BS_AUTORADIOBUTTON | WS_GROUP | 
+                    WS_TABSTOP,193,124,31,10
+    CONTROL         "Female",IDC_RADIO2,"Button",BS_AUTORADIOBUTTON,193,135,
+                    39,10
+    CONTROL         "Child",IDC_RADIO8,"Button",BS_AUTORADIOBUTTON,193,146,
+                    31,10
+    CONTROL         "'It'",IDC_RADIO9,"Button",BS_AUTORADIOBUTTON,193,157,23,
+                    10
+END
+
+IDD_PROPPAGE2 DIALOG DISCARDABLE  0, 0, 213, 185
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Stats"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_SPEED,17,131,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_FIGHTSPEED,67,131,40,14,ES_AUTOHSCROLL | ES_READONLY | 
+                    NOT WS_TABSTOP
+    EDITTEXT        IDC_EXPERIENCE_SR,129,60,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EXPERIENCE_LR,129,88,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EXPERIENCE_M,129,116,40,14,ES_AUTOHSCROLL
+    LTEXT           "Speed",IDC_STATIC,17,122,22,8
+    LTEXT           "Fight Speed",IDC_STATIC,67,122,38,8
+    LTEXT           "Short-Range",IDC_STATIC,129,49,43,8
+    LTEXT           "Long-Range",IDC_STATIC,129,77,39,8
+    LTEXT           "Magic",IDC_STATIC,129,105,20,8
+    GROUPBOX        "Experience",IDC_STATIC,123,39,72,99
+    EDITTEXT        IDC_HITPOINTS,45,29,28,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_HIT_POINTS_TOT,45,15,28,14,ES_AUTOHSCROLL | 
+                    ES_READONLY | NOT WS_TABSTOP
+    LTEXT           "HP Tot",IDC_STATIC,23,18,22,8
+    LTEXT           "HP Rem",IDC_STATIC,17,29,27,8
+    EDITTEXT        IDC_LEVEL,13,75,40,14,ES_AUTOHSCROLL
+    LTEXT           "Level",IDC_STATIC,14,65,18,8
+    PUSHBUTTON      "Set Level",IDC_SET_LEVEL,59,75,50,14
+END
+
+IDD_PROPPAGE3 DIALOG DISCARDABLE  0, 0, 223, 175
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Equipment"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LISTBOX         IDC_ITEMS2,89,25,61,50,LBS_NOINTEGRALHEIGHT | WS_VSCROLL | 
+                    WS_TABSTOP
+    LISTBOX         IDC_INUSE2,20,25,61,50,LBS_NOINTEGRALHEIGHT | WS_VSCROLL | 
+                    WS_TABSTOP
+    LISTBOX         IDC_ITEMLIST,19,113,61,50,LBS_NOINTEGRALHEIGHT | 
+                    WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Items In Use",IDC_STATIC,26,16,38,8
+    LTEXT           "Items Carried",IDC_STATIC,100,15,41,8
+    LTEXT           "Items Available",IDC_STATIC,20,103,47,8
+    GROUPBOX        "Equipment Available",IDC_STATIC,11,88,165,80
+    GROUPBOX        "Player Equipment",IDC_STATIC,12,4,148,77
+    PUSHBUTTON      "&Delete",IDC_DEL,166,39,50,14
+    COMBOBOX        IDC_LIST_CHOICE,93,115,75,77,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "List Selection",IDC_STATIC,93,106,41,8
+END
+
+IDD_PROPPAGE4 DIALOG DISCARDABLE  0, 0, 222, 185
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Spells"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LISTBOX         IDC_SPELLS_KNOWN,7,79,75,98,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LISTBOX         IDC_SPELLS_AVAILABLE,136,21,75,99,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Spells Known",IDC_STATIC,8,67,41,8
+    PUSHBUTTON      "&Delete",IDC_DELETE,88,132,50,14
+    LTEXT           "Earth",IDC_STATIC,11,17,17,8
+    GROUPBOX        "Skills",IDC_STATIC,7,6,114,49
+    EDITTEXT        IDC_EARTH,10,29,24,14,ES_AUTOHSCROLL
+    LTEXT           "Fire",IDC_STATIC,38,17,13,8
+    LTEXT           "Air",IDC_STATIC,65,17,9,8
+    LTEXT           "Water",IDC_STATIC,92,17,19,8
+    EDITTEXT        IDC_FIRE,36,29,24,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_WATER,88,29,24,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_AIR,62,29,24,14,ES_AUTOHSCROLL
+    LTEXT           "Spells Available",IDC_STATIC,138,10,50,8
+END
+
+IDD_PROPPAGE5 DIALOG DISCARDABLE  0, 0, 294, 242
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Build Info"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_STORE_NUMBER,13,71,49,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_MESSAGENODENAME,13,99,68,14,ES_AUTOHSCROLL
+    CONTROL         "None",IDC_NO_ACTION,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,101,24,33,10
+    CONTROL         "Attack",IDC_ATTACK_ACTION,"Button",BS_AUTORADIOBUTTON,
+                    101,35,35,10
+    CONTROL         "Talk",IDC_TALK_ACTION,"Button",BS_AUTORADIOBUTTON,101,
+                    46,30,10
+    CONTROL         "Nonstandard",IDC_NONSTANDARD_ACTION,"Button",
+                    BS_AUTORADIOBUTTON | BS_NOTIFY,101,57,55,10
+    EDITTEXT        IDC_ACTION_NUMBER,179,194,40,14,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    EDITTEXT        IDC_ACTION_DESCRIPTION,179,214,100,14,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    PUSHBUTTON      "&Add Action",IDC_ADD_ACTION,229,194,50,14,WS_DISABLED
+    GROUPBOX        "Action Options",IDC_STATIC,96,12,66,57
+    GROUPBOX        "Nonstandard Actions",IDC_STATIC,167,183,120,51
+    LTEXT           "Store Number \n[-1:  NONE]",IDC_STATIC,13,53,47,19
+    GROUPBOX        "Message Node Name",IDC_STATIC,7,89,81,32
+    CONTROL         "Attack Random Monsters",IDC_ATTACK_RANDOMS,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,17,201,91,10
+    PUSHBUTTON      "Set Defense Cell",IDC_SET_POSITION,15,214,64,14
+    GROUPBOX        "Info for Guards",IDC_STATIC,7,192,159,42
+    EDITTEXT        IDC_DEFENDX,89,212,31,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_DEFENDY,123,212,31,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "NPC Moves",IDC_PLAYER_MOVES,168,22,50,14
+    EDITTEXT        IDC_DEATHNODENAME,13,131,68,14,ES_AUTOHSCROLL
+    GROUPBOX        "Death Message Node ",IDC_STATIC,7,121,81,32
+    EDITTEXT        IDC_MESSAGEFILENAME,13,166,68,14,ES_AUTOHSCROLL
+    GROUPBOX        "Message File Name",IDC_STATIC,7,154,81,32
+    CONTROL         "Stay",IDC_STAY_IN_PLACE,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,103,80,30,10
+    EDITTEXT        IDC_STAYX,134,76,34,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_STAYY,171,76,34,14,ES_AUTOHSCROLL
+    LTEXT           "Death Signal Key",IDC_STATIC,111,104,56,8
+    EDITTEXT        IDC_DEATH_KEY,180,101,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_DEATH_KEY_DESC,112,119,107,14,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    LTEXT           "Death Signal Value",IDC_STATIC,112,143,62,8
+    EDITTEXT        IDC_DEATH_VAL,179,140,40,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "New Key",IDC_DEATH_KEY_NEW,111,160,50,14
+    GROUPBOX        "Death Signal",IDC_STATIC,101,95,127,84
+END
+
+IDD_PROPPAGE6 DIALOG DISCARDABLE  0, 0, 253, 184
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Combat"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Attack while Evading",IDC_EVADE,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP,19,18,78,10
+    CONTROL         "Close Combat",IDC_CLOSE_COMBAT,"Button",
+                    BS_AUTORADIOBUTTON,19,30,59,10
+    CONTROL         "Attack Evasive",IDC_WHOM_EVADE,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP,19,62,78,10
+    CONTROL         "Close Combat",IDC_WHOM_CLOSE_COMBAT,"Button",
+                    BS_AUTORADIOBUTTON,19,72,59,10
+    CONTROL         "Anyone",IDC_ANYONE,"Button",BS_AUTORADIOBUTTON,19,82,39,
+                    10
+    CONTROL         "Attack Weakest",IDC_WEAKEST,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,20,108,63,10
+    CONTROL         "Attack Strongest",IDC_STRONGEST,"Button",
+                    BS_AUTORADIOBUTTON,20,118,65,10
+    CONTROL         "Attack Nearest",IDC_NEAREST,"Button",BS_AUTORADIOBUTTON,
+                    20,128,60,10
+    CONTROL         "Attack Nearest to Another",IDC_NEARSEST_OTHER,"Button",
+                    BS_AUTORADIOBUTTON,20,138,92,10
+    CONTROL         "Attack Randomly",IDC_RANDOM,"Button",BS_AUTORADIOBUTTON,
+                    20,163,67,10
+    CONTROL         "Flee when Badly Wounded",IDC_FLEE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,117,67,97,10
+    CONTROL         "Protect Party",IDC_PROTECT,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,138,88,54,10
+    CONTROL         "Attack Enemy",IDC_ATTACK,"Button",BS_AUTORADIOBUTTON,
+                    138,98,57,10
+    CONTROL         "Balance",IDC_BALANCE,"Button",BS_AUTORADIOBUTTON,138,
+                    108,41,10
+    CONTROL         "Defensive",IDC_DEFENSIVE,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,138,140,43,11
+    CONTROL         "Normal",IDC_NORMAL,"Button",BS_AUTORADIOBUTTON,138,150,
+                    38,11
+    CONTROL         "Berserker",IDC_BERSERKER,"Button",BS_AUTORADIOBUTTON,
+                    138,160,41,11
+    GROUPBOX        "Attack Preference",IDC_STATIC,11,8,90,40
+    GROUPBOX        "Modes of Combat",IDC_STATIC,11,96,105,78
+    GROUPBOX        "Magic Use Priorities",IDC_STATIC,132,79,76,45
+    GROUPBOX        "Attack Whom",IDC_STATIC,11,50,90,45
+    GROUPBOX        "Attack Method",IDC_STATIC,132,132,55,40
+    COMBOBOX        IDC_WHICH_PLAYER,20,150,86,72,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_PROPPAGE_EVENT_ATTACK DIALOG DISCARDABLE  0, 0, 91, 106
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Attack"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_GROUP1,23,35,27,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_GROUP2,23,66,27,14,ES_AUTOHSCROLL
+    LTEXT           "Group 1 (No.)",IDC_STATIC,20,24,44,8
+    LTEXT           "Group 2 (No.)",IDC_STATIC,21,54,47,8
+END
+
+IDD_PROPPAGE_EVENT_TALK DIALOG DISCARDABLE  0, 0, 90, 89
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Talk"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_PLAYER_TALK,16,26,25,14,ES_AUTOHSCROLL
+    CONTROL         "Now",IDC_TALK_NOW,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    47,27,26,10
+    EDITTEXT        IDC_NODE_NAME,16,54,56,14,ES_AUTOHSCROLL
+    LTEXT           "Player (No.)",IDC_STATIC,16,15,37,8
+    LTEXT           "Node Name",IDC_STATIC,16,43,38,8
+END
+
+IDD_PROPPAGE_EVENT_MOVE DIALOG DISCARDABLE  0, 0, 103, 118
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Move To & Stay In"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_CELLX,16,23,24,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_CELLY,46,24,22,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_PLAYER_MOVE_TO,15,61,25,14,ES_AUTOHSCROLL
+    CONTROL         "Stay",IDC_STAY,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,
+                    93,30,10
+    LTEXT           "Cell X",IDC_STATIC,16,14,18,8
+    LTEXT           "Cell Y",IDC_STATIC,46,14,19,8
+    LTEXT           "Player (No.)",IDC_STATIC,15,50,37,8
+    CONTROL         "Teleport",IDC_TELEPORT,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,46,94,42,10
+END
+
+IDD_PROPPAGE_EVENT_DOOR DIALOG DISCARDABLE  0, 0, 86, 96
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Change Door State"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_KEY,19,28,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_DOOR_STATE,19,56,40,14,ES_AUTOHSCROLL
+    LTEXT           "Key Number",IDC_STATIC,19,18,38,8
+    LTEXT           "State Number",IDC_STATIC,19,44,42,8
+END
+
+IDD_PROPPAGE_EVENT_GENERAL DIALOG DISCARDABLE  0, 0, 149, 145
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "General"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_EVENT_NUMBER,6,11,26,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EVENT_DESCRIPTION2,39,10,97,14,ES_AUTOHSCROLL
+    CONTROL         "Give Item",IDC_GIVE_ITEM,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,13,40,44,10
+    CONTROL         "Teach Spell",IDC_TEACH_SPELL,"Button",
+                    BS_AUTORADIOBUTTON,13,52,53,10
+    CONTROL         "Join Group",IDC_JOIN_GROUP,"Button",BS_AUTORADIOBUTTON,
+                    13,64,49,10
+    CONTROL         "Attack",IDC_ATTACK_EVENT,"Button",BS_AUTORADIOBUTTON,13,
+                    76,35,10
+    CONTROL         "Talk",IDC_TALK,"Button",BS_AUTORADIOBUTTON,13,88,30,10
+    CONTROL         "Move To",IDC_MOVE_TO,"Button",BS_AUTORADIOBUTTON,13,99,
+                    40,10
+    CONTROL         "Door State",IDC_DOOR,"Button",BS_AUTORADIOBUTTON,13,111,
+                    48,10
+    CONTROL         "Sleep",IDC_SLEEP,"Button",BS_AUTORADIOBUTTON,13,122,34,
+                    10
+    EDITTEXT        IDC_NEXT_EVENT_NUMBER2,94,42,26,14,ES_AUTOHSCROLL
+    LTEXT           "Event No.",IDC_STATIC,8,1,33,8
+    GROUPBOX        "Event Options",IDC_STATIC,6,27,69,110
+    LTEXT           "Event Description",IDC_STATIC,42,0,54,8
+    LTEXT           "Next Event No.",IDC_STATIC,86,32,46,8
+END
+
+IDD_TELEPORT DIALOG DISCARDABLE  0, 0, 169, 81
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Teleport"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_NEWXCELL,9,56,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_NEWYCELL,55,56,40,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK",IDOK,107,28,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,107,45,50,14
+    EDITTEXT        IDC_OLDXCELL,9,20,40,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_OLDYCELL,55,20,40,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Old Cell",IDC_STATIC,9,8,25,8
+    LTEXT           "New Cell",IDC_STATIC,10,45,28,8
+END
+
+IDD_BULK_MOVE DIALOG DISCARDABLE  0, 0, 175, 71
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Move Bulk"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,115,13,50,14
+    CONTROL         "Slider1",IDC_SLIDER_AMOUNT,"msctls_trackbar32",
+                    TBS_AUTOTICKS | WS_TABSTOP,8,37,163,25
+    EDITTEXT        IDC_EDIT_AMOUNT,13,14,73,14,ES_AUTOHSCROLL
+END
+
+IDD_PROPPAGE_EVENT_GIVE DIALOG DISCARDABLE  0, 0, 114, 118
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Give"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_PLAYER_GIVE,23,30,25,14,ES_AUTOHSCROLL
+    LTEXT           "Player (No.) Give",IDC_STATIC,23,19,63,8
+    EDITTEXT        IDC_PLAYER_RECEIVE,23,62,25,14,ES_AUTOHSCROLL
+    LTEXT           "Player (No.) Receive",IDC_STATIC,23,51,63,8
+    LTEXT           "Item Number",IDC_STATIC,23,80,39,8
+    EDITTEXT        IDC_ITEM_NUMBER,23,91,40,14,ES_AUTOHSCROLL
+END
+
+IDD_OBJECT DIALOG DISCARDABLE  0, 0, 225, 220
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Object properties"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,154,22,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,154,39,50,14,WS_DISABLED
+    EDITTEXT        IDC_SPECIAL_NAME,9,17,109,14,ES_AUTOHSCROLL
+    CONTROL         "Interact",IDC_INTERACT,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,9,92,38,10
+    CONTROL         "Moveable",IDC_MOVE,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,56,92,47,10
+    EDITTEXT        IDC_KEY_NUM,7,137,35,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_VALUE,9,199,52,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_OWNDED_BY,143,104,66,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_BULK_NUM,143,166,66,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_XIMAGE,108,199,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_YIMAGE,168,199,40,14,ES_AUTOHSCROLL
+    LTEXT           "Special Name",IDC_STATIC,9,8,44,8
+    LTEXT           "General Name",IDC_STATIC,9,34,45,8
+    EDITTEXT        IDC_CLASS_NAME,9,44,108,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Value",IDC_STATIC,7,188,19,8
+    LTEXT           "XImageNum",IDC_STATIC_IMAGENUMX,106,188,38,8
+    LTEXT           "YImageNum",IDC_STATIC_IMAGENUMY,168,188,39,8
+    LTEXT           "Key Number (Item Number)",IDC_STATIC,7,126,82,8
+    LTEXT           "Key Desc.",IDC_STATIC,7,155,32,8
+    EDITTEXT        IDC_KEY_DESC,7,166,87,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Amount",IDC_STATIC,143,155,24,8
+    LTEXT           "Owned By",IDC_STATIC,143,92,34,8
+    EDITTEXT        IDC_OWNED_BY_NAME,143,122,66,14,ES_AUTOHSCROLL | 
+                    ES_READONLY
+END
+
+IDD_PROPPAGE_EVENT_JOIN DIALOG DISCARDABLE  0, 0, 90, 89
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Join"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_PLAYER_NUM,16,26,28,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_GROUP_NUM,16,54,29,14,ES_AUTOHSCROLL
+    LTEXT           "Player (No.)",IDC_STATIC,16,15,37,8
+    LTEXT           "Group (No.)",IDC_STATIC,16,43,36,8
+END
+
+IDD_PROPPAGE_EVENT_LEARN_SPELL DIALOG DISCARDABLE  0, 0, 122, 86
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Learn Spell"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_PLAYER_TALK,16,26,25,14,ES_AUTOHSCROLL
+    LTEXT           "Player (No.)",IDC_STATIC,16,15,37,8
+    LTEXT           "Spell",IDC_STATIC,16,43,17,8
+    COMBOBOX        IDC_SPELL,16,60,93,72,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+END
+
+IDD_DUNGEON_MAP DIALOG DISCARDABLE  0, 0, 316, 174
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Dungeon Map"
+FONT 8, "Courier New"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,259,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,259,24,50,14
+    EDITTEXT        IDC_EDIT_MAP,7,7,248,160,ES_MULTILINE | WS_VSCROLL | 
+                    WS_HSCROLL
+END
+
+IDD_CREATE_DUNGEON DIALOG DISCARDABLE  0, 0, 210, 95
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Create Dungeon"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,153,74,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,153,52,50,14
+    LTEXT           "Dungeon Name",IDC_STATIC,7,14,49,8
+    EDITTEXT        IDC_WORLDNAME,7,24,68,14,ES_AUTOHSCROLL
+    LTEXT           "X",IDC_STATIC,14,56,8,8
+    LTEXT           "Y",IDC_STATIC,68,56,8,8
+    EDITTEXT        IDC_XSize,14,67,49,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_YSIZE,68,67,49,14,ES_AUTOHSCROLL
+    GROUPBOX        "Size",IDC_STATIC,7,46,121,41
+    PUSHBUTTON      "&Build",IDC_BUILD_DUNGEON,153,29,50,14
+END
+
+IDD_STAIRS DIALOG DISCARDABLE  0, 0, 187, 103
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Stairs"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_WORLD_FILE_NAME,7,22,105,14,ES_AUTOHSCROLL
+    CONTROL         "Up (Down)",IDC_UP,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    15,47,50,10
+    EDITTEXT        IDC_XPOS,7,82,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_YPOS,58,82,40,14,ES_AUTOHSCROLL
+    LTEXT           "World File Name",IDC_STATIC,7,7,52,8
+    LTEXT           "Cell Position on new World",IDC_STATIC,7,68,80,8
+END
+
+IDD_KEY_LIST DIALOG DISCARDABLE  0, 0, 198, 156
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "List of Available Keys"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,141,24,50,14
+    LISTBOX         IDC_AVAILABLE_KEYS,12,24,119,125,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Available Keys",IDC_STATIC,14,12,46,8
+    PUSHBUTTON      "&New Key",IDC_NEW_KEY,141,47,50,14
+    PUSHBUTTON      "&Delete Key",IDC_DELETE_KEY,141,70,50,14
+END
+
+IDD_PLAYER_MOVES_LIST DIALOG DISCARDABLE  0, 0, 197, 132
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "List of Player Moves"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,140,24,50,14
+    LISTBOX         IDC_AVAILABLE_MOVES,12,23,119,65,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Available Moves",IDC_STATIC,14,12,51,8
+    PUSHBUTTON      "&New Move",IDC_NEW_MOVE,13,99,50,14
+    PUSHBUTTON      "&Delete Move",IDC_DELETE_MOVE,79,99,50,14
+    PUSHBUTTON      "Random List",IDC_RANDOM,140,55,50,14
+END
+
+IDD_POINT DIALOG DISCARDABLE  0, 0, 163, 45
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Coordinates"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_X,7,24,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_Y,57,24,40,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK",IDOK,106,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,106,24,50,14
+    LTEXT           "X",IDC_STATIC,21,7,8,8
+    LTEXT           "Y",IDC_STATIC,74,8,8,8
+END
+
+IDD_MODIFY_WORLD DIALOGEX 0, 0, 218, 207
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Modify World"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_NAME,14,18,90,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_XSize,14,59,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_YSIZE,63,59,40,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_SONG_EXPLORING,15,92,92,67,CBS_DROPDOWN | 
+                    WS_DISABLED | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SONG_COMBAT,111,92,92,67,CBS_DROPDOWN | WS_DISABLED | 
+                    WS_VSCROLL | WS_TABSTOP
+    LISTBOX         IDC_LIST_ENCOUNTER,17,125,115,68,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_DISABLED | WS_VSCROLL | 
+                    WS_TABSTOP
+    PUSHBUTTON      "&Add",IDC_ADD_ENCOUNTER,144,136,50,14,WS_DISABLED
+    PUSHBUTTON      "&Delete",IDC_DELETE_ENCOUNTER,144,156,50,14,WS_DISABLED
+    DEFPUSHBUTTON   "OK",IDOK,155,8,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,155,25,50,14
+    LTEXT           "X Size",IDC_STATIC,14,46,20,8
+    LTEXT           "Y Size",IDC_STATIC,63,46,20,8
+    LTEXT           "Name",IDC_STATIC,14,7,20,8
+    GROUPBOX        "Random Encounters",IDC_STATIC_RE,11,114,192,84,
+                    WS_DISABLED,WS_EX_DLGMODALFRAME
+    LTEXT           "Exploring Song",IDC_STATIC,15,80,47,8
+    LTEXT           "Combat Song",IDC_STATIC,111,80,47,8
+    LTEXT           "Background",IDC_STATIC,123,47,38,8
+    COMBOBOX        IDC_BACKGROUND_IMAGE,123,60,73,86,CBS_DROPDOWN | 
+                    WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_BOOK DIALOG DISCARDABLE  0, 0, 199, 223
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Book"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_NODENAME,51,30,141,13,ES_MULTILINE | ES_WANTRETURN
+    EDITTEXT        IDC_FILENAME,51,54,141,13,ES_MULTILINE | ES_WANTRETURN
+    CONTROL         "Stand",IDC_STAND,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    129,139,35,10
+    PUSHBUTTON      "&Add",IDC_ADD,129,157,50,14
+    PUSHBUTTON      "&Delete",IDC_DELETE,129,178,50,14
+    LISTBOX         IDC_ITEMS,7,143,96,73,LBS_NOINTEGRALHEIGHT | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Node Name",IDC_STATIC,7,32,38,8
+    LTEXT           "Items",IDC_STATIC,7,129,17,8
+    LTEXT           "File Name",IDC_STATIC,7,56,38,8
+    EDITTEXT        IDC_BITMAP,51,92,141,13,ES_MULTILINE | ES_WANTRETURN
+    LTEXT           "Bitmap File",IDC_STATIC,7,94,38,8
+END
+
+IDD_GROUP_ORDERING DIALOGEX 0, 0, 173, 148
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Group Ordering"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "&OK",IDOK,116,127,50,14
+    PUSHBUTTON      "&Clear",IDC_CLEAR,16,127,50,14
+    CTEXT           "Check them off in the order you want them.",IDC_STATIC,
+                    99,21,67,22,SS_SUNKEN | WS_BORDER,WS_EX_DLGMODALFRAME | 
+                    WS_EX_CLIENTEDGE
+    CONTROL         "Check1",IDC_CHECK1,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,20,21,39,10
+    CONTROL         "Check2",IDC_CHECK2,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,20,38,39,10
+    CONTROL         "Check3",IDC_CHECK3,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,20,55,39,10
+    CONTROL         "Check4",IDC_CHECK4,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,20,72,39,10
+    CONTROL         "Check5",IDC_CHECK5,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,20,89,39,10
+    CONTROL         "Check6",IDC_CHECK6,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,20,106,39,10
+END
+
+IDD_LIGHT_SOURCE DIALOG DISCARDABLE  0, 0, 153, 76
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Light Source"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,96,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,96,24,50,14
+    CONTROL         "Fixed Level",IDC_LEVEL,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,16,16,51,10
+    CONTROL         "Sunlight",IDC_SUNLIGHT,"Button",BS_AUTORADIOBUTTON,16,
+                    29,40,10
+    EDITTEXT        IDC_LEVEL_AMT,81,55,40,14,ES_AUTOHSCROLL
+    LTEXT           "Fixed Level (0-99):",IDC_STATIC_LEVEL,24,57,55,8
+END
+
+IDD_TIME_OF_DAY DIALOG DISCARDABLE  0, 0, 177, 49
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Time Of Day"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,120,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,120,28,50,14
+    LTEXT           "Hour:",IDC_STATIC,7,13,17,8
+    EDITTEXT        IDC_HOUR,49,7,40,14,ES_AUTOHSCROLL
+    LTEXT           "Minute (15):",IDC_STATIC,7,34,35,8
+    EDITTEXT        IDC_MINUTE,49,28,40,14,ES_AUTOHSCROLL
+END
+
+IDD_LSOURCE DIALOG DISCARDABLE  0, 0, 183, 198
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Light Source"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_TYPE,55,7,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_LIFETIME,55,33,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_FREQUENCY,55,59,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_DECAY_LENGTH,55,85,40,14,ES_AUTOHSCROLL
+    CONTROL         "On",IDC_ON,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,19,151,
+                    25,10
+    CONTROL         "Can Interact",IDC_USEABLE,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,19,170,55,10
+    LTEXT           "Type",IDC_STATIC,7,7,17,8
+    LTEXT           "Lifetime",IDC_STATIC,7,35,24,8
+    LTEXT           "Frequency",IDC_STATIC,7,63,33,8
+    LTEXT           "Decay Length",IDC_STATIC,7,91,43,8
+    EDITTEXT        IDC_INTENSITY,55,111,40,14,ES_AUTOHSCROLL
+    LTEXT           "Intensity",IDC_STATIC,7,111,27,8
+END
+
+IDD_PROPPAGE7 DIALOG DISCARDABLE  0, 0, 223, 194
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Chat Image"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Internal Bitmap",IDC_INTERNAL,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP,15,41,63,10
+    CONTROL         "From File",IDC_FILE,"Button",BS_AUTORADIOBUTTON,15,53,
+                    44,10
+    COMBOBOX        IDC_CHAT_NAMES,95,40,98,88,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    EDITTEXT        IDC_FILENAME,95,71,97,14,ES_AUTOHSCROLL
+    LTEXT           "Filename",IDC_STATIC,95,62,29,8
+END
+
+IDD_PROPPAGE_EVENT_SLEEP DIALOG DISCARDABLE  0, 0, 73, 92
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Sleep"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_PLAYER_MOVE_TO,13,24,25,14,ES_AUTOHSCROLL
+    LTEXT           "Player (No.)",IDC_STATIC,13,13,37,8
+    EDITTEXT        IDC_SLEEP_LEVEL,13,62,40,14,ES_AUTOHSCROLL
+    LTEXT           "Sleep Level",IDC_STATIC,13,51,37,8
+END
+
+IDD_DRAWBRIDGE DIALOG DISCARDABLE  0, 0, 99, 66
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "DrawBridge"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Open",IDC_OPEN,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,
+                    25,33,10
+END
+
+IDD_WEAPON DIALOG DISCARDABLE  0, 0, 171, 122
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Weapon"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_SPEED,7,28,40,14,ES_AUTOHSCROLL
+    LTEXT           "Speed",IDC_STATIC,7,15,22,8
+    LTEXT           "Dam. Base",IDC_STATIC,7,87,36,8
+    EDITTEXT        IDC_DAM_BASE,7,98,40,14,ES_AUTOHSCROLL
+    LTEXT           "Dam. Range",IDC_STATIC,55,87,41,8
+    EDITTEXT        IDC_DAM_RANGE,55,98,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_STUN,7,63,40,14,ES_AUTOHSCROLL
+    LTEXT           "Stun",IDC_STATIC,7,49,16,8
+    LTEXT           "To hit bonus",IDC_STATIC,89,22,40,8
+    EDITTEXT        IDC_TO_HIT,89,33,40,14,ES_AUTOHSCROLL
+END
+
+IDD_CALTROPS DIALOG DISCARDABLE  0, 0, 166, 118
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Caltrops"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Poisoned / Setting",IDC_POISONED,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,7,13,75,10
+    LTEXT           "Key",IDC_STATIC,7,66,13,8
+    EDITTEXT        IDC_KEYNUM,32,64,86,14,ES_AUTOHSCROLL
+    LTEXT           "Signal",IDC_STATIC,7,89,20,8
+    EDITTEXT        IDC_SIGNAL,32,86,86,14,ES_AUTOHSCROLL
+END
+
+IDD_CHEST DIALOG DISCARDABLE  0, 0, 190, 164
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Container"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LISTBOX         IDC_CHEST,7,20,76,124,LBS_SORT | LBS_NOINTEGRALHEIGHT | 
+                    WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Items in Container",IDC_STATIC,19,7,57,8
+    PUSHBUTTON      "Add",IDC_ADD,117,17,50,14
+    PUSHBUTTON      "Delete",IDC_DELETE,117,34,50,14
+    CONTROL         "Locked",IDC_LOCKED,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,117,57,40,10
+    CONTROL         "Rain Barrel",IDC_RAIN,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,117,74,51,10
+END
+
+IDD_MONEY DIALOG DISCARDABLE  0, 0, 168, 95
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Money"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,111,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,111,24,50,14
+    LTEXT           "Copper",IDC_STATIC,7,21,24,8
+    LTEXT           "Silver",IDC_STATIC,7,45,18,8
+    LTEXT           "Gold",IDC_STATIC,7,64,16,8
+    EDITTEXT        IDC_COPPER,37,20,55,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_SILVER,37,41,55,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_GOLD,37,60,55,14,ES_AUTOHSCROLL
+END
+
+IDD_SPRITE DIALOG DISCARDABLE  0, 0, 195, 90
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Sprite Info..."
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,138,7,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,138,24,50,14
+    EDITTEXT        IDC_FILENAME,7,26,116,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Filename",IDC_STATIC,7,14,29,8
+    LTEXT           "Cells Wide",IDC_STATIC,7,55,34,8
+    EDITTEXT        IDC_CELLS_WIDE,7,65,40,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "Load File...",IDC_LOAD_FILE,138,59,50,14
+END
+
+IDD_PROPHUMAN DIALOG DISCARDABLE  0, 0, 235, 263
+STYLE WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Human - Color"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_HAIR_RED,49,30,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_HAIR_GREEN,49,47,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_HAIR_BLUE,49,65,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_SHIRT_RED,49,110,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_SHIRT_GREEN,49,127,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_SHIRT_BLUE,49,145,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_PANTS_RED,49,194,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_PANTS_GREEN,49,210,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_PANTS_BLUE,49,228,40,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "Blond",IDC_HAIR_BLOND,103,30,50,14
+    PUSHBUTTON      "Brown",IDC_HAIR_BROWN,103,47,50,14
+    PUSHBUTTON      "Black",IDC_HAIR_BLACK,103,64,50,14
+    PUSHBUTTON      "Red",IDC_HAIR_COLOR_RED,161,30,50,14
+    PUSHBUTTON      "Brown",IDC_PANTS_BROWN,103,210,50,14
+    PUSHBUTTON      "Black",IDC_PANTS_BLACK,103,228,50,14
+    LTEXT           "Red",IDC_STATIC,23,33,14,8
+    LTEXT           "Green",IDC_STATIC,23,49,20,8
+    LTEXT           "Blue",IDC_STATIC,23,66,15,8
+    GROUPBOX        "Hair",IDC_STATIC,15,17,202,69
+    LTEXT           "Red",IDC_STATIC,23,113,14,8
+    LTEXT           "Green",IDC_STATIC,23,129,20,8
+    LTEXT           "Blue",IDC_STATIC,23,146,15,8
+    GROUPBOX        "Shirt",IDC_STATIC,15,97,147,69
+    LTEXT           "Red",IDC_STATIC,23,196,14,8
+    LTEXT           "Green",IDC_STATIC,23,212,20,8
+    LTEXT           "Blue",IDC_STATIC,23,228,15,8
+    GROUPBOX        "Pants",IDC_STATIC,15,180,147,69
+END
+
+IDD_MONSTER_CREATOR DIALOG DISCARDABLE  0, 0, 216, 228
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Monster Creator"
+FONT 8, "MS Sans Serif"
+BEGIN
+    PUSHBUTTON      "Players Created",IDC_PLAYERS,7,24,79,14
+    CONTROL         "Normal",IDC_NORMAL,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,7,66,38,10
+    CONTROL         "Resetable",IDC_RESETABLE,"Button",BS_AUTORADIOBUTTON,7,
+                    78,48,10
+    LTEXT           "Reset Trigger",IDC_STATIC,85,54,44,8
+    PUSHBUTTON      "New Key",IDC_NEW_KEY,139,52,50,14
+    EDITTEXT        IDC_X_TELE,90,106,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_Y_TELE,139,106,40,14,ES_AUTOHSCROLL
+    LTEXT           "x",IDC_STATIC,105,97,8,8
+    LTEXT           "y",IDC_STATIC,157,97,8,8
+    GROUPBOX        "Reset",IDC_STATIC,75,42,127,83
+    COMBOBOX        IDC_KEY_DESC,85,70,104,121,CBS_DROPDOWN | WS_VSCROLL | 
+                    WS_TABSTOP
+    CONTROL         "Reset Teleport",IDC_RESET_TELEPORT,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,84,87,63,10
+    CONTROL         "Relative",IDC_RELATIVE,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,13,156,42,10
+    CONTROL         "Absolute",IDC_ABSOLUTE,"Button",BS_AUTORADIOBUTTON,13,
+                    170,43,10
+    EDITTEXT        IDC_LEVEL,65,167,40,14,ES_AUTOHSCROLL
+    LTEXT           "Level",IDC_STATIC,109,172,18,8
+END
+
+IDD_FLOORCHANGE DIALOG DISCARDABLE  0, 0, 160, 82
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Floor Change"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "Current Floor",IDC_STATIC,7,11,41,8
+    EDITTEXT        IDC_FLOOR,7,23,61,14,ES_AUTOHSCROLL
+END
+
+IDD_PROP_DRAGON DIALOG DISCARDABLE  0, 0, 258, 189
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Dragon"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "Key Number (for transport)",IDC_STATIC,7,7,83,8
+    COMBOBOX        IDC_KEY_NUM,7,20,122,146,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "New Key",IDC_NEW_KEY,149,18,50,14
+END
+
+IDD_MAGIC_PROP DIALOG DISCARDABLE  0, 0, 378, 277
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Magic"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Magic",IDC_MAGIC,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    92,15,35,10
+    EDITTEXT        IDC_LIGHT,47,45,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_POISON,47,64,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_STRENGTH,47,99,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_INT,47,118,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_DEX,47,137,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_LEVITATE,47,166,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_Frozen,47,189,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_MIND_SENSE,47,230,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_HASTE,47,250,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_INVIS,175,46,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ETHERAL,175,68,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_Confused,175,92,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_CHARMED,175,114,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_MIND_SHIELD,175,138,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_REGENERATION,175,231,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_MAGIC_PROT,175,250,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_FIRE_DAM,299,91,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_FIRE,300,114,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_COLD_DAM,300,137,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_COLD_PROT,300,160,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_SHOCK,300,183,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_GROUND,301,203,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_BITMAP,245,56,93,16,ES_AUTOHSCROLL
+    LTEXT           "Light",IDC_STATIC,7,48,16,8
+    LTEXT           "Fire Prot.",IDC_STATIC,260,117,29,14
+    LTEXT           "Poison",IDC_STATIC,7,67,22,8
+    LTEXT           "Ground",IDC_STATIC,261,206,24,8
+    LTEXT           "Strength",IDC_STATIC,7,102,28,8
+    LTEXT           "Shock Dam.",IDC_STATIC,260,186,40,14
+    LTEXT           "Levitate",IDC_STATIC,7,169,26,8
+    LTEXT           "Frozen",IDC_STATIC,7,192,22,8
+    LTEXT           "MindSense",IDC_STATIC,7,233,36,8
+    LTEXT           "Haste",IDC_STATIC,7,253,20,8
+    LTEXT           "Invis.",IDC_STATIC,135,50,18,8
+    LTEXT           "Etheral",IDC_STATIC,135,71,23,8
+    LTEXT           "Confused",IDC_STATIC,135,95,31,8
+    LTEXT           "Charmed",IDC_STATIC,135,118,29,8
+    LTEXT           "Mind Shield",IDC_STATIC,135,142,38,8
+    LTEXT           "Fire Dam.",IDC_STATIC,259,95,31,14
+    LTEXT           "Cold Dam.",IDC_STATIC,260,141,34,14
+    LTEXT           "Cold Prot.",IDC_STATIC,260,165,32,14
+    LTEXT           "Regen.",IDC_STATIC,135,236,24,8
+    LTEXT           "Image",IDC_STATIC,245,42,20,8
+    LTEXT           "Magic Prot.",IDC_STATIC,135,255,37,8
+    LTEXT           "Int",IDC_STATIC,7,121,9,8
+    LTEXT           "Dex",IDC_STATIC,7,140,14,8
+    EDITTEXT        IDC_STONED,47,209,40,14,ES_AUTOHSCROLL
+    LTEXT           "Stoned",IDC_STATIC,7,212,24,8
+    EDITTEXT        IDC_EARTH_PROT,301,223,40,14,ES_AUTOHSCROLL
+    LTEXT           "Earth Prot.",IDC_STATIC,261,226,34,8
+END
+
+IDD_ARMOUR DIALOG DISCARDABLE  0, 0, 111, 122
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Armour"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_SPEED,7,28,40,14,ES_AUTOHSCROLL
+    LTEXT           "Speed",-1,7,15,22,8
+    EDITTEXT        IDC_ABSORB,7,63,40,14,ES_AUTOHSCROLL
+    LTEXT           "Absorption",-1,7,49,34,8
+END
+
+IDD_PROP_UNDEAD DIALOG DISCARDABLE  0, 0, 258, 189
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Undead"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "Resist Fire",IDC_STATIC,7,18,34,8
+    EDITTEXT        IDC_RESIST_FIRE,7,30,56,14,ES_AUTOHSCROLL
+END
+
+IDD_STATE_MACHINE DIALOG DISCARDABLE  0, 0, 209, 197
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "State Machine"
+FONT 8, "MS Sans Serif"
+BEGIN
+    PUSHBUTTON      "New",IDC_NEW_KEY,22,22,30,14
+    EDITTEXT        IDC_KEY_NUMBER,102,22,30,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_KEY_DESC,68,38,64,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Key Number",IDC_STATIC,60,25,38,8
+    LTEXT           "Key Description",IDC_STATIC,16,41,48,8
+    GROUPBOX        "Key ",IDC_STATIC,7,7,133,52
+    EDITTEXT        IDC_STATE,39,75,40,14,ES_AUTOHSCROLL
+    LTEXT           "State",IDC_STATIC,7,79,18,8
+    EDITTEXT        IDC_STATE1,39,96,40,14,ES_AUTOHSCROLL
+    LTEXT           "State 1",IDC_STATIC,7,100,24,8
+    EDITTEXT        IDC_STATE2,39,115,40,14,ES_AUTOHSCROLL
+    LTEXT           "State 2",IDC_STATIC,7,119,24,8
+    EDITTEXT        IDC_STATE3,39,135,40,14,ES_AUTOHSCROLL
+    LTEXT           "State 3",IDC_STATIC,7,138,24,8
+    EDITTEXT        IDC_STATE4,39,153,40,14,ES_AUTOHSCROLL
+    LTEXT           "State 4",IDC_STATIC,7,157,24,8
+    EDITTEXT        IDC_STATE5,39,170,40,14,ES_AUTOHSCROLL
+    LTEXT           "State 5",IDC_STATIC,7,174,24,8
+    LTEXT           "Reset Signal",IDC_STATIC,99,121,41,8
+    EDITTEXT        IDC_RESET_SIGNAL,145,118,40,14,ES_AUTOHSCROLL
+    LTEXT           "Reset Key",IDC_STATIC,100,87,34,8
+    EDITTEXT        IDC_RESET_KEY,144,84,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_RESET_KEY_DESC,99,100,85,14,ES_AUTOHSCROLL
+END
+
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "Web site:  http://www.dragonlore.com\0"
+            VALUE "CompanyName", "DragonLore & Red Dragon Software\0"
+            VALUE "FileDescription", "HOMELAND MFC Application\0"
+            VALUE "FileVersion", "Homeland Alpha\0"
+            VALUE "InternalName", "HOMELAND\0"
+            VALUE "LegalCopyright", "Copyright © 1997\0"
+            VALUE "OriginalFilename", "HOMELAND.EXE\0"
+            VALUE "ProductName", "HOMELAND Application\0"
+            VALUE "ProductVersion", "Alpha\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 170
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 137
+    END
+
+    IDD_MODIFY_LAND, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 184
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 185
+    END
+
+    IDD_SELECTOBJECT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 155
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 91
+    END
+
+    IDD_GROUPTREE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 322
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 214
+    END
+
+    IDD_WALLIMAGE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 194
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 210
+    END
+
+    IDD_SAVELOADGAME, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 221
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 134
+    END
+
+    IDD_ADDWORLD, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 203
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_MAPCELL_EDIT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 193
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 92
+    END
+
+    IDD_WORLD, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 200
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 144
+    END
+
+    IDD_MODIFY_KEY, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 129
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 67
+    END
+
+    IDD_KEY_SELECTION, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 180
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 114
+    END
+
+    IDD_LEVER_2STATE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 202
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 159
+    END
+
+    IDD_MOVE_LAND, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 211
+        VERTGUIDE, 140
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 272
+    END
+
+    IDD_NEW_WORLD, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 108
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 130
+    END
+
+    IDD_FSM_INFO_DLG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 285
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 193
+    END
+
+    IDD_TALK, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 223
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 142
+    END
+
+    IDD_GROUP_NAME, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 216
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 61
+    END
+
+    IDD_SIGN, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 180
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 91
+    END
+
+    IDD_TRAPS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 166
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 64
+    END
+
+    IDD_MISSILE_SHOOTER, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 208
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 152
+    END
+
+    IDD_BUILD, DIALOG
+    BEGIN
+        LEFTMARGIN, 3
+        RIGHTMARGIN, 99
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 234
+    END
+
+    IDD_COMBAT_PREF, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 210
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 169
+    END
+
+    IDD_STORE_LIST, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 199
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 124
+    END
+
+    IDD_STORE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 261
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 169
+    END
+
+    IDD_CHOOSE_ITEM, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 180
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 180
+    END
+
+    IDD_PRICE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 123
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_EVENT_LIST, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 199
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 124
+    END
+
+    IDD_RENAME, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 138
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 37
+    END
+
+    IDD_PROPPAGE1, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 294
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 191
+    END
+
+    IDD_PROPPAGE2, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 206
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 177
+    END
+
+    IDD_PROPPAGE3, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 216
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 167
+    END
+
+    IDD_PROPPAGE4, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 215
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 177
+    END
+
+    IDD_PROPPAGE5, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 287
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 234
+    END
+
+    IDD_PROPPAGE6, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 246
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 176
+    END
+
+    IDD_PROPPAGE_EVENT_ATTACK, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 84
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 98
+    END
+
+    IDD_PROPPAGE_EVENT_TALK, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 83
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 81
+    END
+
+    IDD_PROPPAGE_EVENT_MOVE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 96
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 110
+    END
+
+    IDD_PROPPAGE_EVENT_DOOR, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 79
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_PROPPAGE_EVENT_GENERAL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 142
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 137
+    END
+
+    IDD_TELEPORT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 162
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 74
+    END
+
+    IDD_BULK_MOVE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 168
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 64
+    END
+
+    IDD_PROPPAGE_EVENT_GIVE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 107
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 110
+    END
+
+    IDD_OBJECT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 218
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 213
+    END
+
+    IDD_PROPPAGE_EVENT_JOIN, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 83
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 81
+    END
+
+    IDD_PROPPAGE_EVENT_LEARN_SPELL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 115
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 78
+    END
+
+    IDD_DUNGEON_MAP, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 309
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 167
+    END
+
+    IDD_CREATE_DUNGEON, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 203
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_STAIRS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 180
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 96
+    END
+
+    IDD_KEY_LIST, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 191
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 149
+    END
+
+    IDD_PLAYER_MOVES_LIST, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 190
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 125
+    END
+
+    IDD_POINT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 156
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 38
+    END
+
+    IDD_MODIFY_WORLD, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 211
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 200
+    END
+
+    IDD_BOOK, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 192
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 216
+    END
+
+    IDD_GROUP_ORDERING, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 166
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 141
+    END
+
+    IDD_LIGHT_SOURCE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 146
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 69
+    END
+
+    IDD_TIME_OF_DAY, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 170
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 42
+    END
+
+    IDD_LSOURCE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 176
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 191
+    END
+
+    IDD_PROPPAGE7, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 216
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 186
+    END
+
+    IDD_PROPPAGE_EVENT_SLEEP, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 66
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 84
+    END
+
+    IDD_DRAWBRIDGE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 92
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 59
+    END
+
+    IDD_WEAPON, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 164
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 115
+    END
+
+    IDD_CALTROPS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 159
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 111
+    END
+
+    IDD_CHEST, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 183
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 157
+    END
+
+    IDD_MONEY, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 161
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_SPRITE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 188
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 83
+    END
+
+    IDD_PROPHUMAN, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 228
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 255
+    END
+
+    IDD_MONSTER_CREATOR, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 209
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 221
+    END
+
+    IDD_FLOORCHANGE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 153
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 75
+    END
+
+    IDD_PROP_DRAGON, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 251
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 182
+    END
+
+    IDD_MAGIC_PROP, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 371
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 270
+    END
+
+    IDD_ARMOUR, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 104
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 115
+    END
+
+    IDD_PROP_UNDEAD, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 251
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 182
+    END
+
+    IDD_STATE_MACHINE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 202
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 190
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+IDD_BUILD DLGINIT
+BEGIN
+    IDC_LABEL_CELLS, 0x403, 5, 0
+0x6f4e, 0x656e, "\000" 
+    IDC_LABEL_CELLS, 0x403, 13, 0
+0x6543, 0x6c6c, 0x4e20, 0x6d75, 0x6562, 0x7372, "\000" 
+    IDC_LABEL_CELLS, 0x403, 13, 0
+0x6f52, 0x6d6f, 0x4e20, 0x6d75, 0x6562, 0x7372, "\000" 
+    IDC_LABEL_CELLS, 0x403, 13, 0
+0x6f42, 0x6472, 0x7265, 0x2073, 0x6e4f, 0x796c, "\000" 
+    IDC_WALL_MATERIAL, 0x403, 5, 0
+0x6f57, 0x646f, "\000" 
+    IDC_WALL_MATERIAL, 0x403, 12, 0
+0x7453, 0x6e6f, 0x2c65, 0x4720, 0x6572, 0x0079, 
+    IDC_WALL_MATERIAL, 0x403, 5, 0
+0x6f57, 0x646f, "\000" 
+    IDC_WALL_MATERIAL, 0x403, 5, 0
+0x6f57, 0x646f, "\000" 
+    IDC_WALL_MATERIAL, 0x403, 4, 0
+0x6142, 0x0072, 
+    IDC_WALL_MATERIAL, 0x403, 4, 0
+0x6349, 0x0065, 
+    IDC_WALL_MATERIAL, 0x403, 8, 0
+0x6c50, 0x7361, 0x6574, 0x0072, 
+    IDC_LIST_CHOICE, 0x403, 6, 0
+0x6157, 0x6c6c, 0x0073, 
+    IDC_LIST_CHOICE, 0x403, 6, 0
+0x7254, 0x7061, 0x0073, 
+    IDC_LIST_CHOICE, 0x403, 8, 0
+0x6557, 0x7061, 0x6e6f, 0x0073, 
+    IDC_LIST_CHOICE, 0x403, 7, 0
+0x7241, 0x6f6d, 0x7275, "\000" 
+    IDC_LIST_CHOICE, 0x403, 6, 0
+0x614d, 0x6967, 0x0063, 
+    IDC_LIST_CHOICE, 0x403, 6, 0
+0x694d, 0x6373, 0x002e, 
+    IDC_LIST_CHOICE, 0x403, 10, 0
+0x7546, 0x6e72, 0x7469, 0x7275, 0x0065, 
+    0
+END
+
+IDD_WALLIMAGE DLGINIT
+BEGIN
+    IDC_WALL_MATERIAL, 0x403, 5, 0
+0x6f57, 0x646f, "\000" 
+    IDC_WALL_MATERIAL, 0x403, 12, 0
+0x7453, 0x6e6f, 0x2c65, 0x4720, 0x6572, 0x0079, 
+    IDC_WALL_MATERIAL, 0x403, 5, 0
+0x6f57, 0x646f, "\000" 
+    IDC_WALL_MATERIAL, 0x403, 5, 0
+0x6f57, 0x646f, "\000" 
+    IDC_WALL_MATERIAL, 0x403, 4, 0
+0x6142, 0x0072, 
+    IDC_WALL_MATERIAL, 0x403, 4, 0
+0x6349, 0x0065, 
+    IDC_WALL_MATERIAL, 0x403, 8, 0
+0x6c50, 0x7361, 0x6574, 0x0072, 
+    0
+END
+
+IDD_CHOOSE_ITEM DLGINIT
+BEGIN
+    IDC_CHOOSE_LIST, 0x403, 6, 0
+0x6157, 0x6c6c, 0x0073, 
+    IDC_CHOOSE_LIST, 0x403, 6, 0
+0x7254, 0x7061, 0x0073, 
+    IDC_CHOOSE_LIST, 0x403, 8, 0
+0x6557, 0x7061, 0x6e6f, 0x0073, 
+    IDC_CHOOSE_LIST, 0x403, 7, 0
+0x7241, 0x6f6d, 0x7275, "\000" 
+    IDC_CHOOSE_LIST, 0x403, 6, 0
+0x614d, 0x6967, 0x0063, 
+    IDC_CHOOSE_LIST, 0x403, 6, 0
+0x694d, 0x6373, 0x002e, 
+    0
+END
+
+IDD_MOVE_LAND DLGINIT
+BEGIN
+    IDC_SONG_EXPLORING, 0x403, 16, 0
+0x6f48, 0x656d, 0x616c, 0x646e, 0x4920, 0x746e, 0x6f72, 0x0020, 
+    IDC_SONG_EXPLORING, 0x403, 5, 0
+0x6f54, 0x6e77, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 7, 0
+0x6554, 0x706d, 0x656c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 6, 0
+0x7453, 0x6565, 0x006c, 
+    IDC_SONG_EXPLORING, 0x403, 5, 0
+0x7246, 0x6565, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 17, 0
+0x6957, 0x617a, 0x6472, 0x2073, 0x666f, 0x4c20, 0x6769, 0x7468, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 9, 0
+0x614d, 0x486a, 0x6c69, 0x736c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 8, 0
+0x6143, 0x6c6c, 0x6e69, 0x0067, 
+    IDC_SONG_EXPLORING, 0x403, 25, 0
+0x6553, 0x6769, 0x2065, 0x666f, 0x7420, 0x6568, 0x5520, 0x646e, 0x6165, 
+0x2064, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 11, 0
+0x6f54, 0x6e77, 0x2032, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 13, 0
+0x694c, 0x7262, 0x7261, 0x2079, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 11, 0
+0x6553, 0x6577, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 11, 0
+0x6157, 0x6574, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 15, 0
+0x614c, 0x7275, 0x7369, 0x6f74, 0x206e, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 12, 0
+0x6143, 0x7473, 0x656c, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_EXPLORING, 0x403, 11, 0
+0x6f54, 0x6577, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 16, 0
+0x7542, 0x6c6f, 0x616b, 0x6f6c, 0x6863, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_EXPLORING, 0x403, 12, 0
+0x6544, 0x6573, 0x7472, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_EXPLORING, 0x403, 11, 0
+0x6957, 0x646e, 0x2073, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 13, 0
+0x6f56, 0x636c, 0x6e61, 0x206f, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 16, 0
+0x6f48, 0x656d, 0x616c, 0x646e, 0x4920, 0x746e, 0x6f72, 0x0020, 
+    IDC_SONG_COMBAT, 0x403, 5, 0
+0x6f54, 0x6e77, "\000" 
+    IDC_SONG_COMBAT, 0x403, 7, 0
+0x6554, 0x706d, 0x656c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 6, 0
+0x7453, 0x6565, 0x006c, 
+    IDC_SONG_COMBAT, 0x403, 5, 0
+0x7246, 0x6565, "\000" 
+    IDC_SONG_COMBAT, 0x403, 17, 0
+0x6957, 0x617a, 0x6472, 0x2073, 0x666f, 0x4c20, 0x6769, 0x7468, "\000" 
+    IDC_SONG_COMBAT, 0x403, 9, 0
+0x614d, 0x486a, 0x6c69, 0x736c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 8, 0
+0x6143, 0x6c6c, 0x6e69, 0x0067, 
+    IDC_SONG_COMBAT, 0x403, 25, 0
+0x6553, 0x6769, 0x2065, 0x666f, 0x7420, 0x6568, 0x5520, 0x646e, 0x6165, 
+0x2064, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6f54, 0x6e77, 0x2032, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 13, 0
+0x694c, 0x7262, 0x7261, 0x2079, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6553, 0x6577, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6157, 0x6574, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 15, 0
+0x614c, 0x7275, 0x7369, 0x6f74, 0x206e, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 12, 0
+0x6143, 0x7473, 0x656c, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6f54, 0x6577, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 16, 0
+0x7542, 0x6c6f, 0x616b, 0x6f6c, 0x6863, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_COMBAT, 0x403, 12, 0
+0x6544, 0x6573, 0x7472, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6957, 0x646e, 0x2073, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 13, 0
+0x6f56, 0x636c, 0x6e61, 0x206f, 0x202d, 0x4d4c, "\000" 
+    0
+END
+
+IDD_MODIFY_WORLD DLGINIT
+BEGIN
+    IDC_SONG_EXPLORING, 0x403, 16, 0
+0x6f48, 0x656d, 0x616c, 0x646e, 0x4920, 0x746e, 0x6f72, 0x0020, 
+    IDC_SONG_EXPLORING, 0x403, 5, 0
+0x6f54, 0x6e77, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 7, 0
+0x6554, 0x706d, 0x656c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 6, 0
+0x7453, 0x6565, 0x006c, 
+    IDC_SONG_EXPLORING, 0x403, 5, 0
+0x7246, 0x6565, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 17, 0
+0x6957, 0x617a, 0x6472, 0x2073, 0x666f, 0x4c20, 0x6769, 0x7468, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 9, 0
+0x614d, 0x486a, 0x6c69, 0x736c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 8, 0
+0x6143, 0x6c6c, 0x6e69, 0x0067, 
+    IDC_SONG_EXPLORING, 0x403, 25, 0
+0x6553, 0x6769, 0x2065, 0x666f, 0x7420, 0x6568, 0x5520, 0x646e, 0x6165, 
+0x2064, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 11, 0
+0x6f54, 0x6e77, 0x2032, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 13, 0
+0x694c, 0x7262, 0x7261, 0x2079, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 11, 0
+0x6553, 0x6577, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 11, 0
+0x6157, 0x6574, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 15, 0
+0x614c, 0x7275, 0x7369, 0x6f74, 0x206e, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 12, 0
+0x6143, 0x7473, 0x656c, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_EXPLORING, 0x403, 11, 0
+0x6f54, 0x6577, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 16, 0
+0x7542, 0x6c6f, 0x616b, 0x6f6c, 0x6863, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_EXPLORING, 0x403, 12, 0
+0x6544, 0x6573, 0x7472, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_EXPLORING, 0x403, 11, 0
+0x6957, 0x646e, 0x2073, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_EXPLORING, 0x403, 13, 0
+0x6f56, 0x636c, 0x6e61, 0x206f, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 16, 0
+0x6f48, 0x656d, 0x616c, 0x646e, 0x4920, 0x746e, 0x6f72, 0x0020, 
+    IDC_SONG_COMBAT, 0x403, 5, 0
+0x6f54, 0x6e77, "\000" 
+    IDC_SONG_COMBAT, 0x403, 7, 0
+0x6554, 0x706d, 0x656c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 6, 0
+0x7453, 0x6565, 0x006c, 
+    IDC_SONG_COMBAT, 0x403, 5, 0
+0x7246, 0x6565, "\000" 
+    IDC_SONG_COMBAT, 0x403, 17, 0
+0x6957, 0x617a, 0x6472, 0x2073, 0x666f, 0x4c20, 0x6769, 0x7468, "\000" 
+    IDC_SONG_COMBAT, 0x403, 9, 0
+0x614d, 0x486a, 0x6c69, 0x736c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 8, 0
+0x6143, 0x6c6c, 0x6e69, 0x0067, 
+    IDC_SONG_COMBAT, 0x403, 16, 0
+0x6544, 0x6461, 0x5320, 0x6965, 0x6567, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6f54, 0x6e77, 0x2032, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 13, 0
+0x694c, 0x7262, 0x7261, 0x2079, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 16, 0
+0x6f48, 0x656d, 0x616c, 0x646e, 0x4920, 0x746e, 0x6f72, 0x0020, 
+    IDC_SONG_COMBAT, 0x403, 5, 0
+0x6f54, 0x6e77, "\000" 
+    IDC_SONG_COMBAT, 0x403, 7, 0
+0x6554, 0x706d, 0x656c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 6, 0
+0x7453, 0x6565, 0x006c, 
+    IDC_SONG_COMBAT, 0x403, 5, 0
+0x7246, 0x6565, "\000" 
+    IDC_SONG_COMBAT, 0x403, 17, 0
+0x6957, 0x617a, 0x6472, 0x2073, 0x666f, 0x4c20, 0x6769, 0x7468, "\000" 
+    IDC_SONG_COMBAT, 0x403, 9, 0
+0x614d, 0x486a, 0x6c69, 0x736c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 8, 0
+0x6143, 0x6c6c, 0x6e69, 0x0067, 
+    IDC_SONG_COMBAT, 0x403, 25, 0
+0x6553, 0x6769, 0x2065, 0x666f, 0x7420, 0x6568, 0x5520, 0x646e, 0x6165, 
+0x2064, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6f54, 0x6e77, 0x2032, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 13, 0
+0x694c, 0x7262, 0x7261, 0x2079, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6553, 0x6577, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6157, 0x6574, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 15, 0
+0x614c, 0x7275, 0x7369, 0x6f74, 0x206e, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 12, 0
+0x6143, 0x7473, 0x656c, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6f54, 0x6577, 0x2072, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 16, 0
+0x7542, 0x6c6f, 0x616b, 0x6f6c, 0x6863, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_COMBAT, 0x403, 12, 0
+0x6544, 0x6573, 0x7472, 0x2d20, 0x4c20, 0x004d, 
+    IDC_SONG_COMBAT, 0x403, 11, 0
+0x6957, 0x646e, 0x2073, 0x202d, 0x4d4c, "\000" 
+    IDC_SONG_COMBAT, 0x403, 13, 0
+0x6f56, 0x636c, 0x6e61, 0x206f, 0x202d, 0x4d4c, "\000" 
+    IDC_BACKGROUND_IMAGE, 0x403, 6, 0
+0x7247, 0x7361, 0x0073, 
+    IDC_BACKGROUND_IMAGE, 0x403, 5, 0
+0x6944, 0x7472, "\000" 
+    IDC_BACKGROUND_IMAGE, 0x403, 6, 0
+0x7242, 0x6369, 0x006b, 
+    IDC_BACKGROUND_IMAGE, 0x403, 6, 0
+0x6157, 0x6574, 0x0072, 
+    IDC_BACKGROUND_IMAGE, 0x403, 13, 0
+0x694c, 0x6867, 0x2074, 0x6f46, 0x6572, 0x7473, "\000" 
+    IDC_BACKGROUND_IMAGE, 0x403, 13, 0
+0x6548, 0x7661, 0x2079, 0x6f46, 0x6572, 0x7473, "\000" 
+    IDC_BACKGROUND_IMAGE, 0x403, 15, 0
+0x694c, 0x6867, 0x2074, 0x6f4d, 0x6e75, 0x6174, 0x6e69, "\000" 
+    IDC_BACKGROUND_IMAGE, 0x403, 15, 0
+0x6548, 0x7661, 0x2079, 0x6f4d, 0x6e75, 0x6174, 0x6e69, "\000" 
+    IDC_BACKGROUND_IMAGE, 0x403, 5, 0
+0x6153, 0x646e, "\000" 
+    IDC_BACKGROUND_IMAGE, 0x403, 6, 0
+0x6f52, 0x6b63, 0x0079, 
+    IDC_BACKGROUND_IMAGE, 0x403, 5, 0
+0x6143, 0x6576, "\000" 
+    0
+END
+
+IDD_PROPPAGE3 DLGINIT
+BEGIN
+    IDC_LIST_CHOICE, 0x403, 6, 0
+0x6157, 0x6c6c, 0x0073, 
+    IDC_LIST_CHOICE, 0x403, 6, 0
+0x7254, 0x7061, 0x0073, 
+    IDC_LIST_CHOICE, 0x403, 8, 0
+0x6557, 0x7061, 0x6e6f, 0x0073, 
+    IDC_LIST_CHOICE, 0x403, 7, 0
+0x7241, 0x6f6d, 0x7275, "\000" 
+    IDC_LIST_CHOICE, 0x403, 6, 0
+0x614d, 0x6967, 0x0063, 
+    IDC_LIST_CHOICE, 0x403, 6, 0
+0x694d, 0x6373, 0x002e, 
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// MIDS
+//
+
+IDMS_WOL                MIDS    DISCARDABLE     "res\\idms_wol.bin"
+IDMS_INTRO              MIDS    DISCARDABLE     "res\\homeland.stm"
+IDMS_STEEL              MIDS    DISCARDABLE     "res\\idms_ste.bin"
+IDMS_TEMPLE             MIDS    DISCARDABLE     "res\\idms_tem.bin"
+IDMS_TOWN               MIDS    DISCARDABLE     "res\\idms_tow.bin"
+IDMS_MAJHILLS           MIDS    DISCARDABLE     "res\\majhills.stm"
+IDMS_CALLING            MIDS    DISCARDABLE     "res\\callingdeepbass.stm"
+IDMS_FREE               MIDS    DISCARDABLE     "res\\free.stm"
+IDMS_TOWN2              MIDS    DISCARDABLE     "res\\lm-town.stm"
+IDMS_DEADSEIGE          MIDS    DISCARDABLE     "res\\lm-deadseige.stm"
+IDMS_LIBRARY            MIDS    DISCARDABLE     "res\\lm-library.stm"
+IDMS_SEWER              MIDS    DISCARDABLE     "res\\lm-sewer.stm"
+IDMS_WATER              MIDS    DISCARDABLE     "res\\lmwater5.stm"
+IDMS_LAURISTON          MIDS    DISCARDABLE     "res\\lm-lausb.stm"
+IDMS_CASTLE             MIDS    DISCARDABLE     "res\\lmcastsb.stm"
+IDMS_TOWER              MIDS    DISCARDABLE     "res\\lmtowasb.stm"
+IDMS_VOLCANO            MIDS    DISCARDABLE     "res\\lm-volcano.stm"
+IDMS_WINDS              MIDS    DISCARDABLE     "res\\lm-dragons.stm"
+IDMS_DESERT             MIDS    DISCARDABLE     "res\\lm-des.stm"
+IDMS_BUOLKALOCH         MIDS    DISCARDABLE     "res\\lmsnowsb.stm"
+IDMS_CREDITS            MIDS    DISCARDABLE     "res\\lm-ending.stm"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Cursor
+//
+
+IDC_WAIT_CURSOR         CURSOR  DISCARDABLE     "res\\wait_cur.cur"
+IDC_CURSOR              CURSOR  DISCARDABLE     "res\\Cursor.cur"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE PRELOAD DISCARDABLE 
+BEGIN
+    IDR_MAINFRAME           "Homeland\n\nHomela\nHomeland Files (*.hld)\n.HLD\nHomeland.Document\nHomela Document"
+END
+
+STRINGTABLE PRELOAD DISCARDABLE 
+BEGIN
+    IDR_HOMELATYPE          "Homeland\n\nHomela\nHomeland Files (*.hld)\n.HLD\nHomeland.Document\nHomela Document"
+END
+
+STRINGTABLE PRELOAD DISCARDABLE 
+BEGIN
+    AFX_IDS_APP_TITLE       "Homeland"
+    AFX_IDS_IDLEMESSAGE     "Ready"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_INDICATOR_EXT        "EXT"
+    ID_INDICATOR_CAPS       "CAP"
+    ID_INDICATOR_NUM        "NUM"
+    ID_INDICATOR_SCRL       "SCRL"
+    ID_INDICATOR_OVR        "OVR"
+    ID_INDICATOR_REC        "REC"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_FILE_NEW             "Create a new document\nNew"
+    ID_FILE_OPEN            "Open an existing document\nOpen"
+    ID_FILE_CLOSE           "Close the active document\nClose"
+    ID_FILE_SAVE            "Save the active document\nSave"
+    ID_FILE_SAVE_AS         "Save the active document with a new name\nSave As"
+    ID_FILE_PAGE_SETUP      "Change the printing options\nPage Setup"
+    ID_FILE_PRINT_SETUP     "Change the printer and printing options\nPrint Setup"
+    ID_FILE_PRINT           "Print the active document\nPrint"
+    ID_FILE_PRINT_PREVIEW   "Display full pages\nPrint Preview"
+    ID_FILE_SEND_MAIL       "Send the active document through electronic mail\nSend Mail"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_APP_ABOUT            "Display program information, version number and copyright\nAbout"
+    ID_APP_EXIT             "Quit the application; prompts to save documents\nExit"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_FILE_MRU_FILE1       "Open this document"
+    ID_FILE_MRU_FILE2       "Open this document"
+    ID_FILE_MRU_FILE3       "Open this document"
+    ID_FILE_MRU_FILE4       "Open this document"
+    ID_FILE_MRU_FILE5       "Open this document"
+    ID_FILE_MRU_FILE6       "Open this document"
+    ID_FILE_MRU_FILE7       "Open this document"
+    ID_FILE_MRU_FILE8       "Open this document"
+    ID_FILE_MRU_FILE9       "Open this document"
+    ID_FILE_MRU_FILE10      "Open this document"
+    ID_FILE_MRU_FILE11      "Open this document"
+    ID_FILE_MRU_FILE12      "Open this document"
+    ID_FILE_MRU_FILE13      "Open this document"
+    ID_FILE_MRU_FILE14      "Open this document"
+    ID_FILE_MRU_FILE15      "Open this document"
+    ID_FILE_MRU_FILE16      "Open this document"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_NEXT_PANE            "Switch to the next window pane\nNext Pane"
+    ID_PREV_PANE            "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_WINDOW_SPLIT         "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_EDIT_CLEAR           "Erase the selection\nErase"
+    ID_EDIT_CLEAR_ALL       "Erase everything\nErase All"
+    ID_EDIT_COPY            "Copy the selection and put it on the Clipboard\nCopy"
+    ID_EDIT_CUT             "Cut the selection and put it on the Clipboard\nCut"
+    ID_EDIT_FIND            "Find the specified text\nFind"
+    ID_EDIT_PASTE           "Insert Clipboard contents\nPaste"
+    ID_EDIT_REPEAT          "Repeat the last action\nRepeat"
+    ID_EDIT_REPLACE         "Replace specific text with different text\nReplace"
+    ID_EDIT_SELECT_ALL      "Select the entire document\nSelect All"
+    ID_EDIT_UNDO            "Undo the last action\nUndo"
+    ID_EDIT_REDO            "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_VIEW_TOOLBAR         "Show or hide the toolbar\nToggle ToolBar"
+    ID_VIEW_STATUS_BAR      "Show or hide the status bar\nToggle StatusBar"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_SCSIZE          "Change the window size"
+    AFX_IDS_SCMOVE          "Change the window position"
+    AFX_IDS_SCMINIMIZE      "Reduce the window to an icon"
+    AFX_IDS_SCMAXIMIZE      "Enlarge the window to full size"
+    AFX_IDS_SCNEXTWINDOW    "Switch to the next document window"
+    AFX_IDS_SCPREVWINDOW    "Switch to the previous document window"
+    AFX_IDS_SCCLOSE         "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_SCRESTORE       "Restore the window to normal size"
+    AFX_IDS_SCTASKLIST      "Activate Task List"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_PREVIEW_CLOSE   "Close print preview mode\nCancel Preview"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_LAND_ADDELLIPTICAL   "Adds an elliptical land type \nAdds land"
+    ID_LAND_ADDBOXES        "Adds a rectangular land type \nAdds Land"
+    ID_LAND_MODIFYLAND      "Modify an already created land type \nModify Land"
+    ID_LAND_LABELCELLS      "Label Cells and Cell Boundaries \nLabels Cells"
+    ID_PLAYER_SHOWSTATS     "Show Statistics for a Player \nShow Statistics"
+    ID_ITEMS_ITEMLISTS      "Add Items \nAdd Items"
+    ID_PLAYER_ADDPLAYER     "Adds a Player\nAdds Player"
+    ID_PLAYER_LINKPLAYER    "Link Mouse Control to Player\nMouse to Player"
+    ID_PLAYER_MODIFYPLAYER  "Modify an Existing Player\nModify a Player"
+    ID_PLAYER_REORDERGROUP  "Reorder Group Members\nReorder Group"
+    ID_SOUND                "Toggle Sound Off and On\nToggle Sound"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_MUSIC                "Toggle Music Off and On\nToggle Music"
+    ID_ATTACK               "Attack\nAttack"
+    ID_BUILD                "Modify an existing Building or Add a new Building\nModify\\Add a Building"
+    ID_PAUSED               "Pause Game\nPause"
+    ID_FILE_LOADGAME        "Load Game\nLoad Game"
+    ID_FILE_SAVEGAME        "Save Game\nSave Game"
+    ID_PLAY                 "Player Control Bar"
+    ID_OPTIONS              "Options\nOptions"
+    ID_TALK                 "Talk to Others\nTalk"
+    ID_LAND_LABELCELLS_1    "Label with Cell Numbers\nCell Numbers"
+    ID_LAND_LABELCELLS_2    "Label with Supercell Numbers\nSupercell Numbers"
+    ID_TRADE                "Trade with Others\nTrade"
+    ID_FIGHT                "Fight\nFight"
+    ID_CONTAINER            "Container\nContainer"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_PROPSHT_CAPTION     "&*"
+    IDS_PROPSHT_CAPTION1    "Wizard"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    CG_IDS_PHYSICAL_MEM     "%lu KB"
+    CG_IDS_DISK_SPACE       "%lu KB Free on %c:"
+    CG_IDS_DISK_SPACE_UNAVAIL "Unavailable"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#endif
+#include "afxres.rc"         // Standard components
+#include "afxprint.rc"       // printing/print preview resources
+#endif
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

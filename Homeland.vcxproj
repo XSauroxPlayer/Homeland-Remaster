@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{432EDD81-73A5-5B9F-8202-CFFA1A048EFA}</ProjectGuid>
+    <Keyword>MFCProj</Keyword>
+    <RootNamespace>Homeland</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+    
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)build\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\$(Configuration)\</IntDir>
+    <TargetName>Homeland</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>false</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/Zc:forScope- /Zc:strictStrings- %(AdditionalOptions)</AdditionalOptions>
+      <DisableSpecificWarnings>4996;4244;4018;4305;4800</DisableSpecificWarnings>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <AdditionalDependencies>ddraw.lib;dsound.lib;dxguid.lib;winmm.lib;vfw32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>false</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/Zc:forScope- /Zc:strictStrings- %(AdditionalOptions)</AdditionalOptions>
+      <DisableSpecificWarnings>4996;4244;4018;4305;4800</DisableSpecificWarnings>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <AdditionalDependencies>ddraw.lib;dsound.lib;dxguid.lib;winmm.lib;vfw32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\AboutDlg.cpp" />
+    <ClCompile Include="src\AddKey.cpp" />
+    <ClCompile Include="src\AddWorld.cpp" />
+    <ClCompile Include="src\Armour.cpp" />
+    <ClCompile Include="src\ArmourProp.cpp" />
+    <ClCompile Include="src\assert.cpp" />
+    <ClCompile Include="src\AStar.cpp" />
+    <ClCompile Include="src\avisurface.cpp" />
+    <ClCompile Include="src\Bag.cpp" />
+    <ClCompile Include="src\Bitmap.cpp" />
+    <ClCompile Include="src\BookProp.cpp" />
+    <ClCompile Include="src\BuildWorld.cpp" />
+    <ClCompile Include="src\CaltropProp.cpp" />
+    <ClCompile Include="src\Caltrops.cpp" />
+    <ClCompile Include="src\Cave.cpp" />
+    <ClCompile Include="src\Changeling.cpp" />
+    <ClCompile Include="src\ChoosePlayerImage.cpp" />
+    <ClCompile Include="src\Combat.cpp" />
+    <ClCompile Include="src\CombatButtons.cpp" />
+    <ClCompile Include="src\CombatPref.cpp" />
+    <ClCompile Include="src\Container.cpp" />
+    <ClCompile Include="src\ContainerProp.cpp" />
+    <ClCompile Include="src\ControlPanel.cpp" />
+    <ClCompile Include="src\CrashPath.cpp" />
+    <ClCompile Include="src\CreateCharacter.cpp" />
+    <ClCompile Include="src\CreateDungeon.cpp" />
+    <ClCompile Include="src\Credits.cpp" />
+    <ClCompile Include="src\DDEdit.cpp" />
+    <ClCompile Include="src\dderrmsg.cpp" />
+    <ClCompile Include="src\DDialog.cpp" />
+    <ClCompile Include="src\DDListBox.cpp" />
+    <ClCompile Include="src\DDObjects.cpp" />
+    <ClCompile Include="src\DDProgress.cpp" />
+    <ClCompile Include="src\DDRectTracker.cpp" />
+    <ClCompile Include="src\DDScrollBar.cpp" />
+    <ClCompile Include="src\DDString.cpp" />
+    <ClCompile Include="src\Demons.cpp" />
+    <ClCompile Include="src\Dibitmap.cpp" />
+    <ClCompile Include="src\Dibpal.cpp" />
+    <ClCompile Include="src\DirectDraw.cpp" />
+    <ClCompile Include="src\DirectDrawButton.cpp" />
+    <ClCompile Include="src\DirectSound.cpp" />
+    <ClCompile Include="src\DMouse.cpp" />
+    <ClCompile Include="src\Dragon.cpp" />
+    <ClCompile Include="src\DrawBridgeProp.cpp" />
+    <ClCompile Include="src\DSound.cpp" />
+    <ClCompile Include="src\Dungeon.cpp" />
+    <ClCompile Include="src\DungeonCreate.cpp" />
+    <ClCompile Include="src\DungeonMap.cpp" />
+    <ClCompile Include="src\DungeonRoom1.cpp" />
+    <ClCompile Include="src\DungeonRoom2.cpp" />
+    <ClCompile Include="src\DungeonTunnel.cpp" />
+    <ClCompile Include="src\EquipWnd.cpp" />
+    <ClCompile Include="src\EventListDialog.cpp" />
+    <ClCompile Include="src\EventPreviewWnd.cpp" />
+    <ClCompile Include="src\EventPropertyPage.cpp" />
+    <ClCompile Include="src\EventPropertyPageGeneral.cpp" />
+    <ClCompile Include="src\EventPropertyPageGive.cpp" />
+    <ClCompile Include="src\EventPropertyPageJoin.cpp" />
+    <ClCompile Include="src\EventPropertyPageLearnSpell.cpp" />
+    <ClCompile Include="src\EventPropertyPageSleep.cpp" />
+    <ClCompile Include="src\EventPropertySheet.cpp" />
+    <ClCompile Include="src\Explosion.cpp" />
+    <ClCompile Include="src\FileErrors.cpp" />
+    <ClCompile Include="src\FileIO.cpp" />
+    <ClCompile Include="src\FireBomb.cpp" />
+    <ClCompile Include="src\FloorChangeProp.cpp" />
+    <ClCompile Include="src\gameevent.cpp" />
+    <ClCompile Include="src\Globals.cpp" />
+    <ClCompile Include="src\Group.cpp" />
+    <ClCompile Include="src\GroupAttack.cpp" />
+    <ClCompile Include="src\GroupControls.cpp" />
+    <ClCompile Include="src\GroupFormation.cpp" />
+    <ClCompile Include="src\GroupName.cpp" />
+    <ClCompile Include="src\GroupOrdering.cpp" />
+    <ClCompile Include="src\GroupTree.cpp" />
+    <ClCompile Include="src\GroupTreeCtrl.cpp" />
+    <ClCompile Include="src\Hdr.cpp" />
+    <ClCompile Include="src\Homeland.cpp" />
+    <ClCompile Include="src\HotKey.cpp" />
+    <ClCompile Include="src\HumanColor.cpp" />
+    <ClCompile Include="src\Inventory.cpp" />
+    <ClCompile Include="src\Items.cpp" />
+    <ClCompile Include="src\Junk.cpp" />
+    <ClCompile Include="src\KeyList.cpp" />
+    <ClCompile Include="src\KeyProp.cpp" />
+    <ClCompile Include="src\Keys.cpp" />
+    <ClCompile Include="src\KeySelection.cpp" />
+    <ClCompile Include="src\Land.cpp" />
+    <ClCompile Include="src\LandInfo.cpp" />
+    <ClCompile Include="src\LeverProp.cpp" />
+    <ClCompile Include="src\LightSource.cpp" />
+    <ClCompile Include="src\LightSourceDlg.cpp" />
+    <ClCompile Include="src\LightSourceProp.cpp" />
+    <ClCompile Include="src\List.cpp" />
+    <ClCompile Include="src\ListDragBox.cpp" />
+    <ClCompile Include="src\Lists.cpp" />
+    <ClCompile Include="src\LoadGame.cpp" />
+    <ClCompile Include="src\Magic.cpp" />
+    <ClCompile Include="src\MagicProp.cpp" />
+    <ClCompile Include="src\MagicProperties.cpp" />
+    <ClCompile Include="src\MainFrm.cpp" />
+    <ClCompile Include="src\MainFrmBuild.cpp" />
+    <ClCompile Include="src\MainFrmControls.cpp" />
+    <ClCompile Include="src\MainFrmDialog.cpp" />
+    <ClCompile Include="src\MainFrmFileIO.cpp" />
+    <ClCompile Include="src\MainFrmLand.cpp" />
+    <ClCompile Include="src\MainFrmMessage.cpp" />
+    <ClCompile Include="src\MainFrmUpdate.cpp" />
+    <ClCompile Include="src\Map.cpp" />
+    <ClCompile Include="src\Mapcell.cpp" />
+    <ClCompile Include="src\MapCellEdit.cpp" />
+    <ClCompile Include="src\MapDraw.cpp" />
+    <ClCompile Include="src\Mapio.cpp" />
+    <ClCompile Include="src\MapLight.cpp" />
+    <ClCompile Include="src\Member.cpp" />
+    <ClCompile Include="src\MenuFlipWnd.cpp" />
+    <ClCompile Include="src\Message.cpp" />
+    <ClCompile Include="src\MessageBox.cpp" />
+    <ClCompile Include="src\Midistrm.cpp" />
+    <ClCompile Include="src\Missile.cpp" />
+    <ClCompile Include="src\MissileProp.cpp" />
+    <ClCompile Include="src\Mmio.cpp" />
+    <ClCompile Include="src\modifyland.cpp" />
+    <ClCompile Include="src\ModifyWorld.cpp" />
+    <ClCompile Include="src\Money.cpp" />
+    <ClCompile Include="src\MoneyDlg.cpp" />
+    <ClCompile Include="src\MonGenProp.cpp" />
+    <ClCompile Include="src\MonsterGenerator.cpp" />
+    <ClCompile Include="src\MoveLand.cpp" />
+    <ClCompile Include="src\NewGame.cpp" />
+    <ClCompile Include="src\NewWorld.cpp" />
+    <ClCompile Include="src\Obj_hold.cpp" />
+    <ClCompile Include="src\Object.cpp" />
+    <ClCompile Include="src\ObjProp.cpp" />
+    <ClCompile Include="src\OptionsSave.cpp" />
+    <ClCompile Include="src\PalAnim.cpp" />
+    <ClCompile Include="src\Player.cpp" />
+    <ClCompile Include="src\Player2.cpp" />
+    <ClCompile Include="src\Player3.cpp" />
+    <ClCompile Include="src\PlayerEvent.cpp" />
+    <ClCompile Include="src\PlayerEvents.cpp" />
+    <ClCompile Include="src\PlayerImages.cpp" />
+    <ClCompile Include="src\PlayerInfo3.cpp" />
+    <ClCompile Include="src\PlayerMove.cpp" />
+    <ClCompile Include="src\PlayerMoves.cpp" />
+    <ClCompile Include="src\PlayerPropertyPage.cpp" />
+    <ClCompile Include="src\PlayerPropertyPageBuild2.cpp" />
+    <ClCompile Include="src\PlayerPropertySheet.cpp" />
+    <ClCompile Include="src\Players.cpp" />
+    <ClCompile Include="src\Point3D.cpp" />
+    <ClCompile Include="src\PointDialog.cpp" />
+    <ClCompile Include="src\Potions.cpp" />
+    <ClCompile Include="src\PowerCube.cpp" />
+    <ClCompile Include="src\PropDragon.cpp" />
+    <ClCompile Include="src\PropUndead.cpp" />
+    <ClCompile Include="src\Randdev.cpp" />
+    <ClCompile Include="src\RandList.cpp" />
+    <ClCompile Include="src\RandomMessage.cpp" />
+    <ClCompile Include="src\Recycle.cpp" />
+    <ClCompile Include="src\Rename.cpp" />
+    <ClCompile Include="src\SaveGame.cpp" />
+    <ClCompile Include="src\Scenery.cpp" />
+    <ClCompile Include="src\Scroll.cpp" />
+    <ClCompile Include="src\SelectObject.cpp" />
+    <ClCompile Include="src\SetupWnd.cpp" />
+    <ClCompile Include="src\Sign.cpp" />
+    <ClCompile Include="src\Skill.cpp" />
+    <ClCompile Include="src\Spells.cpp" />
+    <ClCompile Include="src\SpellsAir.cpp" />
+    <ClCompile Include="src\SpellsEarth.cpp" />
+    <ClCompile Include="src\SpellsFire.cpp" />
+    <ClCompile Include="src\SpellsWater.cpp" />
+    <ClCompile Include="src\Splash.cpp" />
+    <ClCompile Include="src\SpriteInfo.cpp" />
+    <ClCompile Include="src\SpriteTest.cpp" />
+    <ClCompile Include="src\StairsProp.cpp" />
+    <ClCompile Include="src\StateButton.cpp" />
+    <ClCompile Include="src\StateMachinceProp.cpp" />
+    <ClCompile Include="src\StatusWnd.cpp" />
+    <ClCompile Include="src\StdAfx.cpp" />
+    <ClCompile Include="src\Store.cpp" />
+    <ClCompile Include="src\StoreList.cpp" />
+    <ClCompile Include="src\Story.cpp" />
+    <ClCompile Include="src\TalkWnd.cpp" />
+    <ClCompile Include="src\Teleport.cpp" />
+    <ClCompile Include="src\TimeOfDay.cpp" />
+    <ClCompile Include="src\TimeOfDayDlg.cpp" />
+    <ClCompile Include="src\TradeWnd.cpp" />
+    <ClCompile Include="src\Traps.cpp" />
+    <ClCompile Include="src\Undead.cpp" />
+    <ClCompile Include="src\UnusedNumber.cpp" />
+    <ClCompile Include="src\Useable.cpp" />
+    <ClCompile Include="src\WallProp.cpp" />
+    <ClCompile Include="src\Walls.cpp" />
+    <ClCompile Include="src\Wave.cpp" />
+    <ClCompile Include="src\Weapon.cpp" />
+    <ClCompile Include="src\WeaponProp.cpp" />
+    <ClCompile Include="src\WeaponUse.cpp" />
+    <ClCompile Include="src\world.cpp" />
+    <ClCompile Include="src\Wwmap.cpp" />
+    <ClCompile Include="src\XferWnd.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\AboutDlg.h" />
+    <ClInclude Include="src\AddKey.h" />
+    <ClInclude Include="src\AddWorld.h" />
+    <ClInclude Include="src\angband.h" />
+    <ClInclude Include="src\Armour.h" />
+    <ClInclude Include="src\ArmourProp.h" />
+    <ClInclude Include="src\assert.h" />
+    <ClInclude Include="src\AStar.h" />
+    <ClInclude Include="src\avisurface.h" />
+    <ClInclude Include="src\Bag.h" />
+    <ClInclude Include="src\Bitmap.h" />
+    <ClInclude Include="src\BMINFO.H" />
+    <ClInclude Include="src\BookProp.h" />
+    <ClInclude Include="src\BuildWorld.h" />
+    <ClInclude Include="src\CaltropProp.h" />
+    <ClInclude Include="src\Caltrops.h" />
+    <ClInclude Include="src\Cave.h" />
+    <ClInclude Include="src\Changeling.h" />
+    <ClInclude Include="src\ChoosePlayerImage.h" />
+    <ClInclude Include="src\Colors.h" />
+    <ClInclude Include="src\Combat.h" />
+    <ClInclude Include="src\CombatButtons.h" />
+    <ClInclude Include="src\CombatDefs.h" />
+    <ClInclude Include="src\CombatPref.h" />
+    <ClInclude Include="src\Container.h" />
+    <ClInclude Include="src\ContainerProp.h" />
+    <ClInclude Include="src\ControlPanel.h" />
+    <ClInclude Include="src\CrashPath.h" />
+    <ClInclude Include="src\CreateCharacter.h" />
+    <ClInclude Include="src\CreateDungeon.h" />
+    <ClInclude Include="src\Credits.h" />
+    <ClInclude Include="src\DDEdit.h" />
+    <ClInclude Include="src\dderrmsg.h" />
+    <ClInclude Include="src\DDialog.h" />
+    <ClInclude Include="src\DDListBox.h" />
+    <ClInclude Include="src\DDProgress.h" />
+    <ClInclude Include="src\DDRectTracker.h" />
+    <ClInclude Include="src\DDScrollBar.h" />
+    <ClInclude Include="src\DDString.h" />
+    <ClInclude Include="src\Defs.h" />
+    <ClInclude Include="src\Demons.h" />
+    <ClInclude Include="src\Diagnose.h" />
+    <ClInclude Include="src\Dibitmap.h" />
+    <ClInclude Include="src\DIBPAL.H" />
+    <ClInclude Include="src\DirectDrawButton.h" />
+    <ClInclude Include="src\DMouse.h" />
+    <ClInclude Include="src\Dragon.h" />
+    <ClInclude Include="src\DrawBridgeProp.h" />
+    <ClInclude Include="src\DSound.h" />
+    <ClInclude Include="src\Dungeon.h" />
+    <ClInclude Include="src\DungeonMap.h" />
+    <ClInclude Include="src\EquipWnd.h" />
+    <ClInclude Include="src\EventListDialog.h" />
+    <ClInclude Include="src\EventPreviewWnd.h" />
+    <ClInclude Include="src\EventPropertyPage.h" />
+    <ClInclude Include="src\EventPropertyPageGeneral.h" />
+    <ClInclude Include="src\EventPropertyPageGive.h" />
+    <ClInclude Include="src\EventPropertyPageJoin.h" />
+    <ClInclude Include="src\EventPropertyPageLearnSpell.h" />
+    <ClInclude Include="src\EventPropertyPageSleep.h" />
+    <ClInclude Include="src\EventPropertySheet.h" />
+    <ClInclude Include="src\Explosion.h" />
+    <ClInclude Include="src\FileErrors.h" />
+    <ClInclude Include="src\FileIO.h" />
+    <ClInclude Include="src\FireBomb.h" />
+    <ClInclude Include="src\FloorChangeProp.h" />
+    <ClInclude Include="src\Fskill.h" />
+    <ClInclude Include="src\Fsm.h" />
+    <ClInclude Include="src\FSMDialog.h" />
+    <ClInclude Include="src\FSMInfoDlg.h" />
+    <ClInclude Include="src\gameevent.h" />
+    <ClInclude Include="src\Globals.h" />
+    <ClInclude Include="src\Group.h" />
+    <ClInclude Include="src\GroupControls.h" />
+    <ClInclude Include="src\GroupFormation.h" />
+    <ClInclude Include="src\GroupName.h" />
+    <ClInclude Include="src\GroupOrdering.h" />
+    <ClInclude Include="src\GroupTree.h" />
+    <ClInclude Include="src\GroupTreeCtrl.h" />
+    <ClInclude Include="src\Homeland.h" />
+    <ClInclude Include="src\HotKey.h" />
+    <ClInclude Include="src\HumanColor.h" />
+    <ClInclude Include="src\Inventory.h" />
+    <ClInclude Include="src\Items.h" />
+    <ClInclude Include="src\Junk.h" />
+    <ClInclude Include="src\KeyList.h" />
+    <ClInclude Include="src\KeyProp.h" />
+    <ClInclude Include="src\Keys.h" />
+    <ClInclude Include="src\KeySelection.h" />
+    <ClInclude Include="src\Land.h" />
+    <ClInclude Include="src\LeverProp.h" />
+    <ClInclude Include="src\LightSource.h" />
+    <ClInclude Include="src\LightSourceDlg.h" />
+    <ClInclude Include="src\LightSourceProp.h" />
+    <ClInclude Include="src\Line.h" />
+    <ClInclude Include="src\List.h" />
+    <ClInclude Include="src\ListDragBox.h" />
+    <ClInclude Include="src\LoadGame.h" />
+    <ClInclude Include="src\Magic.h" />
+    <ClInclude Include="src\MagicItems.h" />
+    <ClInclude Include="src\MagicProp.h" />
+    <ClInclude Include="src\MagicProperties.h" />
+    <ClInclude Include="src\MainFrm.h" />
+    <ClInclude Include="src\MainFrmDialog.h" />
+    <ClInclude Include="src\Manip.h" />
+    <ClInclude Include="src\Map.h" />
+    <ClInclude Include="src\Mapcell.h" />
+    <ClInclude Include="src\MapCellEdit.h" />
+    <ClInclude Include="src\Member.h" />
+    <ClInclude Include="src\MenuFlipWnd.h" />
+    <ClInclude Include="src\Message.h" />
+    <ClInclude Include="src\MessageBox.h" />
+    <ClInclude Include="src\Midasdll.h" />
+    <ClInclude Include="src\Midistrm.h" />
+    <ClInclude Include="src\Missile.h" />
+    <ClInclude Include="src\MissileProp.h" />
+    <ClInclude Include="src\Mmio.h" />
+    <ClInclude Include="src\modifyland.h" />
+    <ClInclude Include="src\ModifyWorld.h" />
+    <ClInclude Include="src\Money.h" />
+    <ClInclude Include="src\MoneyDlg.h" />
+    <ClInclude Include="src\MonGenProp.h" />
+    <ClInclude Include="src\MonsterGenerator.h" />
+    <ClInclude Include="src\MoveLand.h" />
+    <ClInclude Include="src\NewGame.h" />
+    <ClInclude Include="src\NewWorld.h" />
+    <ClInclude Include="src\NPC.h" />
+    <ClInclude Include="src\Obj_hold.h" />
+    <ClInclude Include="src\Object.h" />
+    <ClInclude Include="src\Objects.h" />
+    <ClInclude Include="src\ObjProp.h" />
+    <ClInclude Include="src\OptionsSave.h" />
+    <ClInclude Include="src\PalAnim.h" />
+    <ClInclude Include="src\Pevent.h" />
+    <ClInclude Include="src\Player.h" />
+    <ClInclude Include="src\PlayerImages.h" />
+    <ClInclude Include="src\PlayerMove.h" />
+    <ClInclude Include="src\PlayerMoves.h" />
+    <ClInclude Include="src\PlayerPropertyPage.h" />
+    <ClInclude Include="src\PlayerPropertyPageBuild2.h" />
+    <ClInclude Include="src\PlayerPropertySheet.h" />
+    <ClInclude Include="src\Players.h" />
+    <ClInclude Include="src\Point3D.h" />
+    <ClInclude Include="src\PointDialog.h" />
+    <ClInclude Include="src\Potions.h" />
+    <ClInclude Include="src\PowerCube.h" />
+    <ClInclude Include="src\PropDragon.h" />
+    <ClInclude Include="src\PropUndead.h" />
+    <ClInclude Include="src\rand.h" />
+    <ClInclude Include="src\RANDDEV.H" />
+    <ClInclude Include="src\RandList.h" />
+    <ClInclude Include="src\RandomMessage.h" />
+    <ClInclude Include="src\Recycle.h" />
+    <ClInclude Include="src\Rename.h" />
+    <ClInclude Include="src\RGB.h" />
+    <ClInclude Include="src\ROULETTE.H" />
+    <ClInclude Include="src\SaveGame.h" />
+    <ClInclude Include="src\Scroll.h" />
+    <ClInclude Include="src\SelectObject.h" />
+    <ClInclude Include="src\SetupWnd.h" />
+    <ClInclude Include="src\Sign.h" />
+    <ClInclude Include="src\Skill.h" />
+    <ClInclude Include="src\Spells.h" />
+    <ClInclude Include="src\Splash.h" />
+    <ClInclude Include="src\SpriteInfo.h" />
+    <ClInclude Include="src\SpriteTest.h" />
+    <ClInclude Include="src\StairsProp.h" />
+    <ClInclude Include="src\StateButton.h" />
+    <ClInclude Include="src\StateMachinceProp.h" />
+    <ClInclude Include="src\StatusWnd.h" />
+    <ClInclude Include="src\StdAfx.h" />
+    <ClInclude Include="src\Store.h" />
+    <ClInclude Include="src\StoreList.h" />
+    <ClInclude Include="src\Story.h" />
+    <ClInclude Include="src\TalkWnd.h" />
+    <ClInclude Include="src\Teleport.h" />
+    <ClInclude Include="src\TimeOfDay.h" />
+    <ClInclude Include="src\TimeOfDayDlg.h" />
+    <ClInclude Include="src\TradeWnd.h" />
+    <ClInclude Include="src\Traps.h" />
+    <ClInclude Include="src\Undead.h" />
+    <ClInclude Include="src\UnusedNumber.h" />
+    <ClInclude Include="src\Useable.h" />
+    <ClInclude Include="src\Useables.h" />
+    <ClInclude Include="src\Var.h" />
+    <ClInclude Include="src\WallProp.h" />
+    <ClInclude Include="src\walls.h" />
+    <ClInclude Include="src\WAVE.H" />
+    <ClInclude Include="src\Weapon.h" />
+    <ClInclude Include="src\WeaponProp.h" />
+    <ClInclude Include="src\world.h" />
+    <ClInclude Include="src\XferWnd.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\Homeland.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

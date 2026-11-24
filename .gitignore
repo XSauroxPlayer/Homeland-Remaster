@@ -1,0 +1,11 @@
+# build output
+build/
+.vs/
+*.user
+# old MFC wizard project, superseded by Homeland.vcxproj
+Homeland2026/
+Debug/
+# Ghidra project
+re/ghidra/
+__pycache__/
+x64/
