@@ -13,6 +13,8 @@
 #include "Line.h"
 #include "Group.h"
 #include "Walls.h"
+#include "DMouse.h"
+#include "Globals.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -139,7 +141,14 @@ void CMainFrame::OnPaused()
 
 void CMainFrame::Target( int iTarget ) {
 	m_iTargetMode = iTarget;
-	//paused = (m_iTargetMode > 0);	
+	// 1.03z: leaving target mode also drops a pending "use on" and its cursor
+	if (!iTarget) {
+		m_pUseOnTarget = NULL;
+		m_pTargetUser = NULL;
+		CDMouse *pMouse = GetMouse();
+		if (pMouse != NULL) pMouse->UnsetTempCursor();
+	}
+	//paused = (m_iTargetMode > 0);
 	/*
 	if ( m_iTargetMode ) {
 		SetCapture(); // Capture the mouse until button up
