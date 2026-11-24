@@ -318,7 +318,7 @@ void CGroupOrdering::DrawNames() {
 		szDraw.DrawString( m_rcName[i].TopLeft() );
 	}
 	CRect rcIntersect;
-	rcIntersect.IntersectRect( CRect( 0, 0, 640, 480 ), GetMouse()->m_rcCurrent );
+	rcIntersect.IntersectRect( CRect( 0, 0, g_iScreenW, g_iScreenH ), GetMouse()->m_rcCurrent );
 	if (!IsFlipping()) GetMouse()->CopyScreen( rcIntersect );
 }
 

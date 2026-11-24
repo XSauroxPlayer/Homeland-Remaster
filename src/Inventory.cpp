@@ -54,7 +54,10 @@ CInventory::CInventory( int iExternal ) : m_pPlayer( NULL ), m_pBackgroundImage(
 
 	CString szClassName = AfxRegisterWndClass(CS_HREDRAW | CS_VREDRAW | 
 		CS_OWNDC | CS_DBLCLKS );
-	CRect rcThis( 547, 2, 634, 257 );
+	// the party's inventory sits at the top of the right column, which keeps
+	// to the right edge of the screen
+	int dx = m_iExternal ? 0 : ScreenDX();
+	CRect rcThis( 547+dx, 2, 634+dx, 257 );
 	if (m_iExternal) {
 		pMainFrame->m_pControlPanel->TurnOff();
 		rcThis = CRect( 10, 10, 520+10, 346+10 );
@@ -90,7 +93,7 @@ CInventory::CInventory( int iExternal ) : m_pPlayer( NULL ), m_pBackgroundImage(
 
 
 	// setup rectangles for items
-	CPoint ptItems( 553, 79 );
+	CPoint ptItems( 553+dx, 79 );
 	if (!m_iExternal) {
 		m_iTotItems = 10;
 		for (int i=0; i<10; i++) {
@@ -112,7 +115,7 @@ CInventory::CInventory( int iExternal ) : m_pPlayer( NULL ), m_pBackgroundImage(
 		}
 	}
 	// this will probably be off the edge for now 
-	m_rcBag = CRect( 553, 8, 625, 74 );
+	m_rcBag = CRect( 553+dx, 8, 625+dx, 74 );
 	if (m_iExternal) m_rcBag = CRect( 110, 80, 72+110, 66+80 );
 
 	if (m_iExternal) {
@@ -261,10 +264,12 @@ void CInventory::OnNext()
 	ptCell.x -= mm->tx;
 	ptCell.y -= mm->ty;
 
-	int iDrawXMin = ptCell.x - 3;
-	int iDrawXMax = ptCell.x + 3;
-	int iDrawYMin = ptCell.y - 2;
-	int iDrawYMax = ptCell.y + 3;
+	// the cells on screen, as in DrawPlayscreen
+	int iExtraX = mm->m_iExtraX + mm->m_iExtraY, iExtraY = mm->m_iExtraY;
+	int iDrawXMin = ptCell.x - 3 - iExtraX;
+	int iDrawXMax = ptCell.x + 3 + iExtraX;
+	int iDrawYMin = ptCell.y - 2 - iExtraY;
+	int iDrawYMax = ptCell.y + 3 + iExtraY;
 	int iDone = 0;
 	CBag *pPresentBag = NULL, *pNextBag = m_pTopLevelBag, *pFirstBag = NULL;
 	for (int iY=iDrawYMin; iY<=iDrawYMax && !iDone; iY++) {

@@ -44,8 +44,8 @@ MapMaster::MapMaster( CPoint *pos, int xc, int yc) :
 	m_iLightSource( LEVEL ), m_iLightLevel( 1 ), m_iLastTime( 0 ), m_iSeed( 1 ),
 	m_iDelTime( 250 )
 {
-	xrange = 3; //4
-	yrange = 3; //4
+	width = height = 0;
+	InitView(); // sets xrange and yrange
 
 	ybot = ytop = 0;
 	xbot = new int [ yrange * 2 + 1 ];
@@ -88,13 +88,9 @@ MapMaster::MapMaster( CPoint *pos, int xc, int yc) :
 
 	//dc_bitmap = NULL;
 	land_graph = NULL;
-	ptCell = NULL;
-	width = height = 0;
 
 	pCrashObject = new Object();
 	pCrashHolder = new ObjectHolder( CPoint3D(0, 0, 0), pCrashObject );
-
-	InitView();
 
 	m_iBit[0] = 1;   // 00000001
 	m_iBit[1] = 2;   // 00000010
@@ -348,14 +344,9 @@ MapMaster::~MapMaster() {
 		delete [] cellarray;
 	}
 
-	if (ptCell != NULL) {
-		for (int i=0; i<=yrange*2; i++) {
-			delete [] ptCell[i];
-		}
-		delete [] ptCell;
-		delete [] xlo;
-		delete [] xhi;
-	}
+	delete [] xlo;
+	delete [] xhi;
+
 	for (int i=0; i<6; i++) {
 		if (Tree[i] != NULL) Tree[i]->m_pHolder = NULL, delete Tree[i];
 		if (Mountain[i] != NULL) Mountain[i]->m_pHolder = NULL, delete Mountain[i];
@@ -373,67 +364,47 @@ MapMaster::~MapMaster() {
 
 }
 
+// Floor division and its ceiling counterpart, right for negative numbers too.
+static int FloorDiv( int a, int b ) { return (a >= 0) ? a / b : -((-a + b - 1) / b); }
+static int CeilDiv( int a, int b ) { return -FloorDiv( -a, b ); }
+
 void MapMaster::InitView( ) {
-	// set bitmap size
-	//width = ( xrange * 2 + 3 ) * ( CELLX );
 	if (width != 0) return; // its already been set somewhere
-	width = 640-1; //( xrange * 2 + 1 ) * ( CELLX );
-	height = 480-1; //( yrange * 2 + 1 ) * ( CELLY ); 
-	int dx = yrange*CELLY;
-	dcx = 0;
-	while (dx > CELLX/2) {
-		dx-=CELLX;
-		dcx-=1;
+	width = g_iScreenW - 1;
+	height = g_iScreenH - 1;
+	cellxoff = g_iScreenW / 2;
+	cellyoff = g_iScreenH / 2;
+
+	// The 640x480 view (536x359 map) draws the rows from 3 above to 2 below
+	// the central cell, each from xlo to xhi cells sideways (rows lean, so the
+	// range moves with the row). A larger view adds whole rows above and below
+	// and whole cells at both ends of every row.
+	static const int iLo[6] = { -5, -4, -4, -3, -2, -1 };
+	static const int iHi[6] = {  1,  2,  2,  3,  4,  5 };
+	int sw = g_iScreenW - 104, sh = g_iScreenH - 121;
+	m_iExtraX = max( 0, CeilDiv( sw - 536, 2 * CELLX ) );
+	m_iExtraY = max( 0, CeilDiv( sh - 359, 2 * CELLY ) );
+	m_iRowsAbove = 3 + m_iExtraY;
+	m_iRowsBelow = 2 + m_iExtraY;
+
+	int iRows = m_iRowsAbove + m_iRowsBelow + 1;
+	xlo = new int [iRows];
+	xhi = new int [iRows];
+	int iSpan = 0, iFar = 0;
+	for (int j=0; j<iRows; j++) {
+		int dy = j - m_iRowsAbove;
+		int d0 = min( max( dy, -3 ), 2 );
+		// a row further down is drawn further left, so its cells start further right
+		int iShift = (dy - d0) * CELLY;
+		xlo[j] = iLo[d0+3] + FloorDiv( iShift, CELLX ) - m_iExtraX;
+		xhi[j] = iHi[d0+3] + CeilDiv( iShift, CELLX ) + m_iExtraX;
+		iSpan = max( iSpan, xhi[j] - xlo[j] );
+		iFar = max( iFar, max( -xlo[j], xhi[j] ) );
 	}
-	/*
-	dc_bitmap = new CDC;
-	dc_bitmap->CreateCompatibleDC( cDC );
-	m_bitmap.CreateCompatibleBitmap( cDC, width, height );
-	dc_bitmap->SelectObject( &m_bitmap );
-	*/
-
-	// get offset of (top, left) of center cell corner 
-    // from (top, left) corner of dc_bitmap
-	cellyoff = 480/2;//(yrange-0) * CELLY;
-	cellxoff = 640/2;//- (yrange-1) * CELLY;
-	/*
-	while ( cellxoff < -CELLX ) { cellxoff += CELLX; }
-	cellxoff += ( xrange ) * CELLX + CELLX*2; 
-	*/
-	//cellxoff += ( xrange ) * CELLX + CELLX; 
-
-	inity = cellyoff - (yrange-0)*CELLY;
-	initx = cellxoff - (xrange+1)*CELLX;
-	ptCell = new CPoint3D * [ yrange * 2 + 1 ];
-	xlo = new int [yrange * 2 + 1];
-	xhi = new int [yrange * 2 + 1];
-
-	// now init
-    for (int j=0; j<=yrange*2; j++) {
-		// get bottom and top in x direction
-		int xi = j;
-		ptCell[xi] = new CPoint3D [ xrange * 2 + 1 ];
-		int cellx = dcx + ( (xi) * CELLY ) / CELLX;
-		int x = initx + (cellx+1) * CELLX - (xi-xrange) * CELLY - CELLY;
-		while (x > -CELLX) {
-			x-=CELLX;
-			cellx--;
-		}
-		while (x < -CELLX) {
-			x+=CELLX;
-			cellx++;
-		}
-		//int x = initx + (cellx) * CELLX - (xi-xrange) * CELLY - CELLY;
-		int y = inity + xi * CELLY ;
-		xlo[xi] = cellx - xrange - 1;
-		xhi[xi] = cellx + xrange - 1;
-		//if (xi==7) xhi[xi]--; // this one goes a little to far for the screen
-		for (int i=0; i<=xrange*2; i++) {
-			ptCell[xi][i] = CPoint3D( x, y, 0 );
-			x+=CELLX;
-		}
-	}
-
+	// CellLight holds xrange*2+1 cells per row, and the cells drawn and the
+	// ones kept in memory around the centre reach xrange cells sideways
+	xrange = max( max( (iSpan + 1) / 2, iFar - 2 ), 3 + m_iExtraX + m_iExtraY );
+	yrange = max( m_iRowsAbove, m_iRowsBelow );
 }
 
 

@@ -11,3 +11,10 @@
 
 // Drop-in for ::DirectDrawCreate( NULL, ppDD, NULL ).
 HRESULT SoftDrawCreate( LPDIRECTDRAW *ppDD );
+
+// Shows only the w x h top-left part of the primary surface (and keeps the
+// cursor inside it). The game asks for the whole logical screen while it is
+// playing and for 640x480 elsewhere. Whatever is asked, while a full-page
+// window of the game (menu, load, save, setup...) is visible only its
+// 640x480 corner is shown.
+void SoftDrawSetView( int w, int h );

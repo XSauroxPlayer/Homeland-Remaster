@@ -33,8 +33,8 @@ CControlPanel::CControlPanel(CWnd *pParent, Player *pPlayer) : m_pBackgroundImag
 		szClassName,
 		NULL,
 		WS_CHILD | WS_VISIBLE,
-		543,
-		259,
+		543 + ScreenDX(),
+		259 + ScreenDY(),
 		96,
 		108,
 		pParent->GetSafeHwnd(),0)) return;

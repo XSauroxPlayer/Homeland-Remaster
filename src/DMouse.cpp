@@ -1,6 +1,7 @@
 
 
 #include "stdafx.h"
+#include "Screen.h"
 #include "Homeland.h"
 #include "DMouse.h"
 #include "Bitmap.h"
@@ -134,7 +135,7 @@ CDMouse::CDMouse( Image **pImage ): m_bShowCursor( 0 ), m_iSensitivity( 0 ),
     m_dyFuzz = 0;
 	m_xLimit = 640 - 8;
 	m_yLimit = 480 - 8;
-	m_rcScreen = CRect( 0, 0, 640, 480 );
+	m_rcScreen = CRect( 0, 0, g_iScreenW, g_iScreenH );
 	m_rcPlayScreen = CRect( 0, 0, 531, 366 );
 	m_iHotX = m_iHotY = 0;
 

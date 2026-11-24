@@ -14,6 +14,7 @@
 #include "DDProgress.h"
 #include "PalAnim.h"
 #include "Point3D.h"
+#include "Screen.h"
 //#define MIDAS
 
 #ifdef MIDAS
@@ -309,6 +310,7 @@ public:
 	void				InitDirectDrawVars();
 	void				CleanupDirectDrawObjects();
 	BOOL				InitDDSurfacesObjects();
+	void				ComposeHudBackground();
 	void				RestartDirectDraw();
 protected:
 

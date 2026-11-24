@@ -283,10 +283,12 @@ void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		ptCell.x -= mm->tx;
 		ptCell.y -= mm->ty;
 
-		m_iDrawXMin = ptCell.x - 3;
-		m_iDrawXMax = ptCell.x + 3;
-		m_iDrawYMin = ptCell.y - 2;
-		m_iDrawYMax = ptCell.y + 3;
+		// the same cells DrawPlayscreen draws
+		int iExtraX = mm->m_iExtraX + mm->m_iExtraY, iExtraY = mm->m_iExtraY;
+		m_iDrawXMin = ptCell.x - 3 - iExtraX;
+		m_iDrawXMax = ptCell.x + 3 + iExtraX;
+		m_iDrawYMin = ptCell.y - 2 - iExtraY;
+		m_iDrawYMax = ptCell.y + 3 + iExtraY;
 		int iDone = 0;
 		ObjectHolder *pPresentHolder = NULL, *pNextHolder = NULL;
 		for (int iY=m_iDrawYMin; iY<=m_iDrawYMax && !iDone; iY++) {
@@ -792,7 +794,7 @@ void CMainFrame::OnMouseMove(UINT nFlags, CPoint point)
 
 	m_iTargetOverride = 0;
 
-	CRect rcScreen( 0, 0, 640, 480 );
+	CRect rcScreen( 0, 0, g_iScreenW, g_iScreenH );
 	if (!rcScreen.PtInRect( point )) return;
 	SetFocus();
 

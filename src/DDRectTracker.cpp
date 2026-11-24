@@ -39,7 +39,7 @@ CDDRectTracker::CDDRectTracker(LPCRECT lpSrcRect, UINT nStyle, Image *pImage) :
 		//pMouse->m_pRectTracker = this;
 		//pMouse->DrawToScreen();
 	}
-	//CRect rcIntersect, rcScreen( 0, 0, 640, 480 );
+	//CRect rcIntersect, rcScreen( 0, 0, g_iScreenW, g_iScreenH );
 	//rcIntersect.IntersectRect( rcScreen, m_rcCurrent );
 	//CopyScreen( rcIntersect );
 	
@@ -66,7 +66,7 @@ void CDDRectTracker::DrawTrackerRect( LPCRECT lpRect,
 
 	DrawOld();
 	m_rcOld = m_rcCurrent;
-	CRect rcIntersect, rcScreen( 0, 0, 640, 480 );
+	CRect rcIntersect, rcScreen( 0, 0, g_iScreenW, g_iScreenH );
 	rcIntersect.IntersectRect( rcScreen, m_rcCurrent );
 	CopyScreen( rcIntersect );
 	DrawToScreen();
@@ -74,7 +74,7 @@ void CDDRectTracker::DrawTrackerRect( LPCRECT lpRect,
 
 void CDDRectTracker::DrawOld() {
 	// put the old image back
-	CRect rcIntersect, rcScreen( 0, 0, 640, 480 );
+	CRect rcIntersect, rcScreen( 0, 0, g_iScreenW, g_iScreenH );
 	rcIntersect.IntersectRect( rcScreen, m_rcOld );
 	CRect rcSrc( m_rcSrc );
 	rcSrc.left += ( rcIntersect.left - m_rcOld.left );
@@ -105,7 +105,7 @@ void CDDRectTracker::CopyScreen( const CRect &rcIntersect ) {
 void CDDRectTracker::DrawToScreen() {
 	// draw the bitmap to the screen 
 	// clip to screen
-	CRect rcIntersect, rcScreen( 0, 0, 640, 480 ), rcSrc( m_rcSrc );
+	CRect rcIntersect, rcScreen( 0, 0, g_iScreenW, g_iScreenH ), rcSrc( m_rcSrc );
 	rcIntersect.IntersectRect( rcScreen, m_rcCurrent );
 	rcSrc.left += ( rcIntersect.left - m_rcCurrent.left );
 	rcSrc.right -= ( m_rcCurrent.right - rcIntersect.right );

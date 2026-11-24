@@ -210,7 +210,7 @@ CMainFrame::InitDirectDraw( int iInitObjects )
 	if (screen_mode == EXCLUSIVE) {
 		// Set the display mode to 800x600 256 color (8-bit)
 		//if (m_pDirectDraw->SetDisplayMode(1280, 1024, 16, 0, 0) != DD_OK)
-		if (m_pDirectDraw->SetDisplayMode(640, 480, 16, 0, 0) != DD_OK)
+		if (m_pDirectDraw->SetDisplayMode(g_iScreenW, g_iScreenH, 16, 0, 0) != DD_OK)
 		//if (m_pDirectDraw->SetDisplayMode(640, 480, 8, 0, 0) != DD_OK)
 		//if (lpDD->SetDisplayMode(640, 480, 8) != DD_OK)
 		{
@@ -527,10 +527,10 @@ CMainFrame::InitDirectDraw( int iInitObjects )
 	DDBLTFX ddbltfx;
 	ddbltfx.dwSize = sizeof(DDBLTFX);
 	ddbltfx.dwFillColor = GetColor( CBACKGROUNDBLACK );
-	if ((hresult=m_pDDSPrimary->Blt(CRect(0,0,640,480), NULL, NULL, DDBLT_WAIT |
+	if ((hresult=m_pDDSPrimary->Blt(CRect(0,0,g_iScreenW,g_iScreenH), NULL, NULL, DDBLT_WAIT |
 		DDBLT_COLORFILL, &ddbltfx)) != DD_OK) {
 		if (hresult == DDERR_SURFACELOST) {
-			if ((hresult=m_pDDSPrimary->Blt(CRect(0,0,640,480), NULL, NULL, DDBLT_WAIT |
+			if ((hresult=m_pDDSPrimary->Blt(CRect(0,0,g_iScreenW,g_iScreenH), NULL, NULL, DDBLT_WAIT |
 				DDBLT_COLORFILL, &ddbltfx)) != DD_OK)
 				MessageBox("Could not Erase the background! (nonfatal)", "DirectDraw Error");
 		}
@@ -739,7 +739,7 @@ CMainFrame::InitDDSurfaces( int iInitObjects )
 	// copy background to screen
 	HRESULT hresult;
 	if (m_pBackgroundImage != NULL && m_pDDSPrimary != NULL) {
-		CRect rScreen( 0, 0, 640, 480 );
+		CRect rScreen( 0, 0, g_iScreenW, g_iScreenH );
 		if ((hresult=m_pDDSPrimary->BltFast( 0, 0, m_pBackgroundImage->m_pSurf[0].m_pDDSurface, 
 			rScreen, DDBLTFAST_WAIT | DDBLTFAST_NOCOLORKEY )) != DD_OK) {
 			if (hresult == DDERR_SURFACELOST) {
@@ -920,10 +920,10 @@ HRESULT CMainFrame::EraseBackground() {
 	ddbltfx.dwSize = sizeof(DDBLTFX);
 	HRESULT hresult;
 	ddbltfx.dwFillColor = GetColor( CBACKGROUNDBLACK );
-	if ((hresult=m_pDDSPrimary->Blt(CRect(0,0,640,480), NULL, NULL, DDBLT_WAIT |
+	if ((hresult=m_pDDSPrimary->Blt(CRect(0,0,g_iScreenW,g_iScreenH), NULL, NULL, DDBLT_WAIT |
 		DDBLT_COLORFILL, &ddbltfx)) != DD_OK) {
 		if (hresult == DDERR_SURFACELOST) {
-			if ((hresult=m_pDDSPrimary->Blt(CRect(0,0,640,480), NULL, NULL, DDBLT_WAIT |
+			if ((hresult=m_pDDSPrimary->Blt(CRect(0,0,g_iScreenW,g_iScreenH), NULL, NULL, DDBLT_WAIT |
 				DDBLT_COLORFILL, &ddbltfx)) != DD_OK) {	
 				MessageBox("Could not Erase the background! (nonfatal)", "DirectDraw Error");
 			}
@@ -1173,10 +1173,10 @@ int CMainFrame::SetScreenColor( const int &iBitCnt ) {
 		}
 
 		TRACE("SetDisplayMode\n");
-		if (m_pDirectDraw->SetDisplayMode(640, 480, iBitCnt, 0, 0) != DD_OK)
+		if (m_pDirectDraw->SetDisplayMode(g_iScreenW, g_iScreenH, iBitCnt, 0, 0) != DD_OK)
 		{
 			TRACE1("Could not set display mode to 640x480, %d-bit color!", iBitCnt);
-			if (lpDD2Temp->SetDisplayMode(640, 480, (iBitCnt==32) ? 16 : 32, 0, 0) != DD_OK)
+			if (lpDD2Temp->SetDisplayMode(g_iScreenW, g_iScreenH, (iBitCnt==32) ? 16 : 32, 0, 0) != DD_OK)
 			{
 				//return FALSE;
 			}

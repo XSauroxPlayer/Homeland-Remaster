@@ -46,6 +46,8 @@ public:
 
 	SurfInfo *m_pSurf;
 	BOOL MakeSurface( const int &iWidth, const int &iHeight );
+	// a surface at least this big, for an image drawn over after loading
+	CSize m_szMinSurface;
 	int m_iCommon;
 	void SetCommon() { m_iCommon = 1;}
 	static LPDDSURFACEVERSION m_pCommonSurf;

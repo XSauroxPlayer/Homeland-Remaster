@@ -601,7 +601,7 @@ void CMainFrame::OnTimer(UINT nIDEvent)
 		// copy background to screen
 		HRESULT hresult;
 		if (m_pBackgroundImage != NULL && m_pDDSOffScreen != NULL) {
-			CRect rScreen( 0, 0, 640, 480 );
+			CRect rScreen( 0, 0, g_iScreenW, g_iScreenH );
 			if ((hresult=m_pDDSOffScreen->BltFast( 0, 0, m_pBackgroundImage->m_pSurf[0].m_pDDSurface, 
 				rScreen, DDBLTFAST_WAIT | DDBLTFAST_NOCOLORKEY )) != DD_OK) {
 				if (hresult == DDERR_SURFACELOST) {
@@ -742,9 +742,9 @@ void CMainFrame::OnTimer(UINT nIDEvent)
 #endif
 		//hresult = m_pDDSOffScreen->BltFast( 0, 0, m_pBackgroundImage->m_pDDSurface[0], 
 		//	rScreen, DDBLTFAST_WAIT | DDBLTFAST_NOCOLORKEY );
-		CRect rScreen( 0, 0, 640, 480 );
-		CRect rcRightSide( 545, 7, 639, 367 );
-		hresult = m_pDDSOffScreen->BltFast( 545, 7, m_pDDSPrimary, 
+		CRect rScreen( 0, 0, g_iScreenW, g_iScreenH );
+		CRect rcRightSide( 545 + ScreenDX(), 7, 639 + ScreenDX(), 367 + ScreenDY() );
+		hresult = m_pDDSOffScreen->BltFast( rcRightSide.left, rcRightSide.top, m_pDDSPrimary, 
 			rcRightSide, DDBLTFAST_WAIT | DDBLTFAST_NOCOLORKEY );
 		if (hresult != DD_OK) {
 			//AfxMessageBox("Error Blitting to offscreen surface");
@@ -1106,8 +1106,8 @@ int CMainFrame::DrawPlayscreen( int iUpdate ) {
 			x1 = x - sw2;  if (x1 < 0) x1 += map_master->worldx;
 			y1 = y - sh2;  if (y1 < 0) y1 += map_master->worldy;
 			done = 1;
-			if (x1 + sw > 640) done = 0;
-			if (y1 + sh > 480) done = 0;
+			if (x1 + sw > g_iScreenW) done = 0;
+			if (y1 + sh > g_iScreenH) done = 0;
 			if (!done) map_master->Reset( m_ptMap, m_time );
 		}	
 
@@ -1128,10 +1128,13 @@ int CMainFrame::DrawPlayscreen( int iUpdate ) {
 		ptCell.x -= mm->tx;
 		ptCell.y -= mm->ty;
 
-		m_iDrawXMin = ptCell.x - 3;
-		m_iDrawXMax = ptCell.x + 3;
-		m_iDrawYMin = ptCell.y - 2;
-		m_iDrawYMax = ptCell.y + 3;
+		// a larger view needs more cells; each extra row leans the view by
+		// most of a cell sideways
+		int iExtraX = mm->m_iExtraX + mm->m_iExtraY, iExtraY = mm->m_iExtraY;
+		m_iDrawXMin = ptCell.x - 3 - iExtraX;
+		m_iDrawXMax = ptCell.x + 3 + iExtraX;
+		m_iDrawYMin = ptCell.y - 2 - iExtraY;
+		m_iDrawYMax = ptCell.y + 3 + iExtraY;
 		for (m_iY=m_iDrawYMin; m_iY<=m_iDrawYMax; m_iY++) {
 			for (m_iX=m_iDrawXMin; m_iX<=m_iDrawXMax; m_iX++) {
 				iStack = 0;
@@ -1207,7 +1210,7 @@ int CMainFrame::DrawPlayscreen( int iUpdate ) {
 		m_pTimeString->m_pStringImage->m_iNoColorKey = 1;
 	} 
 	CPoint ptTime( 38, 228 );
-	m_pTimeString->DrawString( ptTime, CRect(0,0,640,480) );
+	m_pTimeString->DrawString( ptTime, CRect(0,0,g_iScreenW,g_iScreenH) );
 	CRect rcTime( 38, 228, 38 + m_pTimeString->GetPixelLength(), 228 + CDDString::m_iCharHeight );
 	JustRedrew( rcTime );
 	*/

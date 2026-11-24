@@ -2,6 +2,7 @@
 //
 
 #include "stdafx.h"
+#include "Screen.h"
 #include "Homeland.h"
 #include "Globals.h"
 #include "DirectDrawButton.h"
@@ -267,7 +268,7 @@ void CDirectDrawButton::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	pImage->put( pTargetSurf, ptDest, rcDest, rcSrc, 0, 0 );
 	if (m_pTargetSurf != NULL) pImage->put( GetPrimaryDDSurface(), ptDest, rcDest, rcSrc, 0, 0 );
 	CRect rcIntersect;
-	rcIntersect.IntersectRect( CRect( 0, 0, 640, 480 ), GetMouse()->m_rcCurrent );
+	rcIntersect.IntersectRect( CRect( 0, 0, g_iScreenW, g_iScreenH ), GetMouse()->m_rcCurrent );
 	if (!IsFlipping()) GetMouse()->CopyScreen( rcIntersect );
 
 	//JustRedrew( rcDest ); // for mouse redrawing

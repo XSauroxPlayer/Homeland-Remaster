@@ -29,7 +29,7 @@ int MapMaster::DistanceFromLight( const CPoint3D &pt ) {
 	CPoint ptRelCell;
 	RelativeCell( ptRelCell, ptCell );
 	ptRelCell.y -= ybot;
-	if (ptRelCell.y < 0 || ptRelCell.y > ytop) return -1; // off lighting map
+	if (ptRelCell.y < 0 || ptRelCell.y > ytop-ybot) return -1; // off lighting map
 
 	ptRelCell.x -= xbot[ ptRelCell.y ];
 	if (ptRelCell.x < 0 || ptRelCell.x > xtop[ ptRelCell.y ]-xbot[ptRelCell.y]) return -1; // off lighting map

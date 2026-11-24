@@ -47,6 +47,7 @@
 #include "pevent.h"
 #include "Missile.h"
 #include "DDErrMsg.h"
+#include "SoftDraw.h"
 
 
 //#define MIDAS
@@ -212,9 +213,12 @@ CMainFrame::CMainFrame()
 	last_move = 0;
 	m_nCursor = IDC_WAIT_CURSOR;
 
-	// Initialize view screen width and height
-	sw = 536;  sh = 359;
+	// Initialize view screen width and height: the map view keeps the 640x480
+	// frame's borders (3 left and top, the HUD's 101 right and 118 bottom)
+	InitScreenSize();
+	sw = g_iScreenW - 104;  sh = g_iScreenH - 121;
 	sw2 = sw / 2;  sh2 = sh / 2;
+	m_rcFormation.OffsetRect( ScreenDX(), ScreenDY() );  // HUD bottom right
 
 	// Initialize member variables
 	midi_on = CDSound::m_bSoundOn = 1;
@@ -806,7 +810,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	CRect rScreen;
 	GetWindowRect( rScreen );
 	ptTopLeft = rScreen.TopLeft() + CPoint(3, 3);
-	m_ptThumbnailTopLeft = rScreen.TopLeft() + CPoint( 207, 371 );
+	m_ptThumbnailTopLeft = rScreen.TopLeft() + CPoint( 207, 371 + ScreenDY() );
 	rcScreen = CRect( ptTopLeft.x, ptTopLeft.y, ptTopLeft.x + sw, ptTopLeft.y + sh );
 	//rcScreen = CRect( ptTopLeft.x, ptTopLeft.y, ptTopLeft.x + sw+2, ptTopLeft.y + sh+26 );
 
@@ -950,7 +954,7 @@ void CMainFrame::OnMove(int x, int y)
 	CFrameWnd::OnMove(x, y);
 	
 	ptTopLeft = CPoint( x + 3, y + 3 );
-	m_ptThumbnailTopLeft = CPoint( x + 207, y + 371);
+	m_ptThumbnailTopLeft = CPoint( x + 207, y + 371 + ScreenDY() );
 	rcScreen = CRect( ptTopLeft.x, ptTopLeft.y, ptTopLeft.x + sw, ptTopLeft.y + sh );
 	//rcScreen = CRect( ptTopLeft.x, ptTopLeft.y, ptTopLeft.x + sw+2, ptTopLeft.y + sh+26 );
 	
@@ -1020,6 +1024,7 @@ void CMainFrame::OnActivateApp(BOOL bActive, DWORD hTask)
 		if (m_iGameStage==GAMEPLAY) {
 			m_pBackgroundImage->m_pSurf[0].m_pDDSurface->Restore();
 			m_pBackgroundImage->DirectDrawInit();
+			ComposeHudBackground();
 			m_pDDSOffScreen->Restore();
 			m_pDDSPrimary->Restore();
 			CDMouse *pMouse = GetMouse();
@@ -1029,7 +1034,7 @@ void CMainFrame::OnActivateApp(BOOL bActive, DWORD hTask)
 			}
 			pMouse->m_bActive = 1;
 			pMouse->SyncAcquire();
-			CRect rScreen( 0, 0, 640, 480 );
+			CRect rScreen( 0, 0, g_iScreenW, g_iScreenH );
 			m_pDDSOffScreen->BltFast( 0, 0, m_pBackgroundImage->m_pSurf[0].m_pDDSurface, 
 				rScreen, DDBLTFAST_WAIT | DDBLTFAST_NOCOLORKEY );
 			m_pDDSPrimary->BltFast( 0, 0, m_pBackgroundImage->m_pSurf[0].m_pDDSurface, 
@@ -1097,7 +1102,7 @@ void CMainFrame::OnActivate(UINT nState, CWnd* pWndOther, BOOL bMinimized)
 		//SetRedraw( TRUE );
 
 		//if (!m_bErase) {
-			InvalidateRect( CRect(0, 0, 640, 480) );
+			InvalidateRect( CRect(0, 0, g_iScreenW, g_iScreenH) );
 
 			// activate tool tips, once everythin is drawn the first time (m_bErase)
 			//m_tooltip.Activate(TRUE);
@@ -1293,6 +1298,7 @@ void CMainFrame::Start() {
 
 	// start a thread for image creation
 	m_iGameStage = LOADING_GAME;
+	SoftDrawSetView( 640, 480 );
 	//SECURITY_ATTRIBUTES sa;
 	CWinThread *pThread = AfxBeginThread( MyThreadProc, this, 
 		THREAD_PRIORITY_NORMAL, 0, CREATE_SUSPENDED );
@@ -1451,14 +1457,15 @@ void CMainFrame::Start() {
 		if (m_pSetupWnd != NULL) delete m_pSetupWnd, m_pSetupWnd = NULL;
 
 		m_iGameStage = GAMEPLAY;
+		SoftDrawSetView( g_iScreenW, g_iScreenH );
 
 	}
 	
 	TRACE(" done with thread ");
 	GetMouse()->m_pTmp2Image->m_pSurf[0].m_pDDSurface = m_pDDSOffScreen;
 	if (screen_mode == EXCLUSIVE) {
-		GetMouse()->m_xLimit = 640 - 8;
-		GetMouse()->m_yLimit = 480 - 8;
+		GetMouse()->m_xLimit = g_iScreenW - 8;
+		GetMouse()->m_yLimit = g_iScreenH - 8;
 	} else {
 		GetMouse()->m_xLimit = 1152 - 8;//640 mojo
 		GetMouse()->m_yLimit = 864 - 8;//480 1152, 864 );
@@ -1470,7 +1477,7 @@ void CMainFrame::Start() {
 
 	map_master->UpdateOHList( m_ptMap );
 	TRACE(" done with map ");
-	CRect rScreen( 0, 0, 640, 480 );
+	CRect rScreen( 0, 0, g_iScreenW, g_iScreenH );
 	HRESULT hresult;
 	hresult = m_pDDSOffScreen->BltFast( 0, 0, m_pBackgroundImage->m_pSurf[0].m_pDDSurface, 
 		rScreen, DDBLTFAST_WAIT | DDBLTFAST_NOCOLORKEY );
@@ -1497,6 +1504,7 @@ void CMainFrame::Start() {
 		PostQuitMessage( 3 );
 	} else {
 		m_iGameStage = GAMEPLAY;
+		SoftDrawSetView( g_iScreenW, g_iScreenH );
 	}
 
 }
@@ -1641,7 +1649,7 @@ void CMainFrame::OnPaint()
 	HRESULT hresult;
 	if (bUpdate && m_pBackgroundImage != NULL && m_pDDSPrimary != NULL && !m_bErase && m_bActive
 		&& !m_bTalking) {
-		CRect rScreen( 0, 0, 640, 480 );
+		CRect rScreen( 0, 0, g_iScreenW, g_iScreenH );
 		if ((hresult=//m_pDDSPrimary->BltFast( pTopLeft.x, pTopLeft.y, m_pBackgroundImage->m_pSurf[0].m_pDDSurface, 
 			//rcUpdate, DDBLTFAST_WAIT | DDBLTFAST_NOCOLORKEY )) mojo
             m_pDDSPrimary->Blt(
@@ -1986,6 +1994,7 @@ UINT MyMovieThreadProc( LPVOID pParam ) {
 	pMainFrame->m_iGameStage = pMainFrame->INTRO_AVI;
 	pMainFrame->PlayMovie( pMainFrame->m_szMovie, pMainFrame->m_iMovieSound, pMainFrame->m_iMovieIgnore );
 	pMainFrame->m_iGameStage = pMainFrame->GAMEPLAY;
+	SoftDrawSetView( g_iScreenW, g_iScreenH );
 	//pMainFrame->m_iGameStage = pMainFrame->INTRO_SETUP;
 	if (pMainFrame->m_pSetupWnd)
 		pMainFrame->m_pSetupWnd->PostMessage(WM_COMMAND, IDC_THRU_INTRO, 0);

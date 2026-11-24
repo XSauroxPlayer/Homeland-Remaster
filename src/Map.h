@@ -63,8 +63,7 @@ class MapMaster : public CObject {
 	Image				*m_pThumbnailMap;
 	int cellxoff, cellyoff;
 	int whichx, whichy; // used to store cell for In()
-	CPoint3D **ptCell;
-	int	*xlo, *xhi;
+	int	*xlo, *xhi;	// per drawn row: first and last cell, from the central one
 	Object *Tree[6], *Mountain[6], *Rock[6], *pShrub[6], *DarkPatch[6];
 public:
 	CPoint cell, m_ptRelCell;
@@ -83,7 +82,7 @@ public:
 	BOOL IsVisible( int iCellX, int iCellY, int iDx, int iDy );
 
 	// background bitmap
-	int width, height, dcx, initx, inity;
+	int width, height;
 	// this keeps track of the currently loaded images
 	virtual int SetImage( CPoint &pos, MapCell &mc);
 	//MapImageMaster *map_image_master;
@@ -151,6 +150,9 @@ public:
 	// routines for going through cells
 	int *xtop, *xbot, ytop, ybot;
 	int xrange, yrange;
+	// drawn rows above and below the central cell's row, and how many rows and
+	// columns are added on each side to the 640x480 view
+	int m_iRowsAbove, m_iRowsBelow, m_iExtraX, m_iExtraY;
 	MapCell **cellarray;
 	//void First();
 	//const MapMaster &operator++(int x);

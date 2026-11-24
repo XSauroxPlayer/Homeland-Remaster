@@ -59,10 +59,13 @@ BOOL CMainFrame::CreatePlayerControls()
 	m_pPlayerIcons->m_iNumInUse = 1;
 	m_pPlayerIcons->SetImageID( IDB_ICON_STATUS, 0, 1, 0 ); 
 	m_pPlayerIcons->DirectDrawInit();
-	m_ptIcons[0] = CPoint(11, 462);
-	m_ptIcons[1] = CPoint(112, 462);
-	m_ptIcons[2] = CPoint(448, 462);
-	m_ptIcons[3] = CPoint(549, 462);
+	// the bottom bar keeps to the bottom edge: its left half keeps to the left
+	// edge, its right half to the right one
+	int dx = ScreenDX(), dy = ScreenDY();
+	m_ptIcons[0] = CPoint(11, 462+dy);
+	m_ptIcons[1] = CPoint(112, 462+dy);
+	m_ptIcons[2] = CPoint(448+dx, 462+dy);
+	m_ptIcons[3] = CPoint(549+dx, 462+dy);
 
 	for (int i=0; i<6; i++) {
 		m_pPlayers[i] = new Image();
@@ -86,7 +89,7 @@ BOOL CMainFrame::CreatePlayerControls()
 	m_pPlayers[0]->SetImageID( IDB_FACE2, 0, 1, 0 ); 
 	m_pPlayers[0]->SetImageID( IDB_FACE2, 0, 1, 1 ); 
 	m_pPlayers[0]->DirectDrawInit();
-	m_rcPlayers[0] = CRect(9, 376, 9+66, 376+95);
+	m_rcPlayers[0] = CRect(9, 376+dy, 9+66, 376+dy+95);
 
 	/*
 	m_pPlayers[0]->Set( 28, 17, 0, 0, IDB_FACE2, 2, 1 );
@@ -98,7 +101,7 @@ BOOL CMainFrame::CreatePlayerControls()
 	//m_pPlayers[0]->SizeToContent();
 
 	// add combat controls
-	m_CombatButtons[0] = new CCombatButtons( CPoint( 8, 374) );
+	m_CombatButtons[0] = new CCombatButtons( CPoint( 8, 374+dy) );
 
 	/*
 	m_Name1.Create( ES_AUTOHSCROLL | WS_BORDER | WS_VISIBLE | WS_CHILD, 
@@ -106,7 +109,7 @@ BOOL CMainFrame::CreatePlayerControls()
 	m_Name1.SetFont( &m_Font, FALSE );
 	*/
 
-	CRect rcHP1( 81, 381, 81+6, 381+28 );
+	CRect rcHP1( 81, 381+dy, 81+6, 381+dy+28 );
 	m_HP1.Create(this,  // parent object
 		rcHP1, 
 		GetColor( CRED ),	 // foreground (bar)color
@@ -115,7 +118,7 @@ BOOL CMainFrame::CreatePlayerControls()
 	m_HP1.ClearMeter();
 	m_HP1.SetBackground( m_pBackgroundImage->m_pSurf[0].m_pDDSurface, rcHP1);
 
-	CRect rcMana1( 81, 423, 81+6, 423+28 );
+	CRect rcMana1( 81, 423+dy, 81+6, 423+dy+28 );
 	m_Mana1.Create(this, rcMana1, GetColor( CBLUE ), GetColor( CBACKGROUNDBLACK ), 1);
 	m_Mana1.ClearMeter();
 	m_Mana1.SetBackground( m_pBackgroundImage->m_pSurf[0].m_pDDSurface, rcMana1);
@@ -131,12 +134,12 @@ BOOL CMainFrame::CreatePlayerControls()
 	m_pPlayers[1]->SetImageID( IDB_FACE2, 0, 1, 0 ); 
 	m_pPlayers[1]->SetImageID( IDB_FACE2, 0, 1, 1 ); 
 	m_pPlayers[1]->DirectDrawInit();
-	m_rcPlayers[1] = CRect(110, 376, 110+66, 376+95);
+	m_rcPlayers[1] = CRect(110, 376+dy, 110+66, 376+dy+95);
 
 	// add combat controls
-	m_CombatButtons[1] = new CCombatButtons( CPoint( 109, 374 ) );
+	m_CombatButtons[1] = new CCombatButtons( CPoint( 109, 374+dy ) );
 
-	CRect rcHP2( 182, 381, 182+6, 381+28 );
+	CRect rcHP2( 182, 381+dy, 182+6, 381+dy+28 );
 	m_HP2.Create(this,  // parent object
 		rcHP2,
 		GetColor( CRED ),	 // foreground (bar)color
@@ -145,7 +148,7 @@ BOOL CMainFrame::CreatePlayerControls()
 	m_HP2.ClearMeter();
 	m_HP2.SetBackground( m_pBackgroundImage->m_pSurf[0].m_pDDSurface, rcHP2);
 
-	CRect rcMana2( 182, 423, 182+6, 423+28 );
+	CRect rcMana2( 182, 423+dy, 182+6, 423+dy+28 );
 	m_Mana2.Create(this, rcMana2, GetColor( CBLUE ), GetColor( CBACKGROUNDBLACK ), 1);
 	m_Mana2.ClearMeter();
 	m_Mana2.SetBackground( m_pBackgroundImage->m_pSurf[0].m_pDDSurface, rcMana2);
@@ -160,12 +163,12 @@ BOOL CMainFrame::CreatePlayerControls()
 	m_pPlayers[2]->SetImageID( IDB_FACE2, 0, 1, 0 ); 
 	m_pPlayers[2]->SetImageID( IDB_FACE2, 0, 1, 1 ); 
 	m_pPlayers[2]->DirectDrawInit();
-	m_rcPlayers[2] = CRect(446, 376, 446+66, 376+95);
+	m_rcPlayers[2] = CRect(446+dx, 376+dy, 446+dx+66, 376+dy+95);
 
 	// add combat controls
-	m_CombatButtons[2] = new CCombatButtons( CPoint( 445, 374 ) );
+	m_CombatButtons[2] = new CCombatButtons( CPoint( 445+dx, 374+dy ) );
 
-	CRect rcHP3( 517, 381, 517+6, 381+28 );
+	CRect rcHP3( 517+dx, 381+dy, 517+dx+6, 381+dy+28 );
 	m_HP3.Create(this,  // parent object
 		rcHP3,  
 		GetColor( CRED ),	 // foreground (bar)color
@@ -174,7 +177,7 @@ BOOL CMainFrame::CreatePlayerControls()
 	m_HP3.ClearMeter();
 	m_HP3.SetBackground( m_pBackgroundImage->m_pSurf[0].m_pDDSurface, rcHP3);
 
-	CRect rcMana3( 517, 423, 517+6, 423+28 );
+	CRect rcMana3( 517+dx, 423+dy, 517+dx+6, 423+dy+28 );
 	m_Mana3.Create(this, rcMana3, GetColor( CBLUE ), GetColor( CBACKGROUNDBLACK ), 1);
 	m_Mana3.ClearMeter();
 	m_Mana3.SetBackground( m_pBackgroundImage->m_pSurf[0].m_pDDSurface, rcMana3);
@@ -188,13 +191,13 @@ BOOL CMainFrame::CreatePlayerControls()
 	m_pPlayers[3]->SetImageID( IDB_FACE2, 0, 1, 0 ); 
 	m_pPlayers[3]->SetImageID( IDB_FACE2, 0, 1, 1 ); 
 	m_pPlayers[3]->DirectDrawInit();
-	m_rcPlayers[3] = CRect(547, 376, 547+66, 376+95);
+	m_rcPlayers[3] = CRect(547+dx, 376+dy, 547+dx+66, 376+dy+95);
 
 
 	// add combat controls
-	m_CombatButtons[3] = new CCombatButtons( CPoint( 546, 374 ) );
+	m_CombatButtons[3] = new CCombatButtons( CPoint( 546+dx, 374+dy ) );
 
-	CRect rcHP4( 619, 381, 619+6, 381+28 );
+	CRect rcHP4( 619+dx, 381+dy, 619+dx+6, 381+dy+28 );
 	m_HP4.Create(this,  // parent object
 		rcHP4,
 		GetColor( CRED ),	 // foreground (bar)color
@@ -203,7 +206,7 @@ BOOL CMainFrame::CreatePlayerControls()
 	m_HP4.ClearMeter();
 	m_HP4.SetBackground( m_pBackgroundImage->m_pSurf[0].m_pDDSurface, rcHP4);
 
-	CRect rcMana4( 619, 423, 619+6, 423+28 );
+	CRect rcMana4( 619+dx, 423+dy, 619+dx+6, 423+dy+28 );
 	m_Mana4.Create(this, rcMana4, GetColor( CBLUE ), GetColor( CBACKGROUNDBLACK ), 1);
 	m_Mana4.ClearMeter();
 	m_Mana4.SetBackground( m_pBackgroundImage->m_pSurf[0].m_pDDSurface, rcMana4);
@@ -263,8 +266,10 @@ BOOL CMainFrame::CreatePlayerControls()
 
 
 	m_pInfoWnd = new CDDEdit();
-	m_pInfoWnd->Create(this, CRect( 312, 370, 433, 468 ), 0 );
-	m_pInfoWnd->SetBackground( m_pBackgroundImage, CRect( 312, 370, 433, 468 ));
+	// the info panel between the portraits takes the extra width
+	CRect rcInfo( 312, 370+dy, 433+dx, 468+dy );
+	m_pInfoWnd->Create(this, rcInfo, 0 );
+	m_pInfoWnd->SetBackground( m_pBackgroundImage, rcInfo );
 	//m_pInfoWnd->AddLines( CString("Testing.") );
 
 
@@ -665,10 +670,11 @@ int CMainFrame::UpdatePlayerControls( int iFlag ) {
 	  m_CombatButtons[iPNum]->Draw();
 
 		// draw icons
-      static CRect rcCombat[MAX_PCS] = { CRect(  81, 414, 81+5, 414+5  ),
-                                         CRect( 182, 414, 182+5, 414+5 ),
-                                         CRect( 518, 414, 518+5, 414+5 ),
-                                         CRect( 619, 414, 619+5, 414+5 ) };
+      int dx = ScreenDX(), dy = ScreenDY();
+      CRect rcCombat[MAX_PCS] = { CRect(  81, 414+dy, 81+5, 414+dy+5  ),
+                                  CRect( 182, 414+dy, 182+5, 414+dy+5 ),
+                                  CRect( 518+dx, 414+dy, 518+dx+5, 414+dy+5 ),
+                                  CRect( 619+dx, 414+dy, 619+dx+5, 414+dy+5 ) };
       CPoint3D ptDraw = CPoint3D( m_ptIcons[iPNum].x, m_ptIcons[iPNum].y, 0 );
 	  CRect rcDraw( ptDraw.x, ptDraw.y, ptDraw.x+88, ptDraw.y+11 );
 	  m_pBackgroundImage->putNoClip( ::GetPrimaryDDSurface(), ptDraw, rcDraw, 0, 1 );

@@ -3,6 +3,7 @@
 
 #include "stdafx.h"
 #include "SoftDraw.h"
+#include "Screen.h"
 
 #include <dwmapi.h>
 #include <process.h>
@@ -29,6 +30,11 @@ struct AutoLock {
 
 // logical display mode
 DWORD g_modeWidth = 640, g_modeHeight = 480, g_modeBpp = 16;
+
+// part of the primary the game wants shown (SoftDrawSetView), and the part
+// the presenter shows now
+SIZE g_viewWanted = { 640, 480 };
+SIZE g_view = { 640, 480 };
 
 class Surface;
 Surface *g_pPrimary = NULL;     // primary of the exclusive DirectDraw object, if any
@@ -450,6 +456,67 @@ private:
 
 std::vector<BYTE> g_Frame;           // copy of the primary taken under the lock
 
+// The game's full-page screens (menus, load, save, setup...) are popup
+// windows of at least 640x480 at the top-left corner of the logical screen.
+BOOL CALLBACK FindPage( HWND hWnd, LPARAM lParam ) {
+	RECT rc;
+	if (hWnd != g_hWnd && ::IsWindowVisible( hWnd ) && ::GetWindowRect( hWnd, &rc )
+		&& rc.right - rc.left >= 640 && rc.bottom - rc.top >= 480) {
+		*(BOOL *) lParam = TRUE;
+		return FALSE;
+	}
+	return TRUE;
+}
+
+// Works out the part of the primary to show now: the one the game asked for,
+// or 640x480 while a full-page screen is up.
+void UpdateView() {
+	HWND hWnd;
+	SIZE v;
+	{
+		AutoLock lock;
+		hWnd = g_hWnd;
+		v = g_viewWanted;
+	}
+	BOOL bPage = FALSE;
+	if (hWnd != NULL && (v.cx != 640 || v.cy != 480))
+		::EnumThreadWindows( ::GetWindowThreadProcessId( hWnd, NULL ), FindPage, (LPARAM) &bPage );
+	if (bPage) v.cx = 640, v.cy = 480;
+	AutoLock lock;
+	g_view = v;
+}
+
+// For tests: with HOMELAND_FRAMEDUMP=<prefix> in the environment, the frame
+// shown is also saved as <prefix>_<seconds since the first dump>.bmp, once a
+// second, so a test can look at the game whatever the desktop is doing.
+static void DumpFrame( const void *pInfo, DWORD dwInfo, const std::vector<BYTE> &Bits ) {
+	static char szPrefix[MAX_PATH] = { 0 };
+	static int iState = 0;  // 0 not checked yet, 1 off, 2 on
+	static DWORD dwStart = 0, dwLast = 0;
+	if (iState == 0) {
+		DWORD n = ::GetEnvironmentVariableA( "HOMELAND_FRAMEDUMP", szPrefix, MAX_PATH );
+		iState = (n > 0 && n < MAX_PATH) ? 2 : 1;
+		dwStart = ::GetTickCount();
+	}
+	if (iState != 2 || Bits.empty()) return;
+	DWORD dwNow = ::GetTickCount();
+	if (dwLast != 0 && dwNow - dwLast < 1000) return;
+	dwLast = dwNow;
+
+	char szName[MAX_PATH + 16];
+	sprintf_s( szName, "%s_%03u.bmp", szPrefix, (dwNow - dwStart) / 1000 );
+	FILE *f = NULL;
+	if (fopen_s( &f, szName, "wb" ) != 0 || f == NULL) return;
+	BITMAPFILEHEADER bf = { 0 };
+	bf.bfType = 0x4D42;  // "BM"
+	bf.bfOffBits = sizeof(bf) + dwInfo;
+	bf.bfSize = bf.bfOffBits + (DWORD) Bits.size();
+	fwrite( &bf, sizeof(bf), 1, f );
+	fwrite( pInfo, dwInfo, 1, f );
+	fwrite( &Bits[0], Bits.size(), 1, f );
+	fclose( f );
+}
+
 void Present() {
 	DWORD w, h, bpp;
 	LONG pitch;
@@ -458,11 +525,11 @@ void Present() {
 		AutoLock lock;
 		hWnd = g_hWnd;
 		if (g_pPrimary == NULL || hWnd == NULL) return;
-		w = g_pPrimary->Width(); h = g_pPrimary->Height();
+		w = min( (DWORD) g_view.cx, g_pPrimary->Width() );
+		h = min( (DWORD) g_view.cy, g_pPrimary->Height() );
 		bpp = g_pPrimary->Bpp(); pitch = g_pPrimary->Pitch();
 		g_Frame.assign( g_pPrimary->Bits(), g_pPrimary->Bits() + (size_t) pitch * h );
 	}
-	if (!::IsWindowVisible( hWnd ) || ::IsIconic( hWnd )) return;
 
 	struct { BITMAPINFOHEADER h; DWORD masks[3]; } bmi;
 	::ZeroMemory( &bmi, sizeof(bmi) );
@@ -474,6 +541,9 @@ void Present() {
 	bmi.h.biCompression = BI_BITFIELDS;
 	DDPIXELFORMAT pf = PixelFormat( bpp );
 	bmi.masks[0] = pf.dwRBitMask; bmi.masks[1] = pf.dwGBitMask; bmi.masks[2] = pf.dwBBitMask;
+	DumpFrame( &bmi, sizeof(bmi), g_Frame );
+
+	if (!::IsWindowVisible( hWnd ) || ::IsIconic( hWnd )) return;
 
 	RECT rcClient, v = ViewRect( hWnd, w, h );
 	::GetClientRect( hWnd, &rcClient );
@@ -503,7 +573,9 @@ void ClipCursorToScreen() {
 	{
 		AutoLock lock;
 		hWnd = g_hWnd;
-		rc.left = 0; rc.top = 0; rc.right = g_modeWidth; rc.bottom = g_modeHeight;
+		rc.left = 0; rc.top = 0;
+		rc.right = min( (DWORD) g_view.cx, g_modeWidth );
+		rc.bottom = min( (DWORD) g_view.cy, g_modeHeight );
 	}
 	DWORD dwPid = 0;
 	::GetWindowThreadProcessId( ::GetForegroundWindow(), &dwPid );
@@ -519,6 +591,7 @@ unsigned __stdcall PresentThread( void * ) {
 		// Windows painted over the window
 		::WaitForSingleObject( g_hDirty, 100 );
 		if (g_lStop) break;
+		UpdateView();
 		ClipCursorToScreen();
 		::DwmFlush();
 		Present();
@@ -720,4 +793,33 @@ private:
 HRESULT SoftDrawCreate( LPDIRECTDRAW *ppDD ) {
 	*ppDD = static_cast<IDirectDraw *>( new DirectDraw );
 	return DD_OK;
+}
+
+void SoftDrawSetView( int w, int h ) {
+	AutoLock lock;
+	if (g_viewWanted.cx == w && g_viewWanted.cy == h) return;
+	g_viewWanted.cx = w; g_viewWanted.cy = h;
+	MarkDirty();
+}
+
+// ---------------------------------------------------------------------------
+// logical screen size (Screen.h)
+
+int g_iScreenW = 640, g_iScreenH = 480;
+
+void InitScreenSize() {
+	int w = 0, h = 0;
+	char sz[32];
+	DWORD n = ::GetEnvironmentVariableA( "HOMELAND_SCREEN", sz, sizeof(sz) );
+	if (n == 0 || n >= sizeof(sz) || sscanf_s( sz, "%dx%d", &w, &h ) != 2) {
+		MONITORINFO mi = { sizeof(mi) };
+		POINT pt = { 0, 0 };
+		::GetMonitorInfo( ::MonitorFromPoint( pt, MONITOR_DEFAULTTOPRIMARY ), &mi );
+		int mw = mi.rcMonitor.right - mi.rcMonitor.left, mh = mi.rcMonitor.bottom - mi.rcMonitor.top;
+		int iScale = max( 1, min( mw / 640, mh / 480 ) );
+		w = mw / iScale; h = mh / iScale;
+	}
+	// even sizes keep the map view centred on whole pixels
+	g_iScreenW = min( max( w, 640 ), 2048 ) & ~1;
+	g_iScreenH = min( max( h, 480 ), 1536 ) & ~1;
 }

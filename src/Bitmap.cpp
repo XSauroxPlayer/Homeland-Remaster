@@ -87,6 +87,7 @@ Image::Image() :
 	m_id = 0;
 
 	m_iTotShades = 1;
+	m_szMinSurface = CSize( 0, 0 );
 }
 
 CRect &Image::GetObstacleRect() {
@@ -156,8 +157,8 @@ BOOL Image::MakeSurface( const int &iWidth, const int &iHeight ) {
 		ddsdDesc.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | DDSCAPS_SYSTEMMEMORY;
 	else
 		ddsdDesc.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN;
-	ddsdDesc.dwWidth = width*image_numx;
-	ddsdDesc.dwHeight = height*image_numy;
+	ddsdDesc.dwWidth = max( width*image_numx, (int) m_szMinSurface.cx );
+	ddsdDesc.dwHeight = max( height*image_numy, (int) m_szMinSurface.cy );
 	HRESULT hResult;
 
 	/*
@@ -332,6 +333,7 @@ Image::Image( const Image &im ) {
 	m_pDIB.Append( im.m_pDIB );
 	copy = 1;
 	m_iNumInUse = 0;
+	m_szMinSurface = im.m_szMinSurface;
 }
 
 void Image::set(int w, int h, int hx, int hy, const UINT &id, int numx, int numy ) {

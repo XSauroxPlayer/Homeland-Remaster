@@ -1173,6 +1173,7 @@ CMainFrame::InitDirectDrawObjects()
 	m_pBackgroundImage->m_iNoColorKey = 1;
 	m_pBackgroundImage->m_iPersistent = -1;
 	m_pBackgroundImage->UseSystemMemory();
+	m_pBackgroundImage->m_szMinSurface = CSize( g_iScreenW, g_iScreenH );
 	if (!m_pBackgroundImage->Set( 640, 480, 0, 0, IDB_BACKGROUND, 1, 1 )) return FALSE;
 	//if (!m_pPauseImage[0]->Set( 40, 40, 0, 0, IDB_PAUSE_IMAGE2, 1, 1 )) return FALSE;
 	//if (!m_pPauseImage[1]->Set( 40, 40, 0, 0, IDB_PAUSE_IMAGE1, 1, 1 )) return FALSE;
@@ -1523,6 +1524,79 @@ CMainFrame::CleanupDirectDrawObjects()
 
 }
 
+// The HUD art (IDB_BACKGROUND) is drawn for 640x480. On a larger logical
+// screen the background surface is W x H (see m_szMinSurface): its 640x480
+// corner holds the art as loaded, and this spreads it out so the HUD keeps
+// to the screen's edges - borders and stone strips are repeated to fill the
+// gaps and the middle, where the map goes, is left black. Call it again
+// whenever the art is reloaded into the surface.
+void
+CMainFrame::ComposeHudBackground()
+{
+	const int dx = ScreenDX(), dy = ScreenDY();
+	if (dx == 0 && dy == 0) return;
+
+	LPDDSURFACEVERSION pBack = m_pBackgroundImage->m_pSurf[0].m_pDDSurface;
+	if (pBack == NULL) return;
+
+	// copy the art aside, since the pieces are taken from where they go
+	DDSURFACEDESC ddsd;
+	::ZeroMemory( &ddsd, sizeof(ddsd) );
+	ddsd.dwSize = sizeof(ddsd);
+	ddsd.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
+	ddsd.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | DDSCAPS_SYSTEMMEMORY;
+	ddsd.dwWidth = 640;
+	ddsd.dwHeight = 480;
+	LPDIRECTDRAWSURFACE pOrig = NULL;
+	LPDDSURFACEVERSION pArt = NULL;
+	if (GetDD()->CreateSurface( &ddsd, &pOrig, NULL ) != DD_OK) return;
+	if (pOrig->QueryInterface( IID_IDDSurfaceVersion, (LPVOID *) &pArt ) != S_OK) {
+		pOrig->Release();
+		return;
+	}
+	const DWORD dwFast = DDBLTFAST_NOCOLORKEY | DDBLTFAST_WAIT;
+	CRect rcAll( 0, 0, 640, 480 );
+	pArt->BltFast( 0, 0, pBack, &rcAll, dwFast );
+
+	DDBLTFX fx;
+	::ZeroMemory( &fx, sizeof(fx) );
+	fx.dwSize = sizeof(fx);
+	fx.dwFillColor = 0;
+	pBack->Blt( NULL, NULL, NULL, DDBLT_COLORFILL | DDBLT_WAIT, &fx );
+
+	// the art's rect l,t,r,b drawn with its corner at x,y
+	auto put = [&]( int x, int y, int l, int t, int r, int b ) {
+		CRect rc( l, t, r, b );
+		pBack->BltFast( x, y, pArt, &rc, dwFast );
+	};
+	// the art's rect repeated across [x0,x1) at height y, or down [y0,y1) at x
+	auto tileX = [&]( int x0, int x1, int y, int l, int t, int r, int b ) {
+		for (int x = x0; x < x1; x += r - l) put( x, y, l, t, l + min( r - l, x1 - x ), b );
+	};
+	auto tileY = [&]( int y0, int y1, int x, int l, int t, int r, int b ) {
+		for (int y = y0; y < y1; y += b - t) put( x, y, l, t, r, t + min( b - t, y1 - y ) );
+	};
+
+	// top and left borders of the map view
+	put( 0, 0, 0, 0, 539, 3 );
+	tileX( 539, 539 + dx, 0, 3, 0, 539, 3 );
+	put( 0, 0, 0, 0, 3, 362 );
+	tileY( 362, 362 + dy, 0, 0, 3, 3, 362 );
+
+	// right column: inventory at the top, buttons at the bottom, plain stone between
+	put( 539 + dx, 0, 539, 0, 640, 259 );
+	tileY( 259, 259 + dy, 539 + dx, 539, 257, 640, 261 );
+	put( 539 + dx, 259 + dy, 539, 259, 640, 362 );
+
+	// bottom row: the players' panels at the ends, the info panel stretched between
+	put( 0, 362 + dy, 0, 362, 320, 480 );
+	tileX( 320, 320 + dx, 362 + dy, 240, 362, 400, 480 );
+	put( 320 + dx, 362 + dy, 320, 362, 640, 480 );
+
+	pArt->Release();
+	pOrig->Release();
+}
+
 BOOL
 CMainFrame::InitDDSurfacesObjects()
 {
@@ -1531,6 +1605,7 @@ CMainFrame::InitDDSurfacesObjects()
 	DrawProgressBar( 10, CBLUE ) ;
 	if (!map_master->m_pThumbnailMap->DirectDrawInit()) return FALSE;
 	if (!m_pBackgroundImage->DirectDrawInit()) return FALSE;
+	ComposeHudBackground();
 
 	for (int i=0; i<MapCell::TOT_NUM; i++) {
 		//if (i != MapCell::DIRT && i != MapCell::GRASS && i != MapCell::WATER )

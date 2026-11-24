@@ -82,8 +82,8 @@ void MapMaster::SetXY(CPoint3D &pos, int &x, int &y) {
 	*/
 	int yoff = (pos.y-pos.z) - cellyoff;  if (yoff < -halfworldy) yoff += worldy;
 	int xoff = (pos.x-pos.z) - cellxoff - yoff;  if (xoff < -halfworldx) xoff += worldx;
-	x = 320 + xoff;
-	y = 240 + yoff;
+	x = g_iScreenW / 2 + xoff;
+	y = g_iScreenH / 2 + yoff;
 }
 
 CPoint &MapMaster::SetXY( const CPoint &abs_pos, const CPoint &Cell ) {
@@ -153,8 +153,8 @@ void MapMaster::Reset( const CPoint3D &pos, const UINT &iTime ) {
 	}
 
 
-    ybot = max( 0, ( cy - 3 ));
-    ytop = min(( cy + 2 ), ( high - 1 ));
+    ybot = max( 0, ( cy - m_iRowsAbove ));
+    ytop = min(( cy + m_iRowsBelow ), ( high - 1 ));
 
 
 	CObList PlayerList;
@@ -164,6 +164,9 @@ void MapMaster::Reset( const CPoint3D &pos, const UINT &iTime ) {
 	int yoff = p3D.y - cell.y * CELLY;
 	int xoff = p3D.x - cell.x * CELLX - yoff;
 	int ybasecelloffset = CELLY * ( cy - ybot );
+	// where the central cell's floor goes: the 640x480 map view put it at
+	// (265, 173), the middle of the view less (3, 6)
+	int iFloorX = pMainFrame->sw2 - 3, iFloorY = pMainFrame->sh2 - 6;
 
 	// create a quick and sloppy random # generator
 	CRand rand;
@@ -202,8 +205,8 @@ void MapMaster::Reset( const CPoint3D &pos, const UINT &iTime ) {
 			// have cell... get offset from top, left cell edge
 
 			int xcelloff = CELLX * (xi) - ycelloff;
-			CPoint3D pt( - xoff - xbasecelloffset + xcelloff + 265, 
-				- yoff - ybasecelloffset + ycelloff + 173, 0);
+			CPoint3D pt( - xoff - xbasecelloffset + xcelloff + iFloorX, 
+				- yoff - ybasecelloffset + ycelloff + iFloorY, 0);
 
 			int iWater = 0;
 			int iImageType = cell.image_num;
@@ -317,6 +320,7 @@ void MapMaster::Reset( const CPoint3D &pos, const UINT &iTime ) {
 						CPoint ptRelCell;
 						RelativeCell( ptRelCell, ptCell );
 						ptRelCell.y -= ybot;
+						if (ptRelCell.y < 0 || ptRelCell.y > ytop-ybot) continue; // off lighting map
 						ptRelCell.x -= xbot[ ptRelCell.y ];
 						if (xi < ptRelCell.x -1 || xi > ptRelCell.x+1) continue;
 						if (xj < ptRelCell.y -1 || xj > ptRelCell.y+1) continue;
@@ -400,6 +404,7 @@ void MapMaster::Reset( const CPoint3D &pos, const UINT &iTime ) {
 						CPoint ptRelCell;
 						RelativeCell( ptRelCell, ptCell );
 						ptRelCell.y -= ybot;
+						if (ptRelCell.y < 0 || ptRelCell.y > ytop-ybot) continue; // off lighting map
 						ptRelCell.x -= xbot[ ptRelCell.y ];
 						if (xi < ptRelCell.x -1 || xi > ptRelCell.x+1) continue;
 						if (xj < ptRelCell.y -1 || xj > ptRelCell.y+1) continue;
