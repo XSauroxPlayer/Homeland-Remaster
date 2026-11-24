@@ -116,6 +116,23 @@ void DDSurfaceConvertError( const HRESULT &hResult ) {
 	}
 }
 
+// Back buffer of a new flipping primary. On Windows 11 the primary can come back
+// already lost (DDERR_SURFACELOST) while a display mode change is still settling,
+// e.g. right after another fullscreen program exits: restore it and retry.
+static HRESULT GetBackBuffer( LPDDSURFACEVERSION pPrimary, LPDDSURFACEVERSION *ppBack ) {
+	DDSCAPS ddscCaps;
+	ddscCaps.dwCaps = DDSCAPS_BACKBUFFER;
+	HRESULT hresult = pPrimary->GetAttachedSurface( &ddscCaps, ppBack );
+	for (int i = 0; i < 40 && hresult == DDERR_SURFACELOST; i++) {
+		TRACE1( "Primary surface lost, retry %d\n", i );
+		::Sleep( 50 );
+		pPrimary->Restore();
+		hresult = pPrimary->GetAttachedSurface( &ddscCaps, ppBack );
+	}
+	if (hresult != DD_OK) TRACE1( "GetAttachedSurface failed %08x\n", hresult );
+	return hresult;
+}
+
 BOOL
 CMainFrame::InitDirectDraw( int iInitObjects )
 {
@@ -238,10 +255,7 @@ CMainFrame::InitDirectDraw( int iInitObjects )
 		}
 
 		// Get a pointer to the offscreen surface
-		DDSCAPS ddscCaps;
-		ddscCaps.dwCaps = DDSCAPS_BACKBUFFER;
-		if (m_pDDSPrimary->GetAttachedSurface(&ddscCaps,
-			&m_pDDSOffScreen) != DD_OK)
+		if (GetBackBuffer(m_pDDSPrimary, &m_pDDSOffScreen) != DD_OK)
 		{
 			MessageBox("Could not obtain the offscreen surface!",
 			"DirectDraw Error");
@@ -1111,10 +1125,8 @@ int CMainFrame::SetScreenColor( const int &iBitCnt ) {
 		}
 
 		// Get a pointer to the offscreen surface
-		DDSCAPS ddscCaps;
-		ddscCaps.dwCaps = DDSCAPS_BACKBUFFER;
 		TRACE("GetAttachedSurface\n");
-		if (m_pDDSPrimary->GetAttachedSurface(&ddscCaps, &m_pDDSOffScreen) != DD_OK)
+		if (GetBackBuffer(m_pDDSPrimary, &m_pDDSOffScreen) != DD_OK)
 		{
 			MessageBox("Could not obtain the offscreen surface!",
 			"DirectDraw Error");
