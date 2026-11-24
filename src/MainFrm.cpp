@@ -2078,7 +2078,7 @@ UINT MyStartThreadProc( LPVOID pParam ) {
 	// Construct lists of items - must be after DirectDraw 'cause I use pointers to
 	// the images in the lists
 	pMainFrame->m_iGameStage = pMainFrame->INTRO_AVI;
-	pMainFrame->PlayMovie( "Intro.avi", 0, 1 );
+	pMainFrame->PlayMovie( "Intro.avi", 1, 1 );
 	pMainFrame->m_iGameStage = pMainFrame->INTRO_SETUP;
     pMainFrame->PostMessage(WM_COMMAND, IDC_THRU_INTRO, 0);
 
