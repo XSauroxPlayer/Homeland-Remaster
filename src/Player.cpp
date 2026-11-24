@@ -99,6 +99,7 @@ void Player::Init() {
 	defender = NULL;
 	m_pOverride = m_pOneTimeOverride = NULL;
 	m_iInvulnerable = 0;
+	m_iUnknown55 = 0;
 	m_iRange = BOTH;
 	m_iSize = RANDOM;
 	m_iStay = MOVE_;
@@ -619,7 +620,7 @@ void Player::ModifyPlayer() {
 }
 
 
-IMPLEMENT_SERIAL( Player, Member, VERSIONABLE_SCHEMA|54 );
+IMPLEMENT_SERIAL( Player, Member, VERSIONABLE_SCHEMA|56 );  // 56 as in 1.03z
 
 void Player::Serialize( CArchive &ar ) {
 	int nVersion;
@@ -754,6 +755,9 @@ void Player::Serialize( CArchive &ar ) {
 		ar << m_iInvulnerable;
 
 		m_Familiars.Serialize( ar );
+
+		ar << m_iUnknown55;
+		ar << m_iOnObject;  // 1.03z saves this Object field for players too
 
 	} else {
 
@@ -1104,6 +1108,14 @@ void Player::Serialize( CArchive &ar ) {
 
 		if (nVersion > 52 ) {
 			m_Familiars.Serialize( ar );
+		}
+
+		if (nVersion > 54) {
+			ar >> m_iUnknown55;
+		}
+
+		if (nVersion > 55) {
+			ar >> m_iOnObject;
 		}
 
 	}

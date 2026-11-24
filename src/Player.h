@@ -113,6 +113,9 @@ public:
 	int m_iFollowingNPC, m_iFollowingNPCTalk;
 	CString m_szFollowingNPCTalkNode;
 	CList< int, int > m_Familiars;
+	// Added in 1.03z (schema 55): initialised to 0, saved and loaded, but read
+	// nowhere else in the 1.03z code. Kept so the save format matches.
+	int m_iUnknown55;
 
 	// A message file contains the talking info for a player.
 	// The message node contains the node in the message file at which
