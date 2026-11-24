@@ -172,22 +172,41 @@ int CDDString::GetPixelLength() {
 	int iWidth = 0;
 
 	for (int i=0; i<GetLength(); i++) {
-		char c = (*this)[i];
-
-		// convert to ascii
-		int iWhich = (int) c - 32;
-
-		iWidth += CDDString::m_rcLetter[ iWhich ].Width();
+		iWidth += CDDString::m_rcLetter[ LetterIndex( (*this)[i] ) ].Width();
 	}
 
 	return iWidth;
 }
 
 int CDDString::CharSize( const char &c ) {
-	// convert to ascii
-	int iWhich = (int) c - 32;
+	return CDDString::m_rcLetter[ LetterIndex( c ) ].Width();
+}
 
-	return CDDString::m_rcLetter[ iWhich ].Width();
+// The letter of the alphabet image (printable ASCII from ' ') that shows c.
+// The font has no accents, so Latin-1 accented letters (the Italian talk
+// texts have them) show as their plain letter and the typographic quotes and
+// dashes as the ASCII ones; anything else outside the font shows as a space.
+// (The text measuring used to index outside the alphabet for those, and the
+// word wrap could then loop forever.)
+int CDDString::LetterIndex( char c ) {
+	static const char *const szFrom = "\x91\x92\x93\x94\x96\x97"
+		"\xC0\xC1\xC2\xC3\xC4\xC5\xC7\xC8\xC9\xCA\xCB\xCC\xCD\xCE\xCF\xD1"
+		"\xD2\xD3\xD4\xD5\xD6\xD9\xDA\xDB\xDC\xDD"
+		"\xE0\xE1\xE2\xE3\xE4\xE5\xE7\xE8\xE9\xEA\xEB\xEC\xED\xEE\xEF\xF1"
+		"\xF2\xF3\xF4\xF5\xF6\xF9\xFA\xFB\xFC\xFD\xFF";
+	static const char *const szTo = "''\"\"--"
+		"AAAAAACEEEEIIIIN"
+		"OOOOOUUUUY"
+		"aaaaaaceeeeiiiin"
+		"ooooouuuuyy";
+	if ((unsigned char) c >= 0x80) {
+		const char *p = strchr( szFrom, c );
+		c = (p != NULL) ? szTo[ p - szFrom ] : ' ';
+	}
+	int iWhich = (unsigned char) c - 32;
+	if (iWhich < 0) iWhich = 0;
+	if (iWhich > ALPHABET_SIZE-1) iWhich = ALPHABET_SIZE-1;
+	return iWhich;
 }
 
 int CDDString::CreateBitmap() {
@@ -226,14 +245,7 @@ int CDDString::CreateBitmap() {
 	// letters should be black background with the foreground color set to xparent
 	int iXOffset = 0;
 	for (i=0; i<GetLength(); i++) {
-		char c = (*this)[i];
-
-		// convert to ascii
-		int iWhich = (int) c - 32;
-
-		// clip it for now
-		if (iWhich < 0) iWhich = 0;
-		if (iWhich > ALPHABET_SIZE-1) iWhich = ALPHABET_SIZE-1;
+		int iWhich = LetterIndex( (*this)[i] );
 
 		// its split into two rows to meet the 640x480 criteria
 		int iWhichx = iWhich, iWhichy = 0;

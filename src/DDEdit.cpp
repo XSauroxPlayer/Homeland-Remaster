@@ -171,6 +171,8 @@ int CDDEdit::AddLines( CString szLines, int iColor, int iOutline ) {
 		if (iLastSpace < 0) {
 			iLastSpace = i;
 		}
+		// always take at least one character, else this never ends
+		if (iLastSpace == 0 && !iExtraChar) iLastSpace = max( i, 1 );
 		//app_assert( iLastSpace >= 0 );
 
 		CString szLeft = szLines.Left( iLastSpace );

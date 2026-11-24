@@ -25,6 +25,7 @@ public:
 
 	int m_iWidth, m_iHeight;
 	static int CharSize( const char &c );
+	static int LetterIndex( char c );
 	static BOOL BuildAlphabet( );
 	static BOOL DestroyAlphabet( );
 	int GetPixelLength();
