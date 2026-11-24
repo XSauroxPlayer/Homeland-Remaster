@@ -2,6 +2,7 @@
 //
 
 #include "stdafx.h"
+#include "Settings.h"
 #include "Homeland.h"
 #include "SetupWnd.h"
 #include "MainFrm.h"
@@ -38,7 +39,7 @@ int CheckForFile( CString &szFile ) {
 		HKEY hkey;
 		DWORD iType;
 		CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-		RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_ALL_ACCESS, &hkey );
+		hkey = OpenSettingsKey();
 
 		unsigned long vnum = 4096;
 		RegQueryValueEx( hkey, "SrcDir", NULL, &iType, sSrcDir, &vnum );
@@ -285,7 +286,7 @@ CSetupWnd::CSetupWnd( const int &iFullScreen, const int &iSaveOn, const int &iOK
 
 	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
 	HKEY hkey;
-	RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_ALL_ACCESS, &hkey );
+	hkey = OpenSettingsKey();
 	DWORD iType = REG_DWORD;
 	unsigned long vnum = 4;
 	RegQueryValueEx( hkey, "Sound", 0, &iType, (BYTE *) &CDSound::m_iVolume, &vnum );
@@ -293,7 +294,7 @@ CSetupWnd::CSetupWnd( const int &iFullScreen, const int &iSaveOn, const int &iOK
 	SetSoundLevel( CDSound::m_iVolume );
 
 	strSection = CString("SOFTWARE\\DragonLore\\Homeland");
-	RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_ALL_ACCESS, &hkey );
+	hkey = OpenSettingsKey();
 	iType = REG_DWORD;
 	vnum = 4;
 	RegQueryValueEx( hkey, "Midi", 0, &iType, (BYTE *) &(CMIDIStream::m_iVolume), &vnum );
@@ -460,7 +461,7 @@ void CSetupWnd::OnPaint()
 			HKEY hkey;
 			DWORD iType;
 			CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-			RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_ALL_ACCESS, &hkey );
+			hkey = OpenSettingsKey();
 
 			unsigned long vnum = 4096;
 			unsigned char sSrcDir[4096];
@@ -595,7 +596,7 @@ void CSetupWnd::OnSound()
 	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
 
 	HKEY hkey;
-	RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_ALL_ACCESS, &hkey );
+	hkey = OpenSettingsKey();
 
 	unsigned long vnum = 4;
 	DWORD iType = REG_DWORD;
@@ -621,7 +622,7 @@ int CSetupWnd::SetSoundLevel( const int &iLevel ) {
 	// Update Registry Values
 	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
 	HKEY hkey;
-	RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_ALL_ACCESS, &hkey );
+	hkey = OpenSettingsKey();
 	unsigned long vnum = 4;
 	DWORD iType = REG_DWORD;
 	RegSetValueEx( hkey, "Sound", 0, iType, (CONST BYTE *) &CDSound::m_iVolume, 4 );
@@ -647,7 +648,7 @@ void CSetupWnd::OnMusic()
 	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
 
 	HKEY hkey;
-	RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_ALL_ACCESS, &hkey );
+	hkey = OpenSettingsKey();
 
 	unsigned long vnum = 4;
 	DWORD iType = REG_DWORD;
@@ -670,7 +671,7 @@ int CSetupWnd::SetMusicLevel( const int &iLevel ) {
 	// Update Registry Values
 	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
 	HKEY hkey;
-	RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_ALL_ACCESS, &hkey );
+	hkey = OpenSettingsKey();
 	unsigned long vnum = 4;
 	DWORD iType = REG_DWORD;
 	RegSetValueEx( hkey, "Midi", 0, iType, (CONST BYTE *) &(CMIDIStream::m_iVolume), 4 );

@@ -6,7 +6,8 @@ build/
 Homeland2026/
 Debug/
 # Ghidra project
-re/ghidra/
 __pycache__/
 x64/
 build*.log
+re/
+run/

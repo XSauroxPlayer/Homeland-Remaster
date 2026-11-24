@@ -2,6 +2,7 @@
 //
 
 #include "stdafx.h"
+#include "Settings.h"
 #include <math.h>
 #include <direct.h>
 #include "Homeland.h"
@@ -465,7 +466,7 @@ CMainFrame::~CMainFrame()
 	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
 
 	HKEY hkey;
-	RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_READ, &hkey );
+	hkey = OpenSettingsKey();
 
 	unsigned long vnum = 4;
 	DWORD iType = REG_DWORD;
@@ -525,12 +526,9 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
 	HKEY hkey;
 	DWORD iType;
-	RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_ALL_ACCESS, &hkey );
+	hkey = OpenSettingsKey();
 
-	unsigned long vnum = 4096;
-	unsigned char path[4096];
-	RegQueryValueEx( hkey, "Path", NULL, &iType, path, &vnum );
-
+	unsigned long vnum;
 	BYTE BBuild[4];
 	vnum = 4;
 	if ( RegQueryValueEx( hkey, "Sound", NULL, &iType, BBuild, &vnum ) == ERROR_SUCCESS) {
@@ -556,8 +554,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	RegCloseKey( hkey );
 
 
-	base_dir = CString( path );
-	if ( base_dir[ base_dir.GetLength() - 1] != '\\') base_dir = base_dir + CString( '\\' );
+	base_dir = GetGameDir();  // was the registry "Path" value, see Settings.h
 /*
 	int right_side = base_dir.ReverseFind( '\\' );
 	CString szRight = base_dir.Right( base_dir.GetLength() - right_side - 1 );
@@ -2023,7 +2020,7 @@ int CMainFrame::PlayMovie( CString szFile, int iSound, int iIgnoreMissing ) {
 			HKEY hkey;
 			DWORD iType;
 			CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-			RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_ALL_ACCESS, &hkey );
+			hkey = OpenSettingsKey();
 
 			unsigned long vnum = 4096;
 			RegQueryValueEx( hkey, "SrcDir", NULL, &iType, sSrcDir, &vnum );

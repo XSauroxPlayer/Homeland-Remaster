@@ -2,6 +2,7 @@
 //
 
 #include "stdafx.h"
+#include "Settings.h"
 #include <direct.h>
 #include "Homeland.h"
 #include "NewWorld.h"
@@ -111,7 +112,7 @@ int CNewWorld::CheckPath()
 	CString strStringItem    = "Path";
  
 	HKEY hkey;
-	RegOpenKeyEx( HKEY_LOCAL_MACHINE, strSection, 0, KEY_WRITE, &hkey );
+	hkey = OpenSettingsKey();
 
 	unsigned long vnum = m_Path.GetLength()+1;
 	unsigned char *path = (unsigned char *) LPCTSTR( m_Path );

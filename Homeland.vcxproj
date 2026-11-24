@@ -53,6 +53,7 @@
       <GenerateMapFile>true</GenerateMapFile>
       <AdditionalDependencies>ddraw.lib;dsound.lib;dxguid.lib;winmm.lib;vfw32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
     </Link>
     <ResourceCompile>
       <Culture>0x0409</Culture>
@@ -78,6 +79,7 @@
       <GenerateMapFile>true</GenerateMapFile>
       <AdditionalDependencies>ddraw.lib;dsound.lib;dxguid.lib;winmm.lib;vfw32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
     </Link>
     <ResourceCompile>
       <Culture>0x0409</Culture>
@@ -250,6 +252,7 @@
     <ClCompile Include="src\Scenery.cpp" />
     <ClCompile Include="src\Scroll.cpp" />
     <ClCompile Include="src\SelectObject.cpp" />
+    <ClCompile Include="src\Settings.cpp" />
     <ClCompile Include="src\SetupWnd.cpp" />
     <ClCompile Include="src\Sign.cpp" />
     <ClCompile Include="src\Skill.cpp" />
@@ -448,6 +451,7 @@
     <ClInclude Include="src\SaveGame.h" />
     <ClInclude Include="src\Scroll.h" />
     <ClInclude Include="src\SelectObject.h" />
+    <ClInclude Include="src\Settings.h" />
     <ClInclude Include="src\SetupWnd.h" />
     <ClInclude Include="src\Sign.h" />
     <ClInclude Include="src\Skill.h" />
