@@ -17,11 +17,11 @@ protected:
 	int m_iTimerID;				         // TimerID of timeEvents
 	int m_iTimeTick;                     // Time between two frames 
 	LPDIRECTDRAWSURFACE2 m_lpAviSurface;  // The surface we draw to
+	AVISTREAMINFO m_asiMovie;            // The Video-Information
 private:
 	RECT m_rcSrc;
 	CRITICAL_SECTION    m_csAccessBuffer;
 	PAVISTREAM m_pasMovie;               // the Handle to the AVI-Videostream
-	AVISTREAMINFO m_asiMovie;            // The Video-Information
 	LPBYTE m_lpInput,					 // Decompressor Input -Buffer
 		   m_lpOutput;                   // Decompressor Output-Buffer
 	HIC  m_hicDecompressor;			     // Handle to the AVI-Decompressor
@@ -87,8 +87,11 @@ private:
 	AVISTREAMINFO m_asiSound;        // Formatinformation of Soundstream
 	WAVEFORMATEX *m_lpSoundScrFmt;   // Fromat of Sampledata
 	LPDIRECTSOUNDBUFFER m_lpdsbTon;  // The streaming Soundbuffer
-    DWORD m_dwLoadPos,               // Loadpos in streaming Buffer
-		  m_dwLoadSize;              // Samples to load per frame
+	DWORD m_dwBufferBytes,           // Size of the streaming Soundbuffer
+		  m_dwLastPlay;              // Play cursor at the last GetFrameSound
+	LONGLONG m_llPlayed,             // Bytes played since Start
+		  m_llWritten;               // Bytes written since Start
+	LONG m_lSoundRead;               // Next sample to read from the Soundstream
 	int m_iSoundFramesAhead;         // Frames of sound to load befor Videoplayback starts
 	                                 // (I belive the way I set this value is currently buggy
 									 //  cos I am not really sure about the AVISTREAMINFO.dwInitialFrames
@@ -114,6 +117,9 @@ protected:
 // m_iSoundFramesAhead 
 
 	HRESULT GetFrameSound();
+
+	void RewindSound();
+// Restarts the sound from the beginning of the stream and preloads the buffer
 // Loads the next portion of sound into the Directsoundbuffer
 
 	virtual HRESULT GetNextFrame();

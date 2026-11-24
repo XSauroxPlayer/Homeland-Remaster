@@ -561,22 +561,60 @@ CAviSurfaceWithSound::~CAviSurfaceWithSound()
 	CloseSound();
 }
 
+// The sound is the clock. GetFrameSound keeps the streaming buffer half a second
+// ahead of the play cursor, and GetNextFrame shows the frame the sound has reached.
+// The April code wrote one frame's worth of sound per timer tick, sized from the
+// integer frame rate: for Intro.avi (23.976 fps, 8-bit stereo) each chunk had an
+// odd byte count, which swapped the stereo channels every other frame, and the
+// 42 ms timer drifted from both the sound and the video.
 HRESULT CAviSurfaceWithSound::GetFrameSound()
 {
-	DWORD dwSize1,dwSize2;
-	BYTE *Data1,*Data2;
-	HRESULT dsrval;
+	DWORD dwPlay, dwWrite;
+	HRESULT dsrval = m_lpdsbTon->GetCurrentPosition( &dwPlay, &dwWrite );
+	if (dsrval != DS_OK)
+		return dsrval;
+	m_llPlayed += (dwPlay + m_dwBufferBytes - m_dwLastPlay) % m_dwBufferBytes;
+	m_dwLastPlay = dwPlay;
 
-	dsrval = m_lpdsbTon->Lock(m_dwLoadPos*m_dwLoadSize,
-		                m_dwLoadSize,(LPVOID *)&Data1,&dwSize1,(LPVOID *)&Data2,&dwSize2,0);
-    if (dsrval!=DS_OK)
-       		return dsrval;
-	AVIStreamRead(m_pasSound,m_lIndex*m_dwLoadSize>>1,
-		                m_dwLoadSize>>1,Data1,m_dwLoadSize,NULL,NULL);
-	dsrval=m_lpdsbTon->Unlock(Data1,dwSize1,Data2,dwSize2);
-	m_dwLoadPos++;
-	m_dwLoadPos%=m_dwFps;
-	return dsrval; 
+	const DWORD dwAlign = m_lpSoundScrFmt->nBlockAlign;
+	if (m_llWritten < m_llPlayed) {
+		// Underrun: skip the sound that was missed, so it stays in step with the video.
+		m_lSoundRead += (LONG)((m_llPlayed - m_llWritten) / dwAlign);
+		m_llWritten = m_llPlayed;
+	}
+	LONGLONG llFill = m_dwBufferBytes / 2 - (m_llWritten - m_llPlayed);
+	llFill -= llFill % dwAlign;
+	if (llFill <= 0)
+		return DS_OK;
+	const DWORD dwFill = (DWORD)llFill;
+
+	BYTE *pData[2];
+	DWORD dwSize[2];
+	dsrval = m_lpdsbTon->Lock( (DWORD)(m_llWritten % m_dwBufferBytes), dwFill,
+		(LPVOID *)&pData[0], &dwSize[0], (LPVOID *)&pData[1], &dwSize[1], 0 );
+	if (dsrval != DS_OK)
+		return dsrval;
+	const BYTE silence = m_lpSoundScrFmt->wBitsPerSample == 8 ? 0x80 : 0;
+	for (int i = 0; i < 2; i++) {
+		if (pData[i] == NULL)
+			continue;
+		LONG lBytes = 0;
+		if (AVIStreamRead( m_pasSound, m_lSoundRead, dwSize[i] / dwAlign, pData[i], dwSize[i], &lBytes, NULL ) != 0)
+			lBytes = 0;
+		memset( pData[i] + lBytes, silence, dwSize[i] - lBytes );   // past the end of the stream
+		m_lSoundRead += dwSize[i] / dwAlign;
+	}
+	m_llWritten += dwFill;
+	return m_lpdsbTon->Unlock( pData[0], dwSize[0], pData[1], dwSize[1] );
+}
+
+void CAviSurfaceWithSound::RewindSound()
+{
+	m_lpdsbTon->SetCurrentPosition( 0 );
+	m_dwLastPlay = 0;
+	m_llPlayed = m_llWritten = 0;
+	m_lSoundRead = AVIStreamStart( m_pasSound );
+	GetFrameSound();
 }
 
 HRESULT CAviSurfaceWithSound::ReadFrame(LONG iFrame)
@@ -597,32 +635,36 @@ HRESULT CAviSurfaceWithSound::GetNextFrame()
 	if (!m_bRunning) {
 		return 0;
 	}
-	GetFrameSound(); 
-	m_lIndex++;
-	if (m_lIndex==m_lFrames) {
+	GetFrameSound();
+	LONG lFrame = (LONG)(m_llPlayed * m_asiMovie.dwRate /
+		((LONGLONG)m_lpSoundScrFmt->nAvgBytesPerSec * m_asiMovie.dwScale));
+	if (lFrame <= m_lIndex)
+		return 1;   // the sound has not reached the next frame yet
+	if (lFrame >= m_lFrames) {
 		timeKillEvent(m_iTimerID);
-		Sleep(m_iTimeTick); // Wait for the Sound be played
 		m_lpdsbTon->Stop();
 
 		if (m_bLoop) {
-          m_iTimerID = timeSetEvent(m_iTimeTick,5,GetFrameTimeProc,
-			                                 (ULONG)this,TIME_PERIODIC);
-          m_lIndex = 0;
-		  m_dwLoadPos = 0;
-		  m_lpdsbTon->SetCurrentPosition(0);
-		  GetFrameSound(); 
+		  m_lIndex = 0;
+		  RewindSound();
 		  m_lpdsbTon->Play(0,0,DSBPLAY_LOOPING);
-		} else {
-			// kill it
-			if (m_lpAviSurface) m_lpAviSurface->Release();
-			m_lpAviSurface = NULL;
-			return 1;
+		  m_iTimerID = timeSetEvent(m_iTimeTick,5,GetFrameTimeProc,
+			                                 (ULONG)this,TIME_PERIODIC);
+		  ReadFrame(m_lIndex);
+		  GetMainFrame()->UpdateFrame();
+		  return 1;
 		}
+		// kill it
+		if (m_lpAviSurface) m_lpAviSurface->Release();
+		m_lpAviSurface = NULL;
+		return 1;
 	}
-	ReadFrame(m_lIndex);
+	// Decode every frame up to the one to show: the codec's frames are deltas.
+	while (m_lIndex < lFrame)
+		ReadFrame(++m_lIndex);
 
 	GetMainFrame()->UpdateFrame();
-	return 1; 
+	return 1;
 }
 
 BOOL CAviSurfaceWithSound::InitSound(LPDIRECTSOUND lpDS)
@@ -631,52 +673,52 @@ BOOL CAviSurfaceWithSound::InitSound(LPDIRECTSOUND lpDS)
 	DSBUFFERDESC dsbd;
 
 	AVIStreamFormatSize(m_pasSound,0,&lFmtLenght);
-	//m_lpSoundScrFmt = (WAVEFORMATEX *)malloc(lFmtLenght);
-	m_lpSoundScrFmt = new WAVEFORMATEX [ lFmtLenght ];
-	
+	m_lpSoundScrFmt = (WAVEFORMATEX *)new BYTE [ max( lFmtLenght, (LONG)sizeof(WAVEFORMATEX) ) ]();
+
 	AVIStreamReadFormat(m_pasSound,0,m_lpSoundScrFmt,&lFmtLenght);
-	
-//	m_lFrames = AVIStreamLength(m_pasSound);
 
 	AVIStreamInfo(m_pasSound,&m_asiSound,sizeof(AVISTREAMINFO));
 
-	m_dwLoadSize = (m_lpSoundScrFmt->nAvgBytesPerSec + m_dwFps - 1 ) / m_dwFps;
+	// One second of sound, in whole sample frames.
+	m_dwBufferBytes = m_lpSoundScrFmt->nAvgBytesPerSec;
+	m_dwBufferBytes -= m_dwBufferBytes % m_lpSoundScrFmt->nBlockAlign;
 
 	dsbd.dwSize = sizeof(dsbd);
-    dsbd.dwFlags = 0;
-    dsbd.dwBufferBytes = m_dwLoadSize * m_dwFps;
-
-    dsbd.dwReserved = 0;
-    dsbd.lpwfxFormat = m_lpSoundScrFmt;
+	dsbd.dwFlags = DSBCAPS_GETCURRENTPOSITION2;
+	dsbd.dwBufferBytes = m_dwBufferBytes;
+	dsbd.dwReserved = 0;
+	dsbd.lpwfxFormat = m_lpSoundScrFmt;
 	m_lpdsbTon = 0;
 	if (lpDS->CreateSoundBuffer(&dsbd,&m_lpdsbTon,NULL)!=DS_OK) {
 		CloseSound();
 		return FALSE;
 	}
-	m_dwLoadPos = 0;
-
 	return TRUE;
 }
 
 void CAviSurfaceWithSound::CloseSound()
 {
-    if (m_lpSoundScrFmt) free(m_lpSoundScrFmt);
 	if (m_lpdsbTon)
 	   m_lpdsbTon->Release();
+	m_lpdsbTon = NULL;
+	delete [] (BYTE *)m_lpSoundScrFmt;
+	m_lpSoundScrFmt = NULL;
+	if (m_pasSound)
+		AVIStreamRelease( m_pasSound );
+	m_pasSound = NULL;
 }
 
 BOOL CAviSurfaceWithSound::Start()
 {
-	GetFrameSound();
+	RewindSound();
 	if (!CAviSurface::Start())
 		return FALSE;
 	m_iSoundFramesAhead = m_asiSound.dwInitialFrames/m_asiSound.dwScale;
 	return (m_lpdsbTon->Play(0,0,DSBPLAY_LOOPING)==DS_OK);
 }
 
-BOOL CAviSurfaceWithSound::Stop() 
+BOOL CAviSurfaceWithSound::Stop()
 {
-	Sleep(30);
 	m_lpdsbTon->Stop();
 	return CAviSurface::Stop();
 }
