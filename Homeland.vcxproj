@@ -51,10 +51,13 @@
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <GenerateMapFile>true</GenerateMapFile>
-      <AdditionalDependencies>ddraw.lib;dsound.lib;dxguid.lib;winmm.lib;vfw32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>ddraw.lib;dsound.lib;dxguid.lib;winmm.lib;vfw32.lib;dwmapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
     </Link>
+    <Manifest>
+      <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
+    </Manifest>
     <ResourceCompile>
       <Culture>0x0409</Culture>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -77,10 +80,13 @@
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <GenerateMapFile>true</GenerateMapFile>
-      <AdditionalDependencies>ddraw.lib;dsound.lib;dxguid.lib;winmm.lib;vfw32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>ddraw.lib;dsound.lib;dxguid.lib;winmm.lib;vfw32.lib;dwmapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
     </Link>
+    <Manifest>
+      <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
+    </Manifest>
     <ResourceCompile>
       <Culture>0x0409</Culture>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -127,6 +133,7 @@
     <ClCompile Include="src\Dibitmap.cpp" />
     <ClCompile Include="src\Dibpal.cpp" />
     <ClCompile Include="src\DirectDraw.cpp" />
+    <ClCompile Include="src\SoftDraw.cpp" />
     <ClCompile Include="src\DirectDrawButton.cpp" />
     <ClCompile Include="src\DirectSound.cpp" />
     <ClCompile Include="src\DMouse.cpp" />
@@ -337,6 +344,7 @@
     <ClInclude Include="src\Dibitmap.h" />
     <ClInclude Include="src\DIBPAL.H" />
     <ClInclude Include="src\DirectDrawButton.h" />
+    <ClInclude Include="src\SoftDraw.h" />
     <ClInclude Include="src\DMouse.h" />
     <ClInclude Include="src\Dragon.h" />
     <ClInclude Include="src\DrawBridgeProp.h" />

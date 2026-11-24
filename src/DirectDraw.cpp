@@ -13,6 +13,7 @@
 #include "Globals.h"
 #include "SetupWnd.h"
 #include "AviSurface.h"
+#include "SoftDraw.h"
 
 //#define HARD_DEBUG
 
@@ -165,7 +166,7 @@ CMainFrame::InitDirectDraw( int iInitObjects )
 
 	// Create the DD object
 	LPDIRECTDRAW  lpDD; 
-	if (::DirectDrawCreate(NULL, &lpDD, NULL) != DD_OK)
+	if (SoftDrawCreate(&lpDD) != DD_OK)
 	{
 		MessageBox("Could not create DirectDraw object!", "DirectDraw Error");
 		CleanupDirectDraw();
@@ -1032,7 +1033,7 @@ int CMainFrame::SetScreenColor( const int &iBitCnt ) {
 		lpDD2Temp = m_pDirectDraw;
 
 		HRESULT hresult;
-		if (::DirectDrawCreate(NULL, &lpDDTemp, NULL) != DD_OK)
+		if (SoftDrawCreate(&lpDDTemp) != DD_OK)
 		{
 			MessageBox("Could not create DirectDraw object!", "DirectDraw Error");
 			CleanupDirectDraw();
