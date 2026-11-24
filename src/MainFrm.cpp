@@ -106,8 +106,8 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
 	ON_BN_CLICKED(IDC_PLAYER6, OnPlayer6)
 	ON_WM_DRAWITEM()
 	ON_BN_CLICKED(IDC_CAST, OnCast)
-	ON_BN_CLICKED(IDC_SPELLS, OnSpells)
-	ON_BN_CLICKED(IDC_ITEMS, OnItems)
+	ON_BN_CLICKED(IDC_SPELLS, OnSpellsClicked)
+	ON_BN_CLICKED(IDC_ITEMS, OnItemsClicked)
 	ON_BN_CLICKED(IDC_COMBAT_PREF, OnCombatPref)
 	ON_BN_CLICKED(IDC_MORE, OnMore)
 	ON_BN_CLICKED(IDC_GROUP_ORDER, OnGroupOrder)
@@ -983,7 +983,7 @@ void CMainFrame::OnSyncAquire() {
 
 //static int inActivate = 0;
 
-void CMainFrame::OnActivateApp(BOOL bActive, HTASK hTask) 
+void CMainFrame::OnActivateApp(BOOL bActive, DWORD hTask) 
 {
 	if (screen_mode==WINDOWS) return;
 

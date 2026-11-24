@@ -568,7 +568,7 @@ HRESULT CAviSurfaceWithSound::GetFrameSound()
 	HRESULT dsrval;
 
 	dsrval = m_lpdsbTon->Lock(m_dwLoadPos*m_dwLoadSize,
-		                m_dwLoadSize,&Data1,&dwSize1,&Data2,&dwSize2,0);
+		                m_dwLoadSize,(LPVOID *)&Data1,&dwSize1,(LPVOID *)&Data2,&dwSize2,0);
     if (dsrval!=DS_OK)
        		return dsrval;
 	AVIStreamRead(m_pasSound,m_lIndex*m_dwLoadSize>>1,

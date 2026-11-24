@@ -817,7 +817,7 @@ void CSetupWnd::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 	CDDialog::OnKeyDown(nChar, nRepCnt, nFlags);
 }
 
-void CSetupWnd::OnActivateApp(BOOL bActive, HTASK hTask) 
+void CSetupWnd::OnActivateApp(BOOL bActive, DWORD hTask) 
 {
 	CDDialog::OnActivateApp(bActive, hTask);
 	

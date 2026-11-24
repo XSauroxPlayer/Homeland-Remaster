@@ -369,6 +369,7 @@ public:
 	Image				*m_pPauseBar[2];
 	int					m_iWhichPlayer;
 	afx_msg void OnSpells( int iWhich=0 );
+	afx_msg void OnSpellsClicked() { OnSpells(); }  // message maps need a no-arg handler
 	void UpdateFrame();
 	int m_iLeftAdd;
 	int m_iTopAdd;
@@ -394,6 +395,7 @@ public:
 	afx_msg void OnPrevButton();
 	afx_msg void OnCast();
 	afx_msg void OnItems( int iForced = 0 );
+	afx_msg void OnItemsClicked() { OnItems(); }
 	afx_msg void OnCombatPref();
 	afx_msg void OnMore();
 	afx_msg void OnGroupOrder();
@@ -519,7 +521,7 @@ protected:
 	afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
 	afx_msg void OnSyncAquire();
 	afx_msg void OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags);
-	afx_msg void OnActivateApp(BOOL bActive, HTASK hTask);
+	afx_msg void OnActivateApp(BOOL bActive, DWORD hTask);
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 

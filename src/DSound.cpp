@@ -11,6 +11,11 @@
 #include "FileIO.h"
 #include <math.h>
 
+// Removed from dsound.h after DirectX 5; this is its original value.
+#ifndef DSBCAPS_CTRLDEFAULT
+#define DSBCAPS_CTRLDEFAULT (DSBCAPS_CTRLFREQUENCY | DSBCAPS_CTRLPAN | DSBCAPS_CTRLVOLUME)
+#endif
+
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
@@ -139,7 +144,7 @@ BOOL CDSound::SetWave() {
 
 	// Lock the DS buffer
 	BYTE* pDSBuffData;
-	if (m_pDSBuffer->Lock(0, dwDataLen, (LPLPVOID)&pDSBuffData,
+	if (m_pDSBuffer->Lock(0, dwDataLen, (LPVOID *)&pDSBuffData,
 		&dwDataLen, NULL, 0, 0) != DS_OK) return FALSE;
 
 	// Write wave data to the DS buffer
