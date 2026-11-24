@@ -18,3 +18,8 @@ void InitScreenSize();
 // How far the HUD's right and bottom parts move from their 640x480 places.
 inline int ScreenDX() { return g_iScreenW - 640; }
 inline int ScreenDY() { return g_iScreenH - 480; }
+
+// How far a window laid out for 640x480 over the middle of the screen (the
+// game's dialogs over the map) moves, to stay in the middle.
+inline int OverlayDX() { return ScreenDX() / 2; }
+inline int OverlayDY() { return ScreenDY() / 2; }

@@ -176,8 +176,8 @@ CTradeWnd::CTradeWnd(CWnd* pParent, Store *pStore, Player *pStoreOwner, Player *
 		szClassName,
 		NULL,
 		WS_CHILD | WS_VISIBLE,
-		10, //16
-		10, //16
+		10 + OverlayDX(),
+		10 + OverlayDY(),
 		520,
 		346,
 		pParent->GetSafeHwnd(),0)) return;

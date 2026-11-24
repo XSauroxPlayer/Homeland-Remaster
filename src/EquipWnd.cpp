@@ -55,15 +55,15 @@ CEquipWnd::CEquipWnd(Player *pPlayer, CWnd* pParent) :
 		szClassName,
 		NULL,
 		WS_CHILD | WS_VISIBLE,
-		10, //16
-		10, //16
+		10 + OverlayDX(),
+		10 + OverlayDY(),
 		520,
 		346,
 		pParent->GetSafeHwnd(),0)) return;
 
 	// OK button
 	// OK button
-	m_ptTopLeft = CPoint( 10, 10 );
+	m_ptTopLeft = CPoint( 10 + OverlayDX(), 10 + OverlayDY() );
 	CPoint ptOK( 467, 293 );
 	m_OK.UseSystemMemory();
 	m_OK.m_iNoColorKey = 1; 
@@ -187,7 +187,7 @@ void CEquipWnd::OnPaint()
 		rcThis, 0, 0 );
 
 	if (m_pPlayerImage != NULL ) {
-		CPoint ptOffset( 10, 10 );
+		CPoint ptOffset( m_ptTopLeft );
 		rcDest = CRect( ptOffset.x+31, ptOffset.y+64, ptOffset.x+31+252, ptOffset.y+64+266);
 		rcThis = CRect( 0, 0, 252, 266);
 		ptDest = CPoint3D( rcDest.left, rcDest.top, 0 );
@@ -195,7 +195,7 @@ void CEquipWnd::OnPaint()
 	}
 
 	if (m_pItemDesc != NULL ) {
-		CPoint ptOffset( 10, 10 );
+		CPoint ptOffset( m_ptTopLeft );
 		rcDest = CRect( ptOffset.x+300, ptOffset.y+72, ptOffset.x+300+195, ptOffset.y+214+72);
 		rcThis = CRect( 0, 0, 195, 214 );
 		ptDest = CPoint3D( rcDest.left, rcDest.top, 0 );

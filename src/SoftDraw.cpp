@@ -795,6 +795,12 @@ HRESULT SoftDrawCreate( LPDIRECTDRAW *ppDD ) {
 	return DD_OK;
 }
 
+SIZE SoftDrawGetView() {
+	UpdateView();
+	AutoLock lock;
+	return g_view;
+}
+
 void SoftDrawSetView( int w, int h ) {
 	AutoLock lock;
 	if (g_viewWanted.cx == w && g_viewWanted.cy == h) return;

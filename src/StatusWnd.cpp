@@ -65,13 +65,13 @@ CStatusWnd::CStatusWnd(Player *pPlayer, CWnd* pParent) : m_pFaceImage( NULL )
 		szClassName,
 		NULL,
 		WS_CHILD | WS_VISIBLE,
-		10, //16
-		10, //16
+		10 + OverlayDX(),
+		10 + OverlayDY(),
 		520,
 		346,
 		pParent->GetSafeHwnd(),0)) return;
 
-	m_ptTL = CPoint( 10, 10 );
+	m_ptTL = CPoint( 10 + OverlayDX(), 10 + OverlayDY() );
 
 	// OK button
 	/*

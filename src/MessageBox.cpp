@@ -5,6 +5,7 @@
 #include "Homeland.h"
 #include "MessageBox.h"
 #include "MainFrm.h"
+#include "SoftDraw.h"
 #include "Bitmap.h"
 #include "Globals.h"
 #include "Colors.h"
@@ -52,14 +53,15 @@ CMessageBox::CMessageBox( const CString &szMessage, int iFlag ) :
 	// if there is a capture, release it
 	ReleaseCapture();
 
-	// create window
+	// create window, in the middle of what is shown
+	SIZE szView = SoftDrawGetView();
 	CString szClassName = AfxRegisterWndClass(CS_HREDRAW | CS_VREDRAW | CS_OWNDC); 
 	if(!CreateEx(NULL,
 		szClassName,
 		NULL,
 		WS_POPUP | WS_VISIBLE | WS_EX_TOPMOST,
-		190, 
-		154, 
+		190 + (szView.cx - 640) / 2,
+		154 + (szView.cy - 480) / 2,
 		260,
 		173,
 		m_pWnd->GetSafeHwnd() ,0)) return;

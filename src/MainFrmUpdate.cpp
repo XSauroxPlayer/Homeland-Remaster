@@ -448,11 +448,12 @@ CMainFrame::Update( UINT &time )
 		}
 	}
 
-	// draw progress bar
+	// draw progress bar (the pause meter, in the map view's bottom right corner)
 	{
 		CRect rcBar( 390, 330, 390+125, 330+25 );
+		rcBar.OffsetRect( ScreenDX(), ScreenDY() );
 		CRect rcClient( 0, 0, 125, 25 );
-		CPoint3D ptDraw( 390, 330, 0 );
+		CPoint3D ptDraw( rcBar.left, rcBar.top, 0 );
 		double dProgress = double( rcBar.right - rcBar.left - 6 ) * double( m_PauseTime)  / 13000.0 ;
 		CRect rProgress( rcBar.left+3, rcBar.top+3, rcBar.left+3+ int(dProgress), rcBar.bottom-3 );
 

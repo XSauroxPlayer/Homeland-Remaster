@@ -80,7 +80,7 @@ CSetupWnd::CSetupWnd( const int &iFullScreen, const int &iSaveOn, const int &iOK
 
 	if (!iFullScreen) {
 		//SetWindowPos( &wndTopMost, 119, 8, 404, 346, NULL );
-		SetWindowPos( &wndTopMost, 10, 10, 520, 346, NULL );
+		SetWindowPos( &wndTopMost, 10 + OverlayDX(), 10 + OverlayDY(), 520, 346, NULL );
 	}
 
 	// set initial positions for full-screen mode
@@ -406,7 +406,7 @@ void CSetupWnd::OnPaint()
 	*/
 
 	if (!m_iFullScreen) {
-		CPoint ptOffset( 10, 10 );
+		CPoint ptOffset( 10 + OverlayDX(), 10 + OverlayDY() );
 		rcDest = CRect( ptOffset.x+30, ptOffset.y+70, ptOffset.x+30+200, ptOffset.y+70+39);
 		rcThis = CRect( 0, 0, 200, 39);
 		ptDest = CPoint3D( rcDest.left, rcDest.top, 0 );
@@ -447,7 +447,7 @@ void CSetupWnd::OnPaint()
 	}
 
 	CPoint ptDraw( 480, 3 );
-	if (!m_iFullScreen) ptDraw = CPoint( 320, 75 );
+	if (!m_iFullScreen) ptDraw = CPoint( 320 + OverlayDX(), 75 + OverlayDY() );
 	CDDString szDD( szVersion, CWHITE );
 	//szDD.m_pStringImage->m_iNoColorKey = 1;
 	szDD.DrawString( ptDraw );
@@ -548,8 +548,8 @@ void CSetupWnd::OnLoadGame()
 		LoadGame.SetWindowPos( &wndTop, 65, 72, 0, 0, SWP_NOSIZE | SWP_NOREDRAW );
 		LoadGame.m_ptTL = CPoint( 65, 72 );
 	} else {
-		LoadGame.SetWindowPos( &wndTop, 10, 10, 0, 0, SWP_NOSIZE | SWP_NOREDRAW );
-		LoadGame.m_ptTL = CPoint( 10, 10 );
+		LoadGame.m_ptTL = CPoint( 10 + OverlayDX(), 10 + OverlayDY() );
+		LoadGame.SetWindowPos( &wndTop, LoadGame.m_ptTL.x, LoadGame.m_ptTL.y, 0, 0, SWP_NOSIZE | SWP_NOREDRAW );
 	}
 	if (LoadGame.DoModal() == IDOK) {
 		HideButtons();
@@ -577,8 +577,8 @@ void CSetupWnd::OnSaveGame()
 		SaveGame.SetWindowPos( &wndTop, 65, 72, 0, 0, SWP_NOSIZE | SWP_NOREDRAW );
 		SaveGame.m_ptTL = CPoint( 65, 72 );
 	} else {
-		SaveGame.SetWindowPos( &wndTop, 10, 10, 0, 0, SWP_NOSIZE | SWP_NOREDRAW );
-		SaveGame.m_ptTL = CPoint( 10, 10 );
+		SaveGame.m_ptTL = CPoint( 10 + OverlayDX(), 10 + OverlayDY() );
+		SaveGame.SetWindowPos( &wndTop, SaveGame.m_ptTL.x, SaveGame.m_ptTL.y, 0, 0, SWP_NOSIZE | SWP_NOREDRAW );
 	}
 	if (SaveGame.DoModal() == IDOK) EndModalLoop( IDOK );
 }

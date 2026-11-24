@@ -236,8 +236,8 @@ CTalkWnd::CTalkWnd(Player *pMain, Object *pOther, CWnd* pParent) :
 		szClassName,
 		NULL,
 		WS_CHILD | WS_VISIBLE,
-		10, //16
-		10, //16
+		10 + OverlayDX(),
+		10 + OverlayDY(),
 		520,
 		346,
 		pParent->GetSafeHwnd(),0)) return;
@@ -370,8 +370,10 @@ BOOL CTalkWnd::OnEraseBkgnd(CDC* pDC)
 {
 	if (m_pBackgroundImage == NULL) return 0;
 
-	CRect rcThis( 0, 0, 404, 346 );
-	CRect rcDest( 119, 8, 119+404, 8+346 );
+	// the window's own place (this used to be the group ordering window's)
+	CRect rcThis, rcDest;
+	GetClientRect( rcThis );
+	GetWindowRect( rcDest );
 	CPoint3D ptDest( rcDest.left, rcDest.top, 0 );
 	m_pBackgroundImage->put( GetPrimaryDDSurface(), ptDest, rcDest,
 		rcThis, 0, 0 );

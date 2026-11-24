@@ -37,14 +37,14 @@ CGroupFormation::CGroupFormation(Group *pGroup, CWnd* pParent /*=NULL*/)
 		szClassName,
 		NULL,
 		WS_POPUP | WS_VISIBLE,
-		10, 
-		10, 
+		10 + OverlayDX(),
+		10 + OverlayDY(),
 		520, 
 		346,
 		AfxGetMainWnd()->GetSafeHwnd(),0)) return;
 
-	m_ptCenter = CPoint( 10 + 510/2, 10 + 336/2 + 60  );
-	m_ptTopLeft = CPoint( 10, 10 );
+	m_ptCenter = CPoint( 10 + OverlayDX() + 510/2, 10 + OverlayDY() + 336/2 + 60  );
+	m_ptTopLeft = CPoint( 10 + OverlayDX(), 10 + OverlayDY() );
 
 	// OK button
 	CPoint ptOK( 467, 293 );

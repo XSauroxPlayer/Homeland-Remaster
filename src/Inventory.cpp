@@ -61,6 +61,7 @@ CInventory::CInventory( int iExternal ) : m_pPlayer( NULL ), m_pBackgroundImage(
 	if (m_iExternal) {
 		pMainFrame->m_pControlPanel->TurnOff();
 		rcThis = CRect( 10, 10, 520+10, 346+10 );
+		rcThis.OffsetRect( OverlayDX(), OverlayDY() );
 		if (pMainFrame->m_iTargetMode >= 2 ) { // stuck on target for spellcasting?
 			if (pMainFrame->paused) pMainFrame->paused = 0;
 			ReleaseCapture();

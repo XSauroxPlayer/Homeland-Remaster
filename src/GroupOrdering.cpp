@@ -37,8 +37,8 @@ CGroupOrdering::CGroupOrdering(Group *pGroup, CWnd* pParent /*=NULL*/)
 		szClassName,
 		NULL,
 		WS_POPUP | WS_VISIBLE,
-		119, 
-		8, 
+		119 + OverlayDX(),
+		8 + OverlayDY(),
 		404, 
 		346, 
 		AfxGetMainWnd()->GetSafeHwnd(),0)) return;
@@ -181,7 +181,7 @@ int CGroupOrdering::DoModal() {
 		m_iEnabled[i] = 0;
 
 	// clear text for names
-	m_ptTopLeft = CPoint( 119, 8 );
+	m_ptTopLeft = CPoint( 119 + OverlayDX(), 8 + OverlayDY() );
 	for (i=0; i<m_iCount; i++) {
 		// copy original order
 		m_pOrigPlayer[i] = m_pPlayer[i];

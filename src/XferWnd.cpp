@@ -33,13 +33,13 @@ CXferWnd::CXferWnd(const int &iMaxNum, int iHours, Object *pObj, CWnd* pParent /
 		szClassName,
 		NULL,
 		WS_POPUP | WS_VISIBLE,
-		190, //16
-		154, //16
+		190 + OverlayDX(),
+		154 + OverlayDY(),
 		260,
 		173,
 		AfxGetMainWnd()->GetSafeHwnd(),0)) return;
 
-	m_ptTopLeft = CPoint( 190, 154 );
+	m_ptTopLeft = CPoint( 190 + OverlayDX(), 154 + OverlayDY() );
 
 	// need points for up & down
 	int iTimeNum = (iMaxNum < 10) ? 10 : iMaxNum;

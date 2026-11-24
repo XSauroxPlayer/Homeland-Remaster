@@ -56,13 +56,13 @@ CGroupControls::CGroupControls(Player *pPlayer, CWnd* pParent /*=NULL*/)
 		szClassName,
 		NULL,
 		WS_CHILD | WS_VISIBLE,
-		10, //16
-		10, //16
+		10 + OverlayDX(),
+		10 + OverlayDY(),
 		520,
 		346,
 		AfxGetMainWnd()->GetSafeHwnd(),0)) return;
 
-	m_ptTL = CPoint( 10, 10 );
+	m_ptTL = CPoint( 10 + OverlayDX(), 10 + OverlayDY() );
 	m_iColor = CCREAM;
 
 	// Reorder button
@@ -73,7 +73,7 @@ CGroupControls::CGroupControls(Player *pPlayer, CWnd* pParent /*=NULL*/)
 	//m_Reorder.LoadBitmaps( IDB_REORDER_NORM, IDB_REORDER_MOUSE );
 
 	// OK button
-	CPoint ptForm( 305 + m_ptTL.x, 236+m_ptTL.y );
+	CPoint ptForm( 305 + 10, 236 + 10 );  // in the window
 	m_Formation.UseSystemMemory();
 	m_Formation.Create("", WS_CHILD | WS_VISIBLE | WS_GROUP | BS_OWNERDRAW | BS_PUSHBUTTON, 
 		CRect( ptForm.x, ptForm.y, ptForm.x+152, ptForm.y+41), this, IDC_FORMATION ) ;

@@ -18,3 +18,7 @@ HRESULT SoftDrawCreate( LPDIRECTDRAW *ppDD );
 // window of the game (menu, load, save, setup...) is visible only its
 // 640x480 corner is shown.
 void SoftDrawSetView( int w, int h );
+
+// The size of the part of the primary shown now (see SoftDrawSetView), for
+// windows that centre themselves on it.
+SIZE SoftDrawGetView();
