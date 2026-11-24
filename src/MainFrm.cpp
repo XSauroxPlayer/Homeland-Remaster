@@ -1261,6 +1261,14 @@ CMainFrame::Create()
 		rcScreen = CRect(0, 0, 900, 480);// 640 mojo
 	}
 
+	// As in 1.03z: only one copy of the game may run (both would fight over
+	// exclusive DirectDraw and the shared tmp directory).
+	if (::FindWindow( NULL, sTitle ) != NULL) {
+		::MessageBoxEx( NULL, "An instance of a program called \"Homeland\" is already running.",
+			"Error starting Homeland", 0, 0 );
+		return FALSE;
+	}
+
 	m_bCreated = CFrameWnd::Create(sClassName, sTitle, 
 		WS_VISIBLE | WS_POPUP | WS_SYSMENU,
 		rcScreen, NULL, NULL,
