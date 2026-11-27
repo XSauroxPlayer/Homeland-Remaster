@@ -81,9 +81,9 @@ int CMainFrame::IsControlLocked() {
 void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags) 
 {
 	if (m_lpasMovie != NULL) {
+		// Only stop it: the thread playing it (CMainFrame::PlayMovie) sees it stop
+		// and deletes it. Deleting it here as well freed it twice.
 		m_lpasMovie->Stop();
-		Sleep( 500 ); // let movie die
-		delete m_lpasMovie, m_lpasMovie = NULL;
 		return;
 	}
 

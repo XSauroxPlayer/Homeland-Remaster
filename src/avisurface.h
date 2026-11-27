@@ -66,6 +66,7 @@ public:
 
 protected:
 	int m_iInReadFrame;
+	volatile LONG m_lInCallback;		// timer callbacks running now
 	virtual HRESULT ReadFrame(LONG iFrame);
 // Draws Frame with index iFrame to Surface
 	virtual HRESULT GetNextFrame();

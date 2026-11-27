@@ -861,9 +861,9 @@ void CSetupWnd::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
 	CMainFrame *pMainFrame = (CMainFrame *) AfxGetMainWnd();
 	if (pMainFrame->m_lpasMovie != NULL) {
+		// Only stop it: the thread playing it (CMainFrame::PlayMovie) sees it stop
+		// and deletes it. Deleting it here as well freed it twice.
 		pMainFrame->m_lpasMovie->Stop();
-		Sleep( 500 ); // let movie die
-		delete pMainFrame->m_lpasMovie, pMainFrame->m_lpasMovie = NULL;
 		return;
 	}
 

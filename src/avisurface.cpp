@@ -14,7 +14,7 @@ static char THIS_FILE[] = __FILE__;
 #endif
 
 CAviSurface::CAviSurface(const char *lpszFilename,LPDIRECTDRAW2 lpDDraw,BOOL bLoop): 
-	m_iInReadFrame( 0 ), m_lpAviSurface( NULL )
+	m_iInReadFrame( 0 ), m_lInCallback( 0 ), m_lpAviSurface( NULL )
 {
 	TRACE("CAviSurface::CAviSurface()\n");
 	m_iReadFirstFrame = 0;
@@ -53,6 +53,8 @@ CAviSurface::~CAviSurface()
 	TRACE("CAviSurface::~CAviSurface()\n");
 	Stop();
 	m_bRunning = -1; // this is to catch some glitch on the NT
+	// Stop() lets no new timer callback start; wait for one still running.
+	while (m_lInCallback) ::Sleep(1);
 	DeleteCriticalSection(&m_csAccessBuffer);
 	Close();
 	AVIFileExit();
@@ -61,7 +63,7 @@ CAviSurface::~CAviSurface()
 int CAviSurface::IsRunning() 
 {
 	if (this != NULL)
-		return m_lpAviSurface!=NULL;
+		return m_bRunning == TRUE && m_lpAviSurface != NULL;
 	else return 0;
 }
 
@@ -339,12 +341,15 @@ HRESULT CAviSurface::StretchBlitTo(RECT *rcTarget,LPDIRECTDRAWSURFACE2 lpddsTarg
 
 void CALLBACK GetFrameTimeProc(UINT, UINT, DWORD_PTR dwAviSurface, DWORD_PTR, DWORD_PTR)
 {
-	((CAviSurface *)dwAviSurface)->GetNextFrame();
+	CAviSurface *pAvi = (CAviSurface *)dwAviSurface;
+	InterlockedIncrement(&pAvi->m_lInCallback);
+	pAvi->GetNextFrame();
+	InterlockedDecrement(&pAvi->m_lInCallback);
 }
 
 BOOL CAviSurface::Start()
 {
-	m_iTimerID = timeSetEvent(m_iTimeTick,5,GetFrameTimeProc, (DWORD_PTR)this,TIME_PERIODIC);
+	m_iTimerID = timeSetEvent(m_iTimeTick,5,GetFrameTimeProc, (DWORD_PTR)this,TIME_PERIODIC|TIME_KILL_SYNCHRONOUS);
 	m_bRunning = (m_iTimerID!=0);
 	CAviSurface::ReadFrame(0);
 	return m_bRunning;
@@ -662,7 +667,7 @@ HRESULT CAviSurfaceWithSound::GetNextFrame()
 		  RewindSound();
 		  m_lpdsbTon->Play(0,0,DSBPLAY_LOOPING);
 		  m_iTimerID = timeSetEvent(m_iTimeTick,5,GetFrameTimeProc,
-			                                 (DWORD_PTR)this,TIME_PERIODIC);
+			                                 (DWORD_PTR)this,TIME_PERIODIC|TIME_KILL_SYNCHRONOUS);
 		  ReadFrame(m_lIndex);
 		  GetMainFrame()->UpdateFrame();
 		  return 1;
