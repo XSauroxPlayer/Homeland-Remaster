@@ -2,7 +2,7 @@ r"""Match the functions of 1.03z with those of our build and list the ones that 
 
 Inputs are the JSON-lines files written by tools/ghidra/ExportFeatures.java, plus our
 linker map for names. Build ours with VC6-like code generation so the code is
-comparable: Release with _CL_="-Ob1 -arch:IA32", OutDir build\Cmp\ and IntDir build\obj\Cmp\.
+comparable: Release with _CL_="-Ob1 -arch:IA32 -Gy-", OutDir build\Cmp\ and IntDir build\obj\Cmp\.
 
 Matching: vtable slots of classes found in both exes first, then unique sets of
 referenced strings, then call-graph propagation (aligned callee lists of matched
