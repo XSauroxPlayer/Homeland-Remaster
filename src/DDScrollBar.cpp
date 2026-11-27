@@ -282,7 +282,7 @@ void CDDScrollBar::UpdatePos() {
 	}
 }
 
-void CDDScrollBar::OnTimer(UINT nIDEvent) 
+void CDDScrollBar::OnTimer(UINT_PTR nIDEvent) 
 {
 	if (m_pBarImage == NULL) return;
 	if (nIDEvent != m_uiTimerID) return;

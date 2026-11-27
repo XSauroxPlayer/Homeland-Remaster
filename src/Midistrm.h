@@ -21,7 +21,7 @@
 //-----------------------------------------------------------------
 // MIDI callback
 typedef void (CALLBACK* PMIDIPROC)(HMIDIIN hmidiIn, UINT uiMsg,
-  DWORD dwInstance, DWORD dwParam1, DWORD dwParam2);
+  DWORD_PTR dwInstance, DWORD_PTR dwParam1, DWORD_PTR dwParam2);
 
 // MDS 'fmt ' chunk format
 typedef struct
@@ -77,10 +77,10 @@ protected:
   BOOL                  Decompress(LPMIDIHDR lpmhDst, LPMIDIHDR
                           lpmhSrc);
   static void CALLBACK  StreamProc(HMIDIIN hmidiIn, UINT uiMsg,
-                          DWORD dwInstance, DWORD dwParam1, DWORD
+                          DWORD_PTR dwInstance, DWORD_PTR dwParam1, DWORD_PTR
                           dwParam2);
   void                  StreamProc(HMIDIIN hmidiIn, UINT uiMsg,
-                          DWORD dwParam1, DWORD dwParam2);
+                          DWORD_PTR dwParam1, DWORD_PTR dwParam2);
 
   // Private Data
 private:

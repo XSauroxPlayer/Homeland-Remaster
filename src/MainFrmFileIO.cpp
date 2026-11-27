@@ -196,7 +196,7 @@ void CMainFrame::Serialize(CArchive& ar)
 		m_KeyList.Serialize( ar );
 
 		// write out groups
-		ar << GroupArray.GetSize();
+		ar << (int)GroupArray.GetSize();	// 32-bit on every platform (save format)
 		for (int i=1; i<GroupArray.GetSize(); i++) {
 			Group *pGroup = (Group *) GroupArray[i];
 			int ok = !(pGroup == NULL);

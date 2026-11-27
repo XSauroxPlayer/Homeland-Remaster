@@ -328,14 +328,14 @@ HRESULT CAviSurface::StretchBlitTo(RECT *rcTarget,LPDIRECTDRAWSURFACE2 lpddsTarg
 		      m_dwColorKeyFlag|DDBLT_WAIT,NULL);
 }
 
-void CALLBACK GetFrameTimeProc(UINT, UINT, DWORD dwAviSurface, DWORD, DWORD)
+void CALLBACK GetFrameTimeProc(UINT, UINT, DWORD_PTR dwAviSurface, DWORD_PTR, DWORD_PTR)
 {
 	((CAviSurface *)dwAviSurface)->GetNextFrame();
 }
 
 BOOL CAviSurface::Start()
 {
-	m_iTimerID = timeSetEvent(m_iTimeTick,5,GetFrameTimeProc, (ULONG)this,TIME_PERIODIC);
+	m_iTimerID = timeSetEvent(m_iTimeTick,5,GetFrameTimeProc, (DWORD_PTR)this,TIME_PERIODIC);
 	m_bRunning = (m_iTimerID!=0);
 	CAviSurface::ReadFrame(0);
 	return m_bRunning;
@@ -649,7 +649,7 @@ HRESULT CAviSurfaceWithSound::GetNextFrame()
 		  RewindSound();
 		  m_lpdsbTon->Play(0,0,DSBPLAY_LOOPING);
 		  m_iTimerID = timeSetEvent(m_iTimeTick,5,GetFrameTimeProc,
-			                                 (ULONG)this,TIME_PERIODIC);
+			                                 (DWORD_PTR)this,TIME_PERIODIC);
 		  ReadFrame(m_lIndex);
 		  GetMainFrame()->UpdateFrame();
 		  return 1;

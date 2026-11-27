@@ -75,7 +75,7 @@ private:
 // Freeing all things (called from, the Destructor, or befor the Cunstruktor throws an exception)
 
 	friend void CALLBACK GetFrameTimeProc(UINT uID,UINT uMsg,
-			DWORD dwUser,DWORD dw1,DWORD dw2);
+			DWORD_PTR dwUser,DWORD_PTR dw1,DWORD_PTR dw2);
 // friend to answer the timeEvents
 };
 

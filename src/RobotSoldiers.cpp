@@ -553,20 +553,21 @@ IMPLEMENT_SERIAL( Soldier, CObject, 1);
 void Soldier::Serialize( CArchive &ar ) {
 
 	if (ar.IsStoring()) {
-		ar << pFSM->InitState ;
-		ar << pFSM->State     ;
-		ar << pFSM->N         ;
+		// The save format holds these as 32-bit values (size_t is 64-bit on x64).
+		ar << (UINT)pFSM->InitState ;
+		ar << (UINT)pFSM->State     ;
+		ar << (UINT)pFSM->N         ;
 
 		for (size_t i = 0; i < SoldierViewSz; ++i) {
 			ar << pFSM->InSymSet[i];
 			for (size_t s = 0; s < pFSM->N; ++s) {
 				ar << pFSM->TranTable[s][i].Osym;
-				ar << pFSM->TranTable[s][i].NextState;
+				ar << (UINT)pFSM->TranTable[s][i].NextState;
 			}
 		}
 	} else {
 
-		size_t InitState, State, N;
+		UINT InitState, State, N;
 		ar >> InitState ;
 		ar >> State     ;
 		ar >> N         ;
@@ -582,7 +583,9 @@ void Soldier::Serialize( CArchive &ar ) {
 			ar >> pFSM->InSymSet[i];
 			for (size_t s = 0; s < pFSM->N; ++s) {
 				ar >> pFSM->TranTable[s][i].Osym;
-				ar >> pFSM->TranTable[s][i].NextState;
+				UINT NextState;
+				ar >> NextState;
+				pFSM->TranTable[s][i].NextState = NextState;
 			}
 		}
 	}

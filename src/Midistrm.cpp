@@ -347,7 +347,7 @@ CMIDIStream::Open()
 	// Open the stream
 	MMRESULT mmResult;
 	if ((mmResult=::midiStreamOpen(&m_hmidiStream, &m_uiStreamID, 1,
-		(DWORD)(PMIDIPROC)StreamProc, (DWORD)this, CALLBACK_FUNCTION))
+		(DWORD_PTR)(PMIDIPROC)StreamProc, (DWORD_PTR)this, CALLBACK_FUNCTION))
 		!= MMSYSERR_NOERROR) {
 		switch( mmResult ) {
 		case MMSYSERR_BADDEVICEID:
@@ -636,8 +636,8 @@ CMIDIStream::Decompress(MIDIHDR* pmhdrDst, MIDIHDR* pmhdrSrc)
 }
 
 void CALLBACK
-CMIDIStream::StreamProc(HMIDIIN hmidiIn, UINT uiMsg, DWORD
-  dwInstance, DWORD dwParam1, DWORD dwParam2)
+CMIDIStream::StreamProc(HMIDIIN hmidiIn, UINT uiMsg, DWORD_PTR
+  dwInstance, DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
   CMIDIStream* pmidiStream = (CMIDIStream*)dwInstance;
 
@@ -646,8 +646,8 @@ CMIDIStream::StreamProc(HMIDIIN hmidiIn, UINT uiMsg, DWORD
 }
 
 void
-CMIDIStream::StreamProc(HMIDIIN hmidiIn, UINT uiMsg, DWORD
-  dwParam1, DWORD dwParam2)
+CMIDIStream::StreamProc(HMIDIIN hmidiIn, UINT uiMsg, DWORD_PTR
+  dwParam1, DWORD_PTR dwParam2)
 {
   switch(uiMsg)
   {

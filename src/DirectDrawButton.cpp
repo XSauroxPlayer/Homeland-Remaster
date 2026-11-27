@@ -274,7 +274,7 @@ void CDirectDrawButton::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	//JustRedrew( rcDest ); // for mouse redrawing
 }
 
-void CDirectDrawButton::OnTimer(UINT nIDEvent) 
+void CDirectDrawButton::OnTimer(UINT_PTR nIDEvent) 
 {
 	CRect rcThis;
 	GetClientRect( rcThis );

@@ -76,7 +76,7 @@ void CGroupTreeCtrl::MemberLoop(CObList &m_pMember, const HTREEITEM &hParentItem
 				name, index, index, 0, TVIS_DROPHILITED, 0, hParentItem, TVI_FIRST );
 			MemberLoop( grp->member, hItem );
 		}
-		SetItemData( hItem, (DWORD) pObj );
+		SetItemData( hItem, (DWORD_PTR) pObj );
 	}
 }
 
@@ -118,7 +118,7 @@ void CGroupTreeCtrl::AddGroup( Group *pGroup, Group *pAddToGroup ) {
 	HTREEITEM hItem = InsertItem( mask | TVIF_SELECTEDIMAGE | TVIF_CHILDREN, 
 		pGroup->GetSpecialName(), 
 		index, index, 0, TVIS_DROPHILITED, 0, NULL, TVI_FIRST );
-	SetItemData( hItem, (DWORD) pGroup );
+	SetItemData( hItem, (DWORD_PTR) pGroup );
 
 }
 	
