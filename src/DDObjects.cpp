@@ -1583,9 +1583,22 @@ CMainFrame::ComposeHudBackground()
 	put( 0, 0, 0, 0, 3, 362 );
 	tileY( 362, 362 + dy, 0, 0, 3, 3, 362 );
 
-	// right column: inventory at the top, buttons at the bottom, plain stone between
+	// right column: inventory at the top, buttons at the bottom, granite between.
+	// The art has granite only in thin strips, and repeating one shows as stripes,
+	// so the gap gets the column's dark left edge and then 4x4 tiles taken at
+	// random from the clean granite left of the inventory (x 541-546, y 5-354).
+	// A local generator with a fixed seed keeps it the same on every compose and
+	// leaves the game's rand() alone.
 	put( 539 + dx, 0, 539, 0, 640, 259 );
-	tileY( 259, 259 + dy, 539 + dx, 539, 257, 640, 261 );
+	tileY( 259, 259 + dy, 539 + dx, 539, 5, 540, 355 );
+	unsigned int seed = 12345;
+	auto next = [&seed]( int n ) { seed = seed * 1103515245 + 12345; return (int) ((seed >> 16) % n); };
+	for (int y = 259; y < 259 + dy; y += 4) {
+		for (int x = 540; x < 640; x += 4) {
+			const int l = 541 + next( 3 ), t = 5 + next( 346 );
+			put( x + dx, y, l, t, l + min( 4, 640 - x ), t + min( 4, 259 + dy - y ) );
+		}
+	}
 	put( 539 + dx, 259 + dy, 539, 259, 640, 362 );
 
 	// bottom row: the players' panels at the ends, the info panel stretched between
