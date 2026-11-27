@@ -1,7 +1,10 @@
 """Launch the game, start a new game, close the opening talk, run actions, kill the game.
 
     python -I tools/playtest.py [--exe run/HomelandD.exe] [--screen 960x540]
-                                [--dump PREFIX] [--gap 5] [action ...]
+                                [--dump PREFIX] [--gap 5] [--quickload | --setup] [action ...]
+
+--quickload starts from the setup screen's QuickLoad (run/quicksave) instead of a new game;
+--setup runs the actions on the setup screen itself (IDC_VIEWINTRO 157, IDC_EXIT 159).
 
 Run it WITHOUT the debugger (a Debug build under dbgrun is so slow it looks hung).
 --dump sets HOMELAND_FRAMEDUMP: SoftDraw saves the shown frame once a second as
@@ -20,6 +23,7 @@ Actions, `--gap` seconds apart (control ids from src/resource.h):
     x,y             mouse click posted to the smallest window under that screen point.
                     Clicks on the right HUD panel buttons do nothing: use keys.
     wait:<s>        extra pause.
+    shot:<file>     screenshot of the game window as shown on screen (PIL ImageGrab).
     windows         log every visible game window with id, class and rect.
 
 New game: BN_CLICKED to IDC_NEWGAME 155, IDC_PLUS_STR 163 x10, IDC_OK 160.
@@ -34,6 +38,7 @@ WNDENUM = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
 WM_COMMAND, WM_KEYDOWN, WM_KEYUP = 0x0111, 0x0100, 0x0101
 WM_MOUSEMOVE, WM_LBUTTONDOWN, WM_LBUTTONUP = 0x0200, 0x0201, 0x0202
 IDC_NEWGAME, IDC_OK, IDC_CANCEL, IDC_PLUS_STR, IDC_TRADE = 155, 160, 161, 163, 1121
+IDC_QUICKLOAD = 172
 REPO = Path(__file__).resolve().parent.parent
 t0 = time.time()
 
@@ -42,7 +47,7 @@ def log(msg):
     print(f"{time.time() - t0:6.2f} {msg}", flush=True)
 
 
-def windows(pid):
+def windows(pid, hidden=False):
     out = []
     def child(h, _):
         out.append(h); return True
@@ -52,7 +57,7 @@ def windows(pid):
             out.append(h); u.EnumChildWindows(h, WNDENUM(child), 0)
         return True
     u.EnumWindows(WNDENUM(top), 0)
-    return [h for h in dict.fromkeys(out) if u.IsWindowVisible(h)]
+    return [h for h in dict.fromkeys(out) if hidden or u.IsWindowVisible(h)]
 
 
 def cls(h):
@@ -97,6 +102,16 @@ def new_game(pid):
     for h in ok:
         click(h)
     log(f"new-game OK ({len(ok)})")
+    return True
+
+
+def quick_load(pid):
+    # Created hidden in full screen, but it still takes BN_CLICKED.
+    b = wait_for(lambda: [h for h in windows(pid, True) if u.GetDlgCtrlID(h) == IDC_QUICKLOAD], 60)
+    if not b:
+        return log("no QuickLoad button")
+    time.sleep(1); click(b[0]); log("QuickLoad")
+    time.sleep(8)
     return True
 
 
@@ -147,6 +162,10 @@ def act(pid, frame, a):
         a += f" ({len(hs)})"
     elif a.startswith("wait:"):
         time.sleep(float(a[5:]))
+    elif a.startswith("shot:"):
+        from PIL import ImageGrab
+        r = rect(frame)
+        ImageGrab.grab((r.left, r.top, r.right, r.bottom), all_screens=True).save(a[5:])
     elif a == "windows":
         for h in windows(pid):
             r = rect(h)
@@ -175,6 +194,8 @@ def main():
     ap.add_argument("--screen", help="HOMELAND_SCREEN=WxH")
     ap.add_argument("--dump", help="HOMELAND_FRAMEDUMP prefix")
     ap.add_argument("--gap", type=float, default=5)
+    ap.add_argument("--quickload", action="store_true")
+    ap.add_argument("--setup", action="store_true")
     ap.add_argument("actions", nargs="*")
     args = ap.parse_args()
     env = dict(os.environ)
@@ -186,7 +207,13 @@ def main():
     p = subprocess.Popen([str(exe)], cwd=exe.parent, env=env)
     log(f"pid {p.pid}")
     try:
-        if new_game(p.pid) and close_talk(p.pid):
+        if args.setup:
+            started = wait_for(lambda: with_id(p.pid, IDC_NEWGAME), 60)
+        elif args.quickload:
+            started = quick_load(p.pid)
+        else:
+            started = new_game(p.pid) and close_talk(p.pid)
+        if started:
             frame = u.FindWindowW(None, "Homeland")
             for a in args.actions:
                 act(p.pid, frame, a)
