@@ -101,6 +101,12 @@ def vtables(exe):
 
 def main():
     old, new = load(sys.argv[1]), load(sys.argv[2])
+    # Our build keeps app_assert: drop each source path and the expression before it.
+    for f in new.values():
+        s = f['str']
+        drop = {i for i, x in enumerate(s) if x.lower().endswith(('.cpp', '.h'))}
+        drop |= {i - 1 for i in drop}
+        f['str'] = [x for i, x in enumerate(s) if i not in drop]
     names = load_map(sys.argv[3], None)
     def own_code(sym):  # not a library template instantiated in a game object, nor EH funclets
         u = undecorate(sym)
@@ -201,8 +207,10 @@ def main():
         for c in f['calls']:
             callers_new[c].add(a)
 
-    changed = True
-    while changed:
+    def propagate():
+      added = 0
+      changed = True
+      while changed:
         changed = False
         votes = collections.Counter()
         for o, n in list(match.items()):
@@ -233,6 +241,90 @@ def main():
             if b is not None and best_n.get(b, (0, None))[1] == a and similar(a, b):
                 if add(a, b):
                     changed = True
+                    added += 1
+      return added
+
+    # 2b. Source order. Both builds lay out each object's functions in source order
+    # (build ours with -Gy-), so the unmatched functions between two matched neighbours
+    # pair up in sequence: align them by size and constants.
+    order_old = sorted(old)
+    order_new = sorted(new)
+    pos_new = {a: i for i, a in enumerate(order_new)}
+
+    def likeness(a, b):
+        sa, sb = old[a]['size'] + 8, new[b]['size'] + 8
+        s = min(sa, sb) / max(sa, sb)
+        ia, ib = collections.Counter(old[a]['imm']), collections.Counter(new[b]['imm'])
+        inter, union = sum((ia & ib).values()), sum((ia | ib).values())
+        return s * (0.5 + 0.5 * (inter / union if union else 1))
+
+    def align_gap(ga, gb):
+        # weighted LCS: pair (a, b) earns likeness - 0.45, skipping earns nothing
+        n, m = len(ga), len(gb)
+        best = [[0.0] * (m + 1) for _ in range(n + 1)]
+        for i in range(n - 1, -1, -1):
+            for j in range(m - 1, -1, -1):
+                best[i][j] = max(best[i + 1][j], best[i][j + 1],
+                                 best[i + 1][j + 1] + likeness(ga[i], gb[j]) - 0.45)
+        pairs, i, j = [], 0, 0
+        while i < n and j < m:
+            w = likeness(ga[i], gb[j]) - 0.45
+            if w > 0 and abs(best[i][j] - (best[i + 1][j + 1] + w)) < 1e-9:
+                pairs.append((ga[i], gb[j])); i += 1; j += 1
+            elif best[i][j] == best[i + 1][j]:
+                i += 1
+            else:
+                j += 1
+        return pairs
+
+    obj_of = [names[a.lower()][1] for a in order_new]
+    # Contiguous run of the same object around each position.
+    run_first, run_last = list(range(len(obj_of))), list(range(len(obj_of)))
+    for i in range(1, len(obj_of)):
+        if obj_of[i] == obj_of[i - 1]:
+            run_first[i] = run_first[i - 1]
+    for i in range(len(obj_of) - 2, -1, -1):
+        if obj_of[i] == obj_of[i + 1]:
+            run_last[i] = run_last[i + 1]
+    pos_old = {a: i for i, a in enumerate(order_old)}
+
+    def align():
+        added = 0
+
+        def pair(ga, gb):
+            nonlocal added
+            gb = [b for b in gb if b not in rmatch]
+            if not ga or not gb or len(ga) > 40 or len(gb) > 40:
+                return []
+            done = []
+            for a, b in align_gap(ga, gb):
+                if similar(a, b) and add(a, b):
+                    added += 1
+                    done.append(a)
+            return done
+
+        anchors = [a for a in order_old if a in match]
+        for o1, o2 in zip(anchors, anchors[1:]):
+            n1, n2 = match[o1], match[o2]
+            ga = [a for a in order_old[pos_old[o1] + 1:pos_old[o2]] if a not in match]
+            i1, i2 = pos_new[n1], pos_new[n2]
+            if obj_of[i1] == obj_of[i2]:
+                if i1 < i2:
+                    pair(ga, order_new[i1 + 1:i2])
+                continue
+            # Different objects: the end of n1's object, then the start of n2's.
+            done = pair(ga, order_new[i1 + 1:run_last[i1] + 1])
+            if done:
+                ga = [a for a in ga if a > done[-1]]
+            pair(ga, order_new[run_first[i2]:i2])
+        return added
+
+    while propagate() + align():
+        pass
+
+    if len(sys.argv) > 6:  # optional: the matches, one 'old new' pair per line
+        with open(sys.argv[6], 'w') as f:
+            f.writelines(f'{o} {n}\n' for o, n in sorted(match.items()))
 
     # 3. Report.
     NOISE = {0, 1, -1, 2, 4, 8, 0xc, 0x10, 0x14, 0x18, 0x1c, 0x20, 0xff, 0xffffffff, -2}
@@ -248,7 +340,7 @@ def main():
         return str(x) if -1000 < x < 1000 else hex(x & 0xffffffff)
 
     print(f"matched {len(match)} of {len(old)} 1.03z game functions / {len(new)} of ours")
-    rows = []
+    rows, const_rows = [], []
     for o, n in match.items():
         if n not in game_new:
             continue
@@ -275,6 +367,14 @@ def main():
         score = 10 * (len(ds[0]) + len(ds[1])) + 5 * (len(df[0]) + len(df[1])) \
             + 5 * (len(da[0]) + len(da[1])) + 8 * (len(dg[0]) + len(dg[1]))
         if score == 0:
+            # Changes of numbers only (thresholds, formulas, game values). Compilers
+            # differ in small constants too, so keep only values that are not tiny.
+            co = collections.Counter(x for x in fo['imm'] if not -8 <= x <= 8)
+            cn = collections.Counter(x for x in fn['imm'] if not -8 <= x <= 8)
+            dc = (sorted((co - cn).elements()), sorted((cn - co).elements()))
+            ratio = (fo['size'] + 8) / (fn['size'] + 8)
+            if dc[0] or dc[1] or not 0.8 < ratio < 1.25:
+                const_rows.append((len(dc[0]) + len(dc[1]), o, n, sym, dc, (fo['size'], fn['size'])))
             continue
         rows.append((score, o, n, sym, ds, df, di, da, dg, ncalls, (fo['size'], fn['size'])))
     rows.sort(key=lambda r: -r[0])
@@ -287,6 +387,12 @@ def main():
         if dg[0] or dg[1]: print(f"   call only 1.03z {dg[0]}  only ours {dg[1]}")
         if 0 < len(di[0]) + len(di[1]) <= 16:
             print(f"   imm  only 1.03z {[fmt_num(x) for x in di[0]]}  only ours {[fmt_num(x) for x in di[1]]}")
+
+    const_rows.sort(key=lambda r: (-r[0], r[3]))
+    print(f"\n#### matched game functions that differ only in constants or size: {len(const_rows)}")
+    for k, o, n, sym, dc, sizes in const_rows:
+        print(f"== {sym}  1.03z {o}  ours {n}  size {sizes[0]}/{sizes[1]}"
+              f"  only 1.03z {[fmt_num(x) for x in dc[0][:12]]}  only ours {[fmt_num(x) for x in dc[1][:12]]}")
 
     print("\n#### our game functions without a match")
     for n in sorted(game_new - set(rmatch)):
