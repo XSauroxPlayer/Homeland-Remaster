@@ -666,65 +666,49 @@ Image *PlayerImages::ColorImage( Image *pImage, int iDarken,
 		RGBQUAD rgb;
 		int iSize = iWidth * iHeight;
 		WORD *pWhich = pSave2;
+		// As 1.03z does it: pants are looked for only below the shirt (after 16 shirt
+		// pixels, rows go top down), hair only above it, and the darkening widens the
+		// channels to the surface's bits in one shift so 6-bit green keeps its low bit.
+		int iShirtPixels = 0;
 		for (i=0; i<iSize; i++) {
 			WORD &b = *pWhich;
 			if (b!=wBackground) {
 				// this is an opaque bit, so try recoloring it
 				GetRGB( rgb, b );
-				int iFoundShirt = 0;  // see if its brown
-				int iFoundPants = 0;  // see if its pants
-				int iFoundHair = 0;
-
 				int iRed = rgb.rgbRed >> rgbRed;
 				int iGreen = rgb.rgbGreen >> rgbGreen;
 				int iBlue = rgb.rgbBlue >> rgbBlue;
-				/*
-				if ( (iRed > (iGreen << 1) - 4 && iRed < (iGreen << 1)+4) &&
-					 (iGreen > (iBlue << 1) - 2 && iGreen < (iBlue << 1)+2))
-					 iFoundShirt = 1;
-				*/
-				if ( iGreen && !iRed && !iBlue ) iFoundShirt = 1;
 
-				if ( !iFoundShirt /*&& (j > jquarter)*/ && (iRed > (iGreen << 1) - 4 && iRed < (iGreen << 1)+4) &&
-					 (iGreen > (iBlue << 1) - 2 && iGreen < (iBlue << 1)+2))
-					 iFoundPants = 1;
-				/*
-				if ( (j > 30) && (iRed > iGreen) &&
-					 (iGreen > iBlue) &&
-					 (iRed > 9 && iRed < GetRedMax()-1) )
-					 iFoundPants = 1;
-					 */
+				const bool bShirt = iGreen && !iRed && !iBlue;
+				if (bShirt) iShirtPixels++;
+				const bool bPants = !bShirt && iShirtPixels > 16 && iGreen &&
+					(iRed > (iGreen << 1) - 4 || iRed > iGreen) && iRed < (iGreen << 1) + 4 &&
+					iGreen > (iBlue << 1) - 3 && iGreen < (iBlue << 1) + 2;
+				const bool bHair = !bShirt && !bPants && !iShirtPixels &&
+					iRed + 10 > (iBlue << 2) && iGreen + 10 > (iBlue << 2);
 
-
-				if ( !iFoundPants && !iFoundShirt /*&& (j < jthird)*/ && (iRed+10 > (iBlue << 2)) &&
-					(iGreen+10 > (iBlue << 2)) ) {
-					 iFoundHair = 1;
+				if (bShirt) {
+					const int iShade = iGreen;
+					iRed = iShirt.red * iShade;
+					iGreen = iShirt.green * iShade;
+					iBlue = iShirt.blue * iShade;
 				}
-
-				if (iFoundShirt) {
-					int iShade = iGreen; //  + rand.Eval( 2 );
-					if (iShade == 0) iShade = 1;
-					iRed = iShirt.red * iShade;  if (iRed > rgb16.depth.rgbRed) iRed = rgb16.depth.rgbRed;
-					iGreen = iShirt.green * iShade;  if (iGreen > rgb16.depth.rgbGreen) iGreen = rgb16.depth.rgbGreen;
-					iBlue = iShirt.blue * iShade;  if (iBlue > rgb16.depth.rgbBlue) iBlue = rgb16.depth.rgbBlue;
-				}
-				else if (iFoundPants) {
+				else if (bPants) {
 					iRed += iPants.red;  if (iRed < 0) iRed = 0;
 					iGreen += iPants.green; if (iGreen < 0) iGreen = 0;
 					iBlue += iPants.blue;  if (iBlue < 0) iBlue = 0;
 				}
-				else if (iFoundHair) {
+				else if (bHair) {
 					iRed += iHair.red;  if (iRed < 0) iRed = 0;
 					iGreen += iHair.green;  if (iGreen < 0) iGreen = 0;
 					iBlue += iHair.blue;  if (iBlue < 1) iBlue = 1;
 				}
-				iRed = ( iRed * iDarken ) >> 7;  iRed <<= rgbRed;
-				iGreen = ( iGreen * iDarken ) >> 7;  iGreen <<= rgbGreen;
-				iBlue = ( iBlue * iDarken ) >> 7;  iBlue <<= rgbBlue;
+				iRed = min(( iRed * iDarken ) >> (7 - rgbRed), (int) rgb16.depth.rgbRed);
+				iGreen = min(( iGreen * iDarken ) >> (7 - rgbGreen), (int) rgb16.depth.rgbGreen);
+				iBlue = min(( iBlue * iDarken ) >> (7 - rgbBlue), (int) rgb16.depth.rgbBlue);
 				WORD wAlterColor = (iRed << rgb16.Position.rgbRed)|
 					   (iGreen << rgb16.Position.rgbGreen)|
 					   (iBlue << rgb16.Position.rgbBlue);
-				//WORD wAlterColor = (WORD) GetColor( iRed, iGreen, iBlue );
 
 				if (wAlterColor == wBackground) wAlterColor += 1;
 				b = wAlterColor;
