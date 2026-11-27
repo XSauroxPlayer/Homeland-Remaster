@@ -59,6 +59,53 @@ void MarkDirty() { if (g_hDirty != NULL) ::SetEvent( g_hDirty ); }
 bool g_bHD = false;
 Surface *g_pAll = NULL;         // every surface the game made, for dropping their twins
 
+// For tests: with HOMELAND_PERF=<file> in the environment, a line a second
+// goes to the file: the frames the game flipped, and the milliseconds it spent
+// in blits, in the twins' part of them (CopyHi) and in following its own
+// pixel writes on surfaces with twins (Lock, GetDC).
+struct Perf {
+	LONGLONG llBlit = 0, llHi = 0, llFollow = 0, llSecond = 0;
+	DWORD dwFrames = 0;
+	FILE *f = NULL;
+	bool bInit = false;
+} g_perf;
+
+LONGLONG PerfNow() {
+	LARGE_INTEGER t;
+	::QueryPerformanceCounter( &t );
+	return t.QuadPart;
+}
+
+class PerfTime {
+	LONGLONG &m_ll, m_t0;
+public:
+	explicit PerfTime( LONGLONG &ll ) : m_ll( ll ), m_t0( PerfNow() ) {}
+	~PerfTime() { m_ll += PerfNow() - m_t0; }
+};
+
+void PerfFrame() {
+	if (!g_perf.bInit) {
+		g_perf.bInit = true;
+		char sz[MAX_PATH];
+		DWORD n = ::GetEnvironmentVariableA( "HOMELAND_PERF", sz, MAX_PATH );
+		if (n != 0 && n < MAX_PATH) fopen_s( &g_perf.f, sz, "w" );
+		g_perf.llSecond = PerfNow();
+	}
+	if (g_perf.f == NULL) return;
+	g_perf.dwFrames++;
+	LARGE_INTEGER freq;
+	::QueryPerformanceFrequency( &freq );
+	const LONGLONG now = PerfNow();
+	if (now - g_perf.llSecond < freq.QuadPart) return;
+	const double ms = 1000.0 / freq.QuadPart;
+	fprintf( g_perf.f, "frames %lu  blit %.1f  hi %.1f  follow %.1f  (ms in %.0f)\n", g_perf.dwFrames,
+		g_perf.llBlit * ms, g_perf.llHi * ms, g_perf.llFollow * ms, (now - g_perf.llSecond) * ms );
+	fflush( g_perf.f );
+	g_perf.llBlit = g_perf.llHi = g_perf.llFollow = 0;
+	g_perf.dwFrames = 0;
+	g_perf.llSecond = now;
+}
+
 DDPIXELFORMAT PixelFormat( DWORD bpp ) {
 	DDPIXELFORMAT pf;
 	::ZeroMemory( &pf, sizeof(pf) );
@@ -274,6 +321,7 @@ public:
 	// drawing ------------------------------------------------------------
 	STDMETHOD(Blt)( LPRECT pDest, LPDIRECTDRAWSURFACE2 pSrc, LPRECT pSrcRect, DWORD dwFlags, LPDDBLTFX pFx ) {
 		AutoLock lock;
+		PerfTime perf( g_perf.llBlit );
 		RECT d = pDest != NULL ? *pDest : Bounds();
 		if (!Inside( d )) return DDERR_INVALIDRECT;
 		if (dwFlags & DDBLT_COLORFILL) {
@@ -302,6 +350,7 @@ public:
 	}
 	STDMETHOD(BltFast)( DWORD x, DWORD y, LPDIRECTDRAWSURFACE2 pSrc, LPRECT pSrcRect, DWORD dwTrans ) {
 		AutoLock lock;
+		PerfTime perf( g_perf.llBlit );
 		Surface *pS = From( pSrc );
 		if (pS == NULL) return DDERR_INVALIDPARAMS;
 		RECT s = pSrcRect != NULL ? *pSrcRect : pS->Bounds();
@@ -321,6 +370,7 @@ public:
 	STDMETHOD(Flip)( LPDIRECTDRAWSURFACE2, DWORD ) {
 		AutoLock lock;
 		if (m_pBack == NULL) return DDERR_NOTFLIPPABLE;
+		PerfFrame();
 		BYTE *p = m_pBits; m_pBits = m_pBack->m_pBits; m_pBack->m_pBits = p;
 		// the twins go with their pictures: both or none
 		if (m_pHi != NULL || m_pBack->m_pHi != NULL) {
@@ -343,13 +393,24 @@ public:
 			p += pRect->top * m_lPitch + pRect->left * (LONG) (m_dwBpp / 8);
 		}
 		// the twin follows what the game writes: see Unlock
-		EndSnapshot();
-		if (m_pHi != NULL) TakeSnapshot( pRect != NULL ? *pRect : Bounds() );
+		{
+			PerfTime perf( g_perf.llFollow );
+			EndSnapshot();
+			if (m_pHi != NULL) TakeSnapshot( pRect != NULL ? *pRect : Bounds() );
+		}
 		pDesc->lpSurface = p;
 		pDesc->dwFlags |= DDSD_LPSURFACE;
 		return DD_OK;
 	}
-	STDMETHOD(Unlock)( LPVOID ) { AutoLock lock; EndSnapshot(); Touched(); return DD_OK; }
+	STDMETHOD(Unlock)( LPVOID ) {
+		AutoLock lock;
+		{
+			PerfTime perf( g_perf.llFollow );
+			EndSnapshot();
+		}
+		Touched();
+		return DD_OK;
+	}
 
 	// GDI access: the game's surfaces are plain memory, so a DC works on a
 	// DIB section copy that is written back on ReleaseDC.
@@ -495,7 +556,10 @@ private:
 
 	void EndDC() {
 		::GdiFlush();
-		if (m_pHi != NULL) UpdateHi( m_pBits, m_lPitch, m_pDCBits, m_lPitch, Bounds() );
+		if (m_pHi != NULL) {
+			PerfTime perf( g_perf.llFollow );
+			UpdateHi( m_pBits, m_lPitch, m_pDCBits, m_lPitch, Bounds() );
+		}
 		::CopyMemory( m_pBits, m_pDCBits, (size_t) m_lPitch * m_dwHeight );
 		::SelectObject( m_hDC, m_hOldBitmap );
 		::DeleteDC( m_hDC );
@@ -587,6 +651,7 @@ private:
 	// itself, so a new twin starts from the picture the blit draws on.
 	void CopyHi( const RECT &d, Surface *pS, const RECT &s, const DDCOLORKEY *pKey ) {
 		if (!g_bHD) return;
+		PerfTime perf( g_perf.llHi );
 		Surface *pSrcHi = pS->SourceHi();
 		if (m_pHi == NULL && pSrcHi == NULL && !IsScreen()) return;
 		Surface *pHi = EnsureHi();
