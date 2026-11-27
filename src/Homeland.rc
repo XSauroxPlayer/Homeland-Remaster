@@ -2379,8 +2379,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,1
- PRODUCTVERSION 1,0,0,1
+ FILEVERSION 1,1,0,0
+ PRODUCTVERSION 1,1,0,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -2397,13 +2397,13 @@ BEGIN
         BEGIN
             VALUE "Comments", "Web site:  http://www.dragonlore.com\0"
             VALUE "CompanyName", "DragonLore & Red Dragon Software\0"
-            VALUE "FileDescription", "HOMELAND MFC Application\0"
-            VALUE "FileVersion", "Homeland Alpha\0"
+            VALUE "FileDescription", "Homeland Remaster\0"
+            VALUE "FileVersion", "1.1.0\0"
             VALUE "InternalName", "HOMELAND\0"
             VALUE "LegalCopyright", "Copyright © 1997\0"
             VALUE "OriginalFilename", "HOMELAND.EXE\0"
-            VALUE "ProductName", "HOMELAND Application\0"
-            VALUE "ProductVersion", "Alpha\0"
+            VALUE "ProductName", "Homeland Remaster\0"
+            VALUE "ProductVersion", "Remaster 1.1.0\0"
         END
     END
     BLOCK "VarFileInfo"

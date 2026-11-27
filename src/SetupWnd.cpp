@@ -23,7 +23,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-const char *szVersion = "Version: 1.0.0";
+const char *szVersion = "Remaster 1.1.0";
 /////////////////////////////////////////////////////////////////////////////
 // CSetupWnd
 Image *CSetupWnd::m_pBackgroundImage[9];
