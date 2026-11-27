@@ -3,6 +3,7 @@
 
 #include "stdafx.h"
 #include "SoftDraw.h"
+#include "D3DPresent.h"
 
 #include <dwmapi.h>
 #include <process.h>
@@ -527,14 +528,16 @@ static void DumpFrame( const void *pInfo, DWORD dwInfo, const std::vector<BYTE> 
 	fclose( f );
 }
 
-void Present() {
+// Shows the primary in the game window; true when Direct3D did it (it also
+// waits for the display then).
+bool Present() {
 	DWORD w, h, bpp;
 	LONG pitch;
 	HWND hWnd;
 	{
 		AutoLock lock;
 		hWnd = g_hWnd;
-		if (g_pPrimary == NULL || hWnd == NULL) return;
+		if (g_pPrimary == NULL || hWnd == NULL) return false;
 		w = min( (DWORD) g_view.cx, g_pPrimary->Width() );
 		h = min( (DWORD) g_view.cy, g_pPrimary->Height() );
 		bpp = g_pPrimary->Bpp(); pitch = g_pPrimary->Pitch();
@@ -553,13 +556,14 @@ void Present() {
 	bmi.masks[0] = pf.dwRBitMask; bmi.masks[1] = pf.dwGBitMask; bmi.masks[2] = pf.dwBBitMask;
 	DumpFrame( &bmi, sizeof(bmi), g_Frame );
 
-	if (!::IsWindowVisible( hWnd ) || ::IsIconic( hWnd )) return;
+	if (!::IsWindowVisible( hWnd ) || ::IsIconic( hWnd )) return false;
 
 	RECT rcClient, v = ViewRect( hWnd, w, h );
+	if (D3DPresent::Show( hWnd, &g_Frame[0], pitch, w, h, bpp, v )) return true;
 	::GetClientRect( hWnd, &rcClient );
 	// no DCX_CLIPCHILDREN: the game's child windows are drawn by the game itself
 	HDC hDC = ::GetDCEx( hWnd, NULL, DCX_CACHE | DCX_CLIPSIBLINGS );
-	if (hDC == NULL) return;
+	if (hDC == NULL) return false;
 	::PatBlt( hDC, 0, 0, rcClient.right, v.top, BLACKNESS );
 	::PatBlt( hDC, 0, v.bottom, rcClient.right, rcClient.bottom - v.bottom, BLACKNESS );
 	::PatBlt( hDC, 0, v.top, v.left, v.bottom - v.top, BLACKNESS );
@@ -568,6 +572,7 @@ void Present() {
 	::StretchDIBits( hDC, v.left, v.top, v.right - v.left, v.bottom - v.top, 0, 0, w, h,
 		&g_Frame[0], (BITMAPINFO *) &bmi, DIB_RGB_COLORS, SRCCOPY );
 	::ReleaseDC( hWnd, hDC );
+	return false;
 }
 
 // The game's buttons and dialogs are real windows placed in logical screen
@@ -596,6 +601,7 @@ void ClipCursorToScreen() {
 }
 
 unsigned __stdcall PresentThread( void * ) {
+	bool bD3D = false;  // Direct3D paces the frames itself
 	while (!g_lStop) {
 		// redraw when the primary changed, and now and then anyway in case
 		// Windows painted over the window
@@ -603,9 +609,10 @@ unsigned __stdcall PresentThread( void * ) {
 		if (g_lStop) break;
 		UpdateView();
 		ClipCursorToScreen();
-		::DwmFlush();
-		Present();
+		if (!bD3D) ::DwmFlush();
+		bD3D = Present();
 	}
+	D3DPresent::Shutdown();
 	::ClipCursor( NULL );
 	return 0;
 }
