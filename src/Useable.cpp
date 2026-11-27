@@ -21,6 +21,7 @@
 #include "line.h"
 #include "math.h"
 #include "DSound.h"
+#include "TalkWnd.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -741,9 +742,22 @@ int Ship::ReceiveSignal( const int &iSignal, Player *pPlayer ) {
 	}
 
 	// switch states
-	if (iSignal == -1) 
+	if (iSignal == -1) {
+		if (!m_iOpen && m_iKeyNum == 0x1005) {
+			// 1.03z: this ship sails only with player 2446, who is asked instead
+			Player *pCaptain = FindPlayer( 2446 );
+			if (pCaptain == NULL) return 0;
+			CMainFrame *pMainFrame = GetMainFrame();
+			new CTalkWnd( pMainFrame->traveller, pCaptain, pMainFrame );
+			return 0;
+		}
 		m_iOpen = !m_iOpen;
-	else m_iOpen = iSignal;
+	} else {
+		const int iWasOpen = m_iOpen;
+		m_iOpen = iSignal;
+		// 1.03z: saving deboards every ship; one already docked is left alone
+		if (m_iOpen == iWasOpen && GetMainFrame()->m_bSaveGame) return 0;
+	}
 	//if (m_pMast) m_pMast->m_iWhichImageX = m_iOpen;
 
 	if (m_iOpen) { // bridge is up, move stuff off middle
@@ -778,6 +792,11 @@ int Ship::ReceiveSignal( const int &iSignal, Player *pPlayer ) {
 
 			//if (pObj != m_pMast) 
 			pObj->m_iHidden = -1;
+			if (pObj->Type() == PLAYER) { // 1.03z
+				Player *pPassenger = (Player *) pObj;
+				pPassenger->m_iDrivingNum = m_iKeyNum;
+				pPassenger->m_iOnObject = m_iKeyNum;
+			}
 		}
 		// set player's control over ship
 		pPlayer->m_pDriving = this;
@@ -793,6 +812,7 @@ int Ship::ReceiveSignal( const int &iSignal, Player *pPlayer ) {
 				Player *pDriver = (Player *) pObj;
 				pDriver->m_pDriving = NULL;
 				pDriver->m_iDrivingNum = -1;
+				pDriver->m_iOnObject = m_iKeyNum; // 1.03z: still standing on the ship
 			}
 		}
 	}
