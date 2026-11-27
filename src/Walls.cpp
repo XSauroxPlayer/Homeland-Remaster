@@ -303,7 +303,7 @@ void Wall::SetImageXY( const int &whichx, const int &whichy ) {
 IMPLEMENT_SERIAL( Wall, Object, VERSIONABLE_SCHEMA|10 );
  
 void Wall::Serialize(CArchive& ar) {
-	int nVersion;
+	int nVersion = 10; // storing writes the schema in IMPLEMENT_SERIAL
 	if (ar.IsLoading()) nVersion = ar.GetObjectSchema();
 
 	if (nVersion > 9) {

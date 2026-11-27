@@ -858,7 +858,7 @@ PlayerImages *Human::m_pPlayerImages[ 3 ];
 int Human::m_iCnt[ 3 ];
 int Human::m_iTotCnt;
 void Human::Serialize(CArchive& ar) {
-	int nVersion;
+	int nVersion = 2; // storing writes the schema in IMPLEMENT_SERIAL
 	if (!ar.IsStoring()) nVersion = ar.GetObjectSchema();
 	ar.SerializeClass(RUNTIME_CLASS(Player));
 	Player::Serialize( ar );

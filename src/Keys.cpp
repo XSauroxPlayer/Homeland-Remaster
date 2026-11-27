@@ -34,7 +34,7 @@ extern CObList scenerylist;
 IMPLEMENT_SERIAL( KeyStorage, CObject, VERSIONABLE_SCHEMA|3 );
 
 void KeyStorage::Serialize(CArchive& ar) {
-	int nVersion;
+	int nVersion = 3; // storing writes the schema in IMPLEMENT_SERIAL
 	if (ar.IsLoading()) nVersion = ar.GetObjectSchema();
 
 	CObject::Serialize( ar );
