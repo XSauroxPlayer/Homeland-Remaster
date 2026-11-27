@@ -36,6 +36,16 @@ static char THIS_FILE[] = __FILE__;
 /////////////////////////////////////////////////////////////////////////////
 // CMainFrame message handlers for Players
 
+// The info panel between the portraits, which takes the extra width.
+void CMainFrame::CreateInfoWnd()
+{
+	const int dx = ScreenDX(), dy = ScreenDY();
+	CRect rcInfo( 312, 370+dy, 433+dx, 468+dy );
+	m_pInfoWnd = new CDDEdit();
+	m_pInfoWnd->Create(this, rcInfo, 0 );
+	m_pInfoWnd->SetBackground( m_pBackgroundImage, rcInfo );
+}
+
 BOOL CMainFrame::CreatePlayerControls() 
 {
     if (m_iPlayerControlsCreated) {
@@ -265,11 +275,7 @@ BOOL CMainFrame::CreatePlayerControls()
 	//CRect rcList( 0, 0, 200, 200 );
 
 
-	m_pInfoWnd = new CDDEdit();
-	// the info panel between the portraits takes the extra width
-	CRect rcInfo( 312, 370+dy, 433+dx, 468+dy );
-	m_pInfoWnd->Create(this, rcInfo, 0 );
-	m_pInfoWnd->SetBackground( m_pBackgroundImage, rcInfo );
+	CreateInfoWnd();
 	//m_pInfoWnd->AddLines( CString("Testing.") );
 
 

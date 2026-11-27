@@ -48,20 +48,13 @@ MapMaster::MapMaster( CPoint *pos, int xc, int yc) :
 	InitView(); // sets xrange and yrange
 
 	ybot = ytop = 0;
-	xbot = new int [ yrange * 2 + 1 ];
-	xtop = new int [ yrange * 2 + 1 ];
-	for (int i=0; i<yrange*2+1; i++) xbot[i] = xtop[i] = 0;
+	int i;
 	for (i=0; i<6; i++) {
 		Tree[i] = NULL;
 		Mountain[i] = NULL;
 		DarkPatch[i] = NULL;
 		Rock[i] = NULL;
 		pShrub[i] = NULL;
-	}
-
-	CellLight = new cellstruct * [ xrange * 2 + 1];
-	for (int ic=0; ic<xrange*2+1; ic++) {
-		CellLight[ic] = new cellstruct [ yrange * 2 + 1];
 	}
 
 	KnownWorld = NULL;
@@ -295,8 +288,7 @@ MapMaster::~MapMaster() {
 	delete pCrashHolder;
 
 	// delete group;
-	delete [] xtop;
-	delete [] xbot;
+	FreeView();
 	while (!loaded_land.IsEmpty() ) {
 		delete loaded_land.RemoveHead();
 	}
@@ -306,11 +298,6 @@ MapMaster::~MapMaster() {
 		delete land_graph;
 	}
 	//delete map_image_master;
-
-	for (int ic=0; ic<xrange*2+1; ic++) {
-		delete [] CellLight[ic];
-	}
-	delete [] CellLight;
 
 	// go thru and remove items first
 	CObList OHList;
@@ -343,9 +330,6 @@ MapMaster::~MapMaster() {
 		}
 		delete [] cellarray;
 	}
-
-	delete [] xlo;
-	delete [] xhi;
 
 	for (int i=0; i<6; i++) {
 		if (Tree[i] != NULL) Tree[i]->m_pHolder = NULL, delete Tree[i];
@@ -405,6 +389,40 @@ void MapMaster::InitView( ) {
 	// ones kept in memory around the centre reach xrange cells sideways
 	xrange = max( max( (iSpan + 1) / 2, iFar - 2 ), 3 + m_iExtraX + m_iExtraY );
 	yrange = max( m_iRowsAbove, m_iRowsBelow );
+
+	xbot = new int [ yrange * 2 + 1 ];
+	xtop = new int [ yrange * 2 + 1 ];
+	for (int i=0; i<yrange*2+1; i++) xbot[i] = xtop[i] = 0;
+	CellLight = new cellstruct * [ xrange * 2 + 1 ];
+	for (int ic=0; ic<xrange*2+1; ic++) CellLight[ic] = new cellstruct [ yrange * 2 + 1 ];
+}
+
+void MapMaster::FreeView() {
+	delete [] xlo;  xlo = NULL;
+	delete [] xhi;  xhi = NULL;
+	delete [] xbot;  xbot = NULL;
+	delete [] xtop;  xtop = NULL;
+	if (CellLight != NULL) {
+		for (int ic=0; ic<xrange*2+1; ic++) delete [] CellLight[ic];
+		delete [] CellLight;
+		CellLight = NULL;
+	}
+}
+
+void MapMaster::ResizeView() {
+	FreeView();
+	width = 0;
+	InitView();
+}
+
+bool MapMaster::ViewInMemory( const CPoint &ptCell ) const {
+	int x = ptCell.x - tx, y = ptCell.y - ty;
+	if (x < 0) x += worldcellx;
+	if (x >= worldcellx) x -= worldcellx;
+	if (y < 0) y += worldcelly;
+	if (y >= worldcelly) y -= worldcelly;
+	// the same margins UpdateOHList asks for before it has the cells reloaded
+	return x >= xrange + 4 && x <= wide - (xrange + 6) && y >= yrange + 3 && y <= high - (yrange + 3);
 }
 
 

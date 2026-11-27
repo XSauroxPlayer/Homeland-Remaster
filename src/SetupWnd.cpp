@@ -203,11 +203,12 @@ CSetupWnd::CSetupWnd( const int &iFullScreen, const int &iSaveOn, const int &iOK
 
 	// sound & music
 	if (!m_iFullScreen) {
-		m_MusicBar.Create( this, CRect( 294, 110, 294 + 157, 110 + 36 ), 
+		// moved up from 110 and 165 to make room for the screen rows
+		m_MusicBar.Create( this, CRect( 294, 78, 294 + 157, 78 + 36 ), 
 			m_pBackgroundImage[MUSICBAR], 0, m_pBackgroundImage[MUSICTAB] );
 		m_MusicBar.SetLevels( 15 );
 		m_MusicBar.Link( this, 0 );
-		m_SoundBar.Create( this, CRect( 294, 165, 294 + 157, 165 + 36 ), 
+		m_SoundBar.Create( this, CRect( 294, 136, 294 + 157, 136 + 36 ), 
 			m_pBackgroundImage[SOUNDBAR], 0, m_pBackgroundImage[SOUNDTAB] );
 		m_SoundBar.SetLevels( 10 );
 		m_SoundBar.Link( this, 1 );
@@ -349,6 +350,7 @@ BEGIN_MESSAGE_MAP(CSetupWnd, CDDialog)
 	ON_BN_CLICKED(IDC_MUSIC, OnMusic)
 	ON_BN_CLICKED(IDC_EXIT, OnExit)
 	ON_WM_MOUSEMOVE()
+	ON_WM_LBUTTONDOWN()
 	ON_WM_ACTIVATE()
 	ON_WM_SETCURSOR()
 	ON_WM_KEYDOWN()
@@ -406,36 +408,53 @@ void CSetupWnd::OnPaint()
 	*/
 
 	if (!m_iFullScreen) {
-		CPoint ptOffset( 10 + OverlayDX(), 10 + OverlayDY() );
+		const CPoint ptOffset = rcDestSave.TopLeft();
 		rcDest = CRect( ptOffset.x+30, ptOffset.y+70, ptOffset.x+30+200, ptOffset.y+70+39);
 		rcThis = CRect( 0, 0, 200, 39);
 		ptDest = CPoint3D( rcDest.left, rcDest.top, 0 );
 		m_pBackgroundImage[TITLE]->put( GetPrimaryDDSurface(), ptDest, rcDest,
 			rcThis, 0, 0 );
 
-		rcDest = CRect( ptOffset.x+347, ptOffset.y+88, ptOffset.x+54+347, ptOffset.y+22+88);
+		rcDest = CRect( ptOffset.x+347, ptOffset.y+56, ptOffset.x+54+347, ptOffset.y+22+56);
 		rcThis = CRect( 0, 0, 54, 22);
 		ptDest = CPoint3D( rcDest.left, rcDest.top, 0 );
 		m_pBackgroundImage[MUSIC]->put( GetPrimaryDDSurface(), ptDest, rcDest,
 			rcThis, 0, 0 );
 
-		rcDest = CRect( ptOffset.x+347, ptOffset.y+145, ptOffset.x+54+347, ptOffset.y+22+145);
+		rcDest = CRect( ptOffset.x+347, ptOffset.y+114, ptOffset.x+54+347, ptOffset.y+22+114);
 		rcThis = CRect( 0, 0, 54, 22);
 		ptDest = CPoint3D( rcDest.left, rcDest.top, 0 );
 		m_pBackgroundImage[SOUND]->put( GetPrimaryDDSurface(), ptDest, rcDest,
 			rcThis, 0, 0 );
 
-		rcDest = CRect( ptOffset.x+294, ptOffset.y+110, ptOffset.x+154+294, ptOffset.y+36+110);
-		rcThis = CRect( 294, 110, 294+154, 110+36);
+		rcDest = CRect( ptOffset.x+294, ptOffset.y+78, ptOffset.x+154+294, ptOffset.y+36+78);
+		rcThis = CRect( 294, 78, 294+154, 78+36);
 		ptDest = CPoint3D( rcDest.left, rcDest.top, 0 );
 		m_pBackgroundImage[REDUCED]->put( GetPrimaryDDSurface(), ptDest, rcDest,
 			rcThis, 0, 0 );
 
-		rcDest = CRect( ptOffset.x+294, ptOffset.y+165, ptOffset.x+154+294, ptOffset.y+36+165);
-		rcThis = CRect( 294, 165, 294+154, 165+36);
+		rcDest = CRect( ptOffset.x+294, ptOffset.y+136, ptOffset.x+154+294, ptOffset.y+36+136);
+		rcThis = CRect( 294, 136, 294+154, 136+36);
 		ptDest = CPoint3D( rcDest.left, rcDest.top, 0 );
 		m_pBackgroundImage[REDUCED]->put( GetPrimaryDDSurface(), ptDest, rcDest,
 			rcThis, 0, 0 );
+
+		// resolution and scale, each between arrows that step it
+		const ScreenMode mode = GetScreenMode();
+		CString szRow[2];
+		szRow[0].Format( "<  %d x %d  >", mode.iWidth, mode.iHeight );
+		szRow[1].Format( "<  Scale %dx  >", mode.iScale );
+		for (int i = 0; i < 2; i++) {
+			rcThis = ScreenRowRect( i );
+			rcDest = rcThis;
+			rcDest.OffsetRect( ptOffset );
+			ptDest = CPoint3D( rcDest.left, rcDest.top, 0 );
+			m_pBackgroundImage[REDUCED]->put( GetPrimaryDDSurface(), ptDest, rcDest,
+				rcThis, 0, 0 );
+			CDDString szDD( szRow[i], CWHITE );
+			szDD.DrawString( CPoint( rcDest.CenterPoint().x - szDD.GetPixelLength() / 2, rcDest.top ),
+				CRect( 0, 0, g_iScreenW, g_iScreenH ) );
+		}
 	}
 
 	JustRedrew( rcDestSave );
@@ -446,11 +465,12 @@ void CSetupWnd::OnPaint()
 		pWnd = pWnd->GetNextWindow();
 	}
 
-	CPoint ptDraw( 480, 3 );
-	if (!m_iFullScreen) ptDraw = CPoint( 320 + OverlayDX(), 75 + OverlayDY() );
-	CDDString szDD( szVersion, CWHITE );
-	//szDD.m_pStringImage->m_iNoColorKey = 1;
-	szDD.DrawString( ptDraw );
+	// the version, on the full-screen menu only: the in-game one has the screen
+	// rows where it was
+	if (m_iFullScreen) {
+		CDDString szDD( szVersion, CWHITE );
+		szDD.DrawString( CPoint( 480, 3 ) );
+	}
 
 	if (m_iFullScreen && !iCDCheck) {
 		int iFilesThere = CheckForFile( CString("Intro.avi") );
@@ -487,6 +507,45 @@ void CSetupWnd::OnPaint()
 	ValidateRect( NULL );
 
 	// Do not call CWnd::OnPaint() for painting messages
+}
+
+// The resolution (0) and scale (1) rows, in this window: a click on the left
+// half steps back, on the right half forward.
+CRect CSetupWnd::ScreenRowRect( int iRow )
+{
+	return CRect( 294, 176 + iRow * 20, 452, 192 + iRow * 20 );
+}
+
+void CSetupWnd::OnLButtonDown(UINT nFlags, CPoint point)
+{
+	if (!m_iFullScreen) {
+		for (int i = 0; i < 2; i++) {
+			const CRect rc = ScreenRowRect( i );
+			if (rc.PtInRect( point )) {
+				const int iStep = (point.x < rc.CenterPoint().x) ? -1 : 1;
+				StepScreen( (i == 0) ? iStep : 0, (i == 1) ? iStep : 0 );
+				return;
+			}
+		}
+	}
+	CDDialog::OnLButtonDown( nFlags, point );
+}
+
+// Switches to the next resolution or scale at once, and keeps it for next time.
+void CSetupWnd::StepScreen( int iResStep, int iScaleStep )
+{
+	const ScreenMode mode = StepScreenMode( iResStep, iScaleStep ), cur = GetScreenMode();
+	if (mode.iWidth == cur.iWidth && mode.iHeight == cur.iHeight && mode.iScale == cur.iScale) return;
+	int w, h;
+	if (!ScreenModeSize( mode, w, h )) return;
+
+	// this window stays in the middle of the screen: moved first, since the
+	// frame redraws everything once the screen has its new size
+	const UINT uFlags = SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOREDRAW;
+	SetWindowPos( NULL, 10 + (w - 640) / 2, 10 + (h - 480) / 2, 0, 0, uFlags );
+	if (GetMainFrame()->SetScreenSize( w, h )) SetScreenMode( mode );
+	else SetWindowPos( NULL, 10 + OverlayDX(), 10 + OverlayDY(), 0, 0, uFlags );
+	RedrawWindow();
 }
 
 

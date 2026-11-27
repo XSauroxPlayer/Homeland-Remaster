@@ -257,6 +257,7 @@
     <ClCompile Include="src\Rename.cpp" />
     <ClCompile Include="src\SaveGame.cpp" />
     <ClCompile Include="src\Scenery.cpp" />
+    <ClCompile Include="src\Screen.cpp" />
     <ClCompile Include="src\Scroll.cpp" />
     <ClCompile Include="src\SelectObject.cpp" />
     <ClCompile Include="src\Settings.cpp" />

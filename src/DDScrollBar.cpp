@@ -133,7 +133,11 @@ void CDDScrollBar::OnPaint()
 		rcClient, 0, 0 );
 
 	if (m_iHiddenMax > 0) {
-		CRect rcBar = CRect( 0, 0, m_rcBar.Width(), m_rcBar.Height() );
+		// the knob is on the screen: it follows the window, which moves with its parent
+		const CSize szBar = m_rcBar.Size();
+		m_rcBar = CRect( rcWindow.TopLeft(), szBar );
+		if (m_iVertical) m_rcBar.OffsetRect( 0, m_iBarPresent );
+		else m_rcBar.OffsetRect( m_iBarPresent, 0 );
 		ptDest = CPoint3D( m_rcBar.left, m_rcBar.top, 0 );
 		m_pBarImage->put( GetPrimaryDDSurface(), ptDest, m_rcBar,
 			m_pBarImage->whichx, 0 );

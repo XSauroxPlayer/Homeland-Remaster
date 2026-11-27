@@ -146,6 +146,14 @@ CInventory::CInventory( int iExternal ) : m_pPlayer( NULL ), m_pBackgroundImage(
 
 }
 
+void CInventory::ShiftX( int ddx ) {
+	m_ptTopLeft.x += ddx;
+	for (int i=0; i<m_iTotItems; i++) m_rcItem[i].OffsetRect( ddx, 0 );
+	m_rcBag.OffsetRect( ddx, 0 );
+	SetWindowPos( NULL, m_ptTopLeft.x, m_ptTopLeft.y, 0, 0,
+		SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOREDRAW );
+}
+
 int CInventory::MakeInventoryImages() {
 	m_pBack = new Image();
 	m_pBack->SetColorKey( -2 );

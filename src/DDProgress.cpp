@@ -58,6 +58,16 @@ int CDDProgress::DrawBar() {
 	
 	if (m_pDDSurf == NULL) return 0;
 
+	// the rectangles are on the screen: they follow the window when it moves
+	CRect rcWindow;
+	GetWindowRect( rcWindow );
+	const CSize szMoved = rcWindow.TopLeft() - Meterrectangle.TopLeft();
+	if (szMoved != CSize( 0, 0 )) {
+		Meterrectangle.OffsetRect( szMoved );
+		rightrectangle.OffsetRect( szMoved );
+		if (!leftrectangle.IsRectNull()) leftrectangle.OffsetRect( szMoved );
+	}
+
 	// blit this rectangle to the screen
 	DDBLTFX ddbltfx;
 	ddbltfx.dwSize = sizeof(DDBLTFX);

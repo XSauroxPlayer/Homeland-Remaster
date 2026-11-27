@@ -89,7 +89,12 @@ public:
 
 	MapMaster(CPoint *pos=NULL, int xc = 0, int yc = 0);
 	~MapMaster();
-	void InitView( /*CDC *cDC*/ );
+	void InitView( /*CDC *cDC*/ );	// the view's ranges and arrays, for g_iScreenW x g_iScreenH
+	void FreeView();
+	void ResizeView();	// InitView again after the logical screen changed size
+	// whether the cells in memory reach far enough around ptCell for the view
+	// (if not, CMainFrame::Load has the cells around it loaded)
+	bool ViewInMemory( const CPoint &ptCell ) const;
 	int UpdateOHList(CPoint &p);
 	//int Collision(Object *ob1, const CPoint3D &pos, Object *ob=NULL);
 	ObjectHolder *pCrashHolder; // just a dummy to return for collisions with water or mountains

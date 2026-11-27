@@ -320,6 +320,8 @@ protected:
 public:
 	// Player Controls
 	BOOL	CreatePlayerControls();
+	void	CreateInfoWnd();
+	bool	SetScreenSize( int w, int h );	// the logical screen changes size in the game
 	void	DestroyPlayerControls();
 	int		UpdatePlayerControls( int iFlag=0 );
 	Player	*ChangePlayer();

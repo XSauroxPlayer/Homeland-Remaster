@@ -3,7 +3,6 @@
 
 #include "stdafx.h"
 #include "SoftDraw.h"
-#include "Screen.h"
 
 #include <dwmapi.h>
 #include <process.h>
@@ -167,6 +166,17 @@ public:
 	void AttachBack( Surface *pBack ) { m_pBack = pBack; }
 	// a primary clears its DirectDraw object's pointer to it when it dies
 	void SetOwner( Surface **ppOwner ) { m_ppOwner = ppOwner; }
+	// a new black w x h picture, for this surface and its back buffer
+	bool Resize( DWORD w, DWORD h ) {
+		LONG lPitch = (LONG) ((w * (m_dwBpp / 8) + 3) & ~3);
+		BYTE *pBits = (BYTE *) _aligned_malloc( (size_t) lPitch * h, 16 );
+		if (pBits == NULL) return false;
+		::ZeroMemory( pBits, (size_t) lPitch * h );
+		if (m_hDC != NULL) EndDC();
+		_aligned_free( m_pBits );
+		m_pBits = pBits; m_lPitch = lPitch; m_dwWidth = w; m_dwHeight = h;
+		return m_pBack == NULL || m_pBack->Resize( w, h );
+	}
 
 	SurfaceV1 *V1() { return this; }
 	SurfaceV2 *V2() { return this; }
@@ -808,24 +818,10 @@ void SoftDrawSetView( int w, int h ) {
 	MarkDirty();
 }
 
-// ---------------------------------------------------------------------------
-// logical screen size (Screen.h)
-
-int g_iScreenW = 640, g_iScreenH = 480;
-
-void InitScreenSize() {
-	int w = 0, h = 0;
-	char sz[32];
-	DWORD n = ::GetEnvironmentVariableA( "HOMELAND_SCREEN", sz, sizeof(sz) );
-	if (n == 0 || n >= sizeof(sz) || sscanf_s( sz, "%dx%d", &w, &h ) != 2) {
-		MONITORINFO mi = { sizeof(mi) };
-		POINT pt = { 0, 0 };
-		::GetMonitorInfo( ::MonitorFromPoint( pt, MONITOR_DEFAULTTOPRIMARY ), &mi );
-		int mw = mi.rcMonitor.right - mi.rcMonitor.left, mh = mi.rcMonitor.bottom - mi.rcMonitor.top;
-		int iScale = max( 1, min( mw / 640, mh / 480 ) );
-		w = mw / iScale; h = mh / iScale;
-	}
-	// even sizes keep the map view centred on whole pixels
-	g_iScreenW = min( max( w, 640 ), 2048 ) & ~1;
-	g_iScreenH = min( max( h, 480 ), 1536 ) & ~1;
+bool SoftDrawSetMode( int w, int h ) {
+	AutoLock lock;
+	if (g_pPrimary != NULL && !g_pPrimary->Resize( w, h )) return false;
+	g_modeWidth = w; g_modeHeight = h;
+	MarkDirty();
+	return true;
 }

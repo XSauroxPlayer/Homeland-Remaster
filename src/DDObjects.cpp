@@ -1173,7 +1173,8 @@ CMainFrame::InitDirectDrawObjects()
 	m_pBackgroundImage->m_iNoColorKey = 1;
 	m_pBackgroundImage->m_iPersistent = -1;
 	m_pBackgroundImage->UseSystemMemory();
-	m_pBackgroundImage->m_szMinSurface = CSize( g_iScreenW, g_iScreenH );
+	// room for the largest screen, which Options can switch to during the game
+	m_pBackgroundImage->m_szMinSurface = CSize( SCREEN_MAX_W, SCREEN_MAX_H );
 	if (!m_pBackgroundImage->Set( 640, 480, 0, 0, IDB_BACKGROUND, 1, 1 )) return FALSE;
 	//if (!m_pPauseImage[0]->Set( 40, 40, 0, 0, IDB_PAUSE_IMAGE2, 1, 1 )) return FALSE;
 	//if (!m_pPauseImage[1]->Set( 40, 40, 0, 0, IDB_PAUSE_IMAGE1, 1, 1 )) return FALSE;
@@ -1525,7 +1526,7 @@ CMainFrame::CleanupDirectDrawObjects()
 }
 
 // The HUD art (IDB_BACKGROUND) is drawn for 640x480. On a larger logical
-// screen the background surface is W x H (see m_szMinSurface): its 640x480
+// screen the background surface is W x H or more (see m_szMinSurface): its 640x480
 // corner holds the art as loaded, and this spreads it out so the HUD keeps
 // to the screen's edges - borders and stone strips are repeated to fill the
 // gaps and the middle, where the map goes, is left black. Call it again

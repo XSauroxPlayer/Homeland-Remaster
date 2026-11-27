@@ -62,6 +62,8 @@ public:
 
 	int m_iFocus;
 	CPoint m_ptTopLeft;
+	// moves the HUD's inventory ddx sideways, as the screen changes width
+	void ShiftX( int ddx );
 	int m_iLBClicked;
 
 	static Image *m_pBagImages;

@@ -22,3 +22,8 @@ void SoftDrawSetView( int w, int h );
 // The size of the part of the primary shown now (see SoftDrawSetView), for
 // windows that centre themselves on it.
 SIZE SoftDrawGetView();
+
+// Changes the display mode's size while the game runs: the primary surface
+// and its back buffer become w x h and black. False when out of memory (the
+// mode is then unchanged).
+bool SoftDrawSetMode( int w, int h );

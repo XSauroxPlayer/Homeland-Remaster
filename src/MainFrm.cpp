@@ -960,6 +960,83 @@ void CMainFrame::OnMove(int x, int y)
 	
 }
 
+// Changes the logical screen to w x h during the game (the resolution and the
+// scale in Options): the display, the map view and the HUD follow at once, the
+// HUD's parts keeping to the screen's edges as they do at start-up. Then it
+// redraws the frame and its windows, so a window that moves with the screen
+// (as Options does) should be moved first.
+bool CMainFrame::SetScreenSize( int w, int h )
+{
+	const int ddx = w - g_iScreenW, ddy = h - g_iScreenH;
+	if (ddx == 0 && ddy == 0) return true;
+	if (m_iGameStage != GAMEPLAY || !SoftDrawSetMode( w, h )) return false;
+	g_iScreenW = w;  g_iScreenH = h;
+
+	// map view, and the cells around the party if the larger view needs more
+	sw = w - 104;  sh = h - 121;
+	sw2 = sw / 2;  sh2 = sh / 2;
+	rcScreen = CRect( ptTopLeft.x, ptTopLeft.y, ptTopLeft.x + sw, ptTopLeft.y + sh );
+	map_master->ResizeView();
+	if (!map_master->ViewInMemory( map_master->cell )) Load();
+
+	// the HUD art spread out to the new edges
+	LPDDSURFACEVERSION pBack = m_pBackgroundImage->m_pSurf[0].m_pDDSurface;
+	pBack->Restore();
+	m_pBackgroundImage->DirectDrawInit();
+	pBack = m_pBackgroundImage->m_pSurf[0].m_pDDSurface;
+	ComposeHudBackground();
+
+	// a child window moved by x,y: where it is now, in the frame's coordinates
+	auto move = [this]( CWnd *pWnd, int x, int y ) {
+		CRect rc;
+		pWnd->GetWindowRect( rc );
+		ScreenToClient( rc );
+		rc.OffsetRect( x, y );
+		pWnd->MoveWindow( rc, FALSE );
+		return rc;
+	};
+	// the bottom bar keeps to the bottom edge, its right half to the right one
+	for (int i = 0; i < 4; i++) {
+		const int x = (i < 2) ? 0 : ddx;
+		m_ptIcons[i].Offset( x, ddy );
+		m_rcPlayers[i].OffsetRect( x, ddy );
+		m_CombatButtons[i]->m_ptTopLeft.Offset( x, ddy );
+		m_hpBar[i]->SetBackground( pBack, move( m_hpBar[i], x, ddy ) );
+		m_manaBar[i]->SetBackground( pBack, move( m_manaBar[i], x, ddy ) );
+	}
+	// the info panel changes width: a new one, empty, as its lines wrap anew
+	if (m_pInfoWnd != NULL) {
+		m_pInfoWnd->DestroyWindow();
+		delete m_pInfoWnd;
+	}
+	CreateInfoWnd();
+	m_rcFormation.OffsetRect( ddx, ddy );
+	m_ptThumbnailTopLeft.y += ddy;
+	// the right column keeps to the right edge, its buttons to the bottom one
+	if (m_pInventory != NULL) m_pInventory->ShiftX( ddx );
+	if (m_pControlPanel != NULL) move( m_pControlPanel, ddx, ddy );
+
+	CDMouse *pMouse = GetMouse();
+	pMouse->m_rcScreen = CRect( 0, 0, w, h );
+	if (screen_mode == EXCLUSIVE) {
+		pMouse->m_xLimit = w - 8;
+		pMouse->m_yLimit = h - 8;
+		pMouse->m_xPos = min( pMouse->m_xPos, pMouse->m_xLimit );
+		pMouse->m_yPos = min( pMouse->m_yPos, pMouse->m_yLimit );
+	}
+
+	// draw it all: the background and the map in the back buffer, which the
+	// frame's OnPaint shows before it draws the minimap and the windows, then
+	// the portraits, which go straight to the screen
+	SoftDrawSetView( w, h );
+	CRect rScreen( 0, 0, w, h );
+	m_pDDSOffScreen->BltFast( 0, 0, pBack, rScreen, DDBLTFAST_WAIT | DDBLTFAST_NOCOLORKEY );
+	DrawPlayscreen( UPDATE );
+	RedrawWindow( NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW );
+	UpdatePlayerControls( 1 );
+	return true;
+}
+
 int CMainFrame::OnOptions( int iSaveOn, int iOKOn )
 {
 	m_pSetupWnd = new CSetupWnd( m_iFullScreenSetup, iSaveOn, iOKOn );
