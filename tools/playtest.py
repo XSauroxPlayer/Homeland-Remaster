@@ -191,6 +191,9 @@ def main():
             for a in args.actions:
                 act(p.pid, frame, a)
                 time.sleep(args.gap)
+        if p.poll() is not None:
+            log(f"exited with code {p.returncode & 0xffffffff:#010x}")
+            return
         res = ctypes.c_size_t()
         alive = u.SendMessageTimeoutW(u.FindWindowW(None, "Homeland"), 0, 0, 0, 2, 3000, ctypes.byref(res))
         log("alive" if alive else "HUNG")
