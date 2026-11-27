@@ -23,6 +23,19 @@ void SoftDrawSetView( int w, int h );
 // windows that centre themselves on it.
 SIZE SoftDrawGetView();
 
+// HD: while on, every picture drawn on the screen is also kept at twice the
+// logical size, and that is what is shown. Surfaces with an HD picture
+// (SoftDrawSetHiSource) are drawn from it there, so they look sharper than
+// their pixels; the game's own effects on them (colours, darkness, freezing...)
+// carry over. Turning it on or off drops every twice-size copy.
+void SoftDrawSetHD( bool bOn );
+
+// The HD picture of a surface: the part at (x, y) of the RGBA picture file
+// szFile (PNG), twice the surface's size, lit as Image::DirectDrawInit lit the
+// surface (iLight, 64 = full) and transparent where its alpha is below half.
+// Loaded when first needed; NULL removes it.
+void SoftDrawSetHiSource( LPDIRECTDRAWSURFACE2 pSurf, const char *szFile, int x, int y, int iLight );
+
 // Changes the display mode's size while the game runs: the primary surface
 // and its back buffer become w x h and black. False when out of memory (the
 // mode is then unchanged).

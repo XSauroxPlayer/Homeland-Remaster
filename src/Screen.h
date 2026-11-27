@@ -27,7 +27,8 @@ struct ScreenMode {
 // are created, from the mode saved in the registry. Without one: the monitor's
 // resolution at the largest scale that leaves at least 640x480, so every
 // logical pixel covers the same number of real ones. HOMELAND_SCREEN=<w>x<h>
-// in the environment forces a logical size (the mode is then w x h at 1x).
+// in the environment forces a logical size (the mode is then w x h at 1x);
+// HOMELAND_SCREEN=<w>x<h>x<scale> forces the scale too.
 void InitScreenSize();
 
 // The mode in use.
@@ -46,6 +47,13 @@ ScreenMode StepScreenMode( int iResStep, int iScaleStep );
 // Makes mode the one in use and saves it in the registry. It does not change
 // g_iScreenW and g_iScreenH: CMainFrame::SetScreenSize does that.
 void SetScreenMode( const ScreenMode &mode );
+
+// HD characters (Options): drawn from the remaster's HD pictures (see
+// SoftDrawSetHD) when the scale is 2x or more, where each logical pixel has
+// 2x2 real ones to show them. On unless the player turned it off; saved in the
+// registry.
+bool GetHDCharacters();
+void SetHDCharacters( bool bOn );
 
 // How far the HUD's right and bottom parts move from their 640x480 places.
 inline int ScreenDX() { return g_iScreenW - 640; }

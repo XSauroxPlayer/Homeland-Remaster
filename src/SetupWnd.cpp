@@ -17,6 +17,9 @@
 #include "avisurface.h"
 #include "DMouse.h"
 
+// rows of screen options (see ScreenRowRect)
+static const int SCREEN_ROWS = 3;
+
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
@@ -439,12 +442,14 @@ void CSetupWnd::OnPaint()
 		m_pBackgroundImage[REDUCED]->put( GetPrimaryDDSurface(), ptDest, rcDest,
 			rcThis, 0, 0 );
 
-		// resolution and scale, each between arrows that step it
+		// resolution and scale, each between arrows that step it, and the
+		// characters' graphics
 		const ScreenMode mode = GetScreenMode();
-		CString szRow[2];
+		CString szRow[SCREEN_ROWS];
 		szRow[0].Format( "<  %d x %d  >", mode.iWidth, mode.iHeight );
 		szRow[1].Format( "<  Scale %dx  >", mode.iScale );
-		for (int i = 0; i < 2; i++) {
+		szRow[2] = GetHDCharacters() ? "<  Characters HD  >" : "<  Characters Original  >";
+		for (int i = 0; i < SCREEN_ROWS; i++) {
 			rcThis = ScreenRowRect( i );
 			rcDest = rcThis;
 			rcDest.OffsetRect( ptOffset );
@@ -509,19 +514,25 @@ void CSetupWnd::OnPaint()
 	// Do not call CWnd::OnPaint() for painting messages
 }
 
-// The resolution (0) and scale (1) rows, in this window: a click on the left
-// half steps back, on the right half forward.
+// The resolution (0), scale (1) and HD characters (2) rows, in this window: a
+// click on the left half steps back, on the right half forward; on the last
+// one it switches between the original and the HD characters.
 CRect CSetupWnd::ScreenRowRect( int iRow )
 {
-	return CRect( 294, 176 + iRow * 20, 452, 192 + iRow * 20 );
+	return CRect( 294, 172 + iRow * 16, 452, 188 + iRow * 16 );
 }
 
 void CSetupWnd::OnLButtonDown(UINT nFlags, CPoint point)
 {
 	if (!m_iFullScreen) {
-		for (int i = 0; i < 2; i++) {
+		for (int i = 0; i < SCREEN_ROWS; i++) {
 			const CRect rc = ScreenRowRect( i );
 			if (rc.PtInRect( point )) {
+				if (i == 2) {
+					SetHDCharacters( !GetHDCharacters() );
+					RedrawWindow();
+					return;
+				}
 				const int iStep = (point.x < rc.CenterPoint().x) ? -1 : 1;
 				StepScreen( (i == 0) ? iStep : 0, (i == 1) ? iStep : 0 );
 				return;

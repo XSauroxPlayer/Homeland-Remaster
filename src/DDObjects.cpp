@@ -28,6 +28,7 @@
 #include "LightSource.h"
 #include "EquipWnd.h"
 #include "SetupWnd.h"
+#include "SoftDraw.h"
 #include "Missile.h"
 
 #ifdef _DEBUG
@@ -907,6 +908,17 @@ BOOL Image::DirectDrawInit() {
 					return FALSE;
 				}
 			}
+		}
+
+		// remaster: the bitmap's HD picture, <its folder>\HD\<its name>.png, if
+		// there is one (tools/hdsprites.py makes them for the characters)
+		if (m_pSurf[ i ].m_iFile) {
+			CString szHD = m_pSurf[ i ].m_szFileName;
+			const int iName = szHD.ReverseFind( '\\' ) + 1, iDot = szHD.ReverseFind( '.' );
+			if (iDot > iName) szHD = szHD.Left( iName ) + "HD\\" + szHD.Mid( iName, iDot - iName ) + ".png";
+			const bool bHD = iDot > iName && ::GetFileAttributes( szHD ) != INVALID_FILE_ATTRIBUTES;
+			SoftDrawSetHiSource( m_pSurf[ i ].m_pDDSurface, bHD ? (LPCSTR) szHD : NULL, 2 * x, 2 * y,
+				m_pSurf[ i ].m_iLight );
 		}
 
 		/*

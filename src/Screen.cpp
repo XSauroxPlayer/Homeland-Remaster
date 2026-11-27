@@ -3,6 +3,7 @@
 #include "stdafx.h"
 #include "Screen.h"
 #include "Settings.h"
+#include "SoftDraw.h"
 
 #include <algorithm>
 #include <vector>
@@ -10,6 +11,11 @@
 int g_iScreenW = 640, g_iScreenH = 480;
 
 static ScreenMode s_mode = { 640, 480, 1 };
+static bool s_bHDCharacters = true;
+
+static void ApplyHD() {
+	SoftDrawSetHD( s_bHDCharacters && s_mode.iScale >= 2 );
+}
 
 static SIZE MonitorSize() {
 	MONITORINFO mi = { sizeof(mi) };
@@ -67,25 +73,28 @@ static ScreenMode NativeMode() {
 }
 
 void InitScreenSize() {
-	int w = 0, h = 0;
-	char sz[32];
-	DWORD n = ::GetEnvironmentVariableA( "HOMELAND_SCREEN", sz, sizeof(sz) );
-	if (n != 0 && n < sizeof(sz) && sscanf_s( sz, "%dx%d", &w, &h ) == 2) {
-		g_iScreenW = min( max( w, SCREEN_MIN_W ), SCREEN_MAX_W ) & ~1;
-		g_iScreenH = min( max( h, SCREEN_MIN_H ), SCREEN_MAX_H ) & ~1;
-		s_mode = { g_iScreenW, g_iScreenH, 1 };
-		return;
-	}
-
-	DWORD dw[3] = { 0, 0, 0 };
-	static const char *names[3] = { "ScreenWidth", "ScreenHeight", "ScreenScale" };
+	DWORD dw[4] = { 0, 0, 0, 1 };
+	static const char *names[4] = { "ScreenWidth", "ScreenHeight", "ScreenScale", "HDCharacters" };
 	HKEY hkey = OpenSettingsKey();
-	for (int i = 0; i < 3; i++) {
-		DWORD dwType = 0, dwSize = sizeof(DWORD);
-		if (RegQueryValueEx( hkey, names[i], 0, &dwType, (BYTE *) &dw[i], &dwSize ) != ERROR_SUCCESS
-			|| dwType != REG_DWORD) dw[i] = 0;
+	for (int i = 0; i < 4; i++) {
+		DWORD dwType = 0, dwSize = sizeof(DWORD), dwValue = 0;
+		if (RegQueryValueEx( hkey, names[i], 0, &dwType, (BYTE *) &dwValue, &dwSize ) == ERROR_SUCCESS
+			&& dwType == REG_DWORD) dw[i] = dwValue;
+		else if (i < 3) dw[i] = 0;
 	}
 	RegCloseKey( hkey );
+	s_bHDCharacters = dw[3] != 0;
+
+	int w = 0, h = 0, s = 1;
+	char sz[32];
+	DWORD n = ::GetEnvironmentVariableA( "HOMELAND_SCREEN", sz, sizeof(sz) );
+	if (n != 0 && n < sizeof(sz) && sscanf_s( sz, "%dx%dx%d", &w, &h, &s ) >= 2) {
+		g_iScreenW = min( max( w, SCREEN_MIN_W ), SCREEN_MAX_W ) & ~1;
+		g_iScreenH = min( max( h, SCREEN_MIN_H ), SCREEN_MAX_H ) & ~1;
+		s_mode = { g_iScreenW * max( s, 1 ), g_iScreenH * max( s, 1 ), max( s, 1 ) };
+		ApplyHD();
+		return;
+	}
 
 	ScreenMode mode = { (int) dw[0], (int) dw[1], (int) dw[2] };
 	if (!ScreenModeSize( mode, w, h )) {
@@ -96,6 +105,7 @@ void InitScreenSize() {
 	s_mode = mode;
 	g_iScreenW = w;
 	g_iScreenH = h;
+	ApplyHD();
 }
 
 ScreenMode GetScreenMode() {
@@ -132,9 +142,23 @@ ScreenMode StepScreenMode( int iResStep, int iScaleStep ) {
 
 void SetScreenMode( const ScreenMode &mode ) {
 	s_mode = mode;
+	ApplyHD();
 	DWORD dw[3] = { (DWORD) mode.iWidth, (DWORD) mode.iHeight, (DWORD) mode.iScale };
 	static const char *names[3] = { "ScreenWidth", "ScreenHeight", "ScreenScale" };
 	HKEY hkey = OpenSettingsKey();
 	for (int i = 0; i < 3; i++) RegSetValueEx( hkey, names[i], 0, REG_DWORD, (BYTE *) &dw[i], sizeof(DWORD) );
+	RegCloseKey( hkey );
+}
+
+bool GetHDCharacters() {
+	return s_bHDCharacters;
+}
+
+void SetHDCharacters( bool bOn ) {
+	s_bHDCharacters = bOn;
+	ApplyHD();
+	DWORD dw = bOn ? 1 : 0;
+	HKEY hkey = OpenSettingsKey();
+	RegSetValueEx( hkey, "HDCharacters", 0, REG_DWORD, (BYTE *) &dw, sizeof(DWORD) );
 	RegCloseKey( hkey );
 }
