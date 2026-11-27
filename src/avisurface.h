@@ -5,6 +5,8 @@
 #include <DDraw.h>
 #include <DSound.h>
 
+class CinepakDecoder;
+
 class CAviSurface 
 {
 protected:
@@ -25,6 +27,7 @@ private:
 	LPBYTE m_lpInput,					 // Decompressor Input -Buffer
 		   m_lpOutput;                   // Decompressor Output-Buffer
 	HIC  m_hicDecompressor;			     // Handle to the AVI-Decompressor
+	CinepakDecoder *m_pCinepak;          // Decoder of Cinepak movies (instead of the VfW codec)
 	LONG m_lLength,						 // Input-Bufferlength
 		 m_lLinePitch;                   // Bitmap-Linepitch
 	LPBITMAPINFOHEADER m_lpScrFmt;       // Format of VideoInput

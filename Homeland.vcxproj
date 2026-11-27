@@ -139,6 +139,7 @@
     <ClCompile Include="src\Dibitmap.cpp" />
     <ClCompile Include="src\Dibpal.cpp" />
     <ClCompile Include="src\DirectDraw.cpp" />
+    <ClCompile Include="src\Cinepak.cpp" />
     <ClCompile Include="src\D3DPresent.cpp" />
     <ClCompile Include="src\SoftDraw.cpp" />
     <ClCompile Include="src\DirectDrawButton.cpp" />
@@ -352,6 +353,7 @@
     <ClInclude Include="src\Dibitmap.h" />
     <ClInclude Include="src\DIBPAL.H" />
     <ClInclude Include="src\DirectDrawButton.h" />
+    <ClInclude Include="src\Cinepak.h" />
     <ClInclude Include="src\D3DPresent.h" />
     <ClInclude Include="src\SoftDraw.h" />
     <ClInclude Include="src\DMouse.h" />

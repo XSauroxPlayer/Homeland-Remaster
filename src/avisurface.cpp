@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "avisurface.h"
+#include "Cinepak.h"
 //#include "standartmacros.h"
 #include "dderrmsg.h"
 #include "Globals.h"
@@ -25,6 +26,7 @@ CAviSurface::CAviSurface(const char *lpszFilename,LPDIRECTDRAW2 lpDDraw,BOOL bLo
 	ZeroMemory(&m_asiMovie,sizeof(m_asiMovie));
 	m_lIndex = m_lFrames = 0;
 	m_hicDecompressor = 0;
+	m_pCinepak = NULL;
 	m_lpInput=m_lpOutput = 0;
 	if (AVIStreamOpenFromFile(&m_pasMovie, lpszFilename, streamtypeVIDEO, 0, OF_READ,NULL)) {
 		AVIFileExit();
@@ -193,6 +195,11 @@ BOOL CAviSurface::Init(LPDIRECTDRAW2 lpDDraw)
 	*/
 	
 	TRACE("CAviSurface::Init() - DecompressOpen\n");
+	// Windows has the VfW Cinepak codec only for 32-bit programs: decode those
+	// movies (all of the game's) with our own decoder on every platform.
+	if (m_lpScrFmt->biCompression == mmioFOURCC('c','v','i','d'))
+		m_pCinepak = new CinepakDecoder;
+	else
 	m_hicDecompressor = ICDecompressOpen(ICTYPE_VIDEO,
 		      m_asiMovie.fccHandler,m_lpScrFmt, 
 			        (LPBITMAPINFOHEADER)m_lpb4hTargetFmt);
@@ -218,7 +225,7 @@ BOOL CAviSurface::Init(LPDIRECTDRAW2 lpDDraw)
 	m_lpOutput = new BYTE [ m_lpb4hTargetFmt->bV4SizeImage ];
 	ZeroMemory(m_lpOutput,m_lpb4hTargetFmt->bV4SizeImage);
 	
-	if (!m_hicDecompressor)	{
+	if (!m_hicDecompressor && !m_pCinepak)	{
 #ifdef _DEBUG
 		afxDump << "File: " << __FILE__ << "Line: " << 
 			__LINE__ <<": Unable to create decompressor\n";
@@ -259,6 +266,8 @@ void CAviSurface::Close()
 	  ICDecompressEnd(m_hicDecompressor);
 	  ICClose(m_hicDecompressor);
 	}
+	delete m_pCinepak;
+	m_pCinepak = NULL;
 	if (m_lpAviSurface)
        m_lpAviSurface->Release();
 	m_lpAviSurface = NULL;
@@ -493,7 +502,8 @@ HRESULT CAviSurface::ReadFrame(LONG iFrame)
 	if (!m_bRunning) 
 		return 0;
 	if (iFrame<m_lFrames) {
-	  int err = AVIStreamRead(m_pasMovie, iFrame, 1, m_lpInput, m_lLength, NULL, NULL);
+	  LONG lBytes = 0;
+	  int err = AVIStreamRead(m_pasMovie, iFrame, 1, m_lpInput, m_lLength, &lBytes, NULL);
 	  if (err) {
 		  if (err == AVIERR_BUFFERTOOSMALL) {
 			  AfxMessageBox("Buffer Too Small");
@@ -504,7 +514,10 @@ HRESULT CAviSurface::ReadFrame(LONG iFrame)
 		  }
 	  }
 	  EnterCriticalSection(&m_csAccessBuffer);	
-	  if (m_hicDecompressor) {
+	  if (m_pCinepak) {
+		  m_pCinepak->Decode(m_lpInput, err ? 0 : lBytes, m_lpScrFmt->biWidth, m_lpScrFmt->biHeight);
+		  m_pCinepak->Convert(m_lpOutput, *m_lpb4hTargetFmt);
+	  } else if (m_hicDecompressor) {
 		  DWORD dwErr = ICDecompress(m_hicDecompressor, 0, m_lpScrFmt, m_lpInput, 
 			  (LPBITMAPINFOHEADER)m_lpb4hTargetFmt, m_lpOutput);
 		  if (dwErr != ICERR_OK) {
