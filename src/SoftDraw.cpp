@@ -612,12 +612,12 @@ private:
 	}
 
 	// The twin from the HD picture: its part at (m_iHiX, m_iHiY), lit as the
-	// game lit the surface's own pixels (DirectDrawInit), transparent where the
-	// picture is.
+	// game lit the surface's own pixels (DirectDrawInit). With a colour key it
+	// is transparent where the picture is and where the surface's own pixel is.
 	bool LoadHi() {
 		const Picture *pPic = LoadPicture( m_HiFile );
 		const LONG w = 2 * (LONG) m_dwWidth, h = 2 * (LONG) m_dwHeight;
-		if (pPic == NULL || !m_bSrcKey || m_iHiX < 0 || m_iHiY < 0
+		if (pPic == NULL || m_iHiX < 0 || m_iHiY < 0
 			|| m_iHiX + w > (LONG) pPic->w || m_iHiY + h > (LONG) pPic->h) return false;
 		Surface *pHi = new Surface( w, h, m_dwBpp, 0 );
 		m_pHi = pHi;
@@ -626,9 +626,11 @@ private:
 		for (LONG y = 0; y < h; y++) {
 			const BYTE *pSrc = &pPic->rgba[((size_t) (m_iHiY + y) * pPic->w + m_iHiX) * 4];
 			BYTE *pDst = pHi->m_pBits + y * pHi->m_lPitch;
+			const BYTE *pLo = Row<BYTE>( y / 2 );
 			for (LONG x = 0; x < w; x++, pSrc += 4) {
 				DWORD p;
-				if (pSrc[3] < 128) p = m_SrcKey.dwColorSpaceLowValue;
+				if (m_bSrcKey && (pSrc[3] < 128 || Keyed( Get( pLo, x / 2 ), m_dwBpp, &m_SrcKey )))
+					p = m_SrcKey.dwColorSpaceLowValue;
 				else {
 					if (m_dwBpp == 16) {
 						DWORD r = min( (pSrc[0] * l * 31) >> 14, 31L ), g = min( (pSrc[1] * l * 63) >> 14, 63L );
@@ -638,7 +640,7 @@ private:
 						p = min( (pSrc[0] * l) >> 6, 255L ) << 16 | min( (pSrc[1] * l) >> 6, 255L ) << 8
 							| min( (pSrc[2] * l) >> 6, 255L );
 					}
-					if (Keyed( p, m_dwBpp, &m_SrcKey )) p ^= 1;
+					if (m_bSrcKey && Keyed( p, m_dwBpp, &m_SrcKey )) p ^= 1;
 				}
 				pHi->Set( pDst, x, p );
 			}

@@ -448,7 +448,7 @@ void CSetupWnd::OnPaint()
 		CString szRow[SCREEN_ROWS];
 		szRow[0].Format( "<  %d x %d  >", mode.iWidth, mode.iHeight );
 		szRow[1].Format( "<  Scale %dx  >", mode.iScale );
-		szRow[2] = GetHDCharacters() ? "<  Characters HD  >" : "<  Characters Original  >";
+		szRow[2] = GetHDCharacters() ? "<  Graphics HD  >" : "<  Graphics Original  >";
 		for (int i = 0; i < SCREEN_ROWS; i++) {
 			rcThis = ScreenRowRect( i );
 			rcDest = rcThis;

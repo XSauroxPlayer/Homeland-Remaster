@@ -29,6 +29,7 @@
 #include "EquipWnd.h"
 #include "SetupWnd.h"
 #include "SoftDraw.h"
+#include "FileIO.h"
 #include "Missile.h"
 
 #ifdef _DEBUG
@@ -910,13 +911,18 @@ BOOL Image::DirectDrawInit() {
 			}
 		}
 
-		// remaster: the bitmap's HD picture, <its folder>\HD\<its name>.png, if
-		// there is one (tools/hdsprites.py makes them for the characters)
-		if (m_pSurf[ i ].m_iFile) {
-			CString szHD = m_pSurf[ i ].m_szFileName;
-			const int iName = szHD.ReverseFind( '\\' ) + 1, iDot = szHD.ReverseFind( '.' );
-			if (iDot > iName) szHD = szHD.Left( iName ) + "HD\\" + szHD.Mid( iName, iDot - iName ) + ".png";
-			const bool bHD = iDot > iName && ::GetFileAttributes( szHD ) != INVALID_FILE_ATTRIBUTES;
+		// remaster: the bitmap's HD picture, if there is one: <its folder>\HD\<its
+		// name>.png for a file (tools/hdsprites.py makes the characters'),
+		// Images\HD\res\<resource ID>.png for a resource (tools/hdui.py)
+		{
+			CString szHD;
+			if (m_pSurf[ i ].m_iFile) {
+				szHD = m_pSurf[ i ].m_szFileName;
+				const int iName = szHD.ReverseFind( '\\' ) + 1, iDot = szHD.ReverseFind( '.' );
+				if (iDot > iName) szHD = szHD.Left( iName ) + "HD\\" + szHD.Mid( iName, iDot - iName ) + ".png";
+				else szHD.Empty();
+			} else szHD.Format( "%sImages\\HD\\res\\%d.png", (LPCSTR) GetBasePath(), m_pSurf[ i ].m_iDIB );
+			const bool bHD = !szHD.IsEmpty() && ::GetFileAttributes( szHD ) != INVALID_FILE_ATTRIBUTES;
 			SoftDrawSetHiSource( m_pSurf[ i ].m_pDDSurface, bHD ? (LPCSTR) szHD : NULL, 2 * x, 2 * y,
 				m_pSurf[ i ].m_iLight );
 		}
