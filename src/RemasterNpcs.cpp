@@ -1,0 +1,291 @@
+// RemasterNpcs.cpp : people the original scripts wrote but never put on a map (remaster).
+//
+// Kellery, Elvenara, Helga and Aranthael have their talk in the scripts, but nobody placed them in
+// the world. PlaceOrphanNpcs makes each one the first time its place is in memory.
+//
+// Test aid: HOMELAND_WORLDDUMP=<file> writes every person and store of the world in play to
+// <file> once the game runs, to find where people stand and who keeps which store.
+
+#include "stdafx.h"
+#include "Homeland.h"
+#include "defs.h"
+#include "object.h"
+#include "Group.h"
+#include "player.h"
+#include "MainFrm.h"
+#include "Globals.h"
+#include "Map.h"
+#include "Store.h"
+#include "Land.h"
+#include "Obj_hold.h"
+#include "Players.h"
+#include "Useable.h"
+#include "Potions.h"
+
+#ifdef _DEBUG
+#define new DEBUG_NEW
+#undef THIS_FILE
+static char THIS_FILE[] = __FILE__;
+#endif
+
+static void DumpPlayer( FILE *f, const char *szWhere, Player *p )
+{
+	fprintf( f, "%s %d %s name=%s gender=%d cell=%d,%d msg=%s:%s chat=%s store=%d ingroup=%d\n",
+		szWhere, p->m_iPlayerNum, p->GetRuntimeClass()->m_lpszClassName, (LPCTSTR) p->GetSpecialName(),
+		p->m_iGender, p->pos.x / CELLX, p->pos.y / CELLY,
+		(LPCTSTR) p->MessageFileName, (LPCTSTR) p->MessageNodeName,
+		(LPCTSTR) p->m_szChatFileName, p->m_iStoreNum, p->m_iInGroup );
+}
+
+static void DumpLands( FILE *f, CMainFrame *pMainFrame, LandGraph *pGraph )
+{
+	if (pGraph == NULL) return;
+	LandInfo *li = pGraph->land_info;
+	if (li != NULL) {
+		CRect rc = li->BoundingBox;
+		fprintf( f, "land %s file=%s box=%d,%d-%d,%d%s\n", (LPCTSTR) li->name, (LPCTSTR) li->filename,
+			rc.left, rc.top, rc.right, rc.bottom, li->land != NULL ? " loaded" : "" );
+		fflush( f );
+		Land *pLand = li->land;
+		// HOMELAND_WORLDDUMP_LANDS=<name>,<name>: load only those lands (loading all takes minutes)
+		char szOnly[512];
+		bool bSkip = false;
+		if (GetEnvironmentVariableA( "HOMELAND_WORLDDUMP_LANDS", szOnly, sizeof(szOnly) ))
+			bSkip = (CString( "," ) + szOnly + ",").Find( CString( "," ) + li->name + "," ) < 0;
+		if (bSkip) pLand = NULL;
+		else if (pLand == NULL) {
+			try {
+				pLand = pMainFrame->GetLand( li );
+			} catch (CException *e) {
+				e->Delete();
+				fprintf( f, "  (could not load)\n" );
+				pLand = NULL;
+			}
+		}
+		if (pLand != NULL) {
+			for (POSITION pos = pLand->part.GetHeadPosition(); pos != NULL; ) {
+				ObjectHolder *pOH = (ObjectHolder *) pLand->part.GetNext( pos );
+				if (pOH != NULL && pOH->ob != NULL && pOH->ob->Type() == PLAYER)
+					DumpPlayer( f, "  lplayer", (Player *) pOH->ob );
+			}
+		}
+	}
+	for (POSITION pos = pGraph->children.GetHeadPosition(); pos != NULL; )
+		DumpLands( f, pMainFrame, (LandGraph *) pGraph->children.GetNext( pos ) );
+}
+
+static void DumpWorld( CMainFrame *pMainFrame, const char *szFile )
+{
+	FILE *f = NULL;
+	if (fopen_s( &f, szFile, "w" ) != 0 || f == NULL) return;
+	fprintf( f, "world %s\n", (LPCTSTR) pMainFrame->open_file );
+	for (int i = 0; i < pMainFrame->PlayerArray.GetSize(); i++) {
+		Player *p = (Player *) pMainFrame->PlayerArray[i];
+		if (p == NULL) continue;
+		int iGroup = -1;
+		for (int g = 0; g < pMainFrame->GroupArray.GetSize(); g++)
+			if (pMainFrame->GroupArray[g] == p->Parent) iGroup = g;
+		fprintf( f, "player %d %s name=%s gender=%d pos=%d,%d,%d cell=%d,%d msg=%s:%s chat=%s/%d store=%d group=%d ingroup=%d%s\n",
+			i, p->GetRuntimeClass()->m_lpszClassName, (LPCTSTR) p->GetSpecialName(), p->m_iGender,
+			p->pos.x, p->pos.y, p->pos.z, p->pos.x / CELLX, p->pos.y / CELLY,
+			(LPCTSTR) p->MessageFileName, (LPCTSTR) p->MessageNodeName,
+			(LPCTSTR) p->m_szChatFileName, p->m_iChatImageNum, p->m_iStoreNum, iGroup, p->m_iInGroup,
+			p->m_pHolder == NULL ? " offmap" : "" );
+	}
+	DumpLands( f, pMainFrame, pMainFrame->map_master->land_graph );
+	for (int g = 0; g < pMainFrame->GroupArray.GetSize(); g++) {
+		Group *pGroup = (Group *) pMainFrame->GroupArray[g];
+		if (pGroup != NULL) fprintf( f, "group %d %s members=%d\n", g, (LPCTSTR) pGroup->GetSpecialName(), pGroup->member.GetCount() );
+	}
+	for (POSITION pos = pMainFrame->m_StoreList.GetHeadPosition(); pos != NULL; ) {
+		Store *pStore = (Store *) pMainFrame->m_StoreList.GetNext( pos );
+		fprintf( f, "store %d %s forsale=%d tobuy=%d:", pStore->m_iStoreNum, (LPCTSTR) pStore->GetSpecialName(),
+			pStore->m_ForSale.GetCount(), pStore->m_ToBuy.GetCount() );
+		for (POSITION p2 = pStore->m_ForSale.GetHeadPosition(); p2 != NULL; ) {
+			Object *pObj = (Object *) pStore->m_ForSale.GetNext( p2 );
+			fprintf( f, " %s", (LPCTSTR) pObj->GetSpecialName() );
+		}
+		fprintf( f, "\n" );
+	}
+	fclose( f );
+}
+
+void WorldDumpTest( CMainFrame *pMainFrame )
+{
+	// HOMELAND_TELEPORT=<cell x>,<cell y>: the party goes there first, and the dump and the talk
+	// follow 5 s later, once the lands around are loaded
+	static int s_iStep = 0;
+	static DWORD s_dwTeleported = 0;
+	if (s_iStep == 4 || pMainFrame->traveller == NULL) return;
+	char szFile[MAX_PATH];
+	if (s_iStep == 3) {  // after HOMELAND_SAVELOAD: the world as the load left it
+		if (GetTickCount() - s_dwTeleported < 3000) return;
+		s_iStep = 4;
+		if (GetEnvironmentVariableA( "HOMELAND_WORLDDUMP", szFile, MAX_PATH - 8 ))
+			DumpWorld( pMainFrame, (CString( szFile ) + ".after") );
+		return;
+	}
+	char szCell[32];
+	int x, y;
+	if (s_iStep == 0) {
+		s_iStep = 1;
+		if (GetEnvironmentVariableA( "HOMELAND_TELEPORT", szCell, sizeof(szCell) )
+			&& sscanf_s( szCell, "%d,%d", &x, &y ) == 2) {
+			pMainFrame->Teleport( CPoint( x, y ) );
+			s_dwTeleported = GetTickCount();
+			return;
+		}
+	}
+	if (s_dwTeleported != 0 && GetTickCount() - s_dwTeleported < 5000) return;
+	s_iStep = 2;
+	// HOMELAND_TALKTO=<player number>: the party walks to that person and talks
+	if (GetEnvironmentVariableA( "HOMELAND_TALKTO", szCell, sizeof(szCell) )) {
+		const int iNum = atoi( szCell );
+		Player *p = iNum >= 0 && iNum < pMainFrame->PlayerArray.GetSize() ? (Player *) pMainFrame->PlayerArray[iNum] : NULL;
+		Player *pActive = pMainFrame->m_pPlayer != NULL ? pMainFrame->m_pPlayer : pMainFrame->traveller;
+		if (p != NULL && p->m_pHolder != NULL) {
+			pMainFrame->m_iNPCTalk = 0;  // whoever was coming to talk at the start was left behind
+			pMainFrame->m_pTargetHolder = p->m_pHolder;
+			pActive->SetAsTarget( p->m_pHolder );
+		}
+	}
+	if (GetEnvironmentVariableA( "HOMELAND_WORLDDUMP", szFile, MAX_PATH )) DumpWorld( pMainFrame, szFile );
+	// HOMELAND_SAVELOAD=1: save into slot 10 (folder save10: delete it afterwards), load it back,
+	// and dump again 3 s later into <dump>.after
+	s_iStep = 4;
+	char szSave[8];
+	if (GetEnvironmentVariableA( "HOMELAND_SAVELOAD", szSave, sizeof(szSave) )) {
+		pMainFrame->OnFileSaveGame( 9 );
+		pMainFrame->OnFileLoadGame( 9 );
+		s_iStep = 3;
+		s_dwTeleported = GetTickCount();
+	}
+}
+
+// ---------------------------------------------------------------------------
+// The people themselves. Each is made once, when the map around its place is in memory (the
+// lands far away are not), and from then on it belongs to that land like any other person: it is
+// saved with it and with the game. The script variable says it has been made.
+
+namespace {
+
+struct OrphanNpc {
+	int iPlayerNum;         // a number of its own, above the original world's (3207 at most)
+	const char *szVar;      // script variable set once it is made
+	const char *szWorld;    // the world file it lives in
+	int iX, iY;             // where it stands, in map units (a cell is CELLX by CELLY)
+	int iGroup;             // the group of the people around it (GroupArray)
+	int iGender;
+	const char *szName, *szFile, *szNode, *szChat;  // chat: portrait file in Images
+	int iStore;             // its store (MakeStore), -1 for none
+};
+
+// Kellery: Tjerry's sister and Lythis' mother, among the people of Lauriston's market streets.
+// Elvenara: the potion seller of the Isle of the Dead, with Vierna and the other merchants.
+// Helga: the second keeper of Buolkaloch's Kennel, beside Thaena and the hounds.
+// Aranthael: an old DragonSworn by the village on the Isle of the Winds.
+// (Harbild's only line is a note to the playtesters that he was to be removed: left out.)
+const OrphanNpc s_Npcs[] = {
+	{ 4001, "RemasterNpcKellery", "World.hld", 54113, 13113, 8, Player::FEMALE, "Kellery",
+	  "lauriston.smb", "KELLERY_HELLO", "Aridarye.bmp", -1 },
+	{ 4002, "RemasterNpcElvenara", "World.hld", 96078, 32865, 47, Player::FEMALE, "Elvenara",
+	  "dead.smb", "ELVENARA_HELLO", "StudentFemale.bmp", 100 },
+	{ 4003, "RemasterNpcHelga", "World.hld", 53860, 91180, 55, Player::FEMALE, "Helga",
+	  "buolkaloch.smb", "HELGA_HELLO", "BuolkaFisherFemale.bmp", -1 },
+	{ 4004, "RemasterNpcAranthael", "World.hld", 120080, 66136, 40, Player::MALE, "Aranthael",
+	  "winds.smb", "ARANTHAEL_HELLO", "DragonSwornMale.bmp", -1 },
+};
+
+// What the other shops of the world ask for a potion of that kind (the value is set per item in
+// the original world), 0 if none sells it.
+int PotionValue( CMainFrame *pMainFrame, int iType )
+{
+	for (POSITION pos = pMainFrame->m_StoreList.GetHeadPosition(); pos != NULL; ) {
+		Store *pStore = (Store *) pMainFrame->m_StoreList.GetNext( pos );
+		for (POSITION pos2 = pStore->m_ForSale.GetHeadPosition(); pos2 != NULL; ) {
+			Object *pObj = (Object *) pStore->m_ForSale.GetNext( pos2 );
+			if (pObj->IsKindOf( RUNTIME_CLASS( Potion ) ) && ((Potion *) pObj)->m_iType == iType)
+				return pObj->GetValue();
+		}
+	}
+	return 0;
+}
+
+// Elvenara's potions: strength, speed and the mind, as her lines promise, at the prices of the
+// other shops.
+void MakeStore( CMainFrame *pMainFrame, int iStoreNum )
+{
+	for (POSITION pos = pMainFrame->m_StoreList.GetHeadPosition(); pos != NULL; )
+		if (((Store *) pMainFrame->m_StoreList.GetNext( pos ))->m_iStoreNum == iStoreNum) return;
+	Store *pStore = new Store();
+	pStore->SetName( "Elvenara's Potions" );
+	pStore->m_iStoreNum = iStoreNum;
+	static const int iSell[] = { Potion::STRENGTH, Potion::SPEED, Potion::ELIXIR_STR, Potion::ELIXIR_DEX,
+		Potion::ELIXIR_INT, Potion::RESTORE_ALERTNESS };
+	for (int i = 0; i < _countof( iSell ); i++) {
+		Potion *pSell = new Potion(), *pBuy = new Potion();
+		pSell->SetType( iSell[i] );
+		pBuy->SetType( iSell[i] );
+		const int iValue = PotionValue( pMainFrame, iSell[i] );
+		if (iValue > 0) pSell->SetValue( iValue ), pBuy->SetValue( iValue );
+		pStore->m_ForSale.AddTail( pSell );
+		pStore->m_ToBuy.AddTail( pBuy );
+	}
+	pMainFrame->m_StoreList.AddTail( pStore );
+}
+
+bool PlaceNpc( CMainFrame *pMainFrame, const OrphanNpc &npc )
+{
+	MapMaster *pMap = pMainFrame->map_master;
+	CPoint ptRel;
+	if (pMap == NULL || !pMap->RelativeCell( ptRel, CPoint( npc.iX / CELLX, npc.iY / CELLY ) )) return false;
+	if (npc.iGroup >= pMainFrame->GroupArray.GetSize() || pMainFrame->GroupArray[npc.iGroup] == NULL) return false;
+	if (npc.iPlayerNum < pMainFrame->PlayerArray.GetSize() && pMainFrame->PlayerArray[npc.iPlayerNum] != NULL)
+		return true;  // already there (a game saved between the making and the variable)
+
+	Human *pNpc = new Human();
+	pNpc->SetGender( npc.iGender );
+	pNpc->special_name = npc.szName;
+	pNpc->MessageFileName = npc.szFile;
+	pNpc->MessageNodeName = npc.szNode;
+	pNpc->m_szChatFileName = npc.szChat;
+	pNpc->m_iStoreNum = npc.iStore;
+	pNpc->m_bRandomEncounter = FALSE;
+	pNpc->AddToPlayerArray( npc.iPlayerNum );
+	// its place, else the nearest free one around it (Insert looks in a spiral)
+	CPoint3D ptInsert( npc.iX, npc.iY, 0 );
+	pNpc->pos = ptInsert;
+	pNpc->m_pHolder = new ObjectHolder( ptInsert, pNpc );
+	CObList Ignore;
+	if (!pMap->Insert( ptInsert, pNpc->m_pHolder, Ignore )) {
+		pMainFrame->PlayerArray.SetAt( npc.iPlayerNum, NULL );
+		delete pNpc->m_pHolder;
+		pNpc->m_pHolder = NULL;
+		delete pNpc;
+		return false;
+	}
+	((Group *) pMainFrame->GroupArray[npc.iGroup])->AddMember( pNpc );
+	if (npc.iStore >= 0) MakeStore( pMainFrame, npc.iStore );
+	return true;
+}
+
+}
+
+// Called from CMainFrame::Update: makes the people whose place is in memory now.
+void PlaceOrphanNpcs( CMainFrame *pMainFrame )
+{
+	static DWORD s_dwNext = 0;
+	const DWORD dwNow = GetTickCount();
+	if ((LONG) (dwNow - s_dwNext) < 0) return;
+	s_dwNext = dwNow + 2000;
+	if (pMainFrame->traveller == NULL || pMainFrame->m_bMajorLoad || pMainFrame->m_bMajorSave) return;
+	for (int i = 0; i < _countof( s_Npcs ); i++) {
+		const OrphanNpc &npc = s_Npcs[i];
+		if (pMainFrame->GetScriptVar( npc.szVar ) != 0) {
+			if (npc.iStore >= 0) MakeStore( pMainFrame, npc.iStore );  // a save without it
+			continue;
+		}
+		if (pMainFrame->open_file.CompareNoCase( npc.szWorld ) != 0) continue;
+		if (PlaceNpc( pMainFrame, npc )) pMainFrame->SetScriptVar( npc.szVar, 1 );
+	}
+}

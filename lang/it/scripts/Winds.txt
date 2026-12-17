@@ -512,10 +512,49 @@ Prosegui.
 "Facciamo affari."
 
 == ARANTHAEL_HELLO#1
-"Salve, $PLAYER."
+Un vecchio si appoggia a un bastone intagliato a forma di testa di drago. Ha gli occhi sbiaditi dall'età, ma ti seguono mentre ti avvicini. $LINE "Salve, $PLAYER. Sì, conosco il tuo nome. Su un'isola così piccola le notizie corrono più veloci del vento."
 
 == ARANTHAEL_HELLO>1
+"Chi sei?"
+
+== ARANTHAEL_HELLO>2
 Prosegui.
+
+== ARANTHAEL_WHO#1
+"Sono Aranthael, il più anziano dei Votati al Drago. Custodivo questa sala prima che Suess nascesse. Di magia ne ho poca, solo una lunga memoria."
+
+== ARANTHAEL_WHO>1
+"Che cosa ricordi?"
+
+== ARANTHAEL_WHO>2
+"Addio."
+
+== ARANTHAEL_DRAGONS#1
+"Racconti, più che altro. Il nonno di mio nonno giurava di averli visti: ali che oscuravano il cielo sopra il Mare delle Tempeste, e le tempeste stesse che piegavano al loro volere. Poi i Draghi si persero nel Vuoto, e da allora quest'isola aspetta." $LINE "Giuriamo di dare la vita per riportarli indietro. Quasi nessuno di noi vivrà abbastanza per vederlo. Questo è il giuramento."
+
+== ARANTHAEL_DRAGONS>1
+"Addio."
+
+== ARANTHAEL_HELLO10#1
+"Ancora salve, $PLAYER. Oggi il vento è inquieto. Lo è sempre, prima che qualcosa cambi."
+
+== ARANTHAEL_HELLO10>1
+"Raccontami ancora dei Draghi."
+
+== ARANTHAEL_HELLO10>2
+Prosegui.
+
+== ARANTHAEL_KAEROL#1
+"Dunque Kaerol ti ha detto che cos'è." Sorride. $LINE "Ho aspettato tutta la vita di vedere un Drago sopra queste grotte, e l'ho visto. Un vecchio non dovrebbe chiedere di più... eppure lo chiedo. Un Drago è un miracolo. Non è ancora un futuro."
+
+== ARANTHAEL_KAEROL>1
+"Addio."
+
+== ARANTHAEL_TWO#1
+Il vecchio è in piedi, il bastone dimenticato contro il muro. $LINE "Due! Due Draghi sopra l'isola, $PLAYER! Li ho guardati dalle scogliere finché gli occhi non mi hanno tradito." $LINE "Il giuramento non è mai stato un sogno da sciocchi. Qualunque cosa tu vada ad affrontare ora, sappi che un vecchio ricorderà il tuo nome."
+
+== ARANTHAEL_TWO>1
+"Addio."
 
 == SPELLBOOK_BRACCUS#1
 Questo libro degli incantesimi, a differenza degli altri che hai trovato finora, sembra abbastanza recente. Dentro ci sono molti incantesimi. Lo scorri in fretta per vedere di cosa vorresti leggere di più.

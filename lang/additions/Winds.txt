@@ -1,0 +1,58 @@
+// Remaster: Aranthael. The script had only his greeting and nobody stood on the map with it;
+// RemasterNpcs.cpp puts him in the DragonSworn hall, and these lines give him something to say.
+// tools/lang.py puts these nodes into Winds.smb: a node the script has already replaces it in
+// place, the others go at the end.
+
+NODE ARANTHAEL_HELLO
+IF KnowAranthael==1 GOTO ARANTHAEL_HELLO10
+SET KnowAranthael=1
+An old man leans on a staff carved in the shape of a dragon's head.
+His eyes are pale with age, but they follow you as you approach. $LINE
+"Greetings, $PLAYER.  Yes, I know your name.  On an island this
+small, news travels faster than the wind."
+OPTIONS
+ARANTHAEL_WHO "Who are you?"
+BYE You move on.
+
+NODE ARANTHAEL_WHO
+"I am Aranthael, the eldest of the DragonSworn.  I kept this hall
+before Suess was born.  I have little magic, only a long memory."
+OPTIONS
+ARANTHAEL_DRAGONS "What do you remember?"
+BYE "Farewell."
+
+NODE ARANTHAEL_DRAGONS
+"Stories, mostly.  My grandfather's grandfather swore that he saw
+them: wings that darkened the sky over the Sea of Storms, and the
+storms themselves bending to their will.  Then the Dragons were lost
+to the Void, and this island has waited ever since." $LINE
+"We swear our lives to bringing them back.  Most of us will not live
+to see it.  That is the oath."
+OPTIONS
+BYE "Farewell."
+
+NODE ARANTHAEL_HELLO10
+IF RetrievedDragon==1 GOTO ARANTHAEL_TWO
+IF KaerolDragon==2 GOTO ARANTHAEL_KAEROL
+"Greetings again, $PLAYER.  The wind is restless today.  It always
+is, before something changes."
+OPTIONS
+ARANTHAEL_DRAGONS "Tell me again about the Dragons."
+BYE You move on.
+
+NODE ARANTHAEL_KAEROL
+"So Kaerol has told you what she is."  He smiles. $LINE
+"I waited my whole life to see a Dragon over these caves, and I have
+seen one.  An old man should not ask for more... but I do.  One
+Dragon is a miracle.  It is not yet a future."
+OPTIONS
+BYE "Farewell."
+
+NODE ARANTHAEL_TWO
+The old man is on his feet, his staff forgotten against the wall. $LINE
+"Two!  Two Dragons over the island, $PLAYER!  I watched them from the
+cliffs until my eyes failed me." $LINE
+"The oath was never a fool's dream.  Whatever you go to face now,
+know that an old man will remember your name."
+OPTIONS
+BYE "Farewell."

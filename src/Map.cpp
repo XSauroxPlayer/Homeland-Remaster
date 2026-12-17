@@ -621,6 +621,14 @@ int MapMaster::InsertPoint( CPoint3D &newpos, ObjectHolder *oh,
 		}*/
 	}
 	//oh->pos = newpos;
+	// remaster: a player pushed aside by the spiral above can end up in another cell, but whichx and
+	// whichy still named the first one; listed there, it was skipped when its land was saved
+	// (MapCell::MapToLand checks the position) and vanished from the game
+	if (pPlayer != NULL && !In( newpos )) {  // pushed off the map: back where it was asked
+		newpos = oldPos;
+		oh->pos = pPlayer->pos = newpos;
+		In( newpos );
+	}
   int iCellX = whichx + tx, iCellY = whichy + ty;
   if (iCellX >= worldcellx) iCellX -= worldcellx;
   if (iCellY >= worldcelly) iCellY -= worldcelly;

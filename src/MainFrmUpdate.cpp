@@ -212,6 +212,10 @@ CMainFrame::Update( UINT &time )
 		s_iNextDiscovery = m_time + 3000;
 		DiscoverSpells( this );
 	}
+	extern void PlaceOrphanNpcs( CMainFrame *pMainFrame );  // remaster: people never placed
+	if (!m_bErase && traveller != NULL) PlaceOrphanNpcs( this );
+	extern void WorldDumpTest( CMainFrame *pMainFrame );  // HOMELAND_TELEPORT, _TALKTO, _WORLDDUMP
+	if (!m_bErase && traveller != NULL) WorldDumpTest( this );
 	extern void TalkTest( CMainFrame *pMainFrame );  // HOMELAND_TALKTEST
 	if (!m_bErase && traveller != NULL) TalkTest( this );
 	extern void SpellCastTest( CMainFrame *pMainFrame, unsigned long iTime );  // HOMELAND_CASTTEST
