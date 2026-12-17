@@ -1,0 +1,351 @@
+== AFOL_HELLO#1
+"Intruso! All'attacco!"
+
+== AFOL_HELLO>1
+Ti prepari.
+
+== AFOL_ATTACK#1
+"Intruso! All'attacco!"
+
+== AFOL_ATTACK>1
+Ti prepari.
+
+== CHILDREN_HELLO#1
+Le apparizioni di bambini piccoli svolazzano in una stanza che un tempo poteva essere una nursery. Ascolti attentamente e li senti cantilenare:$LINE "La Torre del Mago$LINE è tutta girata.$LINE Giù è su$LINE e su è giù, la strada è cambiata."$LINE
+
+== CHILDREN_HELLO>1
+Prosegui.
+
+== PICTURE_HELLO#1
+"Dove vuoi andare?"
+
+== PICTURE_HELLO>1
+"Quinto piano."
+
+== PICTURE_HELLO>2
+"Quarto piano."
+
+== PICTURE_HELLO>3
+"Terzo piano."
+
+== PICTURE_HELLO>4
+"Secondo piano."
+
+== PICTURE_HELLO>5
+"Sotterraneo."
+
+== PICTURE_HELLO>6
+Prosegui.
+
+== BASEMENT#1
+Senti una leggera sensazione di movimento sotto i piedi.
+
+== BASEMENT>1
+Prosegui.
+
+== FLOOR2#1
+Senti una leggera sensazione di movimento sotto i piedi.
+
+== FLOOR2>1
+Prosegui.
+
+== FLOOR3#1
+Senti una leggera sensazione di movimento sotto i piedi.
+
+== FLOOR3>1
+Prosegui.
+
+== FLOOR4#1
+Senti una leggera sensazione di movimento sotto i piedi.
+
+== FLOOR4>1
+Prosegui.
+
+== FLOOR5#1
+Senti una leggera sensazione di movimento sotto i piedi.
+
+== FLOOR5>1
+Prosegui.
+
+== PICTURE_FIRST#1
+A prima vista sembra un normale ritratto del volto di un giovane. Ha la pelle chiara e capelli e occhi scuri, senza traccia di barba, anche se ha l'età per portarla. $LINE
+
+== PICTURE_FIRST>1
+Prosegui.
+
+== PICTURE_FIRST2#1
+Mentre ti volti, ti sembra di sentire un lieve fruscio, come un pezzo di pergamena mosso dal vento. Quando torni a guardare il quadro, noti che gli occhi sono strabici... strano che un particolare così notevole non ti abbia colpito la prima volta.
+
+== PICTURE_FIRST2>1
+Prosegui.
+
+== PICTURE_FIRST3#1
+Di nuovo senti il fruscio. Ti volti di scatto, e vedi che gli occhi sono tornati dritti. Torni verso il dipinto e allunghi la mano per toccare la tela. $LINE "Ah, ah, ah, non si tocca!" ti rimprovera il volto nel dipinto, sorridendo e strizzando l'occhio.
+
+== PICTURE_FIRST3>1
+"Chi... cosa... chi diavolo sei?"
+
+== PICTURE_FIRST4#1
+"Oooh! Un Iniziato. Non sei mai stato nella torre, vero?" La sua testa saltella allegramente. "Sai come faccio a saperlo?" Smette di muoversi. "Perché sono quasi trecento anni che nessuno viene a parlare con me, ecco come faccio a saperlo. Solo perché sono un dipinto, credi che non abbia sentimenti? $LINE Vedere, pensare, ridere, cantare, ballare... be', ballare forse no... QUELLO non posso proprio farlo. Ma tutto il resto, non fa forse di me un essere che sente?" Fa roteare gli occhi, poi lascia cadere la mascella, chiaramente per imitarti. $LINE Chiudi la bocca.
+
+== PICTURE_FIRST4>1
+"Mi dispiace che tu sia rimasto solo per tutto questo tempo."
+
+== PICTURE_SYMPATHY#1
+"Ah, non preoccuparti. Non è poi così terribile. Questo posto BRULICA di fantasmi. Ecco, guarda." $LINE Il volto nel quadro si concentra, poi fa una strana forma con la bocca ed emette un "uuuuuuuu...." $LINE Gli echi del suo lamento spettrale risuonano da tutta la torre. $LINE "Ho imparato a parlarci, eh già." Sorride orgoglioso.
+
+== PICTURE_SYMPATHY>1
+"Davvero notevole."
+
+== PICTURE_YAK#1
+"Be', ho finito gli argomenti. Veniamo al sodo." $LINE Resti piuttosto sorpreso dal suo improvviso cambiamento di modi. $LINE "Dove vuoi andare?"
+
+== PICTURE_YAK>1
+"Come, scusa?"
+
+== PICTURE_WHAT#1
+"La torre ha quattro piani, senza contare il sotterraneo, dove siamo ora, e il pianterreno, che io non posso raggiungere." $LINE
+
+== STATUE_MELCOR_HELLO#1
+Sembra una statua normale... anche se la cura dei particolari sembra maggiore che nelle altre.
+
+== STATUE_MELCOR_HELLO>1
+Prosegui.
+
+== STATUE_MELCOR#1
+Capisci che questa dev'essere una statua di Melcor, l'uomo da cui prende il nome la torre. Ti ricordi del quadro nella galleria, e noti che in mano non ha nessun libro. Però, con dettagli sorprendenti, è scolpita la chiave appesa alla catena intorno al collo. A differenza del quadro, questa chiave è di pietra. $LINE Allunghi la mano, tocchi la chiave, e ti accorgi che non fa parte della statua, ma è scolpita a parte. Con grande attenzione sollevi la chiave dal collo della statua.
+
+== STATUE_MELCOR>1
+Prosegui.
+
+== STATUE_MELCOR2#1
+Guardi di nuovo la statua di Melcor, com'era dipinto nella galleria. Niente di nuovo ti salta all'occhio.
+
+== STATUE_MELCOR2>1
+Prosegui.
+
+== PICTURE_MELCOR#1
+È il ritratto di un uomo in piedi davanti a questa stessa torre. È un uomo anziano dai capelli brizzolati, con una veste da mago. In una mano porta un libro. $LINE L'immagine ti è familiare, e dopo un momento di riflessione ti rendi conto che davanti a questa torre c'è una statua di quell'uomo. Anzi, la statua è messa quasi esattamente dove si trova l'uomo in questo ritratto! $LINE Non ti ricordi di aver visto un libro in mano alla statua. Guardando più da vicino, ti accorgi che l'uomo porta anche al collo una catena con una chiave d'oro. $LINE L'iscrizione sotto il dipinto dice soltanto "Melcor".
+
+== PICTURE_MELCOR>1
+Prosegui.
+
+== PICTURE_MELCOR2#1
+Noti di nuovo l'uomo a cui è stata eretta una statua ai piedi della torre. Ora il tuo sguardo sembra attratto dal libro e dalla chiave.
+
+== PICTURE_MELCOR2>1
+Prosegui.
+
+== PICTURE_MELCOR3#1
+Noti di nuovo l'uomo a cui è stata eretta una statua ai piedi della torre.
+
+== PICTURE_MELCOR3>1
+Prosegui.
+
+== AFOL_CHALKBOARD#1
+Sulle lavagne sono scarabocchiati riferimenti a una forma migliorata di pietrificazione che sigilla l'incantatore o il suo bersaglio in uno stato di stasi.
+
+== AFOL_CHALKBOARD>1
+Prosegui.
+
+== MELCORS_NOTES#1
+Questo quaderno di laboratorio è pieno di appunti, equazioni e diagrammi. Sfogli in fretta fino alla fine, e vedi una sezione su una forma avanzata di pietrificazione: $LINE "È chiaro che una simile stasi richiederà di mescolare tocchi di Aria e Acqua a una forte componente di Terra. La chiave è tenere fuori ogni flusso di Fuoco. Qualunque tocco di fuoco corromperà la creazione di un simile campo di stasi." $LINE Seguono alcuni appunti sulle quantità probabili di Aria e Acqua e su come aggiungerle al flusso di Terra. $LINE
+
+== MELCORS_NOTES>1
+Chiudi il libro.
+
+== MELCORS_NOTES>2
+Continui a leggere.
+
+== MELCOR_LABNOTES2#1
+Riscorri le ultime pagine, e vedi annotato a margine: "L'incantesimo si può spezzare con un flusso di fuoco abbastanza forte... una palla di fuoco sembra fare al caso."
+
+== MELCOR_LABNOTES2>1
+Chiudi il libro.
+
+== MELCORS_JOURNAL#1
+Sembra un diario, con molte annotazioni:
+
+== MELCOR_JOURNAL_OPTIONS>1
+Pagina 15, giorno 700
+
+== MELCOR_JOURNAL_OPTIONS>2
+Pagina 14, giorno 600
+
+== MELCOR_JOURNAL_OPTIONS>3
+Pagina 13, giorno 570
+
+== MELCOR_JOURNAL_OPTIONS>4
+Pagina 12, giorno 530
+
+== MELCOR_JOURNAL_OPTIONS>5
+Pagina 11, giorno 510
+
+== MELCOR_JOURNAL_OPTIONS>6
+Pagina 10, giorno 350
+
+== MELCOR_JOURNAL_OPTIONS>7
+Pagina 9, giorno 240
+
+== MELCOR_JOURNAL_OPTIONS>8
+Pagina 8, giorno 120
+
+== MELCOR_JOURNAL_OPTIONS>9
+Pagina 7, giorno 120
+
+== MELCOR_JOURNAL_OPTIONS>10
+Pagina 6, giorno 90
+
+== MELCOR_JOURNAL_OPTIONS>11
+Pagina 5, giorno 60
+
+== MELCOR_JOURNAL_OPTIONS>12
+Pagina 4, giorno 45
+
+== MELCOR_JOURNAL_OPTIONS>13
+Pagina 3, giorno 30
+
+== MELCOR_JOURNAL_OPTIONS>14
+Pagina 2, giorno 15
+
+== MELCOR_JOURNAL_OPTIONS>15
+Pagina 1, giorno 1
+
+== MELCOR_JOURNAL_OPTIONS>16
+Chiudi il libro.
+
+== DAY1#1
+Eccomi, io, Melcor, sulle rive di un mondo diverso. Potessero vedermi ora Falerin o Eldron. Frederick... Fizzle... o comunque ti faccia chiamare in questo momento, mio caro allievo, abbi cura di chi ti è affidato, te ne prego. E a te, Endor, affido la Torre dell'Isola. Non so dire quanto starò via. Sono stanco dei continui litigi di Caelestia: forze che si proclamano dei ma distruggono il mondo con le loro lotte. Vengo qui, in una terra dove posso riposare. Mio cugino Korik è stato in molti posti, e parla molto bene di questo mondo. Lui e sua moglie si sono messi a coltivare i campi. Un compito strano per un mago del valore di Korik... ma ha sempre preferito le cose semplici. La luce si fa fioca... e domani comincio il compito considerevole di replicare la Torre in questo mondo, così da avere lo spazio di lavoro che mi serve.
+
+== DAY15#1
+Eccoci di nuovo. Dopo due settimane di fatica incessante, la Torre si erge a testimonianza del potere insito in questo mondo. Ho incontrato la gente del posto. Sono tipi tranquilli, chiusi. Mi viene da chiedermi cosa li renda così. Non ho ancora incontrato altri praticanti... a parte Korik stesso.
+
+== DAY30#1
+Le mie ricerche procedono a ritmo sostenuto. Il silenzio che questo mondo mi concede è molto efficace. Ma ho imparato cosa significa quel silenzio. La gente qui vive nella paura. I miei confratelli di questo mondo hanno eretto una Magiocrazia che governa con il pugno di ferro. La loro magia fa violenza alla terra e alla gente. E avrà il suo prezzo.
+
+== DAY45#1
+Ho incontrato alcuni abitanti del posto a proposito del governo col pugno di ferro della Magiocrazia. Non credo che sia un uso corretto della magia, e ho espresso apertamente la mia opinione tra la gente. Questo mi ha procurato un certo appoggio tra i più ribelli, e tra gli altri sussulti di sgomento e di paura. Tuttavia sono noto per essere potente nella mia arte, così rispettano le mie parole.
+
+== DAY60#1
+Eccolo! Quello di cui avevo avvertito... lo sa anche Korik... ho cercato di convincerlo che deve aiutarmi, ma ha paura. Ha fatto quello che poteva per aiutare... i suoi appunti potrebbero rivelarsi preziosissimi in futuro, ma Korik ha deciso di partire presto. Questo grave pericolo è esasperante quasi quanto la faccenda dell'uomo in nero a casa mia. Perché mai vengo trascinato immancabilmente da una crisi all'altra? Su Caelestia o qui, non fa differenza.
+
+== DAY90#1
+I miei preparativi sono completi. Ma il male noto come il Divoratore si fa ancora più evidente. Eppure è abbastanza sottile da lasciare ciechi i Magi del posto. Forse perché non riescono a vedere il proprio mondo. Questa cecità sarà un ostacolo; ho già visto gente di questo tipo. Nessuno di quelli che affrontarono l'uomo in nero è qui ad aiutarmi. Falerin ed Eldron sono lontani, e così i miei allievi Fizzle ed Endor. Forse dovrei far venire quell'argentiere, Kili, o Ryulith Valor... o forse il buon senso nanico di Loco Strongarm, o il Tecnomante Mackinnon. Ma, ahimè, so già che non lo farò. Dubito che Caelestia sia cambiata in meglio. Il loro mondo è già un problema abbastanza grande, senza che io decida di trascinarli a loro insaputa nei problemi di un altro.
+
+== DAY120#1
+Dopo ore di discussioni sono riuscito a farmi ascoltare dai Magi. Korik ne ha avuto abbastanza... lui e sua moglie se ne sono andati di nascosto nella notte. Gli effetti del Divoratore ormai sono innegabili. Il mondo è squarciato dal suo male. A volte vorrei essere un uomo debole, o uno che si accontenta. La soluzione di Korik forse era una risposta. Sono già stato ferito combattendo questa cosa, ed è solo per un pelo di fortuna che sono ancora vivo per raccontarlo. Almeno la gente qui sa che cerco di aiutarla. $LINE Un piccolo gruppo è stato disposto a provare con me qualcosa di nuovo. Ho stabilito con loro un vincolo, usando flussi di Terra, Fuoco, Acqua e Aria. Dubitavo che avrebbe funzionato, ma sembra davvero dar loro una certa resistenza alla magia, così da combattere meglio i servi del Divoratore. Il vincolo mi permette di chiamarli in aiuto nei combattimenti mortali. $LINE Anche alcuni Magi hanno deciso di unirsi a me in questa lotta. Ne sono contento, perché sembra l'unica speranza di questo mondo. Nel gruppo c'è una maga piuttosto potente.
+
+== DAY180#1
+La città di Aldar non esiste più! Nel tentativo di salvarsi dal Divoratore, la città si è rivoltata contro se stessa. Metà della gente ha denunciato l'altra metà, fratello ha tradito fratello. Il Divoratore li ha derubati della loro dignità e poi della vita. Ci vorranno molte generazioni prima che le rovine di Aldar siano di nuovo ripulite da questo tradimento e da questa morte.
+
+== DAY240#1
+Non ci posso credere! Sto per diventare padre! Un po' del caos di Darnok nella mia vita, dopotutto, eh? Ma che caos glorioso. È passato tanto tempo dall'ultima volta che ho scritto... vediamo... Katrianna, la più meravigliosa madre di mio figlio, è la maga di cui ho parlato nell'ultima annotazione. Non ho mai provato per nessuno quello che provo per lei. È bella, e gentile, e dura come l'acciaio... e così PIENA di spirito. Se non fossi venuto qui, avrebbe affrontato il Divoratore da sola. Non potrò mai dubitare del destino che mi ha portato in questa terra, perché mi ha portato da Katrianna. $LINE E ora aspettare un figlio... ho tanto di più per cui combattere, e tanto di più da perdere.
+
+== DAY350#1
+La situazione va per le lunghe... lo so, scrivo di rado, ma sono stato impegnato a fare quello che posso per guarire la gente e la terra. E la magia di guarigione non è un campo abituale dei Magi su Caelestia. $LINE Il numero di quelli legati a me cresce. Sembra davvero aiutarli a resistere. E mi permette di concentrarmi sugli incantesimi, lasciando a loro il combattimento. Hanno cominciato a chiamarsi Legioni della Luce, e i Magi che si sono uniti a me Maghi della Luce. È un'unione molto migliore di quelle che questo mondo ha visto in passato. Aslyn, il Serraglio dei Maghi, vive ancora... non ha Serrel, né Fizzle, né Nerin, ma vive ancora.$LINE Eppure il Divoratore si fa sempre più forte.
+
+== DAY510#1
+Un evento gioiosissimo! In questo mondo, carico di pericoli e pieno di speranza, è arrivato mio figlio. Trabocca di magia. Sento dentro di lui le magie sia del mio mondo natale sia di questo. Vista la fortuna che abbiamo con il Divoratore, nostro figlio avrà bisogno di quel potere... se riusciremo a tenerlo in vita abbastanza a lungo da usarlo.
+
+== DAY530#1
+La mia cara Katrianna ha ideato un piano. Un piano orribile, terribile. Eppure temo che sia la nostra unica speranza. $LINE Pensa di usare nostro figlio, il nostro bambino, per aiutare a catturare il Divoratore. Il Divoratore è attratto dalla magia, e il nostro caro figlio è pieno della magia di due mondi. Farà da esca, per attirare il Divoratore in una sacca del Vuoto. Poi la gabbia verrà chiusa, e il Divoratore resterà intrappolato dove non potrà più farci del male. Il piano è folle! $LINE Però c'è qui una giovane donna, di nome Dianna, che sta diventando nota come Profetessa. Sembra che da tempo predica gli eventi, e chi la conosce giura su di lei. Ha predetto la venuta del Divoratore, e anche il mio arrivo e la nascita di mio figlio. Dice che l'unica speranza per il mondo è il piano di Katrianna, per quanto terribile sia. $LINE Non può assicurarmi che mio figlio sarà al sicuro.
+
+== DAY570#1
+La mia vita è finita. Scrivo questo subito dopo aver tentato l'incantesimo per sigillare il Divoratore nel Vuoto. Il Divoratore è intrappolato, ma mia moglie e mio figlio sono perduti. Il potere del Divoratore era incredibile. La mia cara, amata Katrianna... ho visto il suo corpo dilaniato e ho sentito la sua stessa mente andare in frantumi. Mio figlio, ospite così breve di questo mondo... quando l'incantesimo è finito, non c'era più. Il suo corpo si è staccato dal Vuoto, ma la magia stessa che sentivo dentro di lui, la sua vita, era sparita. Ricordo ora quando l'incursione del Drago uccise la moglie di Frederick... allora era Frederick, non Fizzle. Cercai di consigliarlo, ma il dolore lasciò cicatrici che non riuscii a guarire. Ora sento quelle stesse cicatrici. Capisco davvero quanto fossero vuoti i miei consigli. Impazzirò come Fizzle? O mi ritirerò del tutto dalla magia come Eldron dopo la perdita di Eliara? Oh, destino orribile! Forse dovrei solo morire.
+
+== DAY600#1
+Mi sorprendo da solo. Dianna, di cui ho maledetto perfino il nome, è venuta a cercarmi. Ho quasi perso il controllo e l'ho uccisa sul posto. L'idea non era sua, ma non posso fare a meno di incolparla... lei e me stesso. $LINE Ma mi ha dato una notizia ancora più terribile, eppure questa notizia accende in me un po' di speranza. Dice che mio figlio non è morto, ma solo Perduto. La sua anima non è potuta tornare nel corpo, ed è rimasta intrappolata nel Vuoto quando l'incantesimo è andato storto. $LINE Mi dice che, poiché l'incantesimo è andato storto, un giorno il Divoratore riuscirà a liberarsi dalla sua prigione. Dice che mio figlio sarà lì per combattere il Divoratore. Lei lo vede. Io ci credo. Non ho nient'altro. Ma dice che ci vorrà moltissimo tempo... vede le terre cambiate, la gente diversa, vecchie città scomparse e nuove al loro posto. Ma io aspetterò. Troverò un modo... e rivedrò mio figlio.
+
+== DAY700#1
+Ho trovato un modo. È rischioso. Userò la pietrificazione. Anche se è stata usata per uccidere molti nemici, con un uso accorto di Acqua e Aria l'incantesimo si può applicare senza uccidere. Potrò mantenermi in vita per moltissimo tempo... immagino che sarà come dormire. $LINE Mi preoccupa cosa succederà al vincolo che ho con la gente che si è unita a me... le Legioni della Luce. Posso solo sperare che la stasi non abbia effetti negativi su di loro, perché devo tentare. $LINE Figlio mio, se un giorno leggerai queste righe, spero di vederti presto.
+
+== BOOK_FIREBALL#1
+Sembra un quaderno lasciato da uno degli allievi. Contiene appunti sull'uso del Fuoco in combattimento. Ci sono appunti specifici sull'uso di un incantesimo Palla di fuoco, ma purtroppo non sono abbastanza chiari da mostrarti come usarlo.
+
+== BOOK_FIREBALL>1
+Chiudi il libro.
+
+== BOOK_FIREBALL2#1
+Sembrano gli appunti di una lezione sull'uso dell'incantesimo Palla di fuoco. $LINE Leggi attentamente gli appunti, e ti diventa chiaro quanto Palla di fuoco somigli a Dardo di fiamma. I diagrammi mostrano in modo molto convincente come regolare i flussi di Fuoco in modo appena diverso, e come aprire di più i canali, per ottenere l'enorme palla di fuoco.$LINE [Impari l'incantesimo: Palla di fuoco.]
+
+== BOOK_FIREBALL2>1
+Chiudi il libro.
+
+== MELCOR_HELLO#1
+L'uomo è identico al quadro nella galleria. Barba e capelli grigi, occhi grigi e tormentati, e una certa aria straniera. Ti si avvicina scuotendo la testa, come per schiarirsela. $LINE
+
+== MELCOR_HELLO>1
+"Stai bene?"
+
+== MELCOR2#1
+L'uomo si guarda intorno, osservando la torre logora e consunta, poi i suoi occhi stranieri ti trafiggono. $LINE "Sto benissimo, considerando quanto tempo devo essere stato una pietra." Un angolo della bocca gli si piega in un sorriso. "Porvas Flam, una palla di fuoco degna di Fizzle, il mio antico allievo... ma, se non mi sbaglio, credo che noi due ci conosciamo già." $LINE
+
+== MELCOR2>1
+"Conoscerci? Com'è possibile?"
+
+== MELCOR3#1
+"Be'," dice, "a meno che Dianna non si sia sbagliata di grosso, TU, ragazzo mio, sei mio figlio." $LINE "Lo so, sei nato forse vent'anni fa, e sei cresciuto conoscendo i tuoi genitori..." Si ferma e piega la testa di lato. Poi mormora alcune parole in una lingua straniera, e all'improvviso sei immerso nella Luce, che ti scorre intorno in aure multicolori. $LINE "Oh sì, è proprio mio figlio. Quella miscela non l'hai presa da qui." Guardando un particolare flusso di luce osserva: "Quest'energia qui è Caelestia pura." $LINE Ti guarda di nuovo negli occhi. "Non preoccuparti, se io sia pazzo o no non è davvero la questione. Cerchi notizie sulla Pietra della Notte, vero?"
+
+== MELCOR3>1
+"Ma sì, è così."
+
+== MELCOR4#1
+"Come pensavo. Il Divoratore si sta liberando dalla sua prigione. E tu sei tornato per fermarlo. Che anima coraggiosa. Sono molto fiero." Gli occhi gli si riempiono di lacrime.$LINE "Basta piagnistei! Ti dirò quello che posso. Io, Melcor, e la mia cara Katrianna cercammo di intrappolare il Divoratore nel Vuoto. Lui reagì in modi da cui non potevamo difenderci, e aprì un buco nel Vuoto. Quel buco È la Pietra della Notte. Attraverso quella Pietra lui può raggiungere questo mondo. Non direttamente, ma può influenzare gli eventi... promesse di potere a chi lo cerca, in cambio del suo aiuto... brutte sorpresine come i Maskim... cose del genere. L'essenza della Pietra, però, è il Nulla. È una parte del Vuoto. Non si può distruggere, perché come si fa a distruggere il Nulla?" $LINE
+
+== MELCOR4>1
+"Allora cosa posso fare?"
+
+== MELCOR5#1
+"Mi dispiace, figlio mio, ma non ho tutte le risposte. Quando tentammo l'Incantesimo di Intrappolamento, chiedemmo l'aiuto dei Magi dell'Isola dei Draghi. Avevo saputo che avevano esperienza del Vuoto. Quell'aiuto fu rifiutato, senza spiegazioni. Posso solo suggerirti di andare a chiedere il loro aiuto. Forse possono fornire il pezzo mancante di questo enigma." $LINE "Vieni, porteremo loro la Pietra. Possiamo fare un salto dritti..."
+
+== MELCOR5>1
+Lo interrompi: "Ma io non ho la Pietra."
+
+== MELCOR6#1
+"...fino all'Isola dei Draghi e..." Melcor comincia a balbettare. $LINE "COSA?!? L'avevo data proprio al gruppo di Dianna perché la custodisse! Lei aveva capito tutto, aveva compreso le profezie, SAPEVA che poteva far arrivare la Pietra fino a te. Quella donna è stata un guaio fin dal primo giorno!"
+
+== MELCOR6>1
+"Non è colpa sua. La Pietra l'AVEVO io."
+
+== MELCOR7#1
+"Ce l'avevi? E allora adesso dov'è?"
+
+== MELCOR7>1
+"Un Mago di nome Braccus mi ha ingannato e me l'ha fatta consegnare."
+
+== MELCOR8#1
+"Braccus? Conoscevo un Braccus. Un magucolo intrigante. Faceva tutte le cose giuste, ma il suo sguardo non mi è mai piaciuto."
+
+== MELCOR8>1
+"Probabilmente è lo stesso. Sul gruppo di Dianna era stato lanciato un incantesimo di Conservazione."
+
+== MELCOR9#1
+"Un incantesimo di Conservazione? Quindi Dianna è ancora viva?"
+
+== MELCOR9>1
+"No, sono tutti morti tranne Braccus."
+
+== MELCOR10#1
+"Mmm, be'... questo è un male. Un gran male. Spera di usare la Pietra a suo vantaggio. Vediamo... sento ancora il vincolo, quindi va bene."
+
+== MELCOR10>1
+"Il vincolo?"
+
+== MELCOR11#1
+"Il vincolo. Sai, il vincolo con le Legioni della Luce. È bello sapere che hanno prevalso anche dopo la mia stasi."
+
+== MELCOR11>1
+"Ehm, forse è meglio che ti metta un po' al corrente."
+
+== MELCOR12#1
+Racconti a Melcor che le Legioni sono un gruppo che dà la caccia ai Maghi e alla Magia in ogni sua forma. $LINE "Cosa?! Be', questa sì che è grossa... ma adesso cambierà. Ora che sono sveglio, il vincolo si rinnova. Adesso sono legati intimamente alla magia e a me. Il mio piano è trasferire il vincolo a te, ma un simile trasferimento ti chiuderà nell'Etere per qualche ora, quindi non conviene farlo adesso." $LINE "Quel vincolo ci dà un certo vantaggio. Il problema è la Pietra. Quella Pietra fa parte del Vuoto. Tanto per cominciare, se la usa vicino a me, mi scaglierà attraverso il Vuoto fino al mio mondo natale come una fionda. Potrei metterci anni a riprendermi abbastanza da tornare ad aiutare. Inoltre spezzerebbe il mio vincolo con le Legioni, un vantaggio che ora ci serve. E naturalmente la Pietra è la chiave di qualunque cosa dovremo fare per fermare il Divoratore." $LINE "Ora, come troviamo questo Braccus?" $LINE $LINE All'improvviso, davanti a te, appare dal nulla Braccus. $LINE Ti guarda e dice: "Credi di essere l'unico che sa usare l'invisibilità?" Poi solleva la Pietra e vi incanala direttamente la Fiamma. $LINE $LINE L'aria esplode di luce e di suono. "PRIMA CHE TU VADA," senti Braccus gridare a Melcor sopra il tuono, "MI PRENDO QUEL VINCOLO, SE NON TI DISPIACE!" Senti Melcor gridare la sua rabbia e la sua sfida, come da sempre più in fondo a un tunnel, mentre il vento ti fischia nelle orecchie. Più piano di un sussurro senti le parole: "Trova l'Isola dei Draghi." Poi, all'improvviso, tutto tace. $LINE Quando la vista ti si schiarisce, vedi Braccus in piedi davanti a te, circondato da un muro di luce. Sembra immobile dentro i campi di luce che gli danzano intorno, come piccole anime che danzano intorno a un fuoco. Cerchi di toccarlo, prima con le mani e poi con i sensi, ma non ci riesci. $LINE Capisci che il vincolo dev'essere passato a Braccus, e che Melcor ora non c'è più. Non riesci nemmeno a strappare la Pietra dalla mano irrigidita di Braccus. Hai solo poche ore prima che Braccus si svegli, con la Pietra e il Vincolo. $LINE
+
+== MELCOR12>1
+Prosegui.
+
+== BRACCUS_HELLO#1
+Braccus sembra in una specie di trance. Non riesci a toccarlo, né a strappare la Pietra dalla sua mano irrigidita. Hai solo poche ore prima che Braccus si svegli, con la Pietra e il Vincolo.
+
+== BRACCUS_HELLO>1
+Prosegui.
+
