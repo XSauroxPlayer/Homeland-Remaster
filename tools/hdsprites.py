@@ -14,20 +14,19 @@ by Real-ESRGAN realesr-animevideov3, RGBA, alpha 0 where the game draws nothing.
   the original pixels) and rounds its corners: alpha = nearest-2x mask AND the
   bilinear-2x mask >= 0.5.
 
-Needs Pillow, numpy and realesrgan-ncnn-vulkan (REALESRGAN env var, default
-D:\\Programmi\\realesrgan\\realesrgan-ncnn-vulkan.exe).
+Needs Pillow, numpy and ncnn: Real-ESRGAN runs on the CPU through tools/esrgan.py.
+Never use realesrgan-ncnn-vulkan: it hangs the graphics card (see esrgan.py).
 """
-import os
 import re
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-ESRGAN = os.environ.get('REALESRGAN', r'D:\Programmi\realesrgan\realesrgan-ncnn-vulkan.exe')
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves it out
+from esrgan import upscale_array
+
 BLEED = 4  # pixels of colour spread into the background
 
 
@@ -76,24 +75,14 @@ def main():
     names = sys.argv[2:] or sheet_names(images)
     out = images / 'HD'
     out.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        src, up = Path(tmp) / 'in', Path(tmp) / 'out'
-        src.mkdir(), up.mkdir()
-        masks = {}
-        for n in names:
-            rgb, mask = load(images / n)
-            masks[n] = mask
-            Image.fromarray(bleed(rgb, mask)).save(src / (Path(n).stem + '.png'))
-        subprocess.run([ESRGAN, '-i', str(src), '-o', str(up), '-n', 'realesr-animevideov3',
-                        '-s', '2', '-f', 'png'], check=True, capture_output=True)
-        for n in names:
-            stem = Path(n).stem
-            hd = np.array(Image.open(up / (stem + '.png')).convert('RGB'))
-            alpha = hd_alpha(masks[n])
-            assert hd.shape[:2] == alpha.shape, n
-            rgba = np.dstack([hd, alpha.astype(np.uint8) * 255])
-            rgba[~alpha, :3] = 0
-            Image.fromarray(rgba, 'RGBA').save(out / (stem + '.png'), optimize=True)
+    for n in names:
+        rgb, mask = load(images / n)
+        hd = upscale_array('realesr-animevideov3', 2, bleed(rgb, mask))
+        alpha = hd_alpha(mask)
+        assert hd.shape[:2] == alpha.shape, n
+        rgba = np.dstack([hd, alpha.astype(np.uint8) * 255])
+        rgba[~alpha, :3] = 0
+        Image.fromarray(rgba, 'RGBA').save(out / (Path(n).stem + '.png'), optimize=True)
     print(len(names), 'sheets ->', out)
 
 
