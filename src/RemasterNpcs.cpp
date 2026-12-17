@@ -119,6 +119,10 @@ static void DumpWorld( CMainFrame *pMainFrame, const char *szFile )
 								(LPCTSTR) pItem->GetSpecialName(), pItem->m_iBulkNum, pItem->m_pMagicProp != NULL );
 						}
 					}
+					if (pObj->IsKindOf( RUNTIME_CLASS( Stairs ) )) {  // where they lead
+						Stairs *pStairs = (Stairs *) pObj;
+						fprintf( f, " to=%s,%d,%d", (LPCTSTR) pStairs->m_szWorldFileName, pStairs->m_ptPos.x, pStairs->m_ptPos.y );
+					}
 					fprintf( f, "\n" );
 				}
 			}

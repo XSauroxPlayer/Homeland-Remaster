@@ -59,7 +59,7 @@ void Demon::Serialize(CArchive& ar) {
 	if (ar.IsStoring()) {
 		ar << m_iNumSummoned;
 	} else {
-		if (nVersion > 1) ar << m_iNumSummoned;
+		if (nVersion > 1) ar >> m_iNumSummoned;  // remaster: was ar << (a write while loading: today's MFC throws, and every land with a demon failed to load)
 		else m_iNumSummoned = 0;
 	}
 }
