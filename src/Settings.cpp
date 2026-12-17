@@ -90,7 +90,7 @@ UINT RemapKey( UINT vk )
 		{ "Equipment", 'Q' }, { "Items", 'I' }, { "Spells", 'C' }, { "Water", 'W' },
 		{ "Earth", 'E' }, { "Air", 'A' }, { "Fire", 'F' }, { "Status", 'S' },
 		{ "Skills", 'K' }, { "Target", 'X' }, { "Pause", VK_SPACE }, { "Formation", VK_RETURN },
-		{ "NextTarget", VK_TAB }, { "QuickSave", VK_F5 }, { "Speed", 'V' },
+		{ "NextTarget", VK_TAB }, { "QuickSave", VK_F5 }, { "Speed", 'V' }, { "Talk", 'T' },
 	};
 	static UINT s_Map[256];
 	static bool s_bRead = false;

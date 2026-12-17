@@ -30,6 +30,7 @@ AutoSave = Salvataggio automatico
 AutoSave completed. = Salvataggio automatico completato.
 Fast speed = Velocità rapida
 Normal speed = Velocità normale
+Nobody to talk to here. = Qui non c'è nessuno con cui parlare.
 [Empty] = [Vuota]
 Warning! = Attenzione!
 Do you want to take the stairs? = Vuoi prendere le scale?

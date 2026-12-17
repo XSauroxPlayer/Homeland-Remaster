@@ -70,6 +70,47 @@ static char THIS_FILE[] = __FILE__;
 extern void BltFastError(const HRESULT &hresult);
 static ObjectHolder DummyHolder;
 
+// The T key: the party's active player walks to the nearest person on screen
+// who has something to say, then they talk (ActOnTarget, as after a click).
+void CMainFrame::TalkToNearest() {
+	Player *pActive = m_pPlayer != NULL ? m_pPlayer : traveller;
+	if (pActive == NULL || map_master == NULL) return;
+	if (traveller != NULL && !traveller->m_Defenders.IsEmpty()) return;  // not in a fight
+	MapMaster *mm = map_master;
+	CPoint ptCell = mm->cell;
+	if (ptCell.x < mm->tx) ptCell.x += mm->worldcellx;
+	if (ptCell.y < mm->ty) ptCell.y += mm->worldcelly;
+	ptCell.x -= mm->tx;
+	ptCell.y -= mm->ty;
+	// the cells on screen, as for Tab
+	int iExtraX = mm->m_iExtraX + mm->m_iExtraY, iExtraY = mm->m_iExtraY;
+	ObjectHolder *pBest = NULL;
+	double dBest = 0;
+	for (int iY = ptCell.y - 2 - iExtraY; iY <= ptCell.y + 3 + iExtraY; iY++) {
+		for (int iX = ptCell.x - 3 - iExtraX; iX <= ptCell.x + 3 + iExtraX; iX++) {
+			SortedOHList &ploh = mm->cellarray[iX][iY].celllist;
+			for (POSITION POS = ploh.GetHeadPosition(); POS != NULL; ) {
+				ObjectHolder *pOH = ploh.GetNext( POS );
+				Object *pObj = (*pOH)();
+				if (pObj == NULL || pObj->Type() != PLAYER || pObj->m_iHidden) continue;
+				Player *p = (Player *) pObj;
+				if (p->living <= 0 || p->hostile || p->control_player != 0
+					|| GetPlayerNum( p ) != -1 || p->MessageNodeName == CString("HELLO")) continue;
+				double dx = pOH->pos.x - pActive->pos.x, dy = pOH->pos.y - pActive->pos.y;
+				double d = dx * dx + dy * dy;
+				if (pBest == NULL || d < dBest) pBest = pOH, dBest = d;
+			}
+		}
+	}
+	if (pBest == NULL) {
+		DisplayInfoText( "Nobody to talk to here." );
+		return;
+	}
+	m_pTargetHolder = pBest;
+	pActive->SetAsTarget( pBest );
+	if (paused) OnPaused();
+}
+
 int CMainFrame::IsControlLocked() {
 	if (m_bLoadOverride || m_bMajorSave || m_bMajorLoad) return 1;
 	if (m_iImmobile) return 1;
@@ -402,10 +443,9 @@ void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		}
 	}
 	else if (nChar == 'T') {
-		//OnTalk();
-	}
-	else if (nChar == 'B') {
-		//OnTrade();
+		// remaster: walk to the nearest person on screen who talks, and talk (was the
+		// editor's talk mode); trading starts from the talk, as with a click
+		if (!IsControlLocked() && !m_iImmobile) TalkToNearest();
 	}
 	else if (nChar == ' ' || nChar == 'P') { // space bar
 		if (!m_iImmobile && m_pTargetHolder != NULL) {
