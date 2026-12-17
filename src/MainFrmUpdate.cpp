@@ -1000,7 +1000,7 @@ void CMainFrame::DrawItems( const int &iX, const int &iY, ObjectHolder *pFind ) 
 			}
 
 			if ( pOH->m_bDrawn == 0 && (pObj->Images > 1 || 
-				(pObj->Images == 1 && pObj->obstacle != NULL & pObj->obstacle->obstacle == 2))) {
+				(pObj->Images == 1 && pObj->obstacle != NULL && pObj->obstacle->obstacle == 2))) {
 			//if ( pObj->Images > 1 && pOH->m_bDrawn!=2) {
 				pOH->m_bDrawn = iStack;
 				// search the top and left cells for the same object

@@ -41,7 +41,7 @@ CMMIO::Open(CMMMemoryIOInfo &mmioinfo)
 	if (m_hmmio != NULL) return;
 
 	char msg[80];
-	sprintf(msg, " Error loading resource: %d %d", mmioinfo.pchBuffer, mmioinfo.cchBuffer );
+	sprintf(msg, " Error loading resource: %p %ld", mmioinfo.pchBuffer, mmioinfo.cchBuffer );
 	AfxMessageBox( msg );
 
 	// report on error type

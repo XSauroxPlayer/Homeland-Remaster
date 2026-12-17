@@ -92,7 +92,7 @@ int Undead::Do(unsigned long int time, MapMaster *map_master) {
 				// clear out events
 				event_queue->ClearAll();
 				hostile = 1;
-				m_iAlertedAction == Player::ATTACK;
+				m_iAlertedAction = Player::ATTACK;  // was ==, a no-op (also in 1.03z)
 			}
 		}
 	}

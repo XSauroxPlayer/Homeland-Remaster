@@ -207,7 +207,7 @@ BOOL Image::MakeSurface( const int &iWidth, const int &iHeight ) {
 		}
 		if (!m_iSysMem) {
 			// rough guess on whether this is enough memory
-			DWORD iSize = (ddsdDesc.dwWidth>>3 + 1) * (ddsdDesc.dwHeight>>3 + 1) << 7;
+			DWORD iSize = ((ddsdDesc.dwWidth>>3) + 1) * ((ddsdDesc.dwHeight>>3) + 1) << 7;  // was w>>(3+1)
 			if (iSize >= dwFree) { // not enough room
 				m_iSysMem = 1;
 				ddsdDesc.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | DDSCAPS_SYSTEMMEMORY;

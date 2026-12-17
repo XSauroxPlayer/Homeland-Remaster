@@ -140,12 +140,12 @@ int CMessageNode::MessageLoad() {
 	catch( CFileException *e )
 	{
 		if (e->m_cause == CFileException::fileNotFound) {
-			char msg[120];
-			sprintf(msg, "%s not found.", e->m_strFileName );
+			CString msg;
+			msg.Format( "%s not found.", (LPCSTR) e->m_strFileName );
 			AfxMessageBox( msg );
 		} else {
-			char msg[120];
-			sprintf(msg, "Problems with file %e", e->m_strFileName );
+			CString msg;
+			msg.Format( "Problems with file %s", (LPCSTR) e->m_strFileName );
 			AfxMessageBox( msg );
 		}
 		e->Delete();

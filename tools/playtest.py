@@ -31,6 +31,7 @@ Actions, `--gap` seconds apart (control ids from src/resource.h):
     x,y             mouse click posted to the smallest window under that screen point.
                     Clicks on the right HUD panel buttons do nothing: use keys.
     wait:<s>        extra pause.
+    walk:<d>:<s>    hold numpad key <d> (1-9 but 5) for <s> seconds: the party walks.
     shot:<file>     PrintWindow capture of the main window (child windows included).
     windows         log every visible game window with id, class and rect.
 
@@ -255,6 +256,11 @@ def focus(frame):
     return frame
 
 
+# numpad keys (NumLock on) and their scan codes, for walk:
+WALK = {"1": (0x61, 79), "2": (0x62, 80), "3": (0x63, 81), "4": (0x64, 75), "6": (0x66, 77),
+        "7": (0x67, 71), "8": (0x68, 72), "9": (0x69, 73)}
+
+
 def act(pid, frame, a):
     if a.startswith("key:"):
         k = a[4:]
@@ -262,6 +268,17 @@ def act(pid, frame, a):
         h = focus(frame)
         u.PostMessageW(h, WM_KEYDOWN, vk, 0); u.PostMessageW(h, WM_KEYUP, vk, 0)
         a += f" -> {h:#x}{' (frame)' if h == frame else ''}"
+    elif a.startswith("walk:"):
+        # walk:<dir>:<seconds>, dir a numpad digit (8 up-right... see the manual): the key
+        # held down, auto-repeat included, then released
+        d, secs = a[5:].split(":")
+        vk, scan = WALK[d]
+        h = focus(frame)
+        end = time.time() + float(secs)
+        while time.time() < end:
+            u.PostMessageW(h, WM_KEYDOWN, vk, 1 | scan << 16)
+            time.sleep(0.05)
+        u.PostMessageW(h, WM_KEYUP, vk, 1 | scan << 16 | 0xC0000000)
     elif a in ("ok", "cancel"):
         hs = with_id(pid, IDC_OK if a == "ok" else IDC_CANCEL)
         for h in hs:

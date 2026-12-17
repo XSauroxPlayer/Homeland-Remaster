@@ -1022,7 +1022,7 @@ void CInventory::OnRButtonDown(UINT nFlags, CPoint point)
 				return;
 			} else if (m_pPlayer->m_pMagicProp->m_iFrozen > 0) {
 				CString szMsg;
-				szMsg.Format("%s cannot use that while frozen.");
+				szMsg.Format("%s cannot use that while frozen.", (LPCSTR) m_pPlayer->GetSpecialName());
 				DDMessageBox(szMsg);
 				return;
 			} else 

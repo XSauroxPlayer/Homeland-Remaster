@@ -349,7 +349,7 @@ void CCreateDungeon::OnBuildDungeon()
 
 
 	delete pLand;
-	delete bitmap;
+	delete [] bitmap;
 	delete dungeon;
 	SetCursor( LoadCursor( NULL, IDC_ARROW ) );
 

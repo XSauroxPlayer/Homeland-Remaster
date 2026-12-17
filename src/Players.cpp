@@ -41,7 +41,7 @@ static char THIS_FILE[] = __FILE__;
 
 CString PlayerImages::m_szFileName;
 void InitializePlayers() {
-	for (int i=0; i< Human::NUM_NPC; i++)
+	for (int i=0; i< _countof( Human::m_iCnt ); i++)  // was NUM_NPC (10): wrote past the array
 		Human::m_iCnt[ i ] = 0;
 
 	PlayerImages::m_szFileName = CString("PlayerImages.dat");

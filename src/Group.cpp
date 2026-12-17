@@ -241,9 +241,9 @@ void Group::AddToGroupArray( int which ) {
 
 void Group::CalcBoundingBox() {
 	// first pick one for center
-	Member *first;
 	POSITION pos = member.GetHeadPosition();
-	if (pos != NULL) first = (Member *) member.GetAt( pos );
+	if (pos == NULL) return;  // no members: nothing to bound (first was used uninitialised)
+	Member *first = (Member *) member.GetAt( pos );
 
 	// now reset and get l, b, t, r
 	CMainFrame *pMainFrame = (CMainFrame *) AfxGetMainWnd();
