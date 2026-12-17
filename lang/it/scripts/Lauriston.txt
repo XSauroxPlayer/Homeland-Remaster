@@ -1,0 +1,1545 @@
+== LAURISTON_GUARD0#1
+Mentre vi avvicinate, una delle guardie della città va incontro a Sandra. Con molta formalità dice: "Sandra, re Hafenwyd richiede la tua presenza non appena arrivi." $LINE Poi sorride. "È bello riaverti qui, Sandra. Quando te ne sei andata si sono spalancate le porte dell'inferno." Il suo compagno, giovane quanto te, è sbalordito quanto te da tanta familiarità. Sandra ridacchia. "Le porte dell'inferno sono sempre aperte. È Hafenwyd che continua a entrarci. Che cosa è successo stavolta?" $LINE La guardia sembra molto a suo agio con Sandra. "C'è stata una disgrazia. Una delle fregate mercantili, la Dama in Azzurro, è arrivata in porto qualche giorno fa... a pezzi. I mercanti che avevano merci a bordo non riescono a decidere se dare la colpa agli altri mercanti o ai BuolkaFulk, con cui commerciavano. A loro volta i mercanti hanno convinto le mogli di quelli che sono morti a bordo che c'è sotto una specie di cospirazione. Come se non bastasse, ieri notte una delle mogli è stata assassinata, e questo ha confermato i sospetti di tutti." La guardia sembra inquieta. "Faresti meglio ad andare presto a parlare con il Re."
+
+== LAURISTON_GUARD0>1
+Sandra ringrazia la guardia e proseguite.
+
+== LAURISTON_GUARD#1
+$CALL LAURISTON_MESSAGE La guardia ti saluta cordialmente, sorride a Sandra e prosegue.
+
+== LAURISTON_GUARD>1
+...
+
+== GUARD_JAIL#1
+"Quaggiù in prigione non riceviamo molte visite. Come posso aiutarti?"
+
+== GUARD_JAIL>1
+"Chi c'è in prigione?"
+
+== GUARD_JAIL>2
+"Vado per la mia strada."
+
+== GUARD_JAIL1#1
+"Al momento nessuno. Di questi tempi le Legioni della Luce si fanno giustizia da sé. Quaggiù non abbiamo più molto da fare." $LINE "Ogni tanto ci capita qualcuno per un giorno o due. Facciamo anche da rinforzo alla guardia in fondo al corridoio."
+
+== GUARD_JAIL1>1
+"Grazie. Ciao."
+
+== GUARD_TREASURE#1
+"Salve. Probabilmente non dovresti stare quaggiù."
+
+== GUARD_TREASURE>1
+"Vado per la mia strada."
+
+== GUARD_TREASURE>2
+"Perché?"
+
+== GUARD_TREASURE1#1
+"Nella sala del tesoro non può entrare nessuno tranne il Re in persona. Hai solo un'aria un po' sospetta, a girare quaggiù. Non è un motivo per arrestarti, ma sembra sospetto."
+
+== GUARD_TREASURE1>1
+"D'accordo. Vado per la mia strada."
+
+== KING_FIRSTHELLO#1
+"Sandra, grazie al Creatore sei tornata." Il Re sorride con ironia. "Chi sono i tuoi compagni?" $LINE Sandra vi presenta dicendo: "Vengono da WhiteWater. Cerco di tenerli lontani dai guai." $LINE "Be'," dice il Re, "per quel lavoro sei la persona migliore. Immagino che tu abbia sentito la notizia?" $LINE
+
+== KING_FIRSTHELLO#2
+"No. Siamo arrivati in città da poco." $LINE "Ah," dice il Re. "Una delle nostre navi mercantili, la Dama in Azzurro, è affondata... pezzi del suo scafo sono arrivati a galla fino al porto. Molti sospettano un atto criminale. E poi, come per confermare i loro timori, qualcuno è stato assassinato. La moglie di uno degli uomini d'equipaggio della Dama." $LINE
+
+== KING_FIRST1#1
+"Come potrei non averla sentita?" risponde lei. "Una nave mercantile è affondata, e per giunta un omicidio ha lasciato un bambino senza casa. La città è in subbuglio."
+
+== KING_FIRST3#1
+"È terribile," dice il Re. "Nessuno si fida più di nessuno. Non ho mai sentito una tensione così alta qui. Per ironia della sorte, dato che sei una forestiera ed eri via durante questi fatti, di te si fideranno più che di chiunque viva in città. Tutto quello che ti chiedo è di parlare con la gente e vedere se riesci a capire cos'è successo." $LINE
+
+== KING_FIRST3#2
+"Ora, posso fare qualcosa per aiutarvi?"
+
+== KING_HELLO#1
+$CALL LAURISTON_MESSAGE "Salve, Sandra, $PLAYER, Keegan. Avete scoperto qualcosa sulla Dama in Azzurro? Posso fare qualcosa per aiutarvi?" $LINE
+
+== KING_OPTIONS>1
+"Potete parlarmi del vostro regno?"
+
+== KING_OPTIONS>2
+"Potete parlarmi dell'Antico Dio della Terra?"
+
+== KING_OPTIONS>3
+"Dov'è il bambino adesso, Vostra Altezza?"
+
+== KING_OPTIONS>4
+"Dove sono i bambini adesso, Vostra Altezza?"
+
+== KING_OPTIONS>5
+"A proposito di Hroldis..."
+
+== KING_OPTIONS>6
+"Con chi dovrei parlare della Dama in Azzurro?"
+
+== KING_OPTIONS>7
+"Andrò a cercare delle prove, Vostra Altezza."
+
+== KING_OCTAVIA#1
+"La Sede del Regno è a Lauriston, come vedi. In teoria il mio regno comprende tutta Octavia... dal Ponte di Terra a nord fino a WhiteWater a sud. Dai monti della Spina del Drago a ovest fino a Lauriston e Harbordale a est." $LINE "In pratica, nel mezzo c'è un grosso pasticcio chiamato foresta di Gilgamesh. Ancora oggi è quasi inesplorata, a parte il perimetro e un sentierino che porta alla vecchia Cittadella della Luce, nel mezzo. È ancora abitata da creature oscure, troppo letali per combatterle." $LINE
+
+== KING_EARTH#1
+"L'Antico Dio della Terra? Mi sembra un argomento strano. Ah be', ammetterò che avrai le tue ragioni." $LINE "Nei tempi antichi la gente di questa terra era fatta perlopiù di contadini. Allora non pescavano quanto noi oggi. Non finché i BuolkaFulk non ci insegnarono l'arte di costruire navi. Da contadini, erano naturalmente molto legati alla terra e alla sua salute. Era del tutto naturale che venerassero un essere legato alla terra."
+
+== KING_EARTH>1
+"Ma conoscete il nome dell'Antico Dio?"
+
+== KING_EARTH2#1
+"Il suo nome? No, non posso dire di ricordarlo. Forse dovresti andare a parlare con Clegg. Per uno così giovane conosce un'incredibile quantità di vecchie storie popolari. Dice che gliele ha insegnate suo padre. Potrebbe ricordare il nome da una delle storie."
+
+== KING_EARTH3#1
+"Parla con Clegg. Potrebbe ricordare il nome dell'Antico Dio della Terra."
+
+== KING_FARTHIM_DEAD#1
+Racconti al Re del tuo incontro con Farthim, e di come, interrogato sugli Spettri, abbia ammesso di essere coinvolto negli omicidi. Descrivi come Llin abbia ricevuto la visita dell'apparizione di suo padre, e come l'abbia vista uccidere sua madre. Concludi che Farthim evocava degli Spettri, Spettri che potevano manifestarsi con più forza in presenza dei bambini, per commettere omicidi. $LINE Il Re risponde: "Quindi il coltello l'ha rubato Farthim, e probabilmente l'ha lasciato sulla scena del delitto in anticipo, o forse l'ha perfino regalato a Nwyfre perché potesse difendersi." $LINE "Ma perché? Qual era il suo movente?"
+
+== KING_FARTHIM_DEAD>1
+Ripensi al tuo ultimo incontro con Farthim.
+
+== KING_FARTHIM_DEAD2#1
+"Vi ringrazio ancora per averci aiutato."
+
+== KING_FARTHIM_DEAD2>1
+"Non c'è di che."
+
+== KING_FARTHIM_MOTIVE#1
+Dici al Re che le ultime parole di Farthim sono state: $LINE 'Con il potere che mi ha dato il nuovo Signore dei Morti, presto sarai un altro dei miei giocattoli.' $LINE Decidi di non riferire le parole che ti ha detto proprio alla FINE. $LINE Il Re borbotta: "nuovo Signore dei Morti... non promette niente di buono." Poi sospira e torna a guardarti. "$PLAYER, ti ringrazio. Tutto il mio regno ha un debito con te. Ci hai salvati non solo da un turpe assassino, ma anche da un intrigo che avrebbe potuto portarci in guerra con i BuolkaFulk." $LINE "Ora dovrò capire come farmi perdonare dall'ambasciatore Hroldis."
+
+== KING_FARTHIM_MOTIVE>1
+Ti volti per andartene.
+
+== KING_HROLDIS#1
+"Che il coltello fosse suo non vuol dire che l'abbia usato lui," dici al Re. $LINE Annuisce e dice: "È vero. Ma finora è l'unica prova che abbiamo."
+
+== KING_HROLDIS2#1
+"Mi ha detto che il coltello è stato rubato durante l'irruzione. Forse è solo una scusa, ma forse Hroldis non è stato." Il Re annuisce e dice: "È vero. Ma finora è l'unica prova che abbiamo."
+
+== KING_INVOLVED#1
+"Parla con l'ambasciatore Hroldis di un eventuale legame con i BuolkaFulk, e con l'ambasciatore Glurath di un legame con i Nucrose." $LINE "So che Erulfydd il mercante aveva molte merci sulla Dama in Azzurro, quindi potrebbe essere uno qualunque dei suoi nemici." $LINE "Potresti parlare con alcune delle mogli che hanno perso il marito sulla Dama in Azzurro... Nwyfre mi viene in mente come una delle più agguerrite del gruppo." $LINE "E poi c'è Clegg, la cui madre è stata assassinata. Ora sta da noi."
+
+== KING_INVOLVED2#1
+"Llin è la figlia della seconda vittima dell'assassino, e anche lei ora sta da noi."
+
+== KING_CHILD#1
+"Per ora ci occupiamo noi di lui. Sta negli appartamenti reali, a est della sala del trono."
+
+== KING_CHILDREN#1
+"Per ora ci occupiamo noi di loro. Stanno negli appartamenti reali, a est della sala del trono."
+
+== KING_DAY1#1
+"Altre cattive notizie. Qualcuno ha fatto irruzione negli alloggi dell'ambasciatore Hroldis. Certo non è grave come un omicidio o una nave affondata, ma mi addolora che il rappresentante di un'altra terra si faccia un'impressione così brutta della mia casa."
+
+== KING_DAY2#1
+"Notizie orribili, ancora. Un'altra donna è stata uccisa, assassinata in modo turpe. Anche lei era la moglie di uno degli uomini a bordo della Dama in Azzurro. E anche stavolta resta un bambino senza casa. Questa volta è una bambina. Ora sta negli appartamenti reali, insieme a Clegg." $LINE Almeno stavolta sappiamo a chi dare la colpa. Sulla scena è stato lasciato un coltello... un coltello molto riconoscibile, che apparteneva all'ambasciatore Hroldis. Ora lo teniamo chiuso nelle sue stanze... si è arreso senza combattere."
+
+== QUEEN_FIRSTHELLO#1
+Ti sorprende l'aspetto piuttosto campagnolo della donna che hai davanti. È chiaro che ha lavorato in giardino: il suo semplice abito marrone è sporco e ha in mano una piccola paletta. "La regina Hafenwyd?" $LINE La donna ti guarda e sorride. "Lo dici come se fosse una domanda. Ti rendi conto, naturalmente, che potrei farti giustiziare per un simile atto di tradimento." Rovina il tuo improvviso timore scoppiando a ridere così forte che il po' di terra nella paletta vola via. "Oh, accidenti!" dice, mettendosi carponi a pulire. $LINE
+
+== QUEEN_FIRSTHELLO#2
+Sandra comincia ad aiutarla a raccogliere i grumi di terra, e dopo un attimo di stupore la aiuti anche tu. Mentre lavora, Sandra spiega: "La regina Gwein Hafenwyd è nata contadina. Il suo matrimonio con re Eirdoel Hafenwyd è una delle grandi storie d'amore del nostro tempo." La Regina sorride a Sandra. "Il Re... be', allora era il Principe, sfidò i suoi genitori e rifiutò tutte le dame delle Casate. Gli è costato molto potere presso le Casate, ma il popolo minuto (scusa, Gwein) non è mai stato così contento dei suoi governanti." $LINE "Be', Sandra," dice la Regina, alzandosi e spazzolandosi altra polvere dal vestito, "è bello riaverti qui. Immagino che Eirdoel ti abbia messa 'sul caso'." $LINE
+
+== QUEEN_HELLO#1
+$CALL LAURISTON_MESSAGE "Posso fare qualcosa per aiutarvi?"
+
+== QUEEN_OPTIONS>1
+"È un giardino bellissimo."
+
+== QUEEN_OPTIONS>2
+"L'assassino era Farthim."
+
+== QUEEN_OPTIONS>3
+"No. Grazie."
+
+== QUEEN_GARDEN#1
+"Ma grazie. Ero figlia di un contadino, e temo che lavorare con le piante ce l'abbia nel sangue. Nonostante le perplessità di mio marito, vado ancora a passeggiare nel Boschetto a nord del castello... lo trovo così tranquillo." $LINE Si ferma un momento e dice: "In quel boschetto c'è un albero stranissimo. Mi sento sempre stranamente attratta da lui, e non ne ho mai visti di quel tipo. È davvero maestoso."
+
+== QUEEN_FARTHIM_DEAD#1
+"Ah. Allora il caso è risolto. Se solo potessimo riportare in vita i genitori di quei poveri bambini."
+
+== CLEGG_HELLO#1
+Il ragazzo, a quell'età in cui si diventa uomini in fretta, sembra chiuso in sé stesso. I suoi occhi sembrano fissi su un luogo o un tempo lontano. Solo a malincuore torna al presente. $LINE "Sì?" $LINE
+
+== CLEGG_HELLO>1
+"Puoi dirmi qualcosa della notte in cui tua madre è stata uccisa?"
+
+== CLEGG_FARTHIM_DEAD#1
+Racconti al giovane Clegg come Farthim controllasse lo spettro di suo padre morto, e che ora Farthim è morto. $LINE Per un momento Clegg resta sbalordito, poi le lacrime cominciano a scendergli sul viso. "Quel bastardo!" Tra i singhiozzi lo senti dire: "i miei genitori... i genitori di Llin... vorrei averlo ucciso io."
+
+== CLEGG_FARTHIM_DEAD>1
+"Mi dispiace tanto."
+
+== CLEGG_FARTHIM_DEAD2#1
+"Non... è... colpa tua," dice, piangendo ancora. "Credevo di impazzire. Non credevo ai miei occhi quando ho visto mio padre la prima volta, ma poi ha cominciato a dire cose che da vivo non avrebbe mai detto. A volte era la sua voce... a volte no. È stato orribile."
+
+== CLEGG_FARTHIM_DEAD2>1
+"Non eri pazzo. Farthim si serviva di te."
+
+== CLEGG_FARTHIM_DEAD3#1
+"Farthim si è servito di me. E ora i miei genitori sono morti. Mi mancheranno."
+
+== CLEGG_FARTHIM_DEAD3>1
+Non ti viene in mente nient'altro da dire.
+
+== CLEGG_DESPONDANT#1
+Il ragazzo non dà segno di accorgersi di te.
+
+== CLEGG_DESPONDANT>1
+...
+
+== CLEGG_DEATH#1
+"Non proprio. Da quando mio padre è morto sulla nave, le notti sono state difficili. Tutti e due dormivamo male, ci giravamo e rigiravamo tutta la notte. Eppure quella notte non ho sentito niente. Quando mi sono svegliato la mattina, lei era morta, tutta squarciata."
+
+== CLEGG_OPTIONS>1
+"Non perdere la speranza. Tuo padre potrebbe essere ancora vivo."
+
+== CLEGG_OPTIONS>2
+"Ti viene in mente un motivo per cui qualcuno potrebbe uccidere tua madre?"
+
+== CLEGG_OPTIONS>3
+"Mi dispiace tanto che sia successo, Clegg."
+
+== CLEGG_OPTIONS>4
+"Sai qualcosa dell'Antico Dio della Terra?"
+
+== CLEGG_OPTIONS>5
+"Grazie, Clegg. Troverò chi è stato."
+
+== CLEGG_EARTH#1
+Clegg ti guarda in modo strano. "Certo, conosco alcune delle vecchie storie. Perché lo chiedi?"
+
+== CLEGG_EARTH>1
+"Devo sapere il nome dell'Antico Dio della Terra."
+
+== CLEGG_EARTH2#1
+Ti guarda di nuovo in modo strano. "Certo, lo so." Poi piega la testa di lato. $LINE "Ti dirò il nome se mi fai un favore. Va' a cercare Llin e dille che sto bene. Il Re e la Regina sono molto gentili e mi trattano bene. Tieni, dalle questo, così saprà che il messaggio viene da me." Ti porge un vecchio coltello. "Era il coltello di mio padre. Me l'ha dato poco prima di partire sulla Dama. Dille che potrà restituirmelo quando verrà a trovarmi."
+
+== CLEGG_EARTH3#1
+"Prima consegna il mio messaggio, e POI ti dirò il nome."
+
+== CLEGG_EARTH4#1
+Porgi a Clegg la collana di perline di Llin. Dici a Clegg: "Llin mi ha pregato di dirti che verrà presto a trovarti." $LINE
+
+== CLEGG_EARTH4>1
+"E ora, quel nome?"
+
+== CLEGG_EARTH5#1
+"Certo. Si chiamava Samirus."
+
+== CLEGG_EARTH6#1
+"Te l'ho detto, si chiamava Samirus."
+
+== CLEGG_FARTHIM_DEAD@2#1
+Spieghi a Clegg come Farthim avesse evocato lo Spettro di suo padre morto, e lo controllasse per uccidere sua madre. Gli dici che ora Farthim è morto. Sospira e dice stancamente: "Allora finalmente potrò dormire di nuovo."
+
+== CLEGG_FARTHIM_DEAD@2>1
+Lo lasci riposare.
+
+== CLEGG_FATHER#1
+"Oh, no. È morto. Ne sono più che sicuro."
+
+== CLEGG_FATHER>1
+"Come fai a esserne sicuro?"
+
+== CLEGG_FATHER2#1
+"Lo sono e basta, ecco. Lo sono e basta."
+
+== CLEGG_MOTHER#1
+"Mia madre era una brava donna, e mio padre la amava moltissimo. Odiava doversi allontanare da lei. Voleva stare sempre con lei. Me l'ha detto tante volte. Tante volte."
+
+== CLEGG_MOTHER2#1
+Non puoi fare a meno di notare la somiglianza tra la risposta di Clegg e quella di Llin.
+
+== CLEGG_SYMPATHY#1
+I suoi occhi cupi ti guardano vuoti. "Andrò avanti. Come dice sempre mio padre... diceva... devo andare avanti."
+
+== CLEGG_SYMPATHY>1
+"Sono sicuro che tuo padre sarebbe fiero di sentirti adesso."
+
+== CLEGG_SYMPATHY2#1
+Esattamente le stesse parole usate da Llin.
+
+== CLEGG_SYMPATHY2>1
+"Sono sicuro che tuo padre sarebbe fiero di sentirti adesso."
+
+== LLIN_HELLO#1
+La bambina sembra stanchissima... i suoi occhi rossi e gonfi tradiscono che di recente ha pianto molto. "Ciao," dici con gentilezza. $LINE Ti guarda e dice senza mezzi termini: "La mamma dice che non devo parlare con gli sconosciuti."
+
+== LLIN_HELLO>1
+"D'accordo. Ciao."
+
+== LLIN_HELLO3#1
+"La mamma dice che devo collaborare, ma non ho niente da dire."
+
+== LLIN_HELLO3>1
+"D'accordo. Ciao."
+
+== LLIN_FARTHIM_DEAD#1
+Spieghi a Llin come Farthim si servisse dello spettro di suo padre per uccidere sua madre, e che ora Farthim è morto. $LINE
+
+== LLIN_FARTHIM_DEAD2#1
+Sbalordita, Llin dice soltanto: "Almeno adesso potrò dormire." $LINE Ci vorrà del tempo prima che si riprenda.
+
+== LLIN_FARTHIM_DEAD2>1
+La lasci riposare.
+
+== LLIN_HELLO4#1
+Racconti a Llin del tuo incontro con Clegg e le dai il coltello. $LINE "Oh. Grazie." Guarda il coltello per un momento, poi si sfila in fretta una consunta collana di perline e te la porge. "Da' questa a Clegg, per favore. E digli che verrò presto a trovarlo."
+
+== LLIN_HELLO4>1
+"D'accordo, lo farò. Grazie."
+
+== LLIN_HELLO2#1
+Llin sembra aver dormito pochissimo. Ha ancora gli occhi rossi di pianto. $LINE
+
+== LLIN_HELLO2>1
+"Ti dispiace se ti faccio qualche domanda?"
+
+== LLIN_MURDER1>1
+"Llin, che ci fai qui?"
+
+== LLIN_MURDER2#1
+"Non l'hai saputo? La mamma è stata uccisa. È stato quell'orribile Hroldis! Ne sono sicurissima."
+
+== LLIN_QUESTIONS#1
+"No, chiedi pure."
+
+== LLIN_OPTIONS>1
+"Non perdere la speranza. Potresti rivedere tuo padre."
+
+== LLIN_OPTIONS>2
+"Non perdere la speranza. Potresti rivedere tuo padre."
+
+== LLIN_OPTIONS>3
+"Ti viene in mente un motivo per cui qualcuno potrebbe uccidere tua madre?"
+
+== LLIN_OPTIONS>4
+"Mi dispiace tanto che sia successo, Llin."
+
+== LLIN_OPTIONS>5
+"Grazie, Llin. Troverò chi è stato."
+
+== LLIN_FATHER#1
+"Mio padre?!?" Il panico affiora sotto il suo contegno cupo. "L'hai visto?!?"
+
+== LLIN_FATHER>1
+"No," dici lentamente, "non l'ho visto."
+
+== LLIN_FATHER2#1
+"Ah, be'," dice, tornando in fretta normale, "dubito che lo rivedrò." Vedi ancora la paura nei suoi occhi, e la senti mormorare sottovoce: "Spero di no."
+
+== LLIN_FATHER3#1
+"Forse."
+
+== LLIN_MOTHER#1
+"Mia madre era una brava donna, e mio padre la amava moltissimo. Odiava doversi allontanare da lei. Voleva stare sempre con lei. Me l'ha detto tante volte. Tante volte."
+
+== LLIN_MOTHER2#1
+Non puoi fare a meno di notare la somiglianza tra la risposta di Llin e quella di Clegg.
+
+== LLIN_NWYFREPLAN#1
+La curiosità ha la meglio e chiedi: "Ma il piano di tua madre? Mi aveva detto che vi sareste chiuse insieme in una stanza e che avreste fatto la guardia l'una all'altra."
+
+== LLIN_NWYFREPLAN>1
+"Che ne è stato del piano?"
+
+== LLIN_PLAN#1
+"Quando è toccato a me fare la guardia, mi sono addormentata. È difficilissimo restare sveglia tutto il tempo. Difficilissimo." Noti di nuovo i suoi occhi arrossati e quanto sembri stanca.
+
+== LLIN_PLAN2#1
+Ricordando quello che Pendrwin ti ha detto di quella notte, le dici: "Un tuo amico mi ha detto di aver sentito delle voci in casa tua la notte dell'omicidio. Ha sentito la tua voce e quella di un uomo! Chi era quell'uomo?!?" $LINE Gli occhi di Llin si riempiono di panico. "Non posso dirtelo! Ha detto che avrebbe ucciso anche me! Ho cercato di fermarlo! Davvero! Lo giuro! Ti prego! Non mi ero addormentata!" Ora singhiozza senza riuscire a fermarsi. "Ero solo così stanca." $LINE "Perché l'avrà fatto?" Ti guarda come se tu potessi darle le risposte. "Perché?"
+
+== LLIN_PLAN2>1
+"Chi è stato, Llin?"
+
+== LLIN_WHO#1
+"Papà."
+
+== LLIN_WHO>1
+"COSA?!?"
+
+== LLIN_WHO2#1
+"È stato papà. Viene a trovarmi nei sogni, e poi è lì quando mi sveglio." $LINE "Mi dice cose brutte, cose cattive. Cose che da vivo non diceva mai." $LINE "Ti prego, dimmi che non è davvero mio padre."
+
+== LLIN_WHO2>1
+"Non è davvero tuo padre a parlare, Llin."
+
+== LLIN_WHO3#1
+Llin si accascia, sfinita da tutto quel tormento. "No," dice, "da vivo non era mai così."
+
+== LLIN_WHO3>1
+"Devo scoprire chi c'è dietro."
+
+== LLIN_SYMPATHY#1
+I suoi occhi cupi ti guardano vuoti. "Andrò avanti. Come dice sempre mio padre... diceva... devo andare avanti."
+
+== LLIN_SYMPATHY>1
+"Sono sicuro che tuo padre sarebbe fiero di sentirti adesso."
+
+== LLIN_SYMPATHY2#1
+Esattamente le stesse parole usate da Clegg.
+
+== LLIN_SYMPATHY2>1
+"Sono sicuro che tuo padre sarebbe fiero di sentirti adesso."
+
+== NWYFRE_HELLO#1
+Nwyfre ti guarda con sospetto e dice: "Io non ti conosco. Stammi lontano, hai capito?"
+
+== NWYFRE_HELLO>1
+Prosegui.
+
+== NWYFRE_HELLO2#1
+Nwyfre, la madre di Llin, è furiosa. È una donna minuta, ma sembra dura come l'acciaio.
+
+== NWYFRE_HELLO3#1
+"Scusa se prima sono stata così brusca. Non sapevo che il Re ti avesse incaricato di indagare. Ma, accidenti, ho paura!" dice, senza sembrare affatto spaventata, ma piuttosto arrabbiata. "Qualche bastardo affonda una nave mercantile, o la fa affondare, e poi comincia ad ammazzare le mogli di quelli che erano a bordo?!? $LINE "Be', che io sia dannata se si prenderanno me o MIA figlia."
+
+== NWYFRE_HELLO4#1
+"Così il Re ti ha incaricato di indagare. Be', accidenti, ho paura!" dice, senza sembrare affatto spaventata, ma piuttosto arrabbiata. "Qualche bastardo affonda una nave mercantile, o la fa affondare, e poi comincia ad ammazzare le mogli di quelli che erano a bordo?!? $LINE "Be', che io sia dannata se si prenderanno me o MIA figlia."
+
+== NWYFRE_OPTIONS>1
+"Hai una specie di piano?"
+
+== NWYFRE_OPTIONS>2
+"Posso parlare con tua figlia?"
+
+== NWYFRE_OPTIONS>3
+"Grazie di avermi parlato. Ciao."
+
+== NWYFRE_PERMISSION#1
+"Certo. Le dirò che deve collaborare con te."
+
+== NWYFRE_PLAN#1
+"Certo che ce l'ho. Uno semplice... la notte chiuderò tutte le porte e le finestre. Poi io e Llin dormiremo nella stessa stanza, facendoci la guardia a vicenda. Di nessun altro mi fido. Se qualcuno cerca di entrare, noi due saremo insieme, e sapremo difenderci. Nessuno ci ammazzerà!"
+
+== NWYFRE_PLAN>1
+"Buon piano. Grazie di avermi parlato."
+
+== PENDRWIN_HELLO#1
+$CALL LAURISTON_MESSAGE Quest'uomo di mezza età sembra piuttosto forte e capace. Le sue mani callose sembrano abituate al lavoro. Ti squadra con un certo sospetto mentre ti avvicini.
+
+== PENDRWIN_HELLO>1
+Decidi di non disturbarlo.
+
+== PENDRWIN_FARTHIM_DEAD#1
+Spieghi come Farthim usasse gli spettri per uccidere le sue vittime, e che ora Farthim è morto. $LINE "Farthim, eh?" dice. "Non l'avrei mai detto. Be', sono contento che ve ne siate sbarazzati."
+
+== PENDRWIN_FARTHIM_DEAD2#1
+"Peccato per quelle donne... e per i loro figli. Meno male che il Re se ne prende cura."
+
+== PENDRWIN_FARTHIM_DEAD2>1
+"Cos'hai da vendere?"
+
+== PENDRWIN_FARTHIM_DEAD2>2
+Prosegui.
+
+== PENDRWIN_DETECTIVE#1
+"Ti interessa un po' di corda? O magari una rete? È tutto quello che riesco a fare, ora che comincio a invecchiare."
+
+== PENDRWIN_DETECTIVE>1
+"Cos'hai da vendere?"
+
+== PENDRWIN_DETECTIVE>2
+"Erulfydd mi ha detto di parlare con te."
+
+== PENDRWIN_DETECTIVE>3
+"Puoi dirmi qualcosa di Nwyfre?"
+
+== PENDRWIN_DETECTIVE>4
+"Puoi dirmi qualcosa della Dama in Azzurro?"
+
+== PENDRWIN_DETECTIVE>5
+"Ciao."
+
+== PENDRWIN_LLIN#1
+"Brava donna, Nwyfre. Dura come l'acciaio. Però c'è qualcosa di strano nel suo omicidio."
+
+== PENDRWIN_LLIN>1
+"Cosa c'era di strano?"
+
+== PENDRWIN_NWYFRE#1
+"Be', la notte dell'omicidio ho sentito delle voci da casa sua. Io qui tengo occhi e orecchie aperti. Veglio su questa gente. E ho sentito delle voci da casa sua."
+
+== PENDRWIN_NWYFRE>1
+"Voci? Di chi? Cosa dicevano?"
+
+== PENDRWIN_VOICES#1
+"Non riuscivo a capire cosa dicevano. Ma una delle voci era di Llin, e l'altra era la voce di un uomo. Non sono riuscito a riconoscerla... però aveva qualcosa di molto familiare."
+
+== PENDRWIN_VOICES>1
+"Grazie. Fammi sapere se ti ricordi di chi era la voce."
+
+== PENDRWIN_LADY1#1
+Ti squadra con sospetto, poi sputa. $LINE "No."
+
+== PENDRWIN_ERULFYDD#1
+"Erulfydd, eh? È un brav'uomo. Mi spiace che abbia perso così tanto con la Dama. Ma non quanto quelle povere donne."
+
+== PENDRWIN_ERULFYDD>1
+"Le donne?"
+
+== PENDRWIN_WOMEN#1
+"Non fare il tonto. Le donne i cui mariti sono morti sulla Dama." $LINE Sputa. $LINE "Strane cose succedono."
+
+== PENDRWIN_WOMEN>1
+"Hai dei sospetti su come è affondata la Dama."
+
+== PENDRWIN_STRANGE#1
+"Di questo non so niente. Probabilmente non lo sapremo mai." $LINE "La cosa strana sono i ragazzi."
+
+== PENDRWIN_STRANGE>1
+"Cosa c'è con i ragazzi?!?"
+
+== PENDRWIN_KIDS#1
+"Guardali. Vagano come zombi. Non ce n'è uno che sembri aver dormito in una settimana. Ho già visto ragazzi perdere un genitore, ed è una tragedia, ma qui c'è qualcosa che non va. C'è qualcosa che non va."
+
+== PENDRWIN_KIDS>1
+"Grazie."
+
+== GWELLT_HELLO#1
+$CALL LAURISTON_MESSAGE "Buonasera a tutti! Qui si vende il cuoio più fine del paese!"
+
+== GWELLT_HELLO>1
+"Sì, facciamo affari."
+
+== GWELLT_HELLO>2
+"No, grazie."
+
+== MOEDN_HELLO#1
+$CALL LAURISTON_MESSAGE "Hai l'aria dell'avventuriero... una bella cotta di maglia ti terrebbe al sicuro."
+
+== MOEDN_HELLO>1
+"Facciamo affari."
+
+== MOEDN_HELLO>2
+"Più tardi."
+
+== FEIDWALLAWR_HELLO#1
+$CALL LAURISTON_MESSAGE "L'armatura a piastre è quello che fa per te. È pesante, ma robusta. È un'armatura da veri uomini."
+
+== FEIDWALLAWR_HELLO>1
+"Vediamola."
+
+== FEIDWALLAWR_HELLO>2
+"No, grazie."
+
+== TRYL_HELLO#1
+$CALL LAURISTON_MESSAGE "Gli archi sono utilissimi quando il nemico è ancora lontano. Il modo migliore per salvarsi la vita è non lasciare mai che il nemico ti raggiunga."
+
+== TRYL_HELLO>1
+"Facciamo affari."
+
+== TRYL_HELLO>2
+"Sto bene così, grazie."
+
+== DIAN_HELLO#1
+$CALL LAURISTON_MESSAGE "Quando sei alle strette, una lama è la difesa migliore."
+
+== DIAN_HELLO>1
+"Cos'hai da offrire?"
+
+== DIAN_HELLO>2
+"Ho già le lame che mi servono. Grazie."
+
+== GUREN_HELLO#1
+$CALL LAURISTON_MESSAGE "Ho in vendita armi di ogni genere, amico mio."
+
+== GUREN_HELLO>1
+"Vediamole."
+
+== GUREN_HELLO>2
+"No, grazie."
+
+== FFLASGYR_HELLO#1
+$CALL LAURISTON_MESSAGE "Benvenuti alla Locanda della Volpe Rossa. Spero che il soggiorno vi sia gradito."
+
+== FFLASGYR_HELLO>1
+"Grazie."
+
+== GILTI_HELLO#1
+$CALL LAURISTON_MESSAGE "Vieni da me quando ti servono provviste."
+
+== GILTI_HELLO>1
+"Lo farò."
+
+== GILTI_HELLO>2
+"Facciamo affari."
+
+== HROLDIS_FIRSTHELLO#1
+Quest'uomo viene chiaramente da un altro posto, e spicca come una mosca bianca. I suoi capelli e i suoi occhi grigi non sono segno dell'età, perché ha al massimo trent'anni. Sembrano piuttosto parte del suo aspetto. Ha la pelle d'alabastro, e i suoi vestiti vanno dal bianco al grigio. Ti torna in mente l'inverno della tua infanzia in cui nevicò a WhiteWater: se mai fosse esistito un uomo di neve, sarebbe stato lui. $LINE Sandra sembra conoscerlo e gli si avvicina con un sorriso cordiale, che non viene ricambiato. "Salve, Sandra." $LINE "Salve, ambasciatore Hroldis. Venite," gli dice, "vorrei presentarvi alcuni miei amici." Lo accompagna da voi. "Ambasciatore Hroldis, questi sono $PLAYER e Keegan. Vengono dal mio paese natale e viaggiano con me da un po'. $PLAYER, Keegan, questo è l'ambasciatore Hroldis, dei BuolkaFulk." $LINE L'uomo non sorride mai. I suoi occhi freddi ti fissano senza battere ciglio, e dopo una lunga pausa cominci a sentirti a disagio.
+
+== HROLDIS_HELLO#1
+$CALL LAURISTON_MESSAGE L'uomo sembra freddo e impassibile, in attesa delle tue domande.
+
+== HROLDIS_SHIP#1
+"Capisco che dovete andarvene da qui in fretta. Per ripagarvi dell'aiuto di prima, vi presterò la mia nave, il Soffio Gelido." $LINE "Fuggite verso nord lungo la costa finché non oltrepassate il Muro di Ghiaccio, e allora sarete a Buolkaloch Est. Dite alla mia gente che un Debito di Sangue è stato pagato." Detto questo, si volta e se ne va.
+
+== HROLDIS_SHIP>1
+"Grazie. Addio."
+
+== HROLDIS_FARTHIM_DEAD#1
+Hroldis ti si avvicina. "Ti ringrazio per aver trovato il vero assassino. Credi che abbia affondato anche la Dama?"
+
+== HROLDIS_FARTHIM_DEAD>1
+"Non lo so... non vedo come."
+
+== HROLDIS_FARTHIM_LADY#1
+"Ah, allora la Dama potrebbe essere stata solo una disgrazia, di cui Farthim ha approfittato." $LINE
+
+== HROLDIS_FARTHIM_DEAD2#1
+"Ancora una volta ti ringrazio, e spero un giorno di poter ripagare il debito."
+
+== HROLDIS_FARTHIM_DEAD2>1
+"Non c'è nessun debito."
+
+== HROLDIS_FARTHIM_DEAD3#1
+"Un debito c'è sempre."
+
+== HROLDIS_FARTHIM_DEAD3>1
+Te ne vai.
+
+== HROLDIS_OPTIONS>1
+"Sapete qualcosa della Dama in Azzurro?"
+
+== HROLDIS_OPTIONS>2
+"Potete parlarmi dell'Antico Dio dell'Acqua?"
+
+== HROLDIS_OPTIONS>3
+"Vi prego, parlatemi della vostra terra."
+
+== HROLDIS_OPTIONS>4
+"Buona giornata, allora." Ti volti e te ne vai.
+
+== HROLDIS_BUOLKALOCH#1
+"La nostra è una terra molto diversa dalla vostra. La nostra terra è aspra e fredda; viviamo dei doni dell'oceano, e siamo continuamente attaccati dalle creature che scendono dalle montagne di ghiaccio." $LINE "Nella nostra terra non siamo contrari all'uso della magia, come sembra essere la vostra gente. Fa parte del modo in cui sopravviviamo. Però non abbiamo molti maghi: per raggiungere i nostri scopi usiamo piuttosto oggetti magici."
+
+== HROLDIS_WATER1#1
+"Phebroze governa l'acqua, e le navi che la solcano, e il destino degli uomini su quelle navi. È del tutto naturale invocare il Suo aiuto per attraversare il Suo regno. È uno dei tanti punti in cui abbiamo fallito quando vi abbiamo insegnato a viaggiare nel Suo regno e a raccogliere i frutti del cibo che Lei nutre. Voi navigate e pescate, ma non mostrate il dovuto rispetto. E Lei non vi ripaga con benevolenza."
+
+== HROLDIS_BREAKIN#1
+"Ho qualcosa da riferire. Ieri notte qualcuno è entrato in casa mia. Mi è stato rubato un coltello." $LINE Sembra che non abbia altro da dire.
+
+== HROLDIS_LADY_IN_BLUE#1
+"Era una nave mercantile diretta nella mia terra. Pezzi del suo scafo sono stati trovati a galla nella baia qualche giorno fa. Era una buona nave, e piango la sua morte." Non sembra né in lutto, né felice, né niente.
+
+== HROLDIS_LADY_IN_BLUE>1
+"Buona giornata, allora." Ti volti e te ne vai.
+
+== HROLDIS_LADY_IN_BLUE>2
+"No, intendo dire: sapete qualcosa di quello che le è successo?"
+
+== HROLDIS_LADY_IN_BLUE>3
+"I BuolkaFulk c'entrano con l'affondamento della Dama in Azzurro?"
+
+== HROLDIS_LADY_IN_BLUE2#1
+"No. Non so niente. Tu indaghi sulla sua morte?"
+
+== HROLDIS_LADY_IN_BLUE2>1
+"Sì."
+
+== HROLDIS_LADY_IN_BLUE3#1
+"Bene." Si volta e se ne va.
+
+== HROLDIS_LADY_IN_BLUE3>1
+"Be', allora... credo che sia tutto."
+
+== HROLDIS_LADY_IN_BLUE4#1
+"No. Al momento i BuolkaFulk non hanno nessuna contesa con i Figli della Primavera." Non sembra minimamente turbato dalla tua domanda né da ciò che implica. $LINE Sandra si sporge e sussurra: "I BuolkaFulk ci chiamano Figli della Primavera... non chiedermi perché."
+
+== FARTHIM_HELLO#1
+"Salve, signore. Vi interesserebbero per caso dei gioielli?" $LINE "Li importo da Necru, dove i vulcani formano naturalmente diamanti e rubini più in fretta che nella vostra bella terra, e così i miei prezzi sono più bassi di quelli di chiunque altro."
+
+== FARTHIM_OPTIONS>1
+"No, grazie."
+
+== FARTHIM_OPTIONS>2
+"Sì, facciamo affari."
+
+== FARTHIM_OPTIONS>3
+"Potete parlarmi dell'Antico Dio del Fuoco?"
+
+== FARTHIM_OPTIONS>4
+"Ho letto che i Necrose sanno evocare i morti."
+
+== FARTHIM_FIRE#1
+"Signore, io sono un mercante, non un officiante di riti antichi. Dell'Antico Dio del Fuoco non so più di quanto sappia menare una spada o coltivare i campi. E poi, il culto dell'Antico Dio del Fuoco a Necru non è più molto vivo."
+
+== FARTHIM_GHOSTS#1
+"Vi prego, sono un mercante. Discutere di certi argomenti all'aperto rovinerà i miei affari. Torniamo nelle mie stanze a parlarne."
+
+== FARTHIM_GHOSTS2#1
+All'improvviso l'atteggiamento di Farthim cambia del tutto. $LINE "Così mi hai scoperto!" $LINE "Sì, mi sono servito di quei bambini per evocare gli spettri dei loro padri. Con abbastanza tempo e controllo, potevo spingere gli spettri a uccidere le loro compagne. Con il potere che mi ha dato il nuovo Signore dei Morti, presto sarai un altro dei miei giocattoli!" $LINE Detto questo, Farthim aziona in fretta alcune leve nascoste, aprendo una porta segreta. Sparisce giù per le scale nascoste.
+
+== FARTHIM_GHOSTS2>1
+...
+
+== FARTHIM_DEAD#1
+Gli occhi di Farthim si velano nella morte, ma poi si spalancano, e dalla sua gola esce una risata profonda. $LINE "Affrettati, $PLAYER. Ti sto aspettando." $LINE E i suoi occhi si velano di nuovo.
+
+== FARTHIM_DEAD>1
+...
+
+== GLURATH_FIRSTHELLO#1
+Sandra vi presenta a quest'uomo dall'aspetto piuttosto comune. $LINE "Ambasciatore Glurath, questi sono $PLAYER e Keegan." $LINE "$PLAYER, Keegan, questo è l'ambasciatore Glurath. È un rappresentante di Necru, al di là del mare." L'uomo porge la mano a ciascuno di voi con il saluto formale in uso a Lauriston, scambiando qualche cortesia con ognuno. Quest'uomo sembra molto disposto ad adeguarsi alle usanze di Lauriston... non avresti mai detto che venisse da un'altra terra.
+
+== GLURATH_FIRSTHELLO>1
+"È stato un piacere conoscervi."
+
+== GLURATH_HELLO#1
+$CALL LAURISTON_MESSAGE Quest'uomo sembra del tutto comune e potrebbe benissimo passare per uno della gente di Lauriston. Sembra cordiale, anche se un po' più formale dei più.
+
+== GLURATH_HELLO>1
+"È stato un piacere conoscervi."
+
+== GLURATH_OPTIONS>1
+"Potete dirmi qualcosa della Dama in Azzurro?"
+
+== GLURATH_OPTIONS>2
+"Potete dirmi qualcosa dell'omicidio della madre di Clegg?"
+
+== GLURATH_OPTIONS>3
+"Vi prego, potete parlarmi della vostra terra?"
+
+== GLURATH_OPTIONS>4
+"Avete notato qualcosa di strano nel furto negli alloggi di Hroldis?"
+
+== GLURATH_OPTIONS>5
+"Ho letto che i Necrose sanno evocare i morti."
+
+== GLURATH_OPTIONS>6
+"Potete parlarmi dell'Antico Dio del Fuoco?"
+
+== GLURATH_OPTIONS>7
+"È stato un piacere conoscervi."
+
+== GLURATH_NECRU#1
+"La mia terra è un mondo lontano. A Necru la vita è molto diversa. Necru, essendo un'isola vulcanica, dev'essere più vicina al piano dei morti. Nella mia terra c'è gente che sa parlare con i morti... non sono considerati malvagi, è solo una dote o un'abilità, che si può usare per il bene o per il male." $LINE "Anche se un tempo le storie delle nostre due terre si sono intrecciate, quando lavorammo insieme per imprigionare il Divoratore di Anime, sulla nostra isola restano ben poche tracce delle Legioni della Luce. Un gruppo che odia la magia non se la passerebbe bene in un luogo dove i morti camminano tra i vivi."
+
+== GLURATH_FARTHIM#1
+Racconti a Glurath del coinvolgimento di Farthim negli omicidi. $LINE
+
+== GLURATH_FARTHIM2#1
+"Mi è difficile accettare che un mio compatriota abbia potuto compiere un'azione così orribile," dice. "Non mi rendevo conto che il culto di chi adora il Signore dei Morti fosse diventato così forte." $LINE "Spero che non ne farete una colpa a me e ai miei compatrioti, perché vi assicuro che non siamo tutti assassini."
+
+== GLURATH_FARTHIM2>1
+"Ma quel culto è senza dubbio pericoloso."
+
+== GLURATH_FIRE#1
+"Gli Antichi Dei? Vediamo..." Si gratta la testa per un momento. $LINE "Ebomalurus, ecco come si chiamava. La fede in Ebomalurus era molto più forte quando i vulcani di Necru erano attivi. I piccoli disturbi che i vulcani danno oggi non meritano il culto di massa di un tempo. $LINE Mi turba di più la tendenza crescente ad adorare il Signore dei Morti. Tra il nostro popolo e i Morti c'è sempre stato un legame... si credeva che i vulcani fossero una via diretta per l'Inferno, e per i morti che vi erano condannati. Ma da quando sono al mondo è cresciuto un gruppo di persone che ha cominciato ad adorare un certo 'Signore dei Morti'. Sono tutte sciocchezze, ma mi turba vedere tanta gente sviata.
+
+== GLURATH_GHOSTS#1
+"È una leggenda del nostro passato. In vita mia ho sentito molte cose straordinarie, ma ho visto ben poco di vero in quelle storie."
+
+== GLURATH_ROBBERY#1
+"In effetti ho sentito qualche rumore, ma ogni tanto Hroldis fa rumori del genere quando si esercita con la spada, quindi non me ne sono preoccupato. Non sapevo che fosse fuori." $LINE
+
+== GLURATH_ROBBERY#2
+"Mmm... mi chiedo..."
+
+== GLURATH_ROBBERY>1
+"Vi chiedete cosa?"
+
+== GLURATH_ROBBERY2#1
+"Scusate, non avrei dovuto pensare ad alta voce."
+
+== GLURATH_ROBBERY2>1
+"No, di che si tratta?"
+
+== GLURATH_ROBBERY3#1
+"Be', stavo solo pensando a quanto sarebbe astuto far SEMBRARE che il coltello sia stato rubato. Poi lasciarlo sul posto dopo aver ucciso qualcuno, facendo così SEMBRARE che non possa essere stato tu, visto che il tuo coltello era stato rubato. $LINE "Scusate, era solo un'idea."
+
+== GLURATH_ROBBERY4>1
+"Uccidere? È successo qualcosa?"
+
+== GLURATH_ROBBERY5#1
+"Oh, cielo! Non l'avete saputo? C'è stato un altro omicidio. La povera madre di Llin, Nwyfre, è stata assassinata in modo orribile, e l'arma del delitto è stata lasciata sul posto... il coltello dell'ambasciatore Hroldis!" $LINE "Dovreste assolutamente andare a parlare con il Re."
+
+== GLURATH_LADY#1
+"So che era diretta a Buolkaloch, e che è affondata. Tutto il resto che ho sentito sono congetture e voci. Niente che ripeterei."
+
+== GLURATH_MURDER#1
+"Di questo ho sentito ancora meno che della Dama in Azzurro. Immagino che ci debba essere un qualche legame. Suppongo che, SE qualcuno è responsabile dell'affondamento della Dama, deve sospettare che qualcuno sappia qualcosa del suo piano, e stia cercando di chiudere i conti in sospeso, per così dire." $LINE "Davvero, questi discorsi mi mettono a disagio, perché sono tutte supposizioni e congetture. So così poco di quello che è successo."
+
+== ERULFYDD_HELLO#1
+$CALL LAURISTON_MESSAGE Erulfydd, il mercante, è un uomo burbero, tarchiato e forte. "Sì?"
+
+== ERULFYDD_OPTIONS#1
+"Ho saputo che avevi molte merci sulla Dama in Azzurro. Re Eirdoel mi ha chiesto di indagare."
+
+== ERULFYDD_OPTIONS>1
+"Puoi darmi qualche informazione?"
+
+== ERULFYDD_OPTIONS>2
+"Ciao."
+
+== ERULFYDD_NOTHING>1
+"Oh, niente. Ciao."
+
+== ERULFYDD_GOODS#1
+"Già. Avevo un bel carico di merce sulla Dama. Faceva rotta verso i BuolkaFulk, e avevo delle buone armi per loro. Apprezzano sempre un'arma ben forgiata. $LINE "Ma la Dama è affondata, e le mie merci con lei. Quanto a chi è stato... dubito che siano stati gli altri mercanti, non hanno il fegato. Potrebbero essere stati i BuolkaFulk, suppongo, anche se non capisco perché dovrebbero affondare un carico diretto a loro. Certo, magari prima si sono presi la merce. Ma non credo proprio che siano stati loro." $LINE "Potrebbero essere stati quei dannati Pirati, sai. Di solito le navi da Lauriston ai BuolkaFulk non sono un bersaglio per i Pirati, ma forse si stanno facendo audaci. $LINE "Personalmente credo che abbia solo incontrato una tempesta in mare aperto, o uno di quei mostri marini di cui i marinai parlano tanto. Nessuno ha davvero sia il movente che i mezzi. Se sospetti un atto criminale, dovresti andare a parlare con Pendrwin. Lavora al cantiere navale e vive tra quelli che hanno perso i loro cari sulla Dama. È un uomo sveglio, e molti lì si fidano di lui. Potrebbe sapere qualcosa di più, o averlo capito."
+
+== ERULFYDD_GOODS>1
+"Grazie di tutte le informazioni. Forse tornerò."
+
+== SHOPKEEPER#1
+$CALL LAURISTON_MESSAGE "Buongiorno, signore!"
+
+== SHOPKEEPER>1
+"Buongiorno anche a te."
+
+== SHOPKEEPER>2
+"Hmpf."
+
+== SOLDIER_LOL_HELLO#1
+$CALL LAURISTON_MESSAGE "Non deviare dal Sentiero della Luce."
+
+== SOLDIER_LOL_HELLO>1
+"Grazie."
+
+== SOLDIER_LOL_HELLO>2
+"Come ti pare."
+
+== TEIRWYN_FIRSTHELLO#1
+L'uomo che hai davanti è chiaramente un ufficiale delle Legioni della Luce. Indossa con orgoglio la sua tunica bianca, logora per l'uso in battaglia.
+
+== TEIRWYN_HELLO#1
+$CALL LAURISTON_MESSAGE "Posso esserti utile in qualcosa?"
+
+== TEIRWYN_OPTIONS1>1
+"Hai sentito la notizia su Farthim?"
+
+== TEIRWYN_OPTIONS1>2
+"Puoi parlarmi delle Legioni della Luce?"
+
+== TEIRWYN_OPTIONS1>3
+"Dove sono le Legioni adesso?"
+
+== TEIRWYN_OPTIONS1>4
+"No. Grazie."
+
+== TEIRWYN_OPTIONS2>1
+"Hai sentito la notizia su Farthim?"
+
+== TEIRWYN_OPTIONS2>2
+"Puoi parlarmi delle Legioni della Luce?"
+
+== TEIRWYN_OPTIONS2>3
+"Dove sono le Legioni adesso?"
+
+== TEIRWYN_OPTIONS2>4
+"Grazie. Ciao."
+
+== TEIRWYN_FARTHIM_DEAD#1
+"Ho sentito che c'era lui dietro gli omicidi di quelle donne, e che l'hai consegnato alla giustizia." $LINE "So che usava la Magia per far risorgere i Morti. Non posso fare a meno di chiedermi come tu abbia potuto sconfiggere un uomo simile... senza magia." $LINE Ti strizza l'occhio. "Niente è bianco o nero. Anche se nessuno della Legione lo ammetterà mai, a volte usiamo mezzi che io considererei malvagi per raggiungere fini buoni. Quello che hai fatto è bene... quindi non ti chiederò come ci sei riuscito. Ti auguro buona fortuna nei tuoi viaggi."
+
+== TEIRWYN_LOL#1
+"Posso dirti come vedo IO le Legioni. Sono sicuro che, se vai a parlare con gli studiosi, sentirai qualcosa di diverso." Vedi che per lui è chiaramente una cosa molto importante. $LINE "Per me le Legioni sono quanto di più simile a una forza del Bene il mondo possa offrire. Ammetto apertamente che a volte mi chiedo se quello che facciamo sia giusto... Mi è difficile giustificare l'uccisione di bambini, che sappiano usare la magia o no, ma almeno noi CERCHIAMO di migliorare il mondo, di renderlo un posto sicuro, con leggi e giustizia." $LINE "Tieni presente che sono il Capitano dell'Addestramento, e che probabilmente sono proprio i miei dubbi ad avermi tenuto lontano da un incarico sul campo. Non tutti i membri delle Legioni la pensano come me."
+
+== TEIRWYN_WHERE_LOL#1
+"Qualche giorno fa c'è stato un bel trambusto. Eravamo in preghiera nella Sala quando all'improvviso è comparsa una figura davanti all'altare. Indossava una veste coperta di simboli magici, proprio davanti alle Legioni riunite. Ha gridato: 'Io sono Braccus, il Bambino Perduto Ritornato. Porto la Pietra della Notte e sono il Legittimo Erede delle Legioni.' Non so cosa si aspettasse, ma di sicuro non il generale Mydar che lo caricava con la spada. Prima che il Generale raggiungesse quel pazzo, l'uomo è svanito nel nulla all'improvviso com'era apparso." Teirwyn sembra aver trovato l'episodio piuttosto divertente. $LINE "Le Legioni sono state radunate e il generale Mydar le ha portate alla Cittadella della Luce Abbandonata, nella foresta di Gilgamesh. Il Generale pensa che tutti gli oggetti magici catturati nei tempi antichi e custoditi là attireranno questo Mago." $LINE "Visto che ho la tendenza a mettere in dubbio le nostre pratiche, come al solito sono stato lasciato qui ad addestrare le reclute."
+
+== CALIDON_FIRST_HELLO#1
+Non hai mai visto un uomo così vecchio. Ti torna in mente, con disagio, il non morto Maglius che hai incontrato nelle tombe sotto Mandelin. "Era ora che arrivassi," dice.
+
+== CALIDON_FIRST_HELLO>1
+"Comincio a stancarmi di sentirmelo dire."
+
+== CALIDON_FIRST2#1
+"Hmpf. Forse ti farà sbrigare." Il suo braccio fragile si allunga e, con una forza sorprendente, ti afferra il mento e ti costringe ad abbassarti alla sua altezza, dove può guardarti dritto negli occhi. Ti senti come se ti guardasse nell'anima. "Hmpf. Non l'avevo mai vista così. Sarai fortunato se non annegherai... ma se sopravvivi, potresti riuscire a fermarlo."
+
+== CALIDON_FIRST2>1
+"Di cosa state parlando?"
+
+== CALIDON_CONFUSED#1
+"Ti serve un addestramento, ragazzo!" Si trascina fino a una sedia e ci si cala con cautela. "Ti serve un addestramento. Per sopravvivere a te stesso devi imparare a controllare la tua magia. Per sopravvivere al mondo devi imparare a usarla. $LINE "Lo sapevi che Lauriston è piena di catacombe?" Sorpreso dal cambio di argomento, guardi Sandra, che nasconde con cura un sorriso.
+
+== CALIDON_CONFUSED>1
+"No, signore. Non lo sapevo."
+
+== CALIDON_CATECOMBS1#1
+"Mi dicono che dalle catacombe c'è un passaggio per il palazzo, ma non l'ho mai trovato. Le gallerie furono scavate tanto tempo fa, prima delle Guerre dei Maghi. Alcune parti furono allestite dai Maghi di epoche lontane, per insegnare ai giovani maghi a controllare e usare i loro poteri. Ci troviamo proprio sopra un posto del genere." $LINE Si alza e si avvicina di nuovo a te. "Scendi le scale nella biblioteca. Dietro una delle librerie c'è un muro illusorio. Lì troverai un libro che ti guiderà nel tuo addestramento. È MOLTO importante che tu riposi tra un giorno di addestramento e l'altro. Ti consiglio ALMENO otto ore di sonno. Se hai domande," e ti guarda strizzando l'occhio, "e ne avrai... chiedi pure a me."
+
+== CALIDON_HELLO#1
+"In cosa posso aiutarti, ragazzo mio?"
+
+== LM3#1
+"Ho sentito che Calidon ha un messaggio per te." $LINE
+
+== CALIDON_OPTIONS>1
+"Dove sono le catacombe?"
+
+== CALIDON_OPTIONS>2
+"Cosa troverò nelle catacombe?"
+
+== CALIDON_OPTIONS>3
+"Ho letto dei Maghi della Luce."
+
+== CALIDON_OPTIONS>4
+"Chi era l'Antico Dio della Terra?"
+
+== CALIDON_OPTIONS>5
+"Chi era l'Antico Dio dell'Acqua?"
+
+== CALIDON_OPTIONS>6
+"Chi era l'Antico Dio del Fuoco?"
+
+== CALIDON_OPTIONS>7
+"Chi era l'Antico Dio dell'Aria?"
+
+== CALIDON_OPTIONS>8
+"Ho superato l'ultima prova."
+
+== CALIDON_OPTIONS>9
+"Vado per la mia strada."
+
+== CALIDON_GHOSTS>1
+"Ho letto un libro interessante sugli Spettri."
+
+== CALIDON_GHOSTS>2
+"Vado per la mia strada."
+
+== CALIDON_GHOSTS2#1
+"Ah, sì, mi ero dimenticato di quel libro... sai, alla luce degli ultimi fatti, potresti andare a chiedere a Glurath e Farthim, i nostri amici di Necru, cosa sanno di quest'arte di parlare con i morti."
+
+== CALIDON_OPTIONS2>1
+"Cosa dovrei fare?"
+
+== CALIDON_OPTIONS2>2
+"Ho sconfitto Braccus e ho la Pietra!"
+
+== CALIDON_OPTIONS2>3
+"Vado per la mia strada."
+
+== CALIDON_OPTIONS3>1
+"$PLAYER, sono contento che tu sia tornato... c'è qualcuno qui che vuole vederti."
+
+== CALIDON_FLEE#1
+"Va' a parlare con Hroldis. Credo che sarà disposto ad aiutarti ad andartene da qui in fretta."
+
+== CALIDON_WON#1
+"Allora metà della battaglia è vinta! Ora devi capire come usarla."
+
+== CALIDON_WON>1
+"Per usare la Pietra mi serve il Libro delle Ombre."
+
+== CALIDON_WON2#1
+"Il Libro delle Ombre? Allora devi andare a Necru."
+
+== CALIDON_BOND#1
+Da dietro uno scaffale esce Tobe, il conciatore di Whitewater. Senti Sandra trattenere il fiato all'improvviso e ti rendi conto che non è travestita. Tobe resta impietrito. $LINE "Sandra?" dice con un filo di voce, "sei tu?" $LINE Ti ricordi dell'avversione di Tobe per la magia, e del racconto di Sandra su come avesse lasciato WhiteWater quando scoprì di saper usare la magia... lasciando che suo marito, Tobe, la credesse morta.
+
+== CALIDON_BOND>1
+"Che ci fai qui, Tobe?"
+
+== TOBE_FREE#1
+Gli occhi di Tobe sono incatenati a quelli di Sandra, ma risponde: "Sono venuto a chiederti scusa. Sei sempre stato un bravo ragazzo, e ho capito che era sbagliato cambiare all'improvviso idea su di te perché hai scoperto di saper usare la magia. Sono venuto su con Tjerry, nel suo giro di commerci." $LINE Mentre la sua voce si spegne, Calidon interviene, lasciando a Tobe e Sandra un momento da soli. $LINE "Allora," dice Calidon, "che cos'eri venuto a dirmi?"
+
+== TOBE_FREE>1
+Spieghi cos'è successo con Melcor e Braccus.
+
+== CALIDON_BOND2#1
+"Allora faresti meglio ad andartene da qui in fretta," risponde Calidon. "Va' a parlare con Hroldis. Ha una nave veloce e ti deve un favore. Gli manderò un messaggio per avvertirlo." $LINE "Sandra. Tu resta con me. Organizzeremo da qui gli aiuti che potremo e aspetteremo il ritorno di $PLAYER." $LINE Sandra, che si è allontanata e sta parlando con Tobe, accoglie brevemente la richiesta di Calidon.
+
+== CALIDON_BOND2>1
+"Tornerò appena posso."
+
+== TOBE_IN_LAURISTON#1
+"Ciao, $PLAYER. Se permetti, ho un sacco di tempo da recuperare con Sandra."
+
+== TOBE_IN_LAURISTON>1
+"Pensi di poter fare qualcosa con queste Scaglie di drago?"
+
+== TOBE_IN_LAURISTON>2
+"Quell'armatura è pronta?"
+
+== TOBE_IN_LAURISTON>3
+Prosegui.
+
+== TOBE_SCALES#1
+"Mmmm... Somiglia un po' alle bestie che strisciano, eh?" Ne tasta la consistenza, picchietta sulle scaglie. "Eh, credo proprio di sì. Non credo di poter fare niente di troppo elaborato, ma potrei riuscire a fare una specie di bardatura che $DOG possa indossare."
+
+== TOBE_SCALES#2
+"Dammi 24 ore, $PLAYER."
+
+== TOBE_SCALES>1
+"Tornerò."
+
+== TOBE_SCALES2#1
+"Sì, è pronta. Non ne sono del tutto soddisfatto, ma andrà bene."
+
+== TOBE_SCALES2>1
+"Grazie, Tobe. $DOG ne farà buon uso."
+
+== TOBE_SCALES_NOT_READY#1
+"Non ancora, ragazzo mio. Te l'ho detto che mi serve un giorno intero per lavorarci!"
+
+== TOBE_SCALES_NOT_READY>1
+"Tornerò."
+
+== CALIDON_DONE#1
+"Era ora. Stai finendo il tempo, ragazzo mio. Lo stai finendo in fretta."
+
+== CALIDON_DONE>1
+"Non capisco mai di cosa parlate."
+
+== CALIDON_DONE2#1
+"Perché non ascolti mai, e non pensi mai. Devi PENSARE, se vuoi uscirne con un'Anima." Ti guarda socchiudendo gli occhi. "Dalla vita nessuno esce vivo, ma credo che non ti piacerebbe andartene senza un'Anima, mio giovane amico." $LINE
+
+== CALIDON_DONE2>1
+"Senza un'Anima?"
+
+== CALIDON_DONE4#1
+"Sì. Senza un'Anima. La Pietra della Notte, quella che hai dato con tanta leggerezza a Braccus, era il fulcro della magia usata per imprigionare il Divoratore di Anime nel Vuoto. Braccus spera di imbrigliarne il potere. Così facendo, aprirà senza dubbio al Divoratore di Anime un varco per tornare in questo mondo." $LINE "Dopo aver ottenuto la Pietra, è venuto prima di tutto qui. Se non ne hai parlato con Teirwyn, dovresti farlo. Sperava di convincere i Maghi della Luce di essere il Bambino Perduto ritornato, e di prendere il controllo delle Legioni della Luce. Ma molto è cambiato mentre lui riposava nel tempo sotto le fogne di Mandelin. I Maghi non ci sono più, e le Legioni l'hanno accolto con ostilità." $LINE "Ora è nella Cittadella della Luce Abbandonata, nella foresta di Gilgamesh, in cerca di un indizio su come usare il potere della Pietra."$LINE "Faresti meglio a riprendergli la Pietra prima che capisca come usarla."
+
+== CALIDON_DONE4>1
+"Allora farò meglio a sbrigarmi."
+
+== CALIDON_DONE5#1
+"Ah, finalmente ascolta. Ma prima dovresti imparare un'altra cosa. Dopo aver superato le Prove di Magia dovresti aver ricevuto una chiave. Torna nelle catacombe e cerca un posto dove usarla. Troverai una vecchia biblioteca. Lì ci sono alcune informazioni che dovresti conoscere."
+
+== CALIDON_DONE5>1
+"Molto bene... di nuovo nelle catacombe."
+
+== CALIDON_EARTH#1
+"Allora, si chiede degli Antichi Dei, eh? Chissà cosa significa." Si gratta il mento e fissa il soffitto per un momento. "Be', non importa. Dovresti andare a parlarne con il Re. Credo che saprà metterti sulla strada giusta."
+
+== CALIDON_EARTH2#1
+"Ti ho detto di andare a parlarne con il Re! I giovani... non ascoltano mai."
+
+== CALIDON_WATER#1
+"Ancora gli Antichi Dei. Interessante. Be', allora è con Hroldis che devi parlare. È dei BuolkaFulk. Vivono a Buolkaloch, che a conti fatti è una gigantesca colata di ghiaccio. La loro gente fu la prima a solcare i mari, ed è ancora la migliore. Sarà lui a sapere qualcosa dell'Antico Dio dell'Acqua."
+
+== CALIDON_WATER2#1
+"Te l'ho detto, va' a parlare con Hroldis. La sua gente sa dell'acqua più di chiunque altro."
+
+== CALIDON_FIRE#1
+"Ancora altri Antichi Dei. Credo che per il Fuoco sia meglio parlare con Glurath o Farthim. La loro terra, Necru, è un'isola vulcanica. Il fuoco lo conoscono bene."
+
+== CALIDON_FIRE2#1
+"Te l'ho detto, va' a parlare con i Necrose, Glurath o Farthim. Il fuoco lo conoscono bene."
+
+== CALIDON_AIR#1
+"Tutte domande sugli Antichi Dei. Di sicuro deve significare qualcosa. Temo che per questa domanda non ci sia nessuno con cui parlare tranne me. Probabilmente sull'Isola dei Draghi potresti trovare più informazioni sull'Antico Dio dell'Aria, ma qui non abbiamo rappresentanti di quell'isola. Vedi, sull'Isola dei Draghi ci sono ancora Maghi che praticano, e SAI bene che qui non sarebbero i benvenuti." $LINE "Però della loro storia qualcosa la so. I Votati al Drago (così si chiamano) non sono solo padroni dell'aria, ma anche del Vuoto tra i mondi. Fu chiesto il loro aiuto per imprigionare il Divoratore di Anime, tante generazioni fa. Ma non vollero immischiarsi nei nostri affari, e per questo la trappola non funzionò come doveva, e ora rischiamo di nuovo di essere tormentati dal Divoratore." $LINE "Ma non era questo che volevi sapere. L'Antico Dio che adoravano era Raskad."
+
+== CALIDON_AIR2#1
+"Te l'ho detto, l'Antico Dio dell'Aria era Raskad."
+
+== CALIDON_OATH#1
+"Ah, allora vedi il pericolo."
+
+== CALIDON_OATH>1
+"Ehm... no."
+
+== CALIDON_PERIL#1
+"Il tuo amico che ha preso la Pietra... cerca il potere. E il vincolo creato dal Giuramento gli darebbe potere su tutta la Legione. In questo momento probabilmente sta cercando il Giuramento dei Maghi."
+
+== CALIDON_PERIL>1
+"Conoscete il Giuramento dei Maghi?"
+
+== CALIDON_PERIL2#1
+"No. Temo che il segreto del Giuramento dei Maghi sia andato perduto con l'ultimo dei Maghi della Luce, generazioni fa. Ma so dove dovresti cercare. $LINE "Ai tempi in cui Maghi e Legioni lavoravano insieme, c'era un'altra Fortezza della Luce... si chiamava Cittadella della Luce. Lì potresti scoprire cos'è il Giuramento dei Maghi." $LINE "La Cittadella della Luce è nella foresta di Gilgamesh." $LINE
+
+== CALIDON_PERIL2#2
+Ti porge un medaglione. "Con questo medaglione puoi teletrasportarti dall'Altare appena a nord di qui fino alla Cittadella della Luce.
+
+== CALIDON_PERIL3#1
+"Ma sta' molto attento. Perché probabilmente è proprio lì che Braccus è andato a cercare le stesse risposte."
+
+== CALIDON_WHERE_ARE_CATECOMBS#1
+"Nella biblioteca ci sono delle scale. Scendile fino al sotterraneo. Dietro uno degli scaffali c'è una leva nascosta che apre una porta segreta sulle catacombe."
+
+== CALIDON_WHATS_IN_CATECOMBS#1
+"C'è una serie di prove da superare. Puoi affrontare una sola prova al giorno. Queste prove ti insegneranno a controllare e usare la tua magia. Non tutti possono affrontare tutte le prove; devi solo provare. Ma devi stare attento, perché la magia può essere letale, e le prove non da meno. Assicurati di dormire ALMENO 8 ore prima di affrontare prove consecutive."
+
+== STUDENT_HELLO#1
+$CALL LAURISTON_MESSAGE Lo studente ti saluta cordialmente, ma ti dice che deve tornare ai suoi studi.
+
+== STUDENT_HELLO>1
+"D'accordo. Ciao."
+
+== FISHERMAN_HELLO#1
+$CALL LAURISTON_MESSAGE Il pescatore ti saluta bruscamente e va per la sua strada.
+
+== FISHERMAN_HELLO>1
+Prosegui.
+
+== FARMER_HELLO#1
+$CALL LAURISTON_MESSAGE Il contadino ti saluta e torna alle sue faccende.
+
+== FARMER_HELLO>1
+Prosegui.
+
+== BOOK_LIGHT#1
+Ottenere l'effetto del fuoco senza la fiamma è uno dei primi vantaggi dell'uso del flusso magico del fuoco. Anche se intessuta di fuoco, la Luce magica non emette fiamma né calore, e non tremola come farebbe una torcia. La Luce magica creata fluttua intorno alla persona su cui viene lanciato l'incantesimo. La luce si farà più intensa con il crescere della tua forza e della tua pratica nella magia. $LINE [Impari l'incantesimo: Luce.]
+
+== BOOK_LIGHT_CLOSE>1
+Chiudi il libro.
+
+== BOOK_FLAME_DART#1
+Chi è un po' più portato della media per il fuoco può usarlo come arma. Il 'Dardo di fiamma' si usa come una freccia, con il vantaggio di fare più danni a chi lo riceve. $LINE [Impari l'incantesimo: Dardo di fiamma.]
+
+== BOOK_FLAME_DART_CLOSE>1
+Chiudi il libro.
+
+== BOOK_PROTECT_FIRE#1
+Quando si lavora con il fuoco, sapersi proteggere dai suoi effetti dannosi può salvarti la vita. Intessendo il fuoco lontano da te, puoi deviarne il calore bruciante. $LINE
+
+== BOOK_PROTECT_FIRE#2
+[Impari l'incantesimo: Protezione dal fuoco.]
+
+== BOOK_PROTECT_FROM_FIRE_CLOSE>1
+Chiudi il libro.
+
+== BOOK_RETURN_FIRE#1
+"La prova del fuoco è compiuta. Riposa." $LINE
+
+== BOOK_GROUNDING#1
+I fulmini possono nascere per cause naturali o magiche. Per proteggersi, ci si può nascondere dal fulmine rendendo il proprio potenziale uguale a quello della terra. Così è come se il fulmine andasse dritto a terra. $LINE [Impari l'incantesimo: Messa a terra.]
+
+== BOOK_GROUNDING_CLOSE>1
+Chiudi il libro.
+
+== BOOK_CURE_POISON#1
+Spesso si scopre che la natura ha fornito un mezzo d'offesa che consiste nel paralizzare o uccidere con il veleno. E si sa che anche l'uomo approfitta delle risorse della natura. I flussi della terra si possono usare per purificare il corpo da queste contaminazioni. Poiché il Veleno ha vari livelli, possono servire più lanci per liberarne del tutto un corpo. $LINE [Impari l'incantesimo: Cura veleno.]
+
+== BOOK_CURE_POISON_CLOSE>1
+Chiudi il libro.
+
+== BOOK_STRENGTH#1
+Il potere della terra si può usare per rafforzare gli amici e indebolire i nemici. Questo prelievo diretto dalla terra, però, non si può mantenere a lungo.$LINE Le creature che traggono forza dalla Terra, come i Golem di pietra, sono particolarmente sensibili all'incantesimo di Indebolimento.$LINE [Impari gli incantesimi: Forza e Indebolimento.]
+
+== BOOK_STRENGTH_CLOSE>1
+Chiudi il libro.
+
+== BOOK_STATS#1
+Il libro magico sembra avere tre sezioni. Una descrive la Forza, una l'Intelligenza e una la Destrezza.
+
+== BOOK_STATS>1
+Chiudi il libro.
+
+== BOOK_STATS>2
+Forza.
+
+== BOOK_STATS>3
+Destrezza.
+
+== BOOK_STATS>4
+Intelligenza.
+
+== BOOK_STATS_INT#1
+Dopo aver letto questa sezione ti senti più intelligente. $LINE Il libro si sbriciola in polvere.
+
+== BOOK_STATS_INT>1
+Prosegui.
+
+== BOOK_STATS_DEX#1
+Dopo aver letto questa sezione ti senti più veloce. $LINE Il libro si sbriciola in polvere.
+
+== BOOK_STATS_DEX>1
+Prosegui.
+
+== BOOK_STATS_STR#1
+Dopo aver letto questa sezione ti senti più forte. $LINE Il libro si sbriciola in polvere.
+
+== BOOK_STATS_STR>1
+Prosegui.
+
+== BOOK_RETURN_EARTH#1
+"La prova della terra è compiuta. Riposa." $LINE
+
+== BOOK_SHOCK#1
+Si può usare l'aria per accumulare una carica elettrica intorno a una persona. Poi, quando quella persona colpisce, l'energia si libera di colpo, aggiungendo danni al colpo fisico. Questa scossa funziona solo nel combattimento ravvicinato, perché l'energia non si trasmette attraverso un proiettile. $LINE [Impari l'incantesimo: Scossa.]
+
+== BOOK_SHOCK_CLOSE>1
+Chiudi il libro.
+
+== BOOK_LIGHTNING#1
+Il fulmine si usa più o meno come la Scossa, ma a distanza. A meno che il bersaglio non sia Messo a terra, il Fulmine gli causerà grossi danni.$LINE [Impari l'incantesimo: Fulmine.]
+
+== BOOK_LIGHTNING_CLOSE>1
+Chiudi il libro.
+
+== BOOK_LEVITATE#1
+I flussi d'Aria si possono usare per sollevarsi leggermente da terra. Questo serve a evitare danni e avvelenamenti dai Triboli, e aiuta anche a resistere agli effetti dell'incantesimo Terremoto. Sull'acqua l'incantesimo non funziona. $LINE Nota anche che la Scossa richiede di toccare il terreno, quindi lanciare Levitazione annulla la Scossa. Allo stesso modo, lanciare Scossa ti fa tornare a terra se stai levitando.$LINE [Impari l'incantesimo: Levitazione.]
+
+== BOOK_LEVITATE_CLOSE>1
+Chiudi il libro.
+
+== BOOK_RETURN_AIR#1
+"La prova dell'aria è compiuta. Ora sei un Iniziato. Usa questa chiave per cercare negli Archivi il sapere che ti servirà." Davanti a te compare una chiave.
+
+== BOOK_RETURN_AIR>1
+Chiudi il libro.
+
+== BOOK_HESITATION#1
+L'Esitazione serve a confondere il nemico, e spesso ha l'effetto di rallentarne i movimenti. $LINE [Impari l'incantesimo: Esitazione.]
+
+== BOOK_HESITATION_CLOSE>1
+Chiudi il libro.
+
+== BOOK_MIND_SENSE#1
+Alcuni nemici ti braccano senza farsi vedere. La Percezione mentale rivela questi nemici nascosti.$LINE [Impari l'incantesimo: Percezione mentale.]
+
+== BOOK_MIND_SENSE_CLOSE>1
+Chiudi il libro.
+
+== BOOK_COLD_RAY#1
+Il Raggio gelido è un incantesimo d'attacco, l'equivalente del Dardo di fiamma, ma causa più danni (anche se meno della Palla di fuoco).$LINE [Impari l'incantesimo: Raggio gelido.]
+
+== BOOK_COLD_RAY_CLOSE>1
+Chiudi il libro.
+
+== BOOK_RETURN_WATER#1
+"La prova dell'acqua è compiuta. Riposa." $LINE
+
+== FIRE_BOOK_DEATH#1
+Il libro comincia con una scrittura mistica. Continuando a leggere ti rendi conto che il libro non è una serie di formule né una spiegazione di come funziona l'acqua: è esso stesso un incantesimo. Mentre leggi cominci a sentirti stanco... la tua mente fa fatica a seguire il flusso dell'incantesimo. La pressione continua a crescere. Non riesci più a contenerla! $LINE
+
+== FIRE_BOOK_DEATH>1
+Prendi fuoco!
+
+== WATER_BOOK_DEATH#1
+Il libro comincia con una scrittura mistica. Continuando a leggere ti rendi conto che il libro non è una serie di formule né una spiegazione di come funziona l'acqua: è esso stesso un incantesimo. Mentre leggi cominci a sentirti stanco... la tua mente fa fatica a seguire il flusso dell'incantesimo. La pressione continua a crescere. Non riesci più a contenerla! $LINE
+
+== WATER_BOOK_DEATH>1
+Il tuo corpo era fatto d'acqua al 98%. Ora lo è al 100%.
+
+== EARTH_BOOK_DEATH#1
+Il libro comincia con una scrittura mistica. Continuando a leggere ti rendi conto che il libro non è una serie di formule né una spiegazione di come funziona la terra: è esso stesso un incantesimo. Mentre leggi cominci a sentirti stanco... la tua mente fa fatica a seguire il flusso dell'incantesimo. La pressione continua a crescere. Non riesci più a contenerla! $LINE
+
+== EARTH_BOOK_DEATH>1
+Crolli in un mucchio di terra.
+
+== AIR_BOOK_DEATH#1
+Il libro comincia con una scrittura mistica. Continuando a leggere ti rendi conto che il libro non è una serie di formule né una spiegazione di come funziona l'aria: è esso stesso un incantesimo. Mentre leggi cominci a sentirti stanco... la tua mente fa fatica a seguire il flusso dell'incantesimo. La pressione continua a crescere. Non riesci più a contenerla! $LINE
+
+== AIR_BOOK_DEATH>1
+Ti disintegri e voli via nella brezza.
+
+== TRAINING_BOOK#1
+Apri il libro e leggi l'unica riga: "Il tuo addestramento qui è finito. Impara di più sulla magia."
+
+== TRAINING_BOOK>1
+Chiudi il libro.
+
+== TRAINING1#1
+Apri il libro e cominci a leggere: $LINE "Salve, $PLAYER. Sono qui per prepararti e guidarti in ciò che ti attende. Per ognuno la prova è diversa, quindi non aspettarti aiuto da chi l'ha già superata." $LINE
+
+== TRAINING1B#1
+"Prima di ciascuna delle quattro prove dovrai rispondere a una mia domanda. La prima domanda è: $LINE Chi era l'Antico Dio della Terra?
+
+== TRAINING1B>1
+"Samirus."
+
+== TRAINING1B>2
+Chiudi il libro.
+
+== TRAINING1_BEGIN#1
+La pagina si volta e leggi la prima riga: $LINE "Per prima cosa, sarai addestrato nella terra."$LINE Segue una scrittura mistica. Continuando a leggere ti rendi conto che il libro non è una serie di formule né una spiegazione di come funziona la terra: è esso stesso un incantesimo. Più vai avanti nel libro, più ti senti a tuo agio con l'idea di usare la terra e saperla controllare. Quando finisci il libro, ti sembra strano che qualcuno possa NON essere in grado di influenzare la terra.
+
+== TRAINING1_BEGIN>1
+Chiudi il libro.
+
+== TRAINING2#1
+"Prima di ciascuna delle quattro prove dovrai rispondere a una mia domanda. La seconda domanda è: $LINE Chi era l'Antico Dio dell'Acqua?
+
+== TRAINING2>1
+"Phebroze."
+
+== TRAINING2>2
+Chiudi il libro.
+
+== TRAINING2_BEGIN#1
+La pagina si volta e leggi la prima riga: $LINE "In secondo luogo, sarai addestrato nell'acqua."$LINE Segue una scrittura mistica. Continuando a leggere ti rendi conto che il libro non è una serie di formule né una spiegazione di come funziona l'acqua: è esso stesso un incantesimo. Più vai avanti nel libro, più ti senti a tuo agio con l'idea di usare l'acqua e saperla controllare. Quando finisci il libro, ti sembra strano che qualcuno possa NON essere in grado di influenzare l'acqua.
+
+== TRAINING2_BEGIN>1
+Chiudi il libro.
+
+== TRAINING3#1
+"Prima di ciascuna delle quattro prove dovrai rispondere a una mia domanda. La terza domanda è: $LINE Chi era l'Antico Dio del Fuoco?
+
+== TRAINING3>1
+"Ebomalurus."
+
+== TRAINING3>2
+Chiudi il libro.
+
+== TRAINING3_BEGIN#1
+La pagina si volta e leggi la prima riga: $LINE "In terzo luogo, sarai addestrato nel fuoco." $LINE Segue una scrittura mistica. Continuando a leggere ti rendi conto che il libro non è una serie di formule né una spiegazione di come funziona il fuoco: è esso stesso un incantesimo. Più vai avanti nel libro, più ti senti a tuo agio con l'idea di usare il fuoco e saperlo controllare. Quando finisci il libro, ti sembra strano che qualcuno possa NON essere in grado di influenzare la fiamma.
+
+== TRAINING3_BEGIN>1
+Chiudi il libro.
+
+== TRAINING4#1
+"Prima di ciascuna delle quattro prove dovrai rispondere a una mia domanda. La quarta domanda è: $LINE Chi era l'Antico Dio dell'Aria?
+
+== TRAINING4>1
+"Raskad."
+
+== TRAINING4>2
+Chiudi il libro.
+
+== TRAINING4_BEGIN#1
+La pagina si volta e leggi la prima riga: $LINE "In quarto luogo, sarai addestrato nell'aria."$LINE Segue una scrittura mistica. Continuando a leggere ti rendi conto che il libro non è una serie di formule né una spiegazione di come funziona l'aria: è esso stesso un incantesimo. Più vai avanti nel libro, più ti senti a tuo agio con l'idea di usare l'aria e saperla controllare. Quando finisci il libro, ti sembra strano che qualcuno possa NON essere in grado di influenzare l'aria.
+
+== TRAINING4_BEGIN>1
+Chiudi il libro.
+
+== BOOK_DEAD#1
+Esistono molte manifestazioni della magia che non rientrano nettamente nelle categorie di fuoco, terra, aria e acqua. Se il fuoco può spegnere la vita e la terra può guarire i vivi; se l'aria può liberare l'anima e l'acqua può influire sulla mente; che cosa accade quando la vita se n'è andata? $LINE La magia dei morti somiglia poco a quella dei vivi. $LINE I veri esperti dei Morti sono quelli di Necru, dove i Morti sono venerati. Se mai avrai occasione di assistere al lancio di un incantesimo dei Necrose, vedrai tracce di fuoco, terra, aria e acqua, ma ai nostri occhi saranno tutte mescolate. È una magia del tutto diversa, e sono proprio queste tracce di elementi che riconosciamo a farci credere di poterla capire. In realtà la magia dei Morti appartiene ai Morti, e quei vivi che sanno usarla sono davvero un mistero. $LINE
+
+== BOOK_DEAD_OPTIONS>1
+Spettri.
+
+== BOOK_DEAD_OPTIONS>2
+I non morti.
+
+== BOOK_DEAD_OPTIONS>3
+Reincarnazione.
+
+== BOOK_DEAD_OPTIONS>4
+Chiudi il libro.
+
+== BOOK_DEAD_REINCARNATION#1
+Questa sezione è illeggibile.
+
+== BOOK_DEAD_GHOSTS#1
+Gli spettri sono un argomento davvero affascinante. In sostanza sembrano assumere la forma del corpo che un tempo possedevano, come una sorta di immagine sfocata. Sembrano eterei, anche se disturbare la loro immagine spesso li fa svanire del tutto. $LINE Intravedere degli spettri non è raro, soprattutto dopo morti tragiche o dove le emozioni sono forti. A volte lo spettro appare dove è avvenuta la morte, a volte vicino al luogo che considerava casa. Questo mostra chiaramente i legami tra lo spirito e i luoghi abitati dal corpo. $LINE I Necrose erano bravissimi a evocare a volontà spettri precisi. Anche se non tutti riuscivano a vederli, a quanto pare i Necrose sanno parlare con questi spiriti dei morti. Anche i ragazzi, intorno all'età della pubertà, riuscivano a percepire facilmente queste evocazioni. I Necrose più potenti riuscivano a rendere le immagini più reali, soprattutto per i ragazzi. Si dice perfino che i loro Alti Maghi potessero controllare questi spettri, anche se a gran prezzo della loro stessa vita.
+
+== BOOK_DEAD_UNDEAD#1
+Si conoscono diversi tipi di non morti. Scheletri e zombi sono i più elementari. Conservano parti della loro forma corporea. $LINE Gli spettri sono una categoria strana. Non hanno forma corporea (anche se c'è chi sostiene che gli Alti Maghi dei Necrose sappiano dargliene una). Non rientrano nettamente nel mondo dei non morti. $LINE Nonostante la loro lentezza, le Mummie possono essere i non morti più pericolosi da incontrare. Sembrano capaci di prosciugare l'esperienza di vita del bersaglio con un semplice tocco. Chi ne viene colpito si ritrova a dimenticare le abilità che aveva imparato! $LINE Tutti i non morti hanno la capacità di recuperare le forze molto in fretta.
+
+== BOOK_NONSTANDARD_MAGIC#1
+Esistono molte forme di magia che non rientrano nettamente nella nostra comprensione. Per esempio, la Profezia sembra una forma di magia. Mentre profetizza, un Profeta sembra avere intorno a sé campi confusi di aria, acqua, terra e fuoco, ma in nessun ordine riconoscibile. Allo stesso modo, la chiaroveggenza e il parlare con i Morti sono un mistero. In generale, chi usa la magia come la conosciamo noi non riesce a concepire questi altri tipi di magia. È una specie di magia innata che chi la usa non capisce, e nemmeno riconosce.
+
+== BOOK_NONSTANDARD_MAGIC>1
+Chiudi il libro.
+
+== BOOK_LOL#1
+Nella guerra tra l'umanità e il Divoratore di Anime, il Divoratore si servì spesso di una razza di esseri creati con la magia e avvolti dall'oscurità, chiamati Corrinotte. I Corrinotte un tempo erano maghi, che cedettero volontariamente l'anima al Divoratore per ottenere un potere maggiore. Per combattere queste forze dell'oscurità furono creati i Maghi della Luce. $LINE
+
+== LOL_OPTIONS>1
+Maghi della Luce
+
+== LOL_OPTIONS>2
+Legioni della Luce
+
+== LOL_OPTIONS>3
+Simbiosi
+
+== LOL_OPTIONS>4
+Chiudi il libro.
+
+== WOL#1
+I Maghi della Luce sono il braccio magico degli Eserciti della Luce. Usano la loro magia per distruggere i Corrinotte e proteggere gli altri dal male. I Maghi della Luce devono pronunciare un giuramento che li lega in simbiosi con le Legioni della Luce. Il Giuramento dei Maghi si può pronunciare solo presso un Altare della Luce.
+
+== LOL#1
+Le Legioni della Luce sono il braccio terreno degli Eserciti della Luce. Usano le loro armi per proteggere i Maghi e gli altri dal male. Le Legioni devono pronunciare un giuramento che le lega in simbiosi con i Maghi della Luce. Il Giuramento delle Legioni si può pronunciare presso uno qualunque degli Altari della Luce.
+
+== AOL#1
+Il Giuramento è la chiave del rapporto simbiotico tra Legioni e Maghi della Luce. Il giuramento dà ai Maghi un certo controllo sulle Legioni, permettendo ai Maghi di influire sulle azioni che le Legioni intraprenderanno. Questo potere è concesso perché i Maghi possano chiamare in fretta le Legioni a proteggerli, grazie al vincolo stabilito tra loro. $LINE Grazie al Giuramento, le Legioni ottengono una certa protezione dalla magia. È questo che permette alle Legioni di tenere testa ai Corrinotte, cosa impossibile per chi non è mago. $LINE Questo rapporto simbiotico è vantaggioso per entrambi: dà alle Legioni una certa protezione magica contro i Corrinotte, e ai Maghi una certa protezione contro i Corrinotte grazie alle armi e agli uomini.
+
+== LOL_OATH#1
+$LINE Decidi di chiedere a Calidon dei Maghi della Luce.
+
+== LOL_CHRON#1
+Cronache delle Legioni $LINE Questo tomo massiccio tratta la storia delle Legioni della Luce sotto il comando del generale Birwern. Scende nei dettagli fino al numero di pasti forniti negli anni per sfamare le Legioni e ai relativi pagamenti. $LINE Di una noia assoluta: chiudi il libro in fretta.
+
+== LOL_CHRON>1
+Chiudi il libro... in fretta.
+
+== RAT_CHATTER#1
+"Squit. Ch, ch, ch, chp, crk."
+
+== RAT_CHATTER>1
+"Bleah."
+
+== RAT_TALK#1
+"Dove cibo? Dove cibo? Serve cibo. Io cibo. $LINE Vivi, muori, io cibo, serve cibo. $LINE Muori, vivi, serve cibo, io cibo. $LINE Io cibo, serve cibo, anche tu cibo." $LINE
+
+== RAT_TALK>1
+"Ma che diavolo?"
+
+== CLEARHOUND_HELLO#1
+La bestia ringhia e svanisce alla vista mentre ti avvicini.
+
+== CLEARHOUND_HELLO>1
+"Aiuto!"
+
+== CLEARHOUND_HELLO2#1
+"Cas dice che forse potete liberarci da questa fossa. Spero che Cas abbia ragione."
+
+== CLEARHOUND_HELLO2>1
+"Ci proveremo."
+
+== DARKHOUND_HELLO#1
+L'oscurità avvolge questo Segugio. Mentre ti avvicini ringhia, e la stanza si fa ancora più buia.
+
+== DARKHOUND_HELLO>1
+"Aiuto!"
+
+== DARKHOUND_HELLO2#1
+"Cas dice che forse potete liberarci da questa fossa. Spero che Cas abbia ragione."
+
+== DARKHOUND_HELLO2>1
+"Ci proveremo."
+
+== FIREHOUND_HELLO#1
+Le fiamme danzano sul magnifico mantello di questa bestia. Mentre ti avvicini ringhia, e le fiamme si alzano.
+
+== FIREHOUND_HELLO>1
+"Aiuto!"
+
+== FIREHOUND_HELLO2#1
+"Cas dice che forse potete liberarci da questa fossa. Spero che Cas abbia ragione."
+
+== FIREHOUND_HELLO2>1
+"Ci proveremo."
+
+== CAS_FIRSTHELLO#1
+"Bene, bene, bene..." borbotta l'enorme bestia voltandosi verso di te. Una lingua di fiamma, un lampo d'oscurità, poi la bestia sembra sparire. Senti il suo fiato caldo quando ricompare proprio davanti a te. Il suo ringhio profondo e cupo ti fa arretrare di un passo. Squadra il tuo gruppo mentre tu squadri lei. $LINE È chiaramente una creatura canina, anche se grossa come una mucca. Il suo pelo tremola di fiamme, il suo unico occhio (l'altra orbita è vuota) brilla di un buio più profondo della notte. Il suo stesso fiato comincia a bruciarti la pelle.$LINE "Ti abbiamo aspettato a lungo, amico mio." $LINE
+
+== CAS_FIRSTHELLO>1
+Ti senti ringhiare a tua volta. "Comincio a stancarmi di essere aspettato."
+
+== CASSIE_FIRST2#1
+L'enorme bestia getta indietro la testa e ruggisce, annerendo il soffitto con il suo alito di fuoco. Quando il suono e il fuoco si spengono, si volta di nuovo verso di te. $LINE "Vi permetto di capire le mie parole per cortesia. Non parlo a te." Il suo unico occhio ti trafigge per un istante prima di volgersi verso $DOG. $LINE "Parlo a te." $LINE $LINE "A me?" dice $DOG. Keegan e Sandra si lasciano sfuggire esclamazioni sorprese mentre tu balbetti. $DOG ti guarda e dice: "Mi capisci?".$LINE L'enorme bestia lo interrompe. "Come ho detto, vi permetto di capire per cortesia. Qualche anno fa ho imparato un piccolo incantesimo per provare a comunicare con quelle dannate bestie di neve. Ma lo faccio solo per cortesia. Se continuerete a interrompere, mi stancherò di questa cortesia." $LINE
+
+== CASSIE_FIRST2>1
+Soffochi in fretta lo stupore e fai un passo indietro, lasciando avanzare $DOG.
+
+== CAS3#1
+"Mi chiamo Cas. Guido i Segugi. Ho previsto il vostro arrivo decenni fa. Ho visto che, se abbiamo una speranza di libertà, è legata a voi." $LINE $DOG chiede: "La vostra libertà?"$LINE "La nostra libertà. Siamo stati intrappolati... siamo intrappolati... in queste grotte per tutta la vita. Non riusciamo a superare le trappole che avete passato entrando. Non riusciamo a trovare un'altra uscita. Viviamo mangiando i Ratti, e moriamo nel gelido Inferno di quelle palle di neve.$LINE Questa non è vita."$LINE "Ma come posso aiutarvi?" chiede $DOG. $LINE "Per prima cosa ho visto che ci avreste liberati da quei demoni di neve. Non posso rischiare di fidarmi dell'essere sbagliato. Spazzateli via, e allora saprò che siete quelli che speravamo... e allora vi dirò di più."
+
+== CAS3>1
+$DOG torna nel gruppo.
+
+== CAS_HELLO#1
+"Tornate quando i Piumini di neve non ci saranno più," mugghia la grande bestia, con fiamme che si fermano appena fuori dalla portata del gruppo.
+
+== CAS_HELLO>1
+Prosegui.
+
+== CAS_HELLO2#1
+"I Piumini di neve non ci sono più." La bestia sorride. "Per questo vi ringrazio. È un passo. Ora viene il salto." $LINE "$DOG, se vuoi venire con me." Si allontana scivolando, come un camaleonte che si confonde con ciò che lo circonda. $DOG le trotterella dietro, voltandosi una volta sola prima di seguire la bestia. Molti minuti dopo ricompaiono davanti a te. La bestia tiene in bocca un fischietto appeso a un cordino. Si avvicina a $DOG, che, capendo le sue intenzioni, allunga la testa e si lascia mettere il fischietto al collo. $LINE "Questo fischietto," rimbomba, "è la chiave del nostro destino. $LINE È un fischietto magico, e quando lo suonerete io lo sentirò.$LINE "Trovate un passaggio attraverso le Catacombe. Quando trovate un'altra uscita, suonate il fischietto e io verrò. Allora saremo finalmente liberi da questa fossa di disperazione. Finalmente correremo di nuovo liberi nel vento."
+
+== CAS_HELLO2>1
+Interrompi $DOG: "È davvero prudente liberarli?"
+
+== CAS_HELLO2>2
+Aspetti in silenzio che $DOG torni.
+
+== CAS_HELLO3#1
+"Vi prego. Andate a cercare un'altra via d'uscita da questo posto. Poi suonate il fischietto e verremo."
+
+== CAS_HELLO3>1
+"Ci proveremo."
+
+== CAS_NOTSAFE#1
+L'occhio della bestia si volta verso di te mentre un ringhio riempie la stanza. "Potrei ucciderti adesso. Avrei potuto ucciderti in qualunque momento da quando sei entrato nel mio regno."
+
+== CAS_NOTSAFE>1
+Aspetti in silenzio che $DOG torni.
+
+== CAS_NOTSAFE>2
+"Questo non garantisce che non attaccherete una volta liberi."
+
+== CAS_NOTSAFE2#1
+"Non ho nessuna contesa con gli umani. Da cucciola conoscevo alcuni dei Maghi di qui. Il mio unico rimpianto è che mi abbiano lasciata indietro... ma non credo che pensassero di non tornare, quindi non li biasimo."$LINE Cupa, conclude: "Desidero solo correre di nuovo nel vento."
+
+== CAS_NOTSAFE2>1
+Aspetti in silenzio che $DOG torni.
+
+== CAS_WHISTLE_RIGHT#1
+Suoni il fischietto, e non senti nessun suono. Aspetti un momento, e al limite dei tuoi sensi ti sembra di sentire un debole rombo. Il suono cresce fino a diventare un ruggito, e le pareti stesse sembrano tremare intorno a te. La stanza si fa calda e, in un battito di ciglia, vedi davanti a te l'enorme bestia che hai chiamato. $LINE Cas ti guarda con il suo unico occhio. "Liberi..." $LINE
+
+== CAS_WHISTLE_RIGHT>1
+"Ehm, su in città c'è gente..."
+
+== CAS_WHISTLE_RIGHT2#1
+"Non preoccuparti," dice Cas, "non ci vedranno nemmeno." $LINE $DOG le fa un cenno con la testa e dice: "Sta' attenta là fuori." $LINE Cas si limita a sorridere e dice: "Ho la strana sensazione che ci rivedremo." Poi guida i suoi Segugi su per le scale e fuori, nel mondo.
+
+== CAS_WHISTLE_RIGHT2>1
+Prosegui.
+
+== CAS_WHISTLE_WRONG#1
+Suoni il fischietto, e non senti nessun suono. Aspetti un momento, ma non succede niente.
+
+== CAS_WHISTLE_WRONG>1
+Prosegui.
+
+== CAS_WHISTLE_WRONG2#1
+Suoni il fischietto, e non senti nessun suono. Aspetti un momento, e al limite dei tuoi sensi ti sembra di sentire un debole rombo. Il suono cresce fino a diventare un ruggito, e le pareti stesse sembrano tremare intorno a te. La stanza si fa calda e, in un battito di ciglia, vedi davanti a te l'enorme bestia che hai chiamato. $LINE Cas ti guarda con il suo unico occhio. "Questa strada l'ho già percorsa. Porta al corpo di guardia del Castello. Alcuni di noi potrebbero fuggire da lì, ma quasi tutti morirebbero. Dovete trovare un'altra strada." Detto questo, sparisce.
+
+== CAS_WHISTLE_WRONG2>1
+Prosegui.
+
+== BOOK_CAS#1
+Ce l'abbiamo fatta! Il primo Segugio incrociato con successo! $LINE La dottoressa Itzik e io abbiamo mescolato i geni di un Segugio oscuro, di un Segugio trasparente e di un Segugio di fuoco, e abbiamo creato con successo il primo Segugio con geni misti.$LINE È una cucciolotta e si comporta come tutti i cuccioli... a parte il fatto che ogni tanto incendia i suoi giocattoli, e che ogni tanto sparisce... il Segugio trasparente che c'è in lei, suppongo. E quegli occhi neri come la notte, proprio come i Segugi oscuri. Ma è bellissima, e affettuosa.
+
+== BOOK_CAS>1
+Chiudi il libro.
+
+== BOOK_SLIME#1
+Questi esperimenti si sono rivelati affascinanti! $LINE La teoria è valida... le Melme verdi hanno chiaramente la capacità di trasformare l'energia cinetica in energia utilizzabile per dividere le proprie cellule, e infatti capita spesso che attaccandole si creino nuove Melme. È QUESTA capacità che vogliamo imbrigliare. $LINE Congelando una Melma, per esempio con un Raggio gelido, non la si distrugge, ma la si converte nella sua forma più pura. È in questa forma che pensavamo di imbrigliarne il potere. $LINE Unendo l'Essenza di Melma a una Pozione curativa, l'intruglio che ne risulta sembra capace di rinvigorire chi lo beve, rendendolo più vigile e attento. $LINE Abbiamo allestito un laboratorio in cui eseguire questi esperimenti. Basta mettere l'Essenza di Melma al centro della stanza e poi abbassare la prima leva. $LINE Continuate ad abbassare le leve in sequenza finché l'esperimento non è completo.
+
+== BOOK_SLIME>1
+Chiudi il libro.
+
+== HOUND_IN_MAZE#1
+Il Segugio trasparente ringhia e svanisce.
+
+== HOUND_IN_MAZE>1
+Prosegui.
+
+== HOUND_IN_MAZE2#1
+"Grazie agli Ululatori, siete arrivati. Sono intrappolato qui da sempre. Un consiglio... non abbassate la leva in fondo a questo corridoio. Devo andarmene da qui." $LINE Detto questo, il Segugio trasparente svanisce.
+
+== HOUND_IN_MAZE2>1
+Prosegui.
+
+== KELLERY_HELLO#1
+"Salve, viaggiatore." Questa donna ti ricorda qualcuno che hai già visto. Indossa abiti e gioielli dall'aria costosa, e chiaramente appartiene a una famiglia influente. "Non credo di averti mai visto a Lauriston. Posso chiederti da dove vieni?"
+
+== KELLERY_HELLO>1
+"Sono $PLAYER, di WhiteWater."
+
+== KELLERY_H2#1
+"Salve, $PLAYER. Io sono Kellery. Ma guarda, ho una sorella che ha una bottega a WhiteWater. Mia sorella Tjerry. La conosci?"
+
+== KELLERY_H2>1
+"Sì. Tjerry è la nostra mercante."
+
+== KELLERY_H3#1
+"Sì, ha sempre avuto un animo più avventuroso del mio. Viaggi in terre lontane e cose del genere. Come sta?"
+
+== KELLERY_H3>1
+"Stava benissimo quando ho lasciato il paese."
+
+== KELLERY_H4#1
+"Ah, bene. Bene. E sei passato per Harbordale?"
+
+== KELLERY_H4>1
+"Sì."
+
+== KELLERY_H4>2
+"No."
+
+== KELLERY_H5#1
+"Ah, la mia cara figlia è a Harbordale. Ha sposato quel bravo Lord Phylund, e il mio primo nipotino è in arrivo." $LINE
+
+== KELLERY_H5_NO#1
+"Peccato. Speravo in notizie di mia figlia, la moglie di Lord Phylund." $LINE
+
+== KELLERY_WOLF#1
+"L'altro giorno ho ricevuto da lei una lettera stranissima. Diceva di aver dato alla luce un figlio e che, se vado a trovarla, devo portare dei giocattoli per cani. Strano. Con le stravaganze che dice a volte, verrebbe quasi da pensare che sia figlia di Tjerry e non mia."
+
+== KELLERY_OPTIONS>1
+"Ho visto Lythis a Harbordale."
+
+== KELLERY_OPTIONS>2
+"È stato un piacere conoscerti."
+
