@@ -28,6 +28,7 @@
 #include "UnusedNumber.h"
 #include "Walls.h"
 #include "MainFrmDialog.h"
+#include "DDScrollBar.h"
 #include "ControlPanel.h"
 #include "SetupWnd.h"
 #include "TimeOfDay.h"
@@ -1589,6 +1590,17 @@ BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
 	CDMouse *pMouse = GetMouse();
 	if (pMouse != NULL && pMouse->m_bActive) {
 		pMouse->OnMouseInput();
+	}
+
+	// remaster: the mouse wheel scrolls talk, trade and other lists (DDScrollBar.cpp)
+	if (pMsg->message == WM_MOUSEWHEEL) {
+		static int s_iDelta = 0;  // high-resolution wheels send less than a notch
+		s_iDelta += GET_WHEEL_DELTA_WPARAM( pMsg->wParam );
+		int iNotches = s_iDelta / WHEEL_DELTA;
+		s_iDelta -= iNotches * WHEEL_DELTA;
+		CPoint pt( GET_X_LPARAM( pMsg->lParam ), GET_Y_LPARAM( pMsg->lParam ) );  // screen
+		if (iNotches != 0) CDDScrollBar::Wheel( pt, iNotches );
+		return TRUE;
 	}
 
 	if (pMsg->message == uMessageAutoPlay) {

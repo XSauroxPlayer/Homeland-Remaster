@@ -20,9 +20,41 @@ static char THIS_FILE[] = __FILE__;
 /////////////////////////////////////////////////////////////////////////////
 // CDDScrollBar
 
+// every scroll bar alive, for the mouse wheel
+static CList<CDDScrollBar *, CDDScrollBar *> s_Bars;
+
 CDDScrollBar::CDDScrollBar() : m_pBackgroundImage( NULL ), m_pEdit( NULL ), m_pListBox( NULL ),
 	m_pBarImage( NULL ), m_iVertical( 1 ), iExternalBar( 0 ), m_pSetupWnd( NULL )
 {
+	s_Bars.AddTail( this );
+}
+
+BOOL CDDScrollBar::Wheel( const CPoint &ptScreen, int iNotches ) {
+	CDDScrollBar *pUnder = NULL, *pAround = NULL;
+	int iAround = 0;
+	for (POSITION pos = s_Bars.GetHeadPosition(); pos != NULL; ) {
+		CDDScrollBar *pBar = s_Bars.GetNext( pos );
+		CWnd *pText = pBar->m_pEdit != NULL ? (CWnd *) pBar->m_pEdit : (CWnd *) pBar->m_pListBox;
+		if (!pBar->m_iVertical || pText == NULL || pBar->m_iHiddenMax <= 0
+			|| !::IsWindow( pBar->m_hWnd ) || !pBar->IsWindowVisible()
+			|| !::IsWindow( pText->m_hWnd ) || !pText->IsWindowVisible()) continue;
+		CRect rcText, rcBar, rcParent;
+		pText->GetWindowRect( rcText );
+		pBar->GetWindowRect( rcBar );
+		if (rcText.PtInRect( ptScreen ) || rcBar.PtInRect( ptScreen )) pUnder = pBar;
+		CWnd *pParent = pText->GetParent();
+		if (pParent != NULL) {
+			pParent->GetWindowRect( rcParent );
+			if (rcParent.PtInRect( ptScreen )) pAround = pBar, iAround++;
+		}
+	}
+	CDDScrollBar *pBar = pUnder != NULL ? pUnder : (iAround == 1 ? pAround : NULL);
+	if (pBar == NULL) return FALSE;
+	pBar->SetHiddenPresent( pBar->m_iHiddenPresent + 3 * iNotches );  // 3 lines a notch
+	pBar->UpdatePos();
+	pBar->SetBarPos();
+	pBar->RedrawWindow();
+	return TRUE;
 }
 
 int CDDScrollBar::Create( CWnd *pParent, const CRect &rcWindow, Image *pBackground, int iVertical, Image *pBar ) {
@@ -98,6 +130,8 @@ void CDDScrollBar::Link( CSetupWnd *pSetupWnd, int iWhich ) {
 
 CDDScrollBar::~CDDScrollBar()
 {
+	POSITION pos = s_Bars.Find( this );
+	if (pos != NULL) s_Bars.RemoveAt( pos );
 	if (::IsWindow(m_hWnd)) KillTimer(m_uiTimerID);
 	if (m_pBarImage != NULL && !iExternalBar) delete m_pBarImage, m_pBarImage = NULL;
 }

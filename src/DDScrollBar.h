@@ -49,6 +49,9 @@ public:
 	}
 	void UpdatePos();
 	void Reset();
+	// remaster: the mouse wheel (iNotches > 0 up) scrolls the text or list under the
+	// cursor (screen point), or the only scrollable one of the window under it.
+	static BOOL Wheel( const CPoint &ptScreen, int iNotches );
 	int m_iBarHeight;
 
 	int m_iDownPress;

@@ -32,6 +32,7 @@ Actions, `--gap` seconds apart (control ids from src/resource.h):
                     Clicks on the right HUD panel buttons do nothing: use keys.
     wait:<s>        extra pause.
     walk:<d>:<s>    hold numpad key <d> (1-9 but 5) for <s> seconds: the party walks.
+    wheel:x,y,n     mouse wheel, n notches (up > 0) at screen point x,y.
     shot:<file>     PrintWindow capture of the main window (child windows included).
     windows         log every visible game window with id, class and rect.
 
@@ -279,6 +280,10 @@ def act(pid, frame, a):
             u.PostMessageW(h, WM_KEYDOWN, vk, 1 | scan << 16)
             time.sleep(0.05)
         u.PostMessageW(h, WM_KEYUP, vk, 1 | scan << 16 | 0xC0000000)
+    elif a.startswith("wheel:"):
+        # wheel:<x>,<y>,<notches>: WM_MOUSEWHEEL at that screen point (notches > 0 up)
+        x, y, n = map(int, a[6:].split(","))
+        u.PostMessageW(focus(frame), 0x020A, (n * 120 & 0xFFFF) << 16, (y & 0xFFFF) << 16 | (x & 0xFFFF))
     elif a in ("ok", "cancel"):
         hs = with_id(pid, IDC_OK if a == "ok" else IDC_CANCEL)
         for h in hs:
