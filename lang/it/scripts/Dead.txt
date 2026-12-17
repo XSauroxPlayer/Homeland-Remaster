@@ -1,0 +1,531 @@
+== VILLAGER_HELLO#1
+Entri in una stanza piena di gente. Sembrano molto turbati dalla tua improvvisa comparsa, e uno grida: "Un altro demone, scappate!", mentre un altro ti si avvicina con il coltello in pugno e la paura stampata in faccia.
+
+== VILLAGER_HELLO>1
+"Aspettate! Non sono un demone."
+
+== VILLAGER_HELLO2#1
+Gli abitanti sembrano agitati. $LINE "E allora come fai a comparire dal nulla in quel modo?" grida qualcuno dal fondo. $LINE Capisci che sarà difficile mentire su questa situazione.
+
+== VILLAGER_HELLO2>1
+"Vengo qui grazie alla magia... per combattere il Divoratore di Anime."
+
+== VILLAGER_HELLO3#1
+"Il Divoratore di Anime?" senti mormorare qualcuno. $LINE "È uno di quei demoni?" senti da un'altra parte. $LINE "Potrebbe essere un trucco." $LINE "Che male c'è a lasciargli combattere i demoni?" $LINE "Non dimenticate cos'è successo a Nassar." $LINE La folla sembra calmarsi.
+
+== VILLAGER_HELLO3>1
+"Prima di poter combattere i demoni, devo trovare il Libro delle Ombre."
+
+== VILLAGER_HELLO4#1
+"Il Libro delle Ombre?" dice l'uomo che ti si era avvicinato con il coltello. "Dev'essere nella Casa dei Morti, il vecchio covo di Nassar. È nella parte sud dell'isola, appena a ovest del porto. Ma là dentro non puoi entrare."
+
+== VILLAGER_HELLO4>1
+"Perché?"
+
+== VILLAGER_HELLO5#1
+"Per due ragioni. Primo, la chiave ce l'ha Nassar, e Nassar è sceso nel vulcano per cercare di fermare i demoni che compaiono da un po' di tempo. Non è più tornato. Secondo, devi essere morto."
+
+== VILLAGER_HELLO5>1
+"Devo essere cosa?"
+
+== VILLAGER_HELLO6#1
+"Devi essere morto. Solo i morti possono entrare in quella casa."
+
+== VILLAGER_HELLO6>1
+"E allora come faceva a entrarci Nassar?"
+
+== VILLAGER_HELLO7#1
+Gli abitanti si guardano l'un l'altro. "Non ci entrava. Nassar era una Mano della Morte: comandava i morti." Poteva mandare dentro i morti a prendere i libri che gli servivano.
+
+== VILLAGER_HELLO7>1
+"E ora questo Nassar è nel vulcano a combattere i demoni..."
+
+== VILLAGER_HELLO8#1
+"A questo punto lo darei per sconfitto. Era l'ultima delle Mani della Morte. E ora non ci resta niente per proteggerci dai demoni che il vulcano vomita fuori da un po' di tempo." $LINE Gli abitanti cominciano ad agitarsi di nuovo. $LINE "Ci eravamo riuniti qui oggi per decidere cosa fare. Puoi portarci tutti in salvo con la magia, come sei venuto qui?"
+
+== VILLAGER_HELLO8>1
+"Non c'è nessun posto sicuro."
+
+== VILLAGER_HELLO9#1
+"Allora devi trovare Nassar, o i resti di Nassar, per avere la Chiave. Se Nassar è morto, non so come farai a entrare nella Casa dei Morti." $LINE "Nessuno di noi ha il potere di aiutarti contro i demoni o contro i non morti che hanno messo al loro servizio." $LINE Detto questo, la riunione si scioglie.
+
+== VILLAGER_HELLO9>1
+Prosegui.
+
+== NASSAR_HELLO#1
+Questo Signore dei Morti ti si avvicina nelle sue vesti nere, e dal teschio scarnito esce una voce profonda. $LINE "Ben trovato, viaggiatore. Cosa ti porta in quest'angolo piuttosto remoto del mondo?"
+
+== NASSAR_HELLO>1
+"Cerco un uomo di nome Nassar."
+
+== NASSAR_HELLO2#1
+"Nassar? È quaggiù a combattere i demoni. Posso portarti da lui, ma perché vuoi trovarlo?"
+
+== NASSAR_HELLO2>1
+"È ancora vivo? Grazie al cielo! Devo entrare nella Casa dei Morti."
+
+== NASSAR_HELLO3#1
+"La Casa dei Morti? Perché mai dovresti entrarci? Quasi tutti i segreti che contiene è meglio che restino segreti."
+
+== NASSAR_HELLO3>1
+"Devo imparare un incantesimo che vi è custodito..."
+
+== NASSAR_HELLO4#1
+"E a quale scopo useresti questo incantesimo?"
+
+== NASSAR_HELLO4>1
+"Servirebbe a sconfiggere il Divoratore di Anime."
+
+== NASSAR_HELLO5#1
+"Ah, il Divoratore di Anime, dunque? È lui allora che blocca la porta della Morte e lascia di nuovo liberi i Senz'anima." $LINE "Vieni, torniamo alla Casa dei Morti."
+
+== NASSAR_HELLO5>1
+"No. Mi serve Nassar per avere la chiave."
+
+== NASSAR_HELLO6#1
+"Stai parlando con Nassar." $LINE Vede lo sguardo interrogativo sul tuo volto. "Contro i Senz'anima non me la sono cavata granché bene. Ecco cosa succede a una Mano della Morte quando muore... diventa un Signore dei Morti. Il meglio che posso dire di me ora è che sono riuscito a non diventare schiavo dei Senz'anima... e non è cosa da poco, te l'assicuro. Mi turba molto distruggere i miei antichi confratelli che sono diventati schiavi dei Senz'anima." $LINE "Vieni, torniamo alla Casa dei Morti."
+
+== NASSAR_OPTIONS>1
+"Parlami dei Demoni che ti hanno sconfitto."
+
+== NASSAR_OPTIONS>2
+"Puoi parlarmi delle creature che si annidano nel vulcano?"
+
+== NASSAR_OPTIONS>3
+"Parlami dell'Ammazzademoni."
+
+== NASSAR_OPTIONS>4
+"A proposito di questo 'vincolo'..."
+
+== NASSAR_OPTIONS>5
+Prosegui.
+
+== NASSAR_OPTIONS2>1
+"Parlami dei Demoni che ti hanno sconfitto."
+
+== NASSAR_OPTIONS2>2
+"Puoi parlarmi delle creature che si annidano nel vulcano?"
+
+== NASSAR_OPTIONS2>3
+"Ce l'HO io l'Ammazzademoni."
+
+== NASSAR_OPTIONS2>4
+"A proposito di questo 'vincolo'..."
+
+== NASSAR_OPTIONS2>5
+Prosegui.
+
+== NASSAR_CREATURES#1
+"Certamente. Prima di tutto ci sono i Non morti. I più potenti sono esseri come me, chiamati Signori dei Morti. Possiamo risvegliare o distruggere i Non morti. Quelli di noi che cercano di aiutare i morti a raggiungere il loro ultimo riposo possono far riposare un Non morto per sempre. Scheletri e mummie sono i Non morti più comuni che troverai qui. Di solito li risveglia un Demone, e hanno una protezione naturale dal fuoco, quindi gli incantesimi di fuoco contro di loro sono inutili. $LINE Troverai anche alcuni demoni chiamati Sorelle del Fuoco. Quelle che troverai qui saranno ostili, ma come razza non lo sono. Non giudicarle dalle poche che incontrerai qui. $LINE Gli Ishtar sono serpenti al servizio di alcuni non morti e demoni. Li troverai più veloci e più cattivi dei serpenti che puoi aver incontrato sulla superficie di questo mondo. $LINE Da pochissimo, qualcosa ha permesso ai Maskim di entrare nel nostro piano di esistenza. È stata una di queste progenie dell'inferno a trasformarmi in un Signore dei Morti.
+
+== NASSAR_MASKIM#1
+"Ah, i Maskim. Vengono dai piani più infami dell'Inferno. Sono praticamente immuni alla magia e ai mezzi comuni. Non so cosa mi sia passato per la testa quando ne ho affrontato uno, se non che sapevo di dover fare qualcosa per aiutare la mia gente. È stata una sciocchezza... i Maskim hanno il potere di succhiarti via la vita stessa. È stato solo grazie alla mia magia che ho conservato anche questa debole presa sui vivi. Io *credo* che, se ci fosse un modo per legare la propria vita a quella di un altro, potrebbe tenerti in piedi abbastanza a lungo da colpire davvero i Maskim. Ma l'unico mezzo di cui ho sentito parlare per sconfiggerli è una semplice diceria... l'Ammazzademoni."
+
+== NASSAR_BOND#1
+Spieghi a Nassar dell'incantesimo 'Famiglio', che puoi usare per legare insieme due forze vitali. $LINE "Sì, una cosa del genere potrebbe aiutare. Naturalmente è solo teoria, ma da vivo me la cavavo piuttosto bene nel campo del Mortum Animun, e farebbe pensare che un simile vincolo potrebbe essere utile."
+
+== NASSAR_DEMONSLAYER#1
+"L'Ammazzademoni è una spada, forgiata all'Inferno, che si può usare per sconfiggere i Maskim. Ho sentito dire che è nascosta da qualche parte nel nostro mondo, ma non so dove."
+
+== NASSAR_DEMONSLAYER2#1
+"Ce l'hai? Allora abbiamo una possibilità. Tu attacca con la spada, e io farò del mio meglio per tenere a bada i Non morti."
+
+== NASSAR_HELLO20#1
+"Vieni, torniamo alla Casa dei Morti."
+
+== GONG#1
+Colpisci il gong, che produce un suono sinistro e spettrale. L'aria intorno a te sembra farsi densa di vuoto.$LINE
+
+== GONG#2
+Dopo qualche istante la sensazione passa e la vita torna normale.
+
+== GONG>1
+Prosegui.
+
+== GONG_WORKS#1
+"Ah, che suono glorioso!" osserva Nassar. "Da vivo quel gong mi ha sempre messo i brividi, ma da morto suona meglio di qualunque melodia abbia mai sentito." $LINE Dopo un momento di riflessione, Nassar continua. $LINE "Visto che sono morto da poco, questa è la mia prima visita in questa Casa, e devo ammettere che sono un po' nervoso." $LINE "Be', non c'è altro da fare. Vado a cercare il Libro delle Ombre."
+
+== GONG_WORKS>1
+Aspetti il ritorno di Nassar.
+
+== GONG_WORKS2#1
+"Ah, che suono glorioso!" osserva Nassar. "Ma il Libro delle Ombre ce l'abbiamo già."
+
+== GONG_WORKS2>1
+Prosegui.
+
+== GONG2#1
+Dopo un'ora o giù di lì, Nassar esce dalla Casa dei Morti con un libro. Te lo porge dicendo: "Ho trovato l'Incantesimo degli Specchi nel Libro delle Ombre. Sta' attento con questo libro. È estremamente pericoloso." $LINE Detto questo, Nassar si rilassa e dice: "Questa Casa racchiude molte meraviglie. Non vedo l'ora di esplorarla ancora. Impara l'Incantesimo degli Specchi, e facciamola finita con questo Divoratore di Anime."
+
+== GONG2>1
+Prosegui.
+
+== BOOK_OF_SHADOWS#1
+Il libro si apre cigolando come la porta di una cripta. L'odore di muffa che ne esce accresce il senso di morte. $LINE
+
+== SHADOWS_OPTIONS>1
+Chiudi il libro.
+
+== SHADOWS_OPTIONS>2
+Capitolo 2: l'Incantesimo degli Specchi
+
+== SHADOWS_OPTIONS>3
+Capitolo 1: il Vuoto
+
+== SHADOWS_OPTIONS>4
+Introduzione
+
+== SHADOWS_INTRO#1
+"La Vita non è la Luce. La Vita è soltanto ciò che proietta l'Ombra... e l'Ombra è reale quanto la Luce che ne è la fonte. L'Ombra non potrebbe esistere senza uno sfondo. Di solito questo sfondo è la Morte, collegata alla Vita attraverso il Vuoto. Ma non è necessario che lo sfondo sia la Morte... l'Ombra è più pericolosa quando è proiettata su altra Vita."
+
+== SHADOWS_VOID#1
+"Il legame tra la Vita e la Morte è più tenue di quanto i più credano. Il Vuoto fa da sfondo su cui si proietta l'Ombra. Se quello sfondo si spezza, o se qualcosa si frappone tra la Vita o la Morte e il Vuoto, l'Ombra non verrà proiettata. La Morte e la Vita allora si separeranno, e si scatenerà l'inferno."
+
+== SHADOWS_MIRROR#1
+"L'Incantesimo degli Specchi è un incantesimo semplice con ripercussioni molto pericolose. La sua natura fondamentale è scambiare la Vita e la Morte. Usando il Vuoto (vedi Capitolo 1), scambia ciò che esiste nella Vita con il suo corrispondente nell'Ombra. Il risultato di questo incantesimo è difficile da prevedere, perché porti la Vita nell'Ombra e l'Ombra nella Vita. Spesso è difficile vedere cosa si nasconde nell'Ombra, e a volte si resta accecati dalla Luce." $LINE
+
+== SHADOWS_MIRROR#2
+"Poiché il Vuoto è lo sfondo, il piano di riflessione, di questo incantesimo, sarebbe disastroso lanciare l'Incantesimo degli Specchi sul Vuoto stesso." $LINE Il libro prosegue spiegando come lanciare l'Incantesimo degli Specchi. Però, non essendo esperto di questa forma di magia, capisci che ti servirà avere con te questo libro per aiutarti a lanciare l'incantesimo.
+
+== BELIRYN_HELLO#1
+È il giovane che ti ha puntato contro il coltello quando ti sei teletrasportato in città la prima volta. $LINE Sembra stanco, non rasato e spinto oltre i suoi limiti. "Mi dispiace davvero per come mi sono comportato quando sei comparso nella vecchia cittadella. Ho pensato che fossi un altro demone, e volevo solo proteggere i miei amici."
+
+== BELIRYN_HELLO>1
+"È perfettamente comprensibile."
+
+== BELIRYN2#1
+"Grazie. Sono Beliryn. Ero apprendista di Nassar, prima che scendesse laggiù a cercare di fermare questa follia."
+
+== BELIRYN2>1
+"Puoi farmi entrare nella Casa dei Morti?"
+
+== BELIRYN3#1
+"No, temo che il mio addestramento non fosse arrivato a quel punto. Nassar aveva cercato di insegnarmi a rafforzare i morti... quelli che stanno all'ingresso del vulcano e ci proteggono dalle creature di sotto, ma niente di più." $LINE
+
+== BELIRYN3>1
+"Spero di riuscire a riportare indietro Nassar."
+
+== BELIRYN4#1
+"Spero che tu riesca a riportare indietro Nassar, perché temo che le mie forze non possano reggere ancora a lungo."
+
+== BELIRYN4>1
+"Cercherò di riportare indietro Nassar."
+
+== BELIRYN5#1
+"Nassar? Sei tu?" $LINE Il Signore dei Morti del tuo gruppo risponde: "Sì. Hai fatto un buon lavoro, Beliryn. Il tuo addestramento continuerà dopo che ci saremo occupati di questo Divoratore di Anime."
+
+== BELIRYN5>1
+Prosegui.
+
+== VIERNA_HELLO#1
+Questa donna dimostra una trentina d'anni, con capelli scuri e occhi scuri e inquietanti. Porta molti talismani che sembrano magici, o almeno superstiziosi. $LINE "Salve. Ti servirà una protezione magica per combattere i Signori dei Morti e i demoni di sotto. Dovresti vedere se nella mia bottega c'è qualcosa che può aiutarti. Non posso permettermi di regalare la merce, ma sono disposta a vendere a prezzi molto bassi a chi va a combattere i demoni."
+
+== VIERNA_HELLO>1
+"Facciamo affari."
+
+== VIERNA_HELLO>2
+"Grazie. Forse più tardi."
+
+== SALTAR_HELLO#1
+"Il vulcano è una ricca fonte di pietre preziose. Necru paga quasi tutte le merci che importa vendendo quelle pietre. Pago bene tutte le pietre che riesci a portare su dal vulcano."
+
+== SALTAR_HELLO>1
+"Facciamo affari."
+
+== SALTAR_HELLO>2
+"Grazie. Forse più tardi."
+
+== JHALVIN_HELLO#1
+"Ti servirà un'attrezzatura speciale per combattere la progenie dell'inferno di sotto. Con l'aiuto di Nassar (prima che partisse) ho fatto alcune armi incantate. Attento al tocco dei non morti... alcuni possono succhiarti via la vita. Ho anche delle armature per aiutarti a evitarlo."
+
+== JHALVIN_HELLO>1
+"Facciamo affari."
+
+== JHALVIN_HELLO>2
+"Grazie. Forse più tardi."
+
+== FARMER_HELLO#1
+Il contadino ti saluta e poi torna alle sue faccende.
+
+== FARMER_HELLO>1
+Prosegui.
+
+== ELVENARA_HELLO#1
+Vedi una ragazza che manda avanti questa bottega, forse sui sedici anni, ma piuttosto forte... e con una certa grazia. Sembra muoversi con una sicurezza superiore alla sua età. Quando ti vede, ti fa un sorriso d'intesa. "Quanti anni pensi che abbia?"
+
+== ELVENARA_HELLO>1
+"Direi sui sedici?"
+
+== ELVENARA2#1
+"Quasi. Ne ho cinquantacinque. Resto giovane grazie ai prodotti che vendo. Considera le mie pozioni come una specie di vitamine magiche. Certo, non costano poco, ma valgono ogni moneta."
+
+== ELVENARA2>1
+"Facciamo affari."
+
+== ELVENARA2>2
+"Grazie. Forse più tardi."
+
+== ELVENARA10#1
+"Ti interessano delle pozioni che aumentano la forza, la velocità o l'intelligenza?"
+
+== ELVENARA10>1
+"Facciamo affari."
+
+== ELVENARA10>2
+"Grazie. Forse più tardi."
+
+== DEMON_HELLO#1
+"Bene, bene, bene... ma guarda, il piccolo lacchè del Divoratore di Anime. Venuto a portargli la sua preziosa Pietruzza." La voce profonda e tonante del demone ha una qualità melodiosa, in grande contrasto con il suo aspetto feroce.
+
+== DEMON_HELLO>1
+"Cosa? Non è questo che ho in mente."
+
+== DEMON2#1
+"No? E per cos'altro saresti qui?!? Mi piace così tanto il suono della mia voce," devi ammettere che è una bella voce, "che mi prenderò il tempo di dirti che non posso permettere che succeda." $LINE "Vedi, con il Divoratore di Anime intrappolato nel Vuoto, che interferisce con la Morte in persona, noi demoni godiamo su questo piano di una libertà insolita." $LINE "Se ti lascio portare quella Pietra al Divoratore, i nostri giorni di libertà potrebbero finire... e proprio quando ci stiamo preparando a prenderci tutta la libertà che vogliamo con il tuo mondo."
+
+== DEMON2>1
+Ti prepari a combattere.
+
+== DEMON3#1
+Mentre avanzi per affrontare il Maskim, senti una vampata del calore dell'inferno da cui è venuto questo diavolo. Bruci in un potente incantesimo lanciato dal Maskim, che cerca di rubarti la vita e di trasformarti in uno dei Signori dei Morti.
+
+== DEMON3#2
+$LINE Cerchi di aggrapparti alla vita, ma senti la presa che ti sfugge. Non hai un'ancora, e la tua vita scivola via senza senso, facendo di te la pedina di questo diavolo.
+
+== DEMON3>1
+Muori.
+
+== DEMON3B#1
+Cerchi di aggrapparti alla vita. Attraverso il tuo legame con Keegan senti un'ancora. Cerchi di tenere duro, ma il Maskim è molto potente. Invece di legarti alla vita, il tuo vincolo con Keegan trascina lei con te. Come una cosa sola, senti le vostre vite prosciugarsi, mentre diventi il giocattolo di questo orrore.
+
+== DEMON3B>1
+Muori.
+
+== DEMON3C#1
+Cerchi di aggrapparti alla vita. Attraverso il tuo legame con $DOG senti un'ancora. Cerchi di tenere duro, ma il Maskim è molto potente. Invece di legarti alla vita, il tuo vincolo trascina $DOG con te. Come una cosa sola, senti le vostre vite prosciugarsi, mentre diventi il giocattolo di questo orrore.
+
+== DEMON3C>1
+Muori.
+
+== DEMON_YEA#1
+Cerchi di aggrapparti alla vita. Usi i tuoi vincoli con Keegan e con $DOG per legarti alla vita. Il Maskim è molto potente, e senti la vita che ti viene risucchiata, ma la forza unita dei due vincoli basta a tenerti saldo. Per il momento la tua presa sulla vita regge. $LINE Ruggendo di frustrazione, il Maskim grida: "Sarai MIO!"
+
+== DEMON_YEA>1
+Combatti!
+
+== DEVOURER#1
+"FINALMENTE!!!" $LINE Il Divoratore sembra molto sollevato dalla tua presenza. $LINE "Sono intrappolato qui dentro da anni incalcolabili... come sai bene. Sono pronto per la libertà!" $LINE "Portami la Pietra."
+
+== DEVOURER>1
+Ti rendi conto di non conoscere ancora l'Incantesimo degli Specchi, e fuggi!
+
+== DEVOURER1B>1
+Ti rendi conto che ti serve il Libro delle Ombre, e fuggi!
+
+== DEVOURER1C>1
+Ti rendi conto che ti serve la Pietra della Notte, e fuggi!
+
+== DEVOURER1D>1
+Lanci l'Incantesimo degli Specchi dal Libro delle Ombre.
+
+== DEVOURER2#1
+La Pietra scintilla mentre si riflette in parte nelle Ombre al di là del Vuoto. Poi comincia a diventare trasparente, e vedi il buco nel Vuoto cominciare a richiudersi. $LINE "Nooooo!!!!!" $LINE Mentre la Pietra crolla su se stessa, il potere liberato comincia a risvegliare il vulcano. Mentre tu e il tuo gruppo cominciate a correre come pazzi fuori dal vulcano, vi insegue la voce del Divoratore... "Avevamo un patto! Avevamo un patto! Ora DISTRUGGERÒ il tuo mondo!"
+
+== DEVOURER2>1
+...
+
+== LAST_WATCH_HELLO#1
+"Siamo gli ultimi dell'Ultima Guardia. Proteggiamo Necru dai demoni di sotto."
+
+== LAST_WATCH_HELLO>1
+Prosegui.
+
+== STATUE_DEAD#1
+Questa statua raffigura una specie di scheletro con una veste, che porta un bastone magico di qualche tipo. L'iscrizione dice: "Dalla Mano della Morte ai Signori dei Morti passiamo."
+
+== STATUE_DEAD>1
+Prosegui.
+
+== ALTAR_DEATH#1
+Sembra una specie di altare dedicato ai morti!
+
+== ALTAR_DEATH>1
+Prosegui.
+
+== ALTAR_AELOR#1
+Su questo altare è scarabocchiata la parola 'Aelor'.
+
+== ALTAR_BILTAR#1
+Su questo altare è scarabocchiata la parola 'Biltar'.
+
+== ALTAR_CAALEE#1
+Su questo altare è scarabocchiata la parola 'Caalee'.
+
+== ALTAR_DOM#1
+Su questo altare è scarabocchiata la parola 'Dom'.
+
+== ALTAR_EELOR#1
+Su questo altare è scarabocchiata la parola 'Eelor'.
+
+== ALTAR_FILTAR#1
+Su questo altare è scarabocchiata la parola 'Filtar'.
+
+== ALTAR_GAALEE#1
+Su questo altare è scarabocchiata la parola 'Gaalee'.
+
+== ALTAR_HOM#1
+Su questo altare è scarabocchiata la parola 'Hom'.
+
+== ALTAR_IELOR#1
+Su questo altare è scarabocchiata la parola 'Ielor'.
+
+== ALTAR_JILTAR#1
+Su questo altare è scarabocchiata la parola 'Jiltar'.
+
+== ALTAR_KAALEE#1
+Su questo altare è scarabocchiata la parola 'Kaalee'.
+
+== ALTAR_LOM#1
+Su questo altare è scarabocchiata la parola 'Lom'.
+
+== ALTAR_MELOR#1
+Su questo altare è scarabocchiata la parola 'Melor'.
+
+== ALTAR_NILTAR#1
+Su questo altare è scarabocchiata la parola 'Niltar'.
+
+== ALTAR_DEAD>1
+Prosegui.
+
+== ALTAR_DEAD>2
+'Niltar'.
+
+== ALTAR_DEAD>3
+'Melor'.
+
+== ALTAR_DEAD>4
+'Lom'.
+
+== ALTAR_DEAD>5
+'Kaalee'.
+
+== ALTAR_DEAD>6
+'Jiltar'.
+
+== ALTAR_DEAD>7
+'Ielor'.
+
+== ALTAR_DEAD>8
+'Hom'.
+
+== ALTAR_DEAD>9
+'Gaalee'.
+
+== ALTAR_DEAD>10
+'Filtar'.
+
+== ALTAR_DEAD>11
+'Eelor'.
+
+== ALTAR_DEAD>12
+'Dom'.
+
+== ALTAR_DEAD>13
+'Caalee'.
+
+== ALTAR_DEAD>14
+'Biltar'.
+
+== ALTAR_DEAD>15
+'Aelor'.
+
+== AELOR#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== AELOR>1
+Prosegui.
+
+== BILTAR#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== BILTAR>1
+Prosegui.
+
+== CAALEE#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== CAALEE>1
+Prosegui.
+
+== DOM#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== DOM>1
+Prosegui.
+
+== EELOR#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== EELOR>1
+Prosegui.
+
+== FILTAR#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== FILTAR>1
+Prosegui.
+
+== GAALEE#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== GAALEE>1
+Prosegui.
+
+== HOM#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== HOM>1
+Prosegui.
+
+== IELOR#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== IELOR>1
+Prosegui.
+
+== JILTAR#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== JILTAR>1
+Prosegui.
+
+== KAALEE#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== KAALEE>1
+Prosegui.
+
+== LOM#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== LOM>1
+Prosegui.
+
+== MELOR#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== MELOR>1
+Prosegui.
+
+== NILTAR#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== NILTAR>1
+Prosegui.
+
+== FIRESISTER_JOURNAL#1
+In questo diario trovi scritto quanto segue: $LINE "Continuo la mia indagine sul perché le Sorelle del Fuoco, unici tra tutti i Demoni, non riescano a compiere nessuna Evocazione. Finora tutti i miei tentativi hanno evocato questi ridicoli Piumini di neve. Ho notato che hanno una sorprendente resistenza al fuoco, ma trovo le loro emanazioni di freddo a dir poco fastidiose. E poi sembra che si riproducano come matti!"
+
+== FIRESISTER_JOURNAL>1
+Chiudi il diario.
+
