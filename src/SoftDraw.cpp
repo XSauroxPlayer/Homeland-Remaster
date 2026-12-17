@@ -134,6 +134,7 @@ struct Picture {
 	std::string file;
 	UINT w = 0, h = 0;
 	std::vector<BYTE> rgba;
+	bool bAlpha = false;  // some pixel is not opaque
 };
 
 const Picture *LoadPicture( const std::string &file ) {
@@ -159,8 +160,10 @@ const Picture *LoadPicture( const std::string &file ) {
 			&& SUCCEEDED( conv->Initialize( frame.Get(), GUID_WICPixelFormat32bppRGBA, WICBitmapDitherTypeNone, NULL, 0, WICBitmapPaletteTypeCustom ) )
 			&& SUCCEEDED( conv->GetSize( &w, &h ) ) && w > 0 && h > 0) {
 			pic.rgba.resize( (size_t) w * h * 4 );
-			if (SUCCEEDED( conv->CopyPixels( NULL, w * 4, (UINT) pic.rgba.size(), &pic.rgba[0] ) )) pic.w = w, pic.h = h;
-			else pic.rgba.clear();
+			if (SUCCEEDED( conv->CopyPixels( NULL, w * 4, (UINT) pic.rgba.size(), &pic.rgba[0] ) )) {
+				pic.w = w, pic.h = h;
+				for (size_t i = 3; i < pic.rgba.size() && !pic.bAlpha; i += 4) pic.bAlpha = pic.rgba[i] != 255;
+			} else pic.rgba.clear();
 		}
 	}
 	if (SUCCEEDED( hrCom )) ::CoUninitialize();
@@ -613,7 +616,8 @@ private:
 
 	// The twin from the HD picture: its part at (m_iHiX, m_iHiY), lit as the
 	// game lit the surface's own pixels (DirectDrawInit). With a colour key it
-	// is transparent where the picture is and where the surface's own pixel is.
+	// is transparent where the picture is; an opaque picture leaves that to the
+	// surface's own pixels.
 	bool LoadHi() {
 		const Picture *pPic = LoadPicture( m_HiFile );
 		const LONG w = 2 * (LONG) m_dwWidth, h = 2 * (LONG) m_dwHeight;
@@ -629,7 +633,7 @@ private:
 			const BYTE *pLo = Row<BYTE>( y / 2 );
 			for (LONG x = 0; x < w; x++, pSrc += 4) {
 				DWORD p;
-				if (m_bSrcKey && (pSrc[3] < 128 || Keyed( Get( pLo, x / 2 ), m_dwBpp, &m_SrcKey )))
+				if (m_bSrcKey && (pPic->bAlpha ? pSrc[3] < 128 : Keyed( Get( pLo, x / 2 ), m_dwBpp, &m_SrcKey )))
 					p = m_SrcKey.dwColorSpaceLowValue;
 				else {
 					if (m_dwBpp == 16) {

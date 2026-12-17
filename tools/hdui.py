@@ -3,7 +3,8 @@
     python -I tools/hdui.py <game dir> [IDB_NAME ...]
 
 For every bitmap resource the interface code uses (the IDB_ names found in
-UI_SOURCES, or only the given names) this writes
+UI_SOURCES), every item's inventory picture (SetImageID on an *Inventory* image
+in any source), or only the given names, this writes
 <game dir>\\Images\\HD\\res\\<resource ID>.png: the bitmap upscaled 2x.
 
 - Real-ESRGAN x4plus, scaled down to 2x, then with the original's colours: the
@@ -15,7 +16,12 @@ UI_SOURCES, or only the given names) this writes
   red, magenta...: the colour of the first pixel in the file for 8 bits, of the
   top-left one for 24 bits, as Image::DirectDrawInit picks them), the other
   colours are spread over it first, so the model does not blend it into the
-  edges.
+  edges. Item pictures are always drawn with their transparent colour, so for
+  them it is spread over whatever the colour is.
+- The font (FONT) is a stencil: the letters are its transparent colour on black.
+  Its picture is Arial Bold drawn at twice the size, each letter centred on the
+  original's ink box and sharing its bottom, black with alpha 0 on the letters
+  (SoftDraw then takes transparency from the alpha). No Real-ESRGAN.
 
 Needs Pillow, numpy and realesrgan-ncnn-vulkan (REALESRGAN env var, default
 D:\\Programmi\\realesrgan\\realesrgan-ncnn-vulkan.exe).
@@ -38,6 +44,9 @@ UI_SOURCES = ['MainFrm.cpp', 'DirectDraw.cpp', 'MenuFlipWnd.cpp', 'EquipWnd.cpp'
               'CombatButtons.cpp', 'SaveGame.cpp', 'LoadGame.cpp', 'Credits.cpp', 'XferWnd.cpp',
               'ChoosePlayerImage.cpp', 'DDScrollBar.cpp', 'MainFrmControls.cpp']
 ANIME = {'IDB_BACKGROUND'}
+FONT = 'IDB_ALPHABET3'
+FONT_CELL, FONT_ROW, FONT_LETTER = (13, 16), 48, 2  # CDDString::BuildAlphabet: cell, letters per row, letter colour
+FONT_TTF, FONT_SIZE = r'C:\Windows\Fonts\arialbd.ttf', 24
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hdsprites import bleed  # noqa: E402
@@ -59,13 +68,48 @@ def ui_names(res):
     return sorted(used & res.keys())
 
 
-def load(path):
-    """The bitmap as RGB, and the mask of its pixels that are not a pure transparent colour."""
+def item_names(res):
+    used = set()
+    for p in SRC.glob('*.cpp'):
+        used |= set(re.findall(r'\w*Inventory\w*(?:\[[^\]]*\])?\s*(?:\.|->)\s*SetImageID\(\s*(IDB_\w+)',
+                               p.read_bytes().decode('latin-1')))
+    return sorted(used & res.keys())
+
+
+def load(path, keyed=False):
+    """The bitmap as RGB, and the mask of its pixels that are not its transparent
+    colour, if that is a pure one or the bitmap is keyed."""
     im = Image.open(path)
     rgb = np.array(im.convert('RGB'))
     key = rgb[-1, 0] if im.mode == 'P' else rgb[0, 0]
     pure = all(c in (0, 255) for c in key) and 0 < int(key.sum()) < 765
-    return rgb, ~(rgb == key).all(2) if pure else np.ones(rgb.shape[:2], bool)
+    return rgb, ~(rgb == key).all(2) if pure or keyed else np.ones(rgb.shape[:2], bool)
+
+
+def font(path):
+    """The font picture: RGBA, 2x, black, alpha 0 on the letters."""
+    from PIL import ImageDraw, ImageFont
+    lo = np.array(Image.open(path)) == FONT_LETTER
+    (cw, ch), ttf = FONT_CELL, ImageFont.truetype(FONT_TTF, FONT_SIZE)
+    ink = np.zeros((2 * lo.shape[0], 2 * lo.shape[1]), bool)
+    for i in range(1, 2 * FONT_ROW - 1):  # from '!'; the 2nd row has one letter less
+        r, c = divmod(i, FONT_ROW)
+        ys, xs = np.nonzero(lo[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw])
+        if len(xs) == 0:
+            continue
+        im = Image.new('L', (4 * cw, 4 * ch))
+        ImageDraw.Draw(im).text((cw, ch), chr(32 + i), font=ttf, fill=255)
+        g = np.array(im) > 110
+        gy, gx = np.nonzero(g)
+        g = g[gy.min():gy.max() + 1, gx.min():gx.max() + 1]
+        h, w = g.shape
+        x0 = min(max((2 * xs.min() + 2 * xs.max() + 2 - w) // 2, 0), 2 * cw - w)
+        y0 = max(2 * ys.max() + 2 - h, 0)
+        g = g[:2 * ch - y0]
+        ink[2 * r * ch + y0:2 * r * ch + y0 + g.shape[0], 2 * c * cw + x0:2 * c * cw + x0 + w] |= g
+    rgba = np.zeros(ink.shape + (4,), np.uint8)
+    rgba[..., 3] = np.where(ink, 0, 255)
+    return rgba
 
 
 def colour_fix(orig, hd):
@@ -88,13 +132,17 @@ def upscale(model, scale, src, dst):
 def main():
     game = Path(sys.argv[1])
     res = resources()
-    names = sys.argv[2:] or ui_names(res)
+    items = item_names(res)
+    names = sys.argv[2:] or sorted(set(ui_names(res)) | set(items))
     out = game / 'Images' / 'HD' / 'res'
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         for n in names:
-            rgb, mask = load(res[n][1])
+            if n == FONT:
+                Image.fromarray(font(res[n][1])).save(out / f'{res[n][0]}.png', optimize=True)
+                continue
+            rgb, mask = load(res[n][1], n in items)
             o = bleed(rgb, mask) if not mask.all() else rgb
             h, w = o.shape[:2]
             Image.fromarray(o).save(tmp / 'in.png')
