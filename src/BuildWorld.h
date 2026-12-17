@@ -55,5 +55,6 @@ protected:
 	afx_msg void OnTime();
 	afx_msg void OnMouseMove(UINT nFlags, CPoint point);
 	//}}AFX_MSG
+	virtual BOOL PreTranslateMessage( MSG *pMsg );
 	DECLARE_MESSAGE_MAP()
 };

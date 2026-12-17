@@ -42,6 +42,9 @@ DWORD g_modeWidth = 640, g_modeHeight = 480, g_modeBpp = 16;
 // the presenter shows now
 SIZE g_viewWanted = { 640, 480 };
 SIZE g_view = { 640, 480 };
+// the world editor's layout (SoftDrawSetEditor)
+bool g_bEditor = false;
+RECT g_rcUnclipped = { 0, 0, 0, 0 };  // what GetClipCursor gives with no clip
 
 class Surface;
 Surface *g_pPrimary = NULL;     // primary of the exclusive DirectDraw object, if any
@@ -173,6 +176,10 @@ const Picture *LoadPicture( const std::string &file ) {
 // Where the logical screen lands inside the window's client area: as large as
 // fits, keeping the aspect ratio, centred.
 RECT ViewRect( HWND hWnd, DWORD w, DWORD h ) {
+	if (g_bEditor) {
+		RECT v = { 0, 0, (LONG) w, (LONG) h };
+		return v;
+	}
 	RECT rc;
 	::GetClientRect( hWnd, &rc );
 	int cw = rc.right, ch = rc.bottom;
@@ -956,6 +963,12 @@ void ClipCursorToScreen() {
 	DWORD dwPid = 0;
 	::GetWindowThreadProcessId( ::GetForegroundWindow(), &dwPid );
 	if (hWnd == NULL || dwPid != ::GetCurrentProcessId() || ::IsIconic( hWnd )) return;
+	if (g_bEditor) {
+		// the cursor goes to the editor's windows too, and the screen is shown 1:1
+		RECT rcClip;
+		if (::GetClipCursor( &rcClip ) && !::EqualRect( &rcClip, &g_rcUnclipped )) ::ClipCursor( NULL );
+		return;
+	}
 	::MapWindowPoints( hWnd, NULL, (LPPOINT) &rc, 2 );
 	RECT rcClip;
 	if (!::GetClipCursor( &rcClip ) || !::EqualRect( &rc, &rcClip )) ::ClipCursor( &rc );
@@ -1179,6 +1192,17 @@ SIZE SoftDrawGetView() {
 	UpdateView();
 	AutoLock lock;
 	return g_view;
+}
+
+void SoftDrawSetEditor( bool bOn ) {
+	AutoLock lock;
+	if (g_bEditor == bOn) return;
+	g_bEditor = bOn;
+	if (bOn) {
+		::ClipCursor( NULL );
+		::GetClipCursor( &g_rcUnclipped );
+	}
+	MarkDirty();
 }
 
 void SoftDrawSetView( int w, int h ) {

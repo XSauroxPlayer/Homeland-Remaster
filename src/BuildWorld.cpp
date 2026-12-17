@@ -117,6 +117,9 @@ BOOL CBuildWorld::OnInitDialog()
 	//m_PartList.SetBackground( CDDListBox::ScrollBackground.m_pDDSurface, rcList );
 
 	m_LabelCells.SetCurSel( GetMapMaster()->label_cells );
+	// remaster: the Build Mode box shows the mode the editor opens in
+	m_bBuildMode = pMainFrame->build_mode != 0;
+	UpdateData( FALSE );
 	m_ListChoice.SetCurSel( 0 );
 	m_WallMaterial.SetCurSel( 0 );
 		
@@ -368,6 +371,16 @@ void CBuildWorld::OnTime()
 		pMainFrame->m_pTimeOfDay->MakeString();
 	}
 		
+}
+
+// remaster: F12 closes the editor from its own window too
+BOOL CBuildWorld::PreTranslateMessage( MSG *pMsg )
+{
+	if (pMsg->message == WM_KEYDOWN && pMsg->wParam == VK_F12) {
+		AfxGetMainWnd()->PostMessage( WM_COMMAND, ID_BUILD );
+		return TRUE;
+	}
+	return CMainFrmDialog::PreTranslateMessage( pMsg );
 }
 
 void CBuildWorld::OnMouseMove(UINT nFlags, CPoint point) 

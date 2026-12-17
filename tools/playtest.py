@@ -33,7 +33,11 @@ Actions, `--gap` seconds apart (control ids from src/resource.h):
     wait:<s>        extra pause.
     walk:<d>:<s>    hold numpad key <d> (1-9 but 5) for <s> seconds: the party walks.
     wheel:x,y,n     mouse wheel, n notches (up > 0) at screen point x,y.
+    drag:x1,y1,x2,y2  left button down at x1,y1, moved to x2,y2 and up there, all posted to
+                    the window under x1,y1 (the editor drags parts out of its list).
     shot:<file>     PrintWindow capture of the main window (child windows included).
+    shotall:<file>  the same, with the game's other top-level windows (the editor's
+                    Controls, its dialogs) pasted over it where they are.
     windows         log every visible game window with id, class and rect.
 
 New game: BN_CLICKED to IDC_NEWGAME 155, IDC_PLUS_STR 163 x10, IDC_OK 160.
@@ -117,6 +121,8 @@ u.CreateDesktopW.restype = wintypes.HANDLE
 u.CreateDesktopW.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR, ctypes.c_void_p, wintypes.DWORD,
                              wintypes.DWORD, ctypes.c_void_p]
 u.SetThreadDesktop.argtypes = [wintypes.HANDLE]
+u.GetAncestor.argtypes = [wintypes.HWND, wintypes.UINT]
+u.GetAncestor.restype = wintypes.HWND
 k32.WaitForSingleObject.argtypes = k32.TerminateProcess.argtypes = [wintypes.HANDLE, wintypes.DWORD]
 k32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
 k32.ResumeThread.argtypes = [wintypes.HANDLE]
@@ -280,6 +286,20 @@ def act(pid, frame, a):
             u.PostMessageW(h, WM_KEYDOWN, vk, 1 | scan << 16)
             time.sleep(0.05)
         u.PostMessageW(h, WM_KEYUP, vk, 1 | scan << 16 | 0xC0000000)
+    elif a.startswith("drag:"):
+        x1, y1, x2, y2 = map(int, a[5:].split(","))
+        hs = [h for h in windows(pid) if rect(h).left <= x1 < rect(h).right and rect(h).top <= y1 < rect(h).bottom]
+        if not hs:
+            return log(f"nothing at {a}")
+        h = min(hs, key=lambda h: (rect(h).right - rect(h).left) * (rect(h).bottom - rect(h).top))
+        r = rect(h)
+        lp = lambda x, y: ((y - r.top) & 0xFFFF) << 16 | ((x - r.left) & 0xFFFF)
+        u.PostMessageW(h, WM_MOUSEMOVE, 0, lp(x1, y1)); u.PostMessageW(h, WM_LBUTTONDOWN, 1, lp(x1, y1))
+        time.sleep(0.3)
+        for i in range(1, 9):
+            u.PostMessageW(h, WM_MOUSEMOVE, 1, lp(x1 + (x2 - x1) * i // 8, y1 + (y2 - y1) * i // 8))
+            time.sleep(0.05)
+        u.PostMessageW(h, WM_LBUTTONUP, 0, lp(x2, y2))
     elif a.startswith("wheel:"):
         # wheel:<x>,<y>,<notches>: WM_MOUSEWHEEL at that screen point (notches > 0 up)
         x, y, n = map(int, a[6:].split(","))
@@ -291,6 +311,20 @@ def act(pid, frame, a):
         a += f" ({len(hs)})"
     elif a.startswith("wait:"):
         time.sleep(float(a[5:]))
+    elif a.startswith("shotall:"):
+        if not print_window(frame, a[8:]):
+            a += " FAILED"
+        else:
+            from PIL import Image
+            img = Image.open(a[8:])
+            tops = [h for h in windows(pid) if h != frame and u.GetAncestor(h, 2) == h]  # GA_ROOT
+            for h in reversed(tops):  # bottom of the z-order first
+                tmp = a[8:] + ".part.png"
+                r = rect(h)
+                if r.right > r.left and r.bottom > r.top and print_window(h, tmp):
+                    img.paste(Image.open(tmp), (r.left, r.top))
+                    os.remove(tmp)
+            img.save(a[8:])
     elif a.startswith("shot:"):
         if not print_window(frame, a[5:]):
             a += " FAILED"

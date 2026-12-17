@@ -15,6 +15,8 @@
 #include "Walls.h"
 #include "DMouse.h"
 #include "Globals.h"
+#include "Screen.h"
+#include "SoftDraw.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -32,14 +34,43 @@ void CMainFrame::ResetMode() {
 
 }
 
+// The width the editor's Controls window takes beside the map.
+static const int EDITOR_PANEL_W = 200;
+
 void CMainFrame::OnBuild() 
 {
-	/*
-	if (build_mode) {
-		m_pDialog->RedrawWindow();
+	// remaster: the developers' world editor again, in a game, with Editor=1 in Homeland.ini; F12
+	// opens and closes it. The map is shown 1:1 (SoftDrawSetEditor) on a logical screen that
+	// leaves room for the Controls window at its right, so the editor's Windows dialogs and the
+	// map share the cursor as they did in the developers' 640x480 window.
+	if (!m_bEditor || m_iGameStage != GAMEPLAY) return;
+	if (m_bEditorOpen) {
+		if (m_pDialog != NULL) {
+			m_pDialog->DestroyWindow();
+			delete m_pDialog;
+			m_pDialog = NULL;
+		}
+		m_bEditorOpen = FALSE;
+		SoftDrawSetEditor( false );
+		SetScreenSize( m_szBeforeEditor.cx, m_szBeforeEditor.cy );
+		SetScreenMode( GetScreenMode() );  // HD characters back, if the scale has them
+		OnPlayerShowstats();
+		Invalidate( FALSE );
 		return;
 	}
-
+	MONITORINFO mi = { sizeof(mi) };
+	::GetMonitorInfo( ::MonitorFromWindow( m_hWnd, MONITOR_DEFAULTTOPRIMARY ), &mi );
+	const int w = min( (int) (mi.rcMonitor.right - mi.rcMonitor.left) - EDITOR_PANEL_W, SCREEN_MAX_W ) & ~1;
+	const int h = min( (int) (mi.rcMonitor.bottom - mi.rcMonitor.top), SCREEN_MAX_H ) & ~1;
+	m_szBeforeEditor = CSize( g_iScreenW, g_iScreenH );
+	SoftDrawSetHD( false );
+	SoftDrawSetEditor( true );
+	if (!SetScreenSize( max( w, SCREEN_MIN_W ), max( h, SCREEN_MIN_H ) )) {
+		SoftDrawSetEditor( false );
+		SetScreenMode( GetScreenMode() );
+		return;
+	}
+	m_bEditorOpen = TRUE;
 	ResetMode();
 
 	// get this order right... if you HidePlayerControls before setting build_mode,
@@ -47,14 +78,17 @@ void CMainFrame::OnBuild()
 	build_mode = 1; 
 	if (m_pDialog != NULL) delete m_pDialog;
 	HidePlayerControls();
-	m_pDialog = new CBuildWorld();
-	m_pDialog->m_pPlayer = traveller;
-	m_pDialog->Create( CBuildWorld::IDD, this );
-	m_pDialog->SetWindowPos( &wndBottom, 640, 0, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_SHOWWINDOW );
+	CBuildWorld *pBuild = new CBuildWorld();
+	m_pDialog = pBuild;
+	pBuild->m_pPlayer = traveller;
+	pBuild->Create( CBuildWorld::IDD, this );
+	// a window of its own (IDD_BUILD is a popup now), beside the map
+	CPoint pt( g_iScreenW, 0 );
+	ClientToScreen( &pt );
+	m_pDialog->SetWindowPos( NULL, pt.x, pt.y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_SHOWWINDOW );
 
 	SetFocus();
 	m_pDialog->RedrawWindow();
-	*/
 }
 
 void CMainFrame::OnTalk()

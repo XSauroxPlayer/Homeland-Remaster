@@ -189,6 +189,20 @@ all'altra con la rotella del mouse sul pannello, oppure facendo di nuovo clic su
 rigenerazione delle armature magiche funziona; la protezione dalla magia non respinge più le cure e gli
 aiuti degli amici; Percezione mentale ha di nuovo la sua icona e non si spegne quando finisce un altro
 incantesimo che la dava.</dd>
+<dt>Editor del mondo</dt>
+<dd>Il gioco conteneva l'editor con cui gli sviluppatori costruivano le mappe, ma non c'era modo di
+aprirlo. Ora, scrivendo <code>Editor=1</code> nella sezione <code>[Homeland]</code> di
+<code>Homeland.ini</code>, il tasto <kbd>F12</kbd> lo apre e lo chiude durante il gioco. Con l'editor
+aperto la mappa si vede alla sua risoluzione vera (a scala 1, quindi più piccola e più ampia) e a destra
+compare la finestra <em>Controls</em> degli sviluppatori, in inglese: si trascinano oggetti, muri,
+trappole, armi e mobili dall'elenco sulla mappa; con <em>Build Mode</em> attivo un clic seleziona un
+oggetto, lo si sposta trascinandolo, <kbd>Canc</kbd> lo elimina e il clic destro sull'elenco ne apre le
+proprietà; gli altri pulsanti gestiscono terre, negozi, eventi, teletrasporti, chiavi e ora del giorno.
+Le modifiche fanno parte della partita e si conservano con i normali salvataggi. Il pulsante del mondo
+(<em>World</em>, poi <em>Save World</em>) salva invece tutta la partita così com'è, mappe e gruppo
+compresi, in una cartella sotto <code>worlds</code>; con <code>World=worlds\NomeCartella</code> in
+<code>Homeland.ini</code> le nuove partite cominciano da lì invece che dal mondo originale, che l'editor
+non modifica mai. È uno strumento da sviluppatori, senza rete di sicurezza: salvate prima di usarlo.</dd>
 <dt>Tasti configurabili</dt>
 <dd>Nella sezione <code>[Keys]</code> di <code>Homeland.ini</code> potete spostare un'azione su un altro
 tasto: una lettera o una cifra, <code>Space</code>, <code>Enter</code>, <code>Tab</code>, da

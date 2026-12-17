@@ -19,6 +19,12 @@ HRESULT SoftDrawCreate( LPDIRECTDRAW *ppDD );
 // 640x480 corner is shown.
 void SoftDrawSetView( int w, int h );
 
+// The world editor's layout (remaster, F12 with Editor=1 in Homeland.ini):
+// the logical screen is shown 1:1 at the top left of the game window, the
+// rest black, and the cursor is not kept inside it, so it reaches the
+// editor's own windows beside the map.
+void SoftDrawSetEditor( bool bOn );
+
 // The size of the part of the primary shown now (see SoftDrawSetView), for
 // windows that centre themselves on it.
 SIZE SoftDrawGetView();

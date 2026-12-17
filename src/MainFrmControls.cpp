@@ -607,6 +607,8 @@ void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 			} 
 		} else m_pInventory->RedrawWindow(); // erase it
 		*/
+	} else if (nChar == VK_F12 && m_bEditor) { // remaster: the world editor (Homeland.ini Editor=1)
+		OnBuild();
 	} else if (nChar == 'V') { // remaster: fast game speed on or off (Homeland.ini FastSpeed)
 		if (m_iSpeedMult > 1) m_iSpeedMult = 1;
 		else m_iSpeedMult = max( 2, min( 4, GetSetting( "FastSpeed" ) ) );

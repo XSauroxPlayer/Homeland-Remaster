@@ -175,6 +175,10 @@ public:
 	Player				*m_pTargetUser;
 	int					m_iTargetOverride;
 	int					build_mode, m_iBuildEver;
+	// remaster: the world editor in a game (Editor=1 in Homeland.ini, F12), open or not, and the
+	// logical screen size it took over
+	BOOL				m_bEditor, m_bEditorOpen;
+	CSize				m_szBeforeEditor;
 	int					play_mode;
 	int					talk_mode;
 	int					m_iNPCTalk;
@@ -268,6 +272,7 @@ public:
 	int					CopyFiles( const CString &from, const CString &to );
 	CString				GetDirectory( const int &which );
 	void				SaveAll( const int & );
+	void				SaveAllTo( const CString &save_dir, BOOL bSlot );
 	void				LoadAll( const int & );
 	int					ReadPositionFile();
 	CString				m_szWorldName;

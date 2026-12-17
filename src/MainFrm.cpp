@@ -234,6 +234,7 @@ CMainFrame::CMainFrame()
 	module = NULL; // for MIDAS module
 #endif
 	m_iBuildEver = 0;
+	m_bEditor = m_bEditorOpen = FALSE;
 
 	map_master = NULL;
 	traveller = NULL;
@@ -531,6 +532,8 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	screen_mode = GetSetting( "Windows" ) & 0xFF;
 
 	m_iBuildEver = GetSetting( "Build" ) & 0xFF;
+	m_bEditor = m_iBuildEver || GetSetting( "Editor" ) != 0;
+	m_bEditorOpen = FALSE;
 	if (m_iBuildEver) screen_mode = m_iBuildEver;
 
 	base_dir = GetGameDir();  // was the registry "Path" value, see Settings.h
@@ -1198,7 +1201,7 @@ void CMainFrame::OnActivate(UINT nState, CWnd* pWndOther, BOOL bMinimized)
 			// now check the case where its a subwindow of MainFrame which is windows based
 			if (pWndOther != NULL && pMouse->m_bActive) {
 				if (pWndOther->GetStyle() & WS_POPUP) {
-					if (m_iBuildEver) {
+					if (m_iBuildEver || m_bEditorOpen) {
 						m_bActive = pMouse->m_bActive = 0;
 						iShowCursor = 1; 
 					}
@@ -1212,6 +1215,14 @@ void CMainFrame::OnActivate(UINT nState, CWnd* pWndOther, BOOL bMinimized)
 					m_bActive = pMouse->m_bActive = 0;
 					iShowCursor = 1;
 				}
+			}
+			// remaster: the world editor's windows (its Controls and the dialogs they open) leave
+			// the game running and drawing, so what they change shows at once; only the game's
+			// mouse rests while the Windows cursor is over them
+			if (m_bEditorOpen && pWndOther != NULL && !pMouse->m_bActive) {
+				DWORD dwPid = 0;
+				::GetWindowThreadProcessId( pWndOther->m_hWnd, &dwPid );
+				if (dwPid == ::GetCurrentProcessId()) m_bActive = 1;
 			}
 		}
 		TRACE2("CMainFrame::OnActivate %d %d\n", iShowCursor, pMouse->m_bActive);

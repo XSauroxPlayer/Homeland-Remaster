@@ -553,10 +553,22 @@ void CMainFrame::Serialize(CArchive& ar)
 
 }
 
+// remaster: World=<folder> in Homeland.ini (a world the editor saved, e.g. worlds\\MyIsland) is
+// where new games start, in place of original\\, if the folder has a world in it.
+static CString StartWorldDir( const CString &base_dir ) {
+	CString dir = GetSettingString( "World" );
+	dir.Replace( '/', '\\' );
+	dir.TrimLeft( "\\ " ); dir.TrimRight( "\\ " );
+	if (dir.IsEmpty() || dir.Find( ':' ) >= 0 || dir.Find( ".." ) >= 0) return CString( "original\\" );
+	dir += '\\';
+	if (GetFileAttributes( base_dir + dir + "Position" ) == INVALID_FILE_ATTRIBUTES) return CString( "original\\" );
+	return dir;
+}
+
 CString CMainFrame::GetDirectory( const int &which ) {
 	CString dir;
 	if (which == 0 || which > NUM_SLOTS) {
-		dir = CString( "original\\" );
+		dir = StartWorldDir( base_dir );
 	} else if (which < 11) {
 		char msg[20];
 		sprintf( msg, "save%d\\", which );
@@ -744,6 +756,12 @@ void CMainFrame::OnFileLoadGame(const int &iWhich)
 }
 
 void CMainFrame::SaveAll( const int &which ) {
+	SaveAllTo( GetDirectory( which ), TRUE );
+}
+
+// Saves the game in save_dir (under base_dir): a save slot, with the slots' descriptions, or a
+// world the editor saves (remaster: SaveAll did both, and the editor wrote over original\\).
+void CMainFrame::SaveAllTo( const CString &save_dir, BOOL bSlot ) {
 	// update saves for currently running file
 	if ( open_file == CString("")) { // nothing selected yet
 		AfxMessageBox( "Need to Save World First" );
@@ -754,12 +772,11 @@ void CMainFrame::SaveAll( const int &which ) {
 	open_file.UnlockBuffer();
 	OnSaveDocument( dummy );
 
-	CString save_dir = GetDirectory( which );
 	CopyFiles( base_dir + temp_dir, base_dir + save_dir );
 	chdir( base_dir + save_dir );
 
 	// write out save file descriptions
-	{
+	if (bSlot) {
 		CString filename = base_dir + CString("saved");
 
 		try {
@@ -925,28 +942,44 @@ int CMainFrame::OnFileLoadWorld()
 
 void CMainFrame::OnFileSaveWorld() 
 {
-	chdir( base_dir + GetDirectory( 0 ) );
-
-	CString filename = open_file;
-	CString ext = _T("hld");
-	CString szFilter = CString("Homeland Files (*.hld) | *.hld;*.hld ||");
-
-	CFileDialog save_dlg(FALSE, ext, filename, 
-		OFN_HIDEREADONLY | OFN_LONGNAMES | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST, 
-		szFilter, NULL );
-	if (save_dlg.DoModal() == IDOK) {
-		//filename = save_dlg.GetPathName();
-		filename = save_dlg.GetFileName();
+	// remaster: the editor's Save World. The developers saved over the world new games start from
+	// (original\\); now the whole game as it stands, every map and the party, goes to a folder of
+	// its own under worlds\\, and World=worlds\\<folder> in Homeland.ini starts new games there.
+	CString szWorlds = base_dir + "worlds\\";
+	::CreateDirectory( szWorlds, NULL );
+	CString szFolder;
+	char szTest[MAX_PATH];
+	if (GetEnvironmentVariableA( "HOMELAND_SAVEWORLD", szTest, MAX_PATH )) {
+		szFolder = szWorlds + szTest;  // test aid: the folder without asking
 	} else {
-		AfxMessageBox( "Save Cancelled" );
+		CFolderPickerDialog dlg( szWorlds, 0, this );
+		dlg.m_ofn.lpstrTitle = "Save the world in a folder under worlds\\";
+		if (dlg.DoModal() != IDOK) {
+			chdir( base_dir + temp_dir );
+			return;
+		}
+		szFolder = dlg.GetPathName();
+	}
+	szFolder.TrimRight( '\\' );
+	szFolder += '\\';
+	// only a folder inside worlds\\, never worlds\\ itself
+	if (szFolder.GetLength() <= szWorlds.GetLength()
+		|| szFolder.Left( szWorlds.GetLength() ).CompareNoCase( szWorlds ) != 0) {
+		AfxMessageBox( "Choose (or make) a folder inside worlds\\." );
+		chdir( base_dir + temp_dir );
 		return;
 	}
-	open_file = filename;
-
 	chdir( base_dir + temp_dir );
-
-	SaveAll( 0 );
-
+	int i, iSize = PlayerArray.GetSize();
+	for (i=0; i<iSize; i++)
+		if (PlayerArray[i] != NULL) ((Player *) PlayerArray[i])->UnsetAsTarget();
+	m_bSaveGame = 1;
+	SaveAllTo( szFolder.Mid( base_dir.GetLength() ), FALSE );
+	m_bSaveGame = 0;
+	CString msg;
+	msg.Format( "World saved in %s\n\nWith World=%s in Homeland.ini, new games start there.",
+		(LPCTSTR) szFolder, (LPCTSTR) szFolder.Mid( base_dir.GetLength() ) );
+	AfxMessageBox( msg, MB_ICONINFORMATION );
 }
 
 
