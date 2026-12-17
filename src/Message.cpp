@@ -62,6 +62,18 @@ char ran0(long &idum) {
 extern CObList weaponlist, armourlist, scenerylist, SpellList, MagicList, TrapList, MiscList;
 extern void SetFamiliar( int iP1, int iP2 );
 
+// remaster: script lines saved as UTF-8 (the Italian Talk.smb) become Windows-1252, the
+// game's one byte per letter (CDDString::LetterIndex then maps accents to plain letters).
+// Lines that are not valid UTF-8 (the original scripts' own 8-bit text) stay as they are.
+static void Utf8ToAnsi( char *psz ) {
+	bool bHigh = false;
+	for (const char *p = psz; *p; p++) if ((unsigned char) *p >= 0x80) { bHigh = true; break; }
+	if (!bHigh) return;
+	WCHAR wsz[ 512 ];
+	const int n = ::MultiByteToWideChar( CP_UTF8, MB_ERR_INVALID_CHARS, psz, -1, wsz, 512 );
+	if (n > 0) ::WideCharToMultiByte( 1252, 0, wsz, -1, psz, (int) strlen( psz ) + 1, "?", NULL );
+}
+
 int CMessageNode::ReadLineUnscrambled( const int &iLine, CString &szRead ) {
 	CArchive &ar = *m_pArchive;
 
@@ -79,6 +91,7 @@ int CMessageNode::ReadLineUnscrambled( const int &iLine, CString &szRead ) {
 			crand = ran0( iRand );
 			m_str[i] ^= crand; // 10010010
 		}
+		Utf8ToAnsi( m_str );
 		szRead = CString( m_str );
 	}
 
