@@ -628,7 +628,8 @@ void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 	} else if (nChar == 116) { // F5... quicksave
 		if (CanSaveHere()) {
 			m_iFullScreenSetup = 0;
-			saved_games[ SLOT_QUICK ].description = CString("QuickSave");
+			extern CString RemasterSaveDescription( CMainFrame *, const CString & );  // remaster: + place, date
+			saved_games[ SLOT_QUICK ].description = RemasterSaveDescription( this, "QuickSave" );
 			saved_games[ SLOT_QUICK ].saved = 1;
 			m_bFirstCombat = FALSE;
 			OnFileSaveGame( 10 );

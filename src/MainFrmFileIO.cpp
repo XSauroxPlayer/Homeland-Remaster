@@ -1236,7 +1236,8 @@ void CMainFrame::AutoSave() {
 	m_bAutoSavePending = FALSE;
 	if (!GetSetting( "AutoSave" )) return;
 	int iFullScreenSetup = m_iFullScreenSetup;
-	saved_games[ SLOT_AUTO ].description = CString("AutoSave");
+	extern CString RemasterSaveDescription( CMainFrame *, const CString & );  // remaster: + place, date
+	saved_games[ SLOT_AUTO ].description = RemasterSaveDescription( this, "AutoSave" );
 	saved_games[ SLOT_AUTO ].saved = 1;
 	OnFileSaveGame( SLOT_AUTO );
 	m_iFullScreenSetup = iFullScreenSetup;

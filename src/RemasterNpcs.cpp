@@ -244,6 +244,11 @@ void WorldDumpTest( CMainFrame *pMainFrame )
 	}
 	char szSave[8];
 	if (GetEnvironmentVariableA( "HOMELAND_SAVELOAD", szSave, sizeof(szSave) )) {
+		// the slot gets a description as the save window would give it (and run\saved lists it:
+		// keep a copy of that file and put it back)
+		extern CString RemasterSaveDescription( CMainFrame *, const CString & );
+		pMainFrame->saved_games[ 9 ].description = RemasterSaveDescription( pMainFrame, "Test" );
+		pMainFrame->saved_games[ 9 ].saved = 1;
 		pMainFrame->OnFileSaveGame( 9 );
 		pMainFrame->OnFileLoadGame( 9 );
 		s_iStep = 3;

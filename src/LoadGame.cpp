@@ -297,7 +297,9 @@ void CLoadGame::SetDesc( const int &iWhich ) {
 	}
 	m_iWhichGame = iWhich;
 	m_Desc.ClearAll();
-	m_Desc.AddLines( m_SavedGames[ iWhich ].description, CWHITE, CBLACK );
+	CString szDesc = m_SavedGames[ iWhich ].description;
+	szDesc.TrimLeft( "\r\n" );  // remaster: no typed text, the place and date first (RemasterSaves.cpp)
+	m_Desc.AddLines( szDesc, CWHITE, CBLACK );
 
 	for (int i=0; i<CMainFrame::NUM_SLOTS; i++) {
 		if (i != iWhich) {

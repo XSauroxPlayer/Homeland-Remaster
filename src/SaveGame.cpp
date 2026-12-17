@@ -275,7 +275,8 @@ void CSaveGame::OnOK()
 		if (DDMessageBox( msg, MB_YESNO ) == IDCANCEL ) iOKSave = 0;
 	}
 	if (iOKSave) {
-		m_SavedGames[ m_iWhichGame ].description = m_Desc.GetString();
+		extern CString RemasterSaveDescription( CMainFrame *, const CString & );  // remaster: + place, date
+		m_SavedGames[ m_iWhichGame ].description = RemasterSaveDescription( pMainFrame, m_Desc.GetString() );
 		m_SavedGames[ m_iWhichGame ].saved = 1;
 		pMainFrame->OnFileSaveGame( m_iWhichGame );
 		EndModalLoop( IDOK );
@@ -285,7 +286,8 @@ void CSaveGame::OnOK()
 void CSaveGame::SetDesc( const int &iWhich ) {
 	m_iWhichGame = iWhich;
 	m_Desc.ClearAll();
-	m_Desc.AddLines( m_SavedGames[ iWhich ].description, CWHITE, CBLACK );
+	extern CString RemasterSaveTypedPart( const CString & );  // remaster: the place and date are not edited
+	m_Desc.AddLines( RemasterSaveTypedPart( m_SavedGames[ iWhich ].description ), CWHITE, CBLACK );
 
 	for (int i=0; i<10; i++) {
 		if (i != iWhich) {

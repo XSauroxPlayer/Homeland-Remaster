@@ -282,6 +282,7 @@
     <ClCompile Include="src\RemasterNpcs.cpp" />
     <ClCompile Include="src\RemasterDepths.cpp" />
     <ClCompile Include="src\RemasterMap.cpp" />
+    <ClCompile Include="src\RemasterSaves.cpp" />
     <ClCompile Include="src\Splash.cpp" />
     <ClCompile Include="src\SpriteInfo.cpp" />
     <ClCompile Include="src\SpriteTest.cpp" />
