@@ -214,6 +214,8 @@ CMainFrame::Update( UINT &time )
 	}
 	extern void PlaceOrphanNpcs( CMainFrame *pMainFrame );  // remaster: people never placed
 	if (!m_bErase && traveller != NULL) PlaceOrphanNpcs( this );
+	extern void PlaceDepthsGate( CMainFrame *pMainFrame );  // remaster: the stair down to the Depths
+	if (!m_bErase && traveller != NULL) PlaceDepthsGate( this );
 	extern void WorldDumpTest( CMainFrame *pMainFrame );  // HOMELAND_TELEPORT, _TALKTO, _WORLDDUMP
 	if (!m_bErase && traveller != NULL) WorldDumpTest( this );
 	extern void TalkTest( CMainFrame *pMainFrame );  // HOMELAND_TALKTEST
@@ -604,6 +606,11 @@ void CMainFrame::UpdateMembers( UINT &time ) {
 			map_master->m_iLightSource = pLand->m_iLightSource;
 			if (pLand->m_iLightSource == MapMaster::LEVEL) 
 				map_master->m_iLightLevel = pLand->m_iLightLevel + 1;
+			static const bool s_bBright = GetEnvironmentVariableA( "HOMELAND_BRIGHT", NULL, 0 ) != 0;
+			if (s_bBright) {  // test aid: full light, to see what a dark map holds
+				map_master->m_iLightSource = MapMaster::LEVEL;
+				map_master->m_iLightLevel = 128;
+			}
 
 			// let the land do what it will
 			pLand->Do( time );

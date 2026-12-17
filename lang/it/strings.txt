@@ -540,3 +540,4 @@ Recall = Ritorno
 There is nowhere to return to. = Non c'è nessun luogo in cui tornare.
 Spells: page %d of %d = Incantesimi: pagina %d di %d
 %s has discovered the spell %s! = %s ha scoperto l'incantesimo %s!
+The Depths, level %d. = Le Profondità, livello %d.

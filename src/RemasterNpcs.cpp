@@ -15,12 +15,14 @@
 #include "MainFrm.h"
 #include "Globals.h"
 #include "Map.h"
+#include "Mapcell.h"
 #include "Store.h"
 #include "Land.h"
 #include "Obj_hold.h"
 #include "Players.h"
 #include "Useable.h"
 #include "Potions.h"
+#include "Traps.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -93,9 +95,39 @@ static void DumpWorld( CMainFrame *pMainFrame, const char *szFile )
 			p->m_pHolder == NULL ? " offmap" : "" );
 	}
 	DumpLands( f, pMainFrame, pMainFrame->map_master->land_graph );
+	// HOMELAND_WORLDDUMP_OBJECTS=1: every object in the map's memory, by cell
+	if (GetEnvironmentVariableA( "HOMELAND_WORLDDUMP_OBJECTS", NULL, 0 )) {
+		MapMaster *mm = pMainFrame->map_master;
+		for (int a = 0; a < mm->wide; a++) {
+			for (int b = 0; b < mm->high; b++) {
+				SortedOHList &list = mm->cellarray[a][b].celllist;
+				for (POSITION pos = list.GetHeadPosition(); pos != NULL; ) {
+					ObjectHolder *pOH = list.GetNext( pos );
+					Object *pObj = pOH != NULL ? pOH->ob : NULL;
+					if (pObj == NULL) continue;
+					fprintf( f, "object %d,%d %s name=%s pos=%d,%d,%d\n", (a + mm->tx) % mm->worldcellx,
+						(b + mm->ty) % mm->worldcelly, pObj->GetRuntimeClass()->m_lpszClassName,
+						(LPCTSTR) pObj->GetSpecialName(), pOH->pos.x, pOH->pos.y, pOH->pos.z );
+				}
+			}
+		}
+	}
 	for (int g = 0; g < pMainFrame->GroupArray.GetSize(); g++) {
 		Group *pGroup = (Group *) pMainFrame->GroupArray[g];
 		if (pGroup != NULL) fprintf( f, "group %d %s members=%d\n", g, (LPCTSTR) pGroup->GetSpecialName(), pGroup->member.GetCount() );
+	}
+	for (POSITION pos = pMainFrame->RandomEncounters->member.GetHeadPosition(); pos != NULL; ) {  // monsters
+		Member *pMem = (Member *) pMainFrame->RandomEncounters->member.GetNext( pos );
+		if (pMem->Type() != GROUP) continue;
+		Group *pGroup = (Group *) pMem;
+		for (POSITION p2 = pGroup->member.GetHeadPosition(); p2 != NULL; ) {
+			Member *pM = (Member *) pGroup->member.GetNext( p2 );
+			if (pM->Type() != PLAYER) continue;
+			Player *p = (Player *) pM;
+			fprintf( f, "encounter %d %s num=%d pos=%d,%d level=%.1f hp=%d/%d living=%d speed=%d\n", pGroup->m_iInGroup,
+				p->GetRuntimeClass()->m_lpszClassName, p->m_iPlayerNum, (int) p->pos.x, (int) p->pos.y, p->GetLevel(),
+				p->m_iHPRem, p->m_iHPTot, p->living, p->m_iBaseSpeed );
+		}
 	}
 	for (POSITION pos = pMainFrame->m_StoreList.GetHeadPosition(); pos != NULL; ) {
 		Store *pStore = (Store *) pMainFrame->m_StoreList.GetNext( pos );
@@ -129,6 +161,18 @@ void WorldDumpTest( CMainFrame *pMainFrame )
 	int x, y;
 	if (s_iStep == 0) {
 		s_iStep = 1;
+		// HOMELAND_LOADWORLD=<file.hld>,<cell x>,<cell y>: the same into another world (test games
+		// only: AutoSave=0 in their ini, the change of world would save over run\autosave)
+		char szWorld[MAX_PATH];
+		if (GetEnvironmentVariableA( "HOMELAND_LOADWORLD", szWorld, sizeof(szWorld) )) {
+			char *pComma = strchr( szWorld, ',' );
+			if (pComma != NULL && sscanf_s( pComma + 1, "%d,%d", &x, &y ) == 2) {
+				*pComma = 0;
+				pMainFrame->ChangeWorld( szWorld, CPoint( x, y ) );
+				s_dwTeleported = GetTickCount();
+				return;
+			}
+		}
 		if (GetEnvironmentVariableA( "HOMELAND_TELEPORT", szCell, sizeof(szCell) )
 			&& sscanf_s( szCell, "%d,%d", &x, &y ) == 2) {
 			pMainFrame->Teleport( CPoint( x, y ) );
@@ -136,7 +180,9 @@ void WorldDumpTest( CMainFrame *pMainFrame )
 			return;
 		}
 	}
-	if (s_dwTeleported != 0 && GetTickCount() - s_dwTeleported < 5000) return;
+	char szDelay[16];  // HOMELAND_DUMPDELAY=<ms>: another wait than 5 s
+	const DWORD dwDelay = GetEnvironmentVariableA( "HOMELAND_DUMPDELAY", szDelay, sizeof(szDelay) ) ? atoi( szDelay ) : 5000;
+	if (s_dwTeleported != 0 && GetTickCount() - s_dwTeleported < dwDelay) return;
 	s_iStep = 2;
 	// HOMELAND_TALKTO=<player number>: the party walks to that person and talks
 	if (GetEnvironmentVariableA( "HOMELAND_TALKTO", szCell, sizeof(szCell) )) {
@@ -153,6 +199,33 @@ void WorldDumpTest( CMainFrame *pMainFrame )
 	// HOMELAND_SAVELOAD=1: save into slot 10 (folder save10: delete it afterwards), load it back,
 	// and dump again 3 s later into <dump>.after
 	s_iStep = 4;
+	// HOMELAND_TAKESTAIRS=up|down: the party takes the nearest stairs of that kind, as a click and a
+	// yes would (Update makes the journey), and the dump follows 3 s later into <dump>.after
+	char szStairs[8];
+	if (GetEnvironmentVariableA( "HOMELAND_TAKESTAIRS", szStairs, sizeof(szStairs) )) {
+		const int iUp = (_stricmp( szStairs, "up" ) == 0) ? 1 : 0;
+		MapMaster *mm = pMainFrame->map_master;
+		Stairs *pBest = NULL;
+		double dBest = 1e30;
+		for (int a = 0; a < mm->wide; a++) {
+			for (int b = 0; b < mm->high; b++) {
+				SortedOHList &list = mm->cellarray[a][b].celllist;
+				for (POSITION pos = list.GetHeadPosition(); pos != NULL; ) {
+					ObjectHolder *pOH = list.GetNext( pos );
+					if (pOH == NULL || pOH->ob == NULL || pOH->ob->Type() != STAIRS) continue;
+					Stairs *pStairs = (Stairs *) pOH->ob;
+					const double dx = pOH->pos.x - pMainFrame->traveller->pos.x, dy = pOH->pos.y - pMainFrame->traveller->pos.y;
+					if (pStairs->m_iUp == iUp && dx * dx + dy * dy < dBest) dBest = dx * dx + dy * dy, pBest = pStairs;
+				}
+			}
+		}
+		if (pBest != NULL) {
+			pMainFrame->SaveStairs( pBest );
+			s_iStep = 3;
+			s_dwTeleported = GetTickCount();
+			return;
+		}
+	}
 	char szSave[8];
 	if (GetEnvironmentVariableA( "HOMELAND_SAVELOAD", szSave, sizeof(szSave) )) {
 		pMainFrame->OnFileSaveGame( 9 );

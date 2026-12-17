@@ -1165,6 +1165,8 @@ int CMainFrame::ChangeWorld( CString pWorldName, CPoint ptCell ) {
 	OnSaveDocument( dummy );
 	m_bMajorSave = 0; // want this off for an internal save, so that Load() isn't called
 	// again unneccesarily
+	extern void RemasterDepthsPrepare( CMainFrame *, const CString &, const CString &, CPoint & );
+	RemasterDepthsPrepare( this, open_file, pWorldName, ptCell );  // remaster: a new level of the Depths
 
 	// set the new cooridnate override and load the new file
 	m_bLoadOverride = TRUE;
@@ -1179,6 +1181,8 @@ int CMainFrame::ChangeWorld( CString pWorldName, CPoint ptCell ) {
 	m_ptMap = CPoint( ptCell.x * CELLX+10, ptCell.y * CELLY+10 );
 	Load();
 	RemoveDuplicatePlayers();
+	extern void RemasterDepthsArrived( CMainFrame * );
+	RemasterDepthsArrived( this );  // remaster: the level's name on arrival
 
 	m_bAutoSavePending = TRUE;  // remaster: Update saves once nothing is going on
 	SetScriptVar( "RemasterRecallX", ptCell.x + 1 );  // remaster: for the Recall spell (0: none)
