@@ -174,6 +174,12 @@ int Land::In( const int &xcell, const int &ycell, MapMaster *map_master ) {
 	if (dx >= map_master->worldcellx) dx -= map_master->worldcellx;
 	if (dy < 0) dy += map_master->worldcelly;
 	if (dy >= map_master->worldcelly) dy -= map_master->worldcelly;
+	return BitmapImageType( value );
+}
+
+// The terrain a land bitmap's byte stands for (-1: none, the land below shows): eight shades per
+// kind of ground (remaster: shared with the world map, RemasterMap.cpp).
+int Land::BitmapImageType( int value ) {
 	int hvalue = value / 8 - 1;
 	int lvalue = value % 8;
 	if (hvalue < 0) return -1;

@@ -98,6 +98,7 @@ public:
 	virtual int Do( unsigned long time );
 	int LeaveLand();
 	virtual int In( const int &xcell, const int &ycell, MapMaster *map_master );
+	static int BitmapImageType( int value );  // remaster: the terrain of a bitmap byte
 	virtual void CalculateArea( MapMaster *mm );
 	virtual void Serialize(CArchive& ar);
 };

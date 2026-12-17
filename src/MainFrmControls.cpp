@@ -133,6 +133,18 @@ void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 	nChar = RemapKey( nChar );
 	if (nChar == 0) return;
 
+	// remaster: the world map (RemasterMap.cpp); while it is up, the game waits for M or Escape
+	extern bool RemasterMapIsOpen();
+	extern void RemasterMapToggle( CMainFrame * );
+	if (RemasterMapIsOpen()) {
+		if (nChar == 'M' || nChar == VK_ESCAPE) RemasterMapToggle( this );
+		return;
+	}
+	if (nChar == 'M') {
+		if (!IsControlLocked() && !m_bTalking && !m_bDialog) RemasterMapToggle( this );
+		return;
+	}
+
 	int lobyte = LOBYTE( nFlags );
 	if (lobyte == 71 || lobyte == 72 || lobyte == 73 ||
 		lobyte == 75 || lobyte == 77 ||
@@ -1154,6 +1166,12 @@ void CMainFrame::OnRButtonDblClk(UINT nFlags, CPoint point)
 
 void CMainFrame::OnLButtonDown(UINT nFlags, CPoint point) 
 {
+	extern bool RemasterMapIsOpen();
+	extern void RemasterMapToggle( CMainFrame * );
+	if (RemasterMapIsOpen()) {  // remaster: a click closes the world map
+		RemasterMapToggle( this );
+		return;
+	}
 	m_iTargetOverride = 0;
 	if (IsControlLocked()) return;
 	/*

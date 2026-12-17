@@ -169,6 +169,7 @@ void WorldDumpTest( CMainFrame *pMainFrame )
 			if (pComma != NULL && sscanf_s( pComma + 1, "%d,%d", &x, &y ) == 2) {
 				*pComma = 0;
 				pMainFrame->ChangeWorld( szWorld, CPoint( x, y ) );
+				pMainFrame->m_iImmobile = 0;  // the opening talk, cut short by the move, held the party
 				s_dwTeleported = GetTickCount();
 				return;
 			}

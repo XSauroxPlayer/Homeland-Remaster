@@ -1284,6 +1284,9 @@ int CMainFrame::DrawPlayscreen( int iUpdate ) {
 	//CPoint3D ptPaused(360, 370, 0);
 	//m_pPauseImage[paused]->put(m_pDDSPrimary, ptPaused, CRect(0,0,640,480), 0, 0, 0 );
 
+	extern void RemasterMapDraw( CMainFrame *, LPDDSURFACEVERSION, const CRect & );
+	RemasterMapDraw( this, m_pDDSScreen, rcScreen );  // remaster: the world map, over everything
+
 	// actually blit to screen
 	int iRet = 1;
 	GetMouse()->JustRedrew( rcScreen, GetMouse()->m_pTmp2Image );

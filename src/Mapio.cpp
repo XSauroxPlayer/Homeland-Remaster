@@ -335,6 +335,74 @@ void MapMaster::SetVisible() {
 	}
 }
 
+// The minimap's colour of a kind of ground (remaster: shared with the world map, RemasterMap.cpp).
+int MapMaster::ThumbnailColor( int iImageType ) {
+	int val;
+	switch (iImageType) {
+	case MapCell::GRASS:
+	case MapCell::CROPS:
+	case MapCell::GRASS_ONLY:
+		val = CLIGHTGREEN;
+		break;
+	case MapCell::LIGHT_FOREST:
+		val = CGREEN;
+		break;
+	case MapCell::HEAVY_FOREST:
+		val = CDARKGREEN;
+		break;
+	case MapCell::DIRT:
+		val = CGREY;
+		break;
+	case MapCell::WOOD:
+		val = CBROWN;
+		break;
+	case MapCell::BRICK:
+		val = CGREY;
+		break;
+	case MapCell::WATER:
+		val = CBLUE;
+		break;
+	case MapCell::WATER_STORM:
+		val = CDARKBLUE;
+		break;
+	case MapCell::HEAVY_MOUNTAIN:
+		val = CBROWN;
+		break;
+	case MapCell::ROCKY:
+		val = CBROWN;
+		break;
+	case MapCell::CAVE:
+	case MapCell::SPACE:
+		val = CBLACK;
+		break;
+	case MapCell::ICE:
+		val = CCREAM;
+		break;
+	case MapCell::ICE_MOUNTAIN:
+		val = CLIGHTGREY;
+		break;
+	case MapCell::SAND:
+		val = CSAND;
+		break;
+	case MapCell::SAND_MOUNTAIN:
+		val = CSANDMOUNTAIN;
+		break;
+	case MapCell::FIRE_MOUNTAIN:
+		val = CBROWN;
+		break;
+	case MapCell::LAVA:
+		val = CRED;
+		break;
+	case MapCell::HARD_LAVA:
+		val = CDARKRED;
+		break;
+	default:  // road
+		val = CGREY;
+		break;
+	}
+	return val;
+}
+
 void MapMaster::SetThumbnailValue( int dx, int dy, int val, int iQuadrant) {
 
 	// if unexplored, darken this value
@@ -345,68 +413,7 @@ void MapMaster::SetThumbnailValue( int dx, int dy, int val, int iQuadrant) {
 	app_assert( dx >= 0 && dx < wide && dy >=0 && dy < high );
 
 	if (val < 0 ) { // get value from cell
-		switch (cellarray[dx][dy].m_iRoadNum) {
-		case MapCell::GRASS:
-		case MapCell::CROPS:
-		case MapCell::GRASS_ONLY:
-			val = CLIGHTGREEN;
-			break;
-		case MapCell::LIGHT_FOREST:
-			val = CGREEN;
-			break;
-		case MapCell::HEAVY_FOREST:
-			val = CDARKGREEN;
-			break;
-		case MapCell::DIRT:
-			val = CGREY;
-			break;
-		case MapCell::WOOD:
-			val = CBROWN;
-			break;
-		case MapCell::BRICK:
-			val = CGREY;
-			break;
-		case MapCell::WATER:
-			val = CBLUE;
-			break;
-		case MapCell::WATER_STORM:
-			val = CDARKBLUE;
-			break;
-		case MapCell::HEAVY_MOUNTAIN:
-			val = CBROWN;
-			break;
-		case MapCell::ROCKY:
-			val = CBROWN;
-			break;
-		case MapCell::CAVE:
-		case MapCell::SPACE:
-			val = CBLACK;
-			break;
-		case MapCell::ICE:
-			val = CCREAM;
-			break;
-		case MapCell::ICE_MOUNTAIN:
-			val = CLIGHTGREY;
-			break;
-		case MapCell::SAND:
-			val = CSAND;
-			break;
-		case MapCell::SAND_MOUNTAIN:
-			val = CSANDMOUNTAIN;
-			break;
-		case MapCell::FIRE_MOUNTAIN:
-			val = CBROWN;
-			break;
-		case MapCell::LAVA:
-			val = CRED;
-			break;
-		case MapCell::HARD_LAVA:
-			val = CDARKRED;
-			break;
-		default:  // road
-			val = CGREY;
-			break;
-		}
+		val = ThumbnailColor( cellarray[dx][dy].m_iRoadNum );
 	}
 
 	dx *= 2;

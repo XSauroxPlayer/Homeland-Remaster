@@ -79,6 +79,7 @@ public:
 	void SetKnown( const int &x, const int &y );
 	void SetVisible();
 	void SetThumbnailValue( int dx, int dy, int val, int iQuadrant = 4);
+	static int ThumbnailColor( int iImageType );  // remaster: the minimap colour of a ground
 	BOOL IsVisible( int iCellX, int iCellY, int iDx, int iDy );
 
 	// background bitmap
