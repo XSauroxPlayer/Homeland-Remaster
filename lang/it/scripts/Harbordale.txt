@@ -1,0 +1,666 @@
+== TJERRYLETTER2#1
+"$PLAYER, ti ricordi di mia nipote, che da bambina veniva qui d'inverno? Ma certo che te ne ricordi. Tu, Lythis e Keri eravate inseparabili."$LINE In effetti ti ricordi di aver giocato con una bambina bionda quando eri più piccolo. Non torna da molti anni, ma ricordi quanto ti mancò quella prima estate, quando scopristi che non sarebbe venuta.
+
+== TJERRYLETTER2>1
+"Sì, me la ricordo."
+
+== TJERRY_LETTER2#1
+"Be', ora è sposata, e aspetta un bambino. Mi ha dato questa lettera da consegnare a te e a Keri."
+
+== PHYLUND_LETTER#1
+Il sigillo porta lo stemma della famiglia Phylund. $LINE Cari amici, $LINE so che è passato davvero troppo tempo dall'ultima volta che vi ho scritto, ma i ricordi di tutti voi restano forti e vivi nel mio cuore. Nelle ultime settimane ho pensato spesso a voi, e mi sono rammaricata di quanto ci siamo allontanati negli anni. Come avrete senz'altro saputo da mia zia, ho sposato un nobile qui a Harbordale e ora aspetto un bambino. Però qui le cose non sono così meravigliose come possono sembrare, e mi renderebbe molto felice se tutti voi poteste venire a trovarmi, così da ricordare i vecchi tempi. Se accettate il mio invito, potete venire a trovarmi nella casa della famiglia di mio marito, la villa dei Phylund nel Quartiere Nord della città. Spero di vedervi presto, con l'affetto di sempre... $LINE $LINE Lythis Phylund
+
+== PHYLUND_LETTER>1
+Chiudi la lettera.
+
+== NELLE_GUARD#1
+"Posso aiutarti?"
+
+== NELLE_GUARD>1
+"È questa la casa dei Phylund?"
+
+== NELLE_GUARD>2
+"Perché il cancello è chiuso?"
+
+== NELLE_GUARD>3
+"No. Grazie."
+
+== NELLE_LOCKED#1
+"La signora Phylund sta partorendo. Il signore Phylund ha ordinato di chiudere la tenuta fino a dopo il parto. Non devo aprire il cancello a nessuno."
+
+== NELLE_LOCKED>1
+"Oh oh."
+
+== NELLE_GUARD2#1
+"Sì, è questa. Hai qualche faccenda qui?"
+
+== NELLE_GUARD2>1
+"Sì. Ecco la mia lettera."
+
+== NELLE_GUARD2>2
+"No, grazie."
+
+== NELLE_GUARD3#1
+Mostri la lettera alla guardia. Lei apre il cancello. "La signora Phylund sarà nel grande edificio a sud-est."
+
+== NELLE_GUARD3>1
+"Grazie."
+
+== URTOS3_FIRSTHELLO#1
+Entrando nel cortile vedi un bambino che usa una fionda per colpire gli uccellini su uno degli alberi. Ai suoi piedi giacciono già diversi uccelli morti.
+
+== URTOS3_FIRSTHELLO>1
+"Non dovresti farlo!"
+
+== URTOS3_SCOLD#1
+Il bambino ti fa un sorrisetto ma non dice niente.
+
+== URTOS3_SCOLD>1
+"Ehi! Mi stai ascoltando!?!"
+
+== URTOS3_HELLO#1
+Il bambino si limita a farti un sorrisetto. Ti sembra quasi di sentirlo rigirare il coltello nella piaga.
+
+== URTOS3_OPTIONS>1
+"Dove posso trovare tua madre?"
+
+== URTOS3_OPTIONS>2
+Disgustato, te ne vai.
+
+== URTOS3_BYE>1
+Disgustato, te ne vai.
+
+== URTOS3_ARIDAYRE#1
+"Ma come, credo che la cara mamma sia giù nelle tombe."
+
+== ARIDAYRE_FIRSTHELLO#1
+"Chi diavolo ti credi di essere!" $LINE La donna che ti urla contro è giovanissima e formosa, con lunghe trecce nerissime che le ricadono sempre sulla schiena. $LINE "È a mio figlio, Urtos III, che ti stai rivolgendo con tanta insensibilità! È il figlio del Signore di questo Maniero, e io sono Lady Aridayre. Tu qui non hai niente da fare!" $LINE "Guardie! Guardie!"
+
+== ARIDAYRE_FIRSTHELLO>1
+Ti guardi intorno freneticamente.
+
+== LYTHIS_FIRSTHELLO#1
+Avanza ondeggiando una bellissima donna dai capelli biondo chiaro, chiaramente a disagio e incinta di molti mesi. Quando le vedi il viso ti rendi conto che è la tua vecchia amica Lythis, e che sembra furiosa. $LINE "Aridayre! Questi sono miei ospiti, e come Signora del Maniero sono io a decidere chi resta e chi se ne va. Sai bene quanto me che mio marito ha detto a tuo figlio di smetterla di uccidere ogni animale innocente che si avventura nei giardini. Se dipendesse da me, sareste tu e quel tuo figlio perverso ad andarvene, con buona pace del fatto che il tuo figliastro abbia pietà di te. $LINE "Ora vattene, o dovrò dirlo a Urtos." $LINE Guardi la donna dai capelli corvini fissare Lythis con un odio bruciante, prima di voltarsi e tornare a grandi passi nell'edificio a nord, trascinandosi dietro il figlio che strilla. Questa donna non dev'essere molto più grande di te e di Lythis, ma il suo contegno e la sua grazia gelida le danno l'aria di una crudele vecchia zitella. $LINE "Che bello vedervi tutti e due... non pensavo che sareste venuti. Vi spiegherò tutto più tardi, ma ora, vi prego, venite a conoscere mio marito." $LINE Lythis vi abbraccia uno per uno sopra il pancione, poi vi guida, ondeggiando, nell'edificio a sud, una magnifica casa di pietra coperta di tralci verdi e di fiori.
+
+== LYTHIS_FIRSTHELLO>1
+Segui Lythis.
+
+== URTOS2_FIRSTHELLO#1
+Dal fondo della stanza vi viene incontro a grandi passi un uomo di una bellezza straordinaria, muscoloso, con una lunga criniera di capelli dorati che gli ricade dietro. $LINE Lythis vi presenta il marito, Urtos Phylund, e mentre ciascuno di voi gli stringe la mano vedi una tristezza nei suoi occhi, sotto il sorriso educato. $LINE "Benvenuti in casa mia, ciascuno di voi può restare quanto desidera. Ho sentito parlare molto di tutti voi, e se siete amici di Lythis siete amici miei. Mi dispiace molto, ma ho alcune faccende da sbrigare, quindi ci vedremo stasera a cena." Urtos bacia la moglie sulla guancia e poi esce in fretta verso lo studio. Lythis resta in silenzio a guardarlo andare, e il suo cipiglio fa capire che non tutto va davvero bene. $LINE "Scusate..." dice, "vi prego, sarete stanchi, ritiriamoci nello studio così possiamo parlare." $LINE
+
+== URTOS2_FIRSTHELLO>1
+"Andiamo."
+
+== URTOS2_BUSY#1
+Lord Urtos Phylund Secondo è molto occupato a esaminare delle carte. "Mi dispiace. Ho dei documenti di cui devo occuparmi. Ti dispiace se parliamo più tardi?" $LINE
+
+== URTOS2_BUSY>1
+"Non era importante. Grazie."
+
+== URTOS2_WOLFDONE#1
+"Ora conosci il mio segreto, ma non so ancora cosa fare." Non sembra avere molta voglia di parlare.
+
+== URTOS2_WOLFDONE>1
+"Potresti raccontarmi di nuovo la tua storia?"
+
+== URTOS2_WOLFDONE>2
+Prosegui.
+
+== URTOS2_WOLF#1
+Non puoi fare a meno di notare che Lord Phylund ha un brutto taglio sopra l'occhio. $LINE
+
+== URTOS2_WOLF>1
+"Accidenti, che brutto taglietto."
+
+== URTOS2_WOLF2#1
+"Sì, non sono stato attento durante l'ultima gita nella foresta. Non guardavo dove andavo e ho battuto la testa contro un ramo."
+
+== URTOS2_WOLF2>1
+"Strano. Proprio oggi ho inferto un taglio molto simile a un lupo."
+
+== URTOS2_WOLF3#1
+Lord Phylund spalanca gli occhi, poi le sue spalle si afflosciano e china la testa. $LINE "Allora è finita. Sono stato scoperto." Ti guarda di scatto. "Ma ti GIURO che non ho mai voluto che succedesse, e non mi sarei mai sposato se avessi saputo cosa sarei diventato."
+
+== URTOS2_WOLF3>1
+"Ti prego, raccontami cos'è successo."
+
+== URTOS2_WOLF4#1
+Annuisce. "Te lo racconterò. Mi farà bene dirlo a qualcuno." $LINE "Quella notte nella foresta, quando sparii... fui attaccato, come avrai intuito, dai lupi. Non so come sono sopravvissuto. Non sapevo che fossero lupi mannari, e non so se il loro intento fosse uccidere." $LINE "Dopo di allora è tutto confuso, fino al mio ritorno nel giorno delle nozze. Ero confuso. Pensavo di essere stato solo ferito. Non ho capito la verità finché non mi sono sposato." $LINE "E ora sto per avere un figlio." Una sola lacrima gli scende sul viso. "Ho maledetto la mia amata moglie e mio figlio, tutti e due."
+
+== URTOS2_WOLF4>1
+"Cosa pensi di fare adesso?"
+
+== URTOS2_WOLF5#1
+"Buffo, era quello che stavo per chiederti io." $LINE "Non lo so. Restando non posso aiutare mia moglie, e andandomene non le farei giustizia. Questo va oltre i miei peggiori incubi." $LINE "Ci sono alcuni altri che cercano di aiutarmi a sopportarlo."
+
+== URTOS2_WOLF5>1
+"Altri?"
+
+== URTOS2_WOLF6#1
+"Sì. Altri licantropi. Mi hanno cercato dopo che sono diventato uno di loro. Cercano di insegnarmi a controllarlo. Mi hanno aiutato quando non potevo rivolgermi a nessun altro."
+
+== URTOS2_WOLF6>1
+"Sono gli uomini che vedi alla Gola Assetata?"
+
+== URTOS2_WOLF6>2
+"Chi sono questi altri?"
+
+== URTOS2_WOLF6>3
+"Grazie. Ciao."
+
+== URTOS2_WOLF7#1
+"Non posso dirlo. Non posso ripagare il loro aiuto con il tradimento."
+
+== URTOS2_HELLO2#1
+"Sì?"
+
+== URTOS2_OPTIONS2>1
+"Ti prego, raccontami di nuovo cosa ti è successo."
+
+== URTOS2_OPTIONS2>2
+"Hai detto che ci sono altri come te?"
+
+== URTOS2_OPTIONS2>3
+"Grazie. Ciao."
+
+== URTOS2_WOLF8#1
+"Sì," dice, un po' sorpreso. "I tre uomini della Gola Assetata. Come facevi a saperlo?"
+
+== URTOS2_WOLF8>1
+"Li ha notati Gast."
+
+== URTOS2_WOLF9#1
+"Gast. Ah." Per un momento sembra perdersi nei pensieri. "Come vorrei ritrovare la nostra vecchia amicizia. Ma lui si sente così in colpa, e io non riesco a consolarlo."
+
+== URTOS_HELLO3#1
+"Non so come ringraziarti per quello che hai fatto. Hai salvato mia moglie, mio figlio e me... non solo la mia vita, ma forse anche la mia anima."
+
+== URTOS_HELLO3>1
+"Non c'è di che."
+
+== URTOS_HELLO3>2
+"Non c'è di che. E adesso cosa ne sarà di Urtos III?"
+
+== URTOS_URTOS3#1
+"Non possiamo ritenerlo responsabile delle malefatte di sua madre. Temo che lei possa averlo già corrotto, ma non possiamo far altro che amarlo e cercare di crescerlo come nostro figlio... e sperare che la nostra influenza abbia la meglio."
+
+== URTOS_URTOS3>1
+"Ciao."
+
+== WATCHSPIDER_DIE#1
+Mentre il Ragno sentinella muore, senti aprirsi l'unica altra porta della stanza.
+
+== WATCHSPIDER_DIE>1
+...
+
+== ARIDAYRE_TOMB#1
+"Ma che diavolo? Come sei arrivato qui?" grida. $LINE "Cos'hai fatto al Ragno sentinella? Forse Urtos Secondo dovrebbe saperlo. Vieni con me."
+
+== ARIDAYRE_TOMB>1
+Segui Aridayre.
+
+== ARIDAYRE_TOMB2#1
+Aridayre ti trascina davanti a Lythis e a suo marito, il Signore della Casa, che sembrano litigare e non si accorgono della tua presenza. "Non puoi andartene di nuovo, Urtos! Ho bisogno di te qui con me, adesso. Il nostro bambino può nascere da un giorno all'altro, e non posso averti lontano, al casino di caccia, a rimuginare e a commiserarti. Non ti lascerò perdere la nascita di tuo figlio come hai perso la morte di tuo padre!" $LINE C'è un momento di silenzio imbarazzato, poi senti Lythis continuare: "Scusami, amore mio, non volevo..." $LINE "Maledizione, donna, non capirai mai...." $LINE $LINE Aridayre sceglie proprio il momento meno opportuno per intervenire. "Ebbene, mio signore," dice con disprezzo, "sembra che gli amici di tua moglie siano stati dove non dovevano." $LINE Il signore e la signora Phylund si voltano verso di te. "Aridayre," dice Lord Phylund, "stavo appunto dicendo alla mia signora che devo andare via per qualche giorno. Qualunque cosa sia, può aspettare." $LINE "Ma mio signore," dice Aridayre, "hanno ucciso il tuo Ragno sentinella." $LINE Lord Phylund non sembra badare alla sua osservazione mentre raccoglie le sue cose e se ne va. $LINE Aridayre per un attimo sembra spiazzata, ma vedendo il volto affranto della signora Phylund torna a sorridere malvagia e se ne va, lasciandoti solo con Lythis.
+
+== ARIDAYRE_TOMB2>1
+...
+
+== ARIDAYRE_HELLO2#1
+"Mmm." Ti fa un sorrisetto. "Ti consiglierei di tornartene in quel paese dimenticato da dio da cui sei strisciato fuori. Questa città sarà la tua morte."
+
+== ARIDAYRE_HELLO2>1
+...
+
+== LYTHIS_HELLO2#1
+"So che abbiamo tante cose da raccontarci, e lo faremo con il tempo. Sono sicura che avete delle domande per me, e cercherò di spiegarvi alcuni dei fatti dell'ultimo anno, i fatti che hanno portato il mio matrimonio ad andare in pezzi." $LINE "Vedete, quando passavo le estati con voi a WhiteWater, passavo gli inverni qui a Harbordale con la mia famiglia. Fu in quei primi anni che conobbi Urtos: era così gentile e bello, non come tanti nobili di questa città, e la sua famiglia addestrava e allevava mostri, proprio come faceva mio padre per vivere. Il padre di Urtos, Urtos I, era un uomo gentile e pacato, la cui prima moglie morì dando alla luce mio marito. Circa quattro anni fa sposò la donna che avete incontrato nel cortile, Aridayre. Cosa ci trovasse in lei, a parte la figura, non lo si può immaginare, ma subito dopo il matrimonio nacque Urtos III, l'adorabile bambino che avete incontrato nel cortile." $LINE "Qualche anno dopo, quando venne per me il momento di sposarmi, io e Urtos eravamo già migliori amici, e la nostra unione sembrava logica sia per amore sia per interesse, per entrambe le famiglie. L'estate scorsa, prima delle nozze, mio padre vendette i suoi affari, molti dei quali allevavano ragni sentinella, al padre di mio marito. Due settimane prima della cerimonia mio marito sparì durante una battuta di caccia nella foresta di Gilgamesh con il suo amico Gast Brokengulf. Gast tornò a Harbordale da solo, sconvolto, e furono mandate pattuglie della guardia a perlustrare l'antica foresta in cerca di qualunque traccia del mio amato. Passarono due settimane senza indizi né tracce di lui. Le nozze furono annullate, e io ero distrutta. Il giorno in cui avrebbero dovuto esserci le nozze mi svegliai e trovai mio marito accanto a me nel letto, con i vestiti strappati e ridotti a brandelli, incapace di dirmi dove fosse stato per due settimane." $LINE "I chierici che lo visitarono gli pulirono le ferite, perché nella foresta era stato attaccato da qualche animale, e mi dissero che aveva perso così tanto sangue da non ricordare i fatti delle ultime settimane. Le nozze si tennero una settimana dopo, ed è dopo di allora che mio marito cambiò." $LINE "Urtos si fece chiuso e silenzioso, sembrava triste senza motivo e smise di lavorare negli affari del padre. Diventò freddo e distante non solo con me, ma anche con la sua famiglia e con gli amici. Dall'estate scorsa ha parlato appena con il suo amico Gast, e la loro amicizia non è più forte com'era una volta. Nei mesi seguenti Urtos passò sempre più tempo al casino di caccia di famiglia, ai margini della foresta di Gilgamesh, dicendo a tutti noi che aveva bisogno di stare da solo. L'inverno scorso suo padre si ammalò all'improvviso e morì prima che qualcuno sapesse che era gravemente malato. Mio marito aveva passato il fine settimana al casino di caccia quando morì suo padre, e fu distrutto quando, tornato a casa, scoprì che suo padre era già sepolto nella cripta di famiglia. Da allora Urtos è ancora più freddo e riservato." $LINE "Ultimamente è solo peggiorato, e con il bambino in arrivo non so cosa fare. Il resto della mia famiglia vive a Lauriston e potrei lasciarlo, ma così tutto il patrimonio della mia famiglia andrebbe perduto e mio figlio non avrebbe un padre. Amo ancora Urtos, e so che l'uomo di cui mi sono innamorata è ancora lì dentro, nel guscio freddo che è diventato. Se solo riuscissi a capire cosa lo tormenta tanto... farei qualunque cosa per aiutarlo a stare meglio. Come vedete, amici miei, questi interrogativi e questi dubbi mi pesano molto." $LINE
+
+== LYTHIS_HELLO3#1
+"Avete qualche domanda?"
+
+== LYTHIS_HELLO4#1
+"Ah, $PLAYER, Keegan, non solo ho un figlio appena nato, ma ho anche ritrovato mio marito. Lo ammetto, non avevo messo in conto un figlio che vorrà inseguire gli scoiattoli, ma su queste cose non si può fare tanto gli schizzinosi," dice sorridendo. $LINE "Grazie mille del vostro aiuto!" Vi abbraccia forte uno per uno.
+
+== LYTHIS_HELLO4>1
+"Ciao, Lythis."
+
+== LYTHIS_OPTIONS>1
+"Che storia c'è dietro Aridayre?"
+
+== LYTHIS_OPTIONS>2
+"Non adesso, grazie."
+
+== LYTHIS_ARIDAYRE#1
+"Stai alla larga da Aridayre: è una donna fredda e crudele, ed è meglio lasciarla perdere. È la matrigna di mio marito, e la madre di quella creatura, Urtos III."
+
+== MURIEN_HELLO#1
+"La pace sia con te. Come posso aiutarti?"
+
+== MURIEN_OPTIONS>1
+"Sto cercando Urtos II."
+
+== MURIEN_OPTIONS>2
+"Che posto è questo?"
+
+== MURIEN_OPTIONS>3
+"Ciao."
+
+== MURIEN_PLINTH#1
+"Questo è il Plinto, un tempio aperto a tutte le fedi che provvede ai bisogni religiosi di chi visita Harbordale. Nel tempio ci sono altarini dedicati a ogni divinità conosciuta (e ad alcune quasi sconosciute) dei reami, e anche un angolo tranquillo o una stanza privata, se lo desideri."
+
+== MURIEN_URTOS2#1
+"Ma come, Urtos viene qui quasi ogni giorno, dall'estate scorsa, e prega con fervore il Creatore chiedendo perdono. A vederlo, piangere così sommessamente mentre prega, deve sentire di aver commesso un peccato orribile... suppongo che non essere stato presente quando è morto suo padre l'abbia segnato molto."
+
+== GAST_HELLO#1
+Quest'uomo ha chiaramente bevuto, e parecchio. $LINE
+
+== GAST_HELLO2#1
+"Burrrp," ti rutta in faccia.
+
+== GAST_HELLO2>1
+...
+
+== GAST_DONE#1
+"Ciao, $PLAYER, come va oggi?"
+
+== GAST_DONE>1
+"Dovresti andare a trovare Lord Phylund."
+
+== GAST_HELLO3#1
+"Tu devi essere $PLAYER. Ho sentito parlare di te da Lythis. Sono un amico di famiglia... mi chiamo Gast."
+
+== GAST_HELLO4#1
+"Come va, $PLAYER?"
+
+== GAST_OPTIONS>1
+"Devo andare. Ciao."
+
+== GAST_OPTIONS>2
+"Puoi dirmi cos'è successo a Urtos?"
+
+== GAST_OPTIONS>3
+"E cos'è successo da quando Lord Phylund è tornato?"
+
+== GAST_OPTIONS>4
+"Quegli uomini che hai visto con Lord Phylund. Chi erano?"
+
+== GAST_MEN#1
+"Come ho detto, solo dei farabutti. Non posso dire di conoscerli." Si ferma un momento e beve un altro sorso. "Li ho visti parlare spesso anche con un altro tizio. E nemmeno quello mi piace per niente."
+
+== GAST_MEN>1
+"Chi, amico, chi?!?"
+
+== GAST_WHO#1
+"Quel tale Alek. Alek Lenter. Quello sì che è un tipo losco. Farebbe qualunque cosa per un sasso pesato in rame, eccome. A meno che, s'intende, non ci sia da combattere faccia a faccia. È più il tipo che colpisce alle spalle, in un vicolo buio."
+
+== GAST_WHO>1
+"Grazie, Gast. Hai appena aiutato il tuo amico più di quanto immagini."
+
+== GAST_URTOS2#1
+"L'estate scorsa, dopo la Festa dello Scudo, io e Urtos decidemmo di prenderci qualche giorno di riposo dal lavoro nel Quartiere dei Mestieri e di andare al casino di caccia nella foresta di Gilgamesh. Gilgamesh è ancora come la trovarono i nostri bisnonni, selvaggia e incontaminata, più adatta agli elfi che a noi umani." $LINE "Da ragazzi ci avevamo cacciato tante volte, e se eravamo sulle tracce di un grosso cervo o di un orso partivamo per spedizioni di settimane. Ma l'estate scorsa fu diversa, e la selvaggina sembrava meno abbondante che negli anni passati. Una sera il sole cominciava a calare e io, del tutto demoralizzato per aver mancato un giovane cervo a cinquanta passi, decisi di tornare al casino di caccia per una calda serata accanto al fuoco. Urtos però non era demoralizzato quanto me per la caccia, e mi disse che sarebbe rimasto appostato fino al tramonto e che mi avrebbe seguito subito dopo. Capendo che si sarebbe sposato di lì a poche settimane, gli dissi di sbrigarsi a tornare al casino quando fosse stato pronto: pensavo che avesse bisogno di un po' di tempo da solo prima delle nozze." $LINE
+
+== GAST_URTOS2>1
+"Ti prego, continua."
+
+== GAST_URTOS3#1
+"Il guaio è che quella notte non tornò, e non tornò al casino nemmeno la mattina. Tornai a piedi dove l'avevo visto l'ultima volta la sera prima, e di lui non c'era traccia. Perlustrai per tutto il giorno le zone settentrionali della foresta di Gilgamesh, controllando i boschetti e le colline dove di solito cacciamo. Sul tardi trovai la sua faretra, vuota, accanto al letto di un fiume in secca. Sulla cinghia di cuoio c'era del sangue, e temetti il peggio. Sapevo che gli era successo qualcosa, così tornai in città a cavallo il più in fretta possibile e chiamai la guardia ad aiutarmi a cercarlo." $LINE "Setacciarono la foresta il più a fondo possibile per oltre una settimana, finché il sottobosco non si fece così fitto e intricato che dovettero tornare indietro. A parte la faretra, nessuno trovò la minima traccia di quello che era successo al giovane signore." $LINE "Sono sicuro che Lythis vi ha raccontato il resto: come il mio amico tornò a Harbordale durante la notte prima delle nozze, stordito e ferito, anche se quella sera nessuna guardia lo vide entrare dalle porte della città. Da allora non è più lo stesso, e a parte qualche bicchiere che beviamo ogni tanto qui alla Gola Assetata, a me non confida quasi niente. In qualche angolo profondo credo che mi dia la colpa di averlo lasciato là fuori, e in qualche angolo profondo di me credo di darmela anch'io..." $LINE
+
+== GAST_URTOS4#1
+"Come ho detto, adesso non mi parla molto. Ogni tanto viene alla taverna a bere un bicchiere o due." $LINE "Sembra che adesso alla taverna ci siano altri con cui parla altrettanto spesso, o di più. Non il tipo di gente con cui avrei pensato che si accompagnasse. A me sembrano solo farabutti, ma forse adesso preferisce chiunque a me."
+
+== SAVRYN_HELLO#1
+Questo Arpista siede in disparte e suona la sua musica per la taverna. $LINE L'abilità con cui suona contrasta con lo stato di sfacelo della taverna. $LINE "Ah, Sandra, sono amici tuoi?" $LINE Sandra sorride con calore. "Salve, Savryn. Questi sono i miei amici, $PLAYER e Keegan... e non bisogna dimenticare $DOG."
+
+== SAVRYN_HELLO>1
+"Salve."
+
+== SAVRYN_HELLO2#1
+L'arpista ti scruta da vicino. "Salve," dice. Poi torna a rivolgersi a Sandra: "Lo porti da Calidon, vero?" $LINE "Sì," risponde Sandra, "come facevi a saperlo?" $LINE "Quando sarai in giro da abbastanza tempo, lo saprai anche tu. Si vede dagli occhi." Torna a guardarti e dice: "Ti auguro tutta la fortuna possibile nel tuo viaggio." $LINE Sandra si sporge verso di te e sussurra: "È uno di noi," con una leggera enfasi su "noi" per indicare che è un mago. $LINE "Nei miei viaggi ho raccolto parecchi oggetti molto speciali. Se mai ti interessasse, vieni a parlarmi... ma procurarsi oggetti come questi in una terra come questa non è facile... non costeranno poco."
+
+== SAVRYN_HELLO2>1
+"Dove hai viaggiato?"
+
+== SAVRYN_HELLO2>2
+"Che oggetti hai?"
+
+== SAVRYN_HELLO2>3
+"Grazie."
+
+== SAVRYN_HELLO3#1
+Questo Arpista siede in disparte e suona la sua musica per la taverna. $LINE L'abilità con cui suona contrasta con lo stato di sfacelo della taverna. $LINE
+
+== SAVRYN_HELLO3>1
+"Mi racconti dei tuoi viaggi?"
+
+== SAVRYN_HELLO3>2
+"Cos'hai da vendere?"
+
+== SAVRYN_HELLO3>3
+Lo ascolti suonare.
+
+== SAVRYN_TRAVEL#1
+"Sono stato anche fuori da questo continente, ma quasi tutti i miei viaggi li ho fatti dentro Octavia. Nel nord-ovest della foresta di Gilgamesh incontrerai delle piccole creature che sanno cambiare forma... si chiamano Mutaforma. Più a ovest, sulle montagne, ci sono creature dall'aspetto molto solido che mangiano rocce. Sono i Mordaci. Sta' in guardia con loro. A sud-ovest, sulle montagne, c'è una donna che dovrete incontrare di persona per crederci. Ho una storia interessante, se hai tempo."
+
+== SAVRYN_TRAVEL>1
+"Sì, ti prego, raccontami la tua storia."
+
+== SAVRYN_TRAVEL>2
+"Cos'hai da vendere?"
+
+== SAVRYN_TRAVEL>3
+"No, devo andare."
+
+== SAVRYN_STORY#1
+"Stavo attraversando la foresta di Gilgamesh e trovai questo albero strano e possente. Mi sembrava un buon posto per accamparmi, così lo feci, dormendo sotto le sue fronde. Quando mi svegliai, tutta l'attrezzatura che avevo lasciato fuori era sparita. All'inizio pensai che me l'avessero rubata, ma poi mi resi conto che ero IO a essermi svegliato sotto un albero diverso. Esplorai un po' e tornai per la notte, e il giorno dopo mi svegliai sotto un albero a Lauriston, figurati. Ripetendo la cosa, la mattina dopo mi risvegliai di nuovo sotto l'albero di partenza!"
+
+== SAVRYN_STORY>1
+"Cos'hai da vendere?"
+
+== SAVRYN_STORY>2
+"Interessante... ma farei meglio ad andare."
+
+== ASPER_HELLO#1
+"Hai qualche faccenda qui?"
+
+== ASPER_HELLO>1
+"Desidero parlare con il Signore di questa Casa."
+
+== ASPER_HELLO>2
+"No. Ciao."
+
+== ASPER_MIRT#1
+"Molto bene, ma niente scherzi. Se succede qualcosa a mio marito, dovrai vedertela con ME."
+
+== ASPER_MIRT>1
+Prosegui.
+
+== MIRT_FIRSTHELLO#1
+Una voce pesante e vibrante rimbomba nella stanza mentre l'uomo si volta verso di te, rivelando una mole enorme, forse oltre centocinquanta chili, con occhietti azzurri piccoli ma scintillanti. "Allora, voi farabutti avete delle faccende con il mio amico Lord Phylund, eh? Per vostra informazione, non sono sempre stato un prestatore di denaro, e ai miei tempi mi chiamavano Mirt lo Spietato, e se sapete cosa vi conviene fareste meglio a cominciare a spiegarmi cosa ci fate qui..."
+
+== MIRT_FIRSTHELLO>1
+"Sono un amico della signora Phylund. Cerco di aiutarla."
+
+== MIRT_FIRSTHELLO>2
+"Non ho nessuna faccenda con Lord Phylund. Cercavo solo un prestito."
+
+== MIRT_LIE#1
+"Bugiardo. Asper, insegniamo un po' di educazione a questi impostori."
+
+== MIRT_LIE>1
+Si lancia contro di te.
+
+== MIRT_LADY#1
+"Ah, un amico della signora Phylund. Bene, allora ti dirò questo: $LINE "Urtos non sta facendo niente di scorretto; anzi, sta liquidando gli affari in rovina di suo padre e sta investendo nella mia attività di prestiti. Tutti gli interessi che guadagna Urtos finiscono in un fondo per il figlio che deve nascere, nel caso che al giovane signore succeda qualcosa prima della nascita del bambino. Da parte di Urtos non vedo alcuna colpa." $LINE "Non preoccuparti per il giovane signore."
+
+== MIRT_LADY>1
+"Grazie dell'informazione."
+
+== MIRT_HELLO#1
+"Ti ho detto quello che dovevi sapere. Ora sparisci."
+
+== MIRT_HELLO>1
+"Ciao."
+
+== MIRT_HELLO2#1
+"Sì, cosa posso fare per te?"
+
+== MIRT_HELLO2>1
+"Hai ricevuto una lettera da Aridayre?"
+
+== MIRT_LETTER#1
+"Certo che l'ho ricevuta. E a te che importa?" Ti guarda con sospetto.
+
+== MIRT_LETTER>1
+"Credo che volesse diffamare Lord Phylund per ottenere potere."
+
+== MIRT_LETTER2#1
+"Proprio così. Lascia che ti renda le cose facili. $LINE Sono un Signore di Harbordale, e in quanto tale devo prendere molto sul serio un'accusa come quella mossa da Aridayre. È da tempo che rifletto su questa accusa. Per un Signore di Harbordale conviene tenere occhi e orecchie aperti. So da tempo della, ehm, situazione di Lord Phylund. Finora il pericolo più grande l'ha corso lui stesso. Se fosse stato una minaccia per la città, sarei intervenuto. È un brav'uomo, di buon cuore... e ora che può tornare a vederlo, ha una speranza." $LINE "Aspetterò, come ho aspettato finora, e vedrò cosa ne verrà fuori." $LINE
+
+== MIRT_LETTER2>1
+"Grazie, e buona giornata, Mirt lo Spietato."
+
+== KHARKOS_FIRSTHELLO#1
+Quest'uomo si muove silenzioso e senza paura nella foresta. "Salve, straniero," dice con cautela.
+
+== KHARKOS_FIRSTHELLO>1
+"Salve. Io sono $PLAYER."
+
+== KHARKOS_GREET#1
+"Piacere di conoscerti, $PLAYER." $LINE "Io sono Kharkos. Custodisco questo casino di caccia per Lord Phylund."
+
+== KHARKOS_GREET>1
+"Puoi dirmi qualcosa di Lord Phylund?"
+
+== KHARKOS_HELLO#1
+"Posso fare qualcosa per aiutarti?"
+
+== KHARKOS_HELLO>1
+"Puoi dirmi qualcosa di Lord Phylund?"
+
+== KHARKOS_HELLO>2
+"No. Grazie."
+
+== KHARKOS_HELLO2#1
+"Ti prego. Sono un uomo impegnato." Si volta per andarsene.
+
+== KHARKOS_HELLO2>1
+...
+
+== KHARKOS_PHYLUND#1
+"No. Lo conosco da tanto tempo, ed è un brav'uomo, ma lascio a te scoprirlo."
+
+== KHARKOS_PHYLUND>1
+"Grazie del tuo tempo. Ciao."
+
+== KHARKOS_PHYLUND2#1
+"No. Lo conosco da tanto tempo, ed è un brav'uomo, ma lascio a te scoprirlo." $LINE
+
+== KHARKOS_PHYLUND2>1
+"Sono un vecchio amico della signora Phylund. Ho conosciuto Lord Phylund e sono preoccupato."
+
+== KHARKOS_PHYLUND3#1
+Mentre Kharkos sta per rispondere, la conversazione è interrotta da un rumore nel bosco.
+
+== KHARKOS_PHYLUND3>1
+Ti prepari.
+
+== WOLF_DEAD#1
+Proprio mentre stai per sferrare il colpo mortale, Kharkos ti ostacola, deviando la tua mira e trasformando il colpo in un taglio non letale sopra l'occhio della bestia. $LINE I lupi ne approfittano per fuggire nella foresta.
+
+== WOLF_DEAD>1
+...
+
+== KHARKOS_WOLVES#1
+"Devo scusarmi, $PLAYER, ma non posso permetterti di uccidere i lupi di questa foresta." $LINE "La foresta ha bisogno di equilibrio, e uccidere i lupi significa che sopravviveranno più conigli, il che significa più pericoli per i nostri raccolti. Niente è senza conseguenze." Hai la sensazione che Kharkos stia cercando di nascondere qualcosa. $LINE "Ho saputo che il bambino della signora Phylund sta per nascere. Forse dovresti tornare alla tenuta dei Phylund..."
+
+== KHARKOS_WOLVES>1
+"Molto bene. Ora vado."
+
+== ALEK_HELLO#1
+"Come posso aiutarvi, signore?" Si guarda a destra e a sinistra, e quando vede che nessuno ascolta continua. "Posso procurarvi qualunque oggetto vi serva... basta chiedere." Poi strizza l'occhio e riprende a voce alta. "Tratto lame, soprattutto pugnali. I migliori del paese. Vi interessano?" Ti guardi intorno nella bottega e vedi che i pugnali in vendita sono consumati e quasi inservibili.
+
+== ALEK_HELLO>1
+"No. Grazie."
+
+== ALEK_HELLO>2
+"Vediamo i tuoi 'articoli speciali'."
+
+== ALEK_HELLO>3
+"Che c'entri tu con i licantropi?"
+
+== ALEK_HELLO2#1
+"Sei quel pazzo che parla di licantropi. Stammi lontano." E si volta e se ne va.
+
+== ALEK_HELLO2>1
+Lo lasci andare.
+
+== ALEK_HELLO2>2
+Lo afferri per il collo e lo fermi. "Adesso me lo dici!"
+
+== ALEK_HELLO3#1
+"Ho saputo che hai 'sistemato le cose'." $LINE "Spero che le 'situazioni' del passato non intralcino i nostri rapporti di lavoro."
+
+== ALEK_HELLO3>1
+"Vediamo i tuoi 'articoli speciali'."
+
+== ALEK_HELLO3>2
+Grugnisci e prosegui.
+
+== ALEK_WOLF#1
+"Ah ah ah. Questa è bella. I lupi mannari non esistono, amico mio."
+
+== ALEK_WOLF>1
+"Rispondimi subito, o ti faccio mangiare il tuo fegato, amico mio," dici sorridendo.
+
+== ALEK_WOLF>2
+"Ti prego, sto cercando di aiutare Lord Phylund."
+
+== ALEK_WOLF2#1
+"Parli come uno sciocco. Sparisci!" E si volta e se ne va.
+
+== ALEK_WOLF2>1
+...
+
+== ALEK_WOLF2>2
+Lo afferri per il collo e lo fermi. "Adesso me lo dici!"
+
+== ALEK_WOLF1#1
+Gli occhi dell'uomo si spalancano, terrorizzati. "D'accordo, d'accordo. Non farmi male!" $LINE Non accenni minimamente a lasciarlo andare. $LINE "È un piano di Lady Aridayre. Ha fatto attaccare lui da quegli uomini, per farlo diventare un lupo mannaro. Quando nascerà il bambino, intende screditare lui e la sua discendenza, facendo di suo figlio il vero padrone della tenuta dei Phylund. Poi ucciderà Lord Phylund e sua moglie... e il bambino."
+
+== ALEK_WOLF1>1
+"Dove sono adesso questi uomini?"
+
+== ALEK_WOLF3#1
+"Aspettano nella cripta della famiglia Phylund. C'è un ingresso segreto dal molo, che si usava per il contrabbando quando a capo della famiglia c'era Lord Urtos Primo. Visto che il bambino nascerà presto, li tiene ad aspettare nella cripta il suo segnale per uscire e attaccare." $LINE "Si entra dall'imbocco delle fogne nel magazzino più a nord del porto. Ecco una chiave per aprire il cancello."
+
+== ALEK_WOLF3>1
+"Bravo." Lo lasci andare.
+
+== ALEK_HELLO4#1
+"Ti ho detto tutto quello che so. Ti ho dato una chiave delle fogne. Non posso fare di più." Se ne va.
+
+== ALEK_HELLO4>1
+...
+
+== ARIDAYRE_CRYPT#1
+"Cosa?!? Tu! Come sei entrato qui?" $LINE "Non importa. Bene, uomini," dice con astuzia, "voi andate di sopra e sistemate il signore," sbuffa, "e la signora Phylund. A questi furfanti ci penso io!" $LINE Gli uomini si precipitano su per le scale mentre Aridayre tira fuori qualcosa dalla camicetta e comincia ad agitarlo con aria minacciosa.
+
+== ARIDAYRE_CRYPT>1
+Ti prepari.
+
+== ARIDAYRE_DEAD#1
+"Credi di aver vinto," dice con l'ultimo respiro, "ma ho già mandato la lettera su ciò che è diventato Urtos II a Mirt lo Spietato. E Lord Phylund sarà morto molto presto. Mio figlio vincerà comunque!"
+
+== ARIDAYRE_DEAD>1
+...
+
+== MIDWIFE_FIGHT#1
+"Oh, santo cielo, santo cielo!" $LINE "Ci sono dei lupi nelle stanze della Signora! Dei lupi!" $LINE
+
+== MIDWIFE_FIGHT>1
+Ti precipiti dentro.
+
+== MIDWIFE_DONE#1
+"Oh, grazie al cielo siete arrivati. Quei lupi erano orribili. Orribili!"
+
+== MIDWIFE_DONE>1
+Prosegui.
+
+== WOLF_DEAD2#1
+Mentre muore l'ultimo lupo all'attacco, il lupo rimasto si trasforma lentamente in Lord Phylund. $LINE Si precipita dalla moglie e dal neonato. "Siete feriti?" chiede, quasi in preda al panico. $LINE "Oh, mio caro Lord Phylund," dice lei, toccandogli le ferite. "Se solo me l'avessi detto. Ora capisco." Si guardano negli occhi.
+
+== WOLF_DEAD2>1
+Te ne vai.
+
+== REYF_HELLO#1
+"Ti interessa un'armatura di cuoio?"
+
+== REYF_HELLO>1
+"Sì, facciamo affari."
+
+== REYF_HELLO>2
+"No, grazie."
+
+== WALLORD_HELLO#1
+"La cotta di maglia ti tiene lontano dai guai."
+
+== WALLORD_HELLO>1
+"Facciamo affari."
+
+== WALLORD_HELLO>2
+"Più tardi."
+
+== VERIS_HELLO#1
+"Niente è più sicuro di un'armatura a piastre. Non lasciarti vendere da Wallord quella maglia di metallo da quattro soldi."
+
+== VERIS_HELLO>1
+"Vediamola."
+
+== VERIS_HELLO>2
+"No, grazie."
+
+== YERINYA_HELLO#1
+"Non c'è difesa migliore di un buon attacco, un attacco a distanza. Che ne dici?"
+
+== YERINYA_HELLO>1
+"Facciamo affari."
+
+== YERINYA_HELLO>2
+"Sto bene così, grazie."
+
+== BEYRI_HELLO#1
+"Posso interessarti a un'arma ben fatta?"
+
+== BEYRI_HELLO>1
+"Facciamo affari."
+
+== BEYRI_HELLO>2
+"Sto bene così, grazie."
+
+== DOGRAL_HELLO#1
+"Benvenuto alla Gola Assetata. Come posso aiutarti?"
+
+== DOGRAL_HELLO>1
+"Cosa succede a Octavia di questi tempi?"
+
+== DOGRAL_HELLO>2
+"Grazie."
+
+== RUMOR1#1
+"Ah! Mi chiedi delle voci? Ultimamente ne ho sentite di bellissime." $LINE "Si parla della donna gigante nelle Ossa del Drago, e delle creature che ti rubano la forma. E poi ci sono questi ragni più grossi di te e me messi insieme, e i non morti nell'antica città di Aldar!"
+
+== RUMORS>1
+"Donna gigante?"
+
+== RUMORS>2
+"Ladri di forme?"
+
+== RUMORS>3
+"Ragni giganti?"
+
+== RUMORS>4
+"E i non morti?"
+
+== RUMORS>5
+"Grazie. Vado per la mia strada."
+
+== UNDEAD#1
+"Aldar era una città distrutta durante le guerre. Ora per le sue strade camminano solo i morti. Sta' particolarmente attento alle mummie... possono rubarti l'esperienza di una vita!"
+
+== GIANT_WOMAN#1
+"Oh, sì. Questa l'ho sentita da un mercante affidabile. È grande il doppio di qualunque uomo, con capelli verdi e occhi di fuoco. Vive sui monti delle Ossa del Drago, nell'estremo ovest. Ho sentito dire che racconta una storia su un'arma magica."
+
+== SHAPE_STEALING#1
+"Ci sono queste creature che ti mordono e poi ti rubano l'aspetto. Si dice che vivano nel nord-ovest della foresta di Gilgamesh. Gli danno la colpa di ogni genere di guai... soprattutto gli uomini, che le usano come scusa per tradire le mogli, ci scommetto! 'Davvero, cara, non ero io, era uno di quei mutaforma.'"
+
+== GIANT_SPIDER#1
+"Ecco, questa so per certo che è vera! Nella Gilgamesh vivono questi ragni giganti dal morso velenoso e letale. Ho sentito dire che il vecchio Urtos Primo (pace all'anima sua) una volta ne catturò uno durante una battuta di caccia."
+
+== RHALAR_HELLO#1
+"Tratto provviste. A ogni viaggiatore ne servono. Io faccio in modo che un viaggiatore possa viaggiare spendendo poco."
+
+== RHALAR_HELLO>1
+"Tornerò più tardi."
+
+== RHALAR_HELLO>2
+"Facciamo affari."
+
