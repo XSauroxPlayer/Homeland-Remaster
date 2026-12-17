@@ -8,8 +8,10 @@
 //
 // Keys: Sound, Midi (volumes), Windows (0 = full screen), Build, Demo, SrcDir
 // (where the CD files are looked for when missing), ScreenWidth, ScreenHeight,
-// ScreenScale (0 = automatic), HDCharacters. A missing key has the value the
-// original installer wrote, or 0. HOMELAND_INI=<path> (tests) names another file.
+// ScreenScale (0 = automatic), HDCharacters, Language (en, it; auto or missing =
+// Italian on an Italian Windows, else English; the launcher writes it). A missing
+// key has the value the original installer wrote, or 0. HOMELAND_INI=<path>
+// (tests) names another file.
 
 #pragma once
 
@@ -19,3 +21,10 @@ CString GetSettingString( const char *name );
 
 // Folder of Homeland.exe, with a trailing backslash.
 CString GetGameDir();
+
+// The language of the texts: "en" or "it".
+const CString &GetLanguage();
+// A game file in the chosen language: <game dir>\Lang\<language>\<the path below
+// the game dir, or the file name> if that exists, else the path itself. Lang\en
+// holds original files with their mistakes mended (tools/lang.py FIXES).
+CString LangFile( const CString &szPath );

@@ -53,7 +53,7 @@ public:
 	int DrawString( Image *pImage, CPoint ptDraw = CPoint(-1,-1), 
 		CRect rcClipRect = CRect(0,0,640,480));
 
-	enum { ALPHABET_SIZE = 96 };
+	enum { NUM_ACCENTS = 16, ALPHABET_SIZE = 96 + NUM_ACCENTS };  // remaster: accented letters (tools/font.py)
 	static Image AlphaBet;
 	static CRect m_rcLetter[ ALPHABET_SIZE ];
 	static Image *m_pLetterImage[ ALPHABET_SIZE ];

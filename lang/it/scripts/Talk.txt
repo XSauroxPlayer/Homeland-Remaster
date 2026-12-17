@@ -1,0 +1,5 @@
+== NAEGLE_HELLO#1
+"Buone notizie per te, figliolo. So che il lavoro qui alla fattoria non ti ha mai reso del tutto felice. Francamente," dice con un mezzo sorriso, "non riesco proprio a capirlo. Non c'è niente di meglio che sentire la terra grassa tra le dita... ma ne abbiamo già parlato." $LINE "Ho sentito che alla Locanda di Fine Strada c'è una donna che viene da fuori... cerca qualcuno per un certo lavoro. Forse dovresti andare a parlarle."
+
+== NAEGLE_HELLO>1
+"Grazie, papà. Vado a parlarle."

@@ -49,6 +49,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves it out
 from esrgan import upscale_array
+from font import ACCENTS
 
 SRC = Path(__file__).resolve().parent.parent / 'src'
 UI_SOURCES = ['MainFrm.cpp', 'DirectDraw.cpp', 'MenuFlipWnd.cpp', 'EquipWnd.cpp', 'NewGame.cpp', 'SetupWnd.cpp',
@@ -135,13 +136,16 @@ def font(path):
     lo = np.array(Image.open(path)) == FONT_LETTER
     (cw, ch), ttf = FONT_CELL, ImageFont.truetype(FONT_TTF, FONT_SIZE)
     ink = np.zeros((2 * lo.shape[0], 2 * lo.shape[1]), bool)
-    for i in range(1, 2 * FONT_ROW - 1):  # from '!'; the 2nd row has one letter less
+    # from '!'; the 2nd row has one letter less; the 3rd has the accented letters
+    letters = [(i, chr(32 + i)) for i in range(1, 2 * FONT_ROW - 1)]
+    letters += [(2 * FONT_ROW + k, a) for k, a in enumerate(ACCENTS)]
+    for i, letter in letters:
         r, c = divmod(i, FONT_ROW)
         ys, xs = np.nonzero(lo[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw])
         if len(xs) == 0:
             continue
         im = Image.new('L', (4 * cw, 4 * ch))
-        ImageDraw.Draw(im).text((cw, ch), chr(32 + i), font=ttf, fill=255)
+        ImageDraw.Draw(im).text((cw, ch), letter, font=ttf, fill=255)
         g = np.array(im) > 110
         gy, gx = np.nonzero(g)
         g = g[gy.min():gy.max() + 1, gx.min():gx.max() + 1]

@@ -43,6 +43,30 @@ CString GetSettingString( const char *name )
 	return sz;
 }
 
+const CString &GetLanguage()
+{
+	static CString s_szLang;
+	if (s_szLang.IsEmpty()) {
+		CString sz = GetSettingString( "Language" );
+		sz.MakeLower();
+		if (sz != "en" && sz != "it")
+			sz = PRIMARYLANGID( GetUserDefaultUILanguage() ) == LANG_ITALIAN ? "it" : "en";
+		s_szLang = sz;
+	}
+	return s_szLang;
+}
+
+CString LangFile( const CString &szPath )
+{
+	const CString szDir = GetGameDir();
+	CString szRel = szPath;
+	if (szRel.GetLength() > szDir.GetLength() && _strnicmp( szRel, szDir, szDir.GetLength() ) == 0)
+		szRel = szRel.Mid( szDir.GetLength() );
+	else szRel = szRel.Mid( szRel.ReverseFind( '\\' ) + 1 );
+	const CString szLang = szDir + "Lang\\" + GetLanguage() + "\\" + szRel;
+	return ::GetFileAttributes( szLang ) != INVALID_FILE_ATTRIBUTES ? szLang : szPath;
+}
+
 CString GetGameDir()
 {
 	char path[MAX_PATH];

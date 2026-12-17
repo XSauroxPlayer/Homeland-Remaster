@@ -69,7 +69,7 @@ BOOL CDDString::BuildAlphabet() {
 	CDDString::AlphaBet.SetColorKey( 2 );
 	CDDString::AlphaBet.m_iPersistent = 1;
 	//CDDString::AlphaBet.m_iNoColorKey = 1;
-	if (!CDDString::AlphaBet.Set( 13, 16, 0, 0, IDB_ALPHABET3, 48, 2 )) return FALSE;
+	if (!CDDString::AlphaBet.Set( 13, 16, 0, 0, IDB_ALPHABET3, 48, 3 )) return FALSE;
 	if (!CDDString::AlphaBet.DirectDrawInit()) return FALSE;
 
 	int i=0;
@@ -79,8 +79,10 @@ BOOL CDDString::BuildAlphabet() {
 	int iLetterHeight = 16; //16;
 	int iLeft = 0, iRight = iLetterWidth;
 	BYTE *pByte = pBitmap->m_pBits;
-	for (i=0; i<2; i++) { // rows
-		for (int j=0; j<48-i; j++) { // columns (-1 on 2nd row)
+	for (i=0; i<3; i++) { // rows
+		// columns: 48, 47 on the 2nd row; remaster: the 3rd row has the accented letters
+		const int iColumns = i < 2 ? 48 - i : NUM_ACCENTS;
+		for (int j=0; j<iColumns; j++) {
 			CRect rcLetter( j * iLetterWidth, i * iLetterHeight,  
 				(j+1)*iLetterWidth, (i+1)*iLetterHeight ); // cell bounding box
 
@@ -189,6 +191,13 @@ int CDDString::CharSize( const char &c ) {
 // (The text measuring used to index outside the alphabet for those, and the
 // word wrap could then loop forever.)
 int CDDString::LetterIndex( char c ) {
+	// remaster: Windows-1252 letters with a cell on the font's 3rd row (tools/font.py ACCENTS)
+	static const char szAccents[] = "\xE0\xE1\xE8\xE9\xEC\xED\xF2\xF3\xF9\xFA\xC0\xC8\xC9\xCC\xD2\xD9";
+	static_assert( sizeof(szAccents) - 1 == NUM_ACCENTS, "accents" );
+	if ((unsigned char) c >= 0x80) {
+		const char *p = strchr( szAccents, c );
+		if (p != NULL) return 96 + (int) (p - szAccents);
+	}
 	static const char *const szFrom = "\x91\x92\x93\x94\x96\x97"
 		"\xC0\xC1\xC2\xC3\xC4\xC5\xC7\xC8\xC9\xCA\xCB\xCC\xCD\xCE\xCF\xD1"
 		"\xD2\xD3\xD4\xD5\xD6\xD9\xDA\xDB\xDC\xDD"
@@ -258,8 +267,8 @@ int CDDString::CreateBitmap() {
 		Image *pImage = m_pLetterImage[ iWhich ];
 		int iWidth = m_rcLetter[ iWhich ].Width();
 		int iWhichX = m_iWhichLetter[ iWhich ];
-		int iWhichY = ( iWhichX > 47 ) ? 1 : 0;
-		if (iWhichY) iWhichX -= 48;
+		int iWhichY = iWhichX / 48;  // remaster: 3 rows (accents on the 3rd)
+		iWhichX %= 48;
 		int iDelX = iWhichX * m_iWidthLetter[ iWhich ] - m_rcLetter[ iWhich ].left;
 		pImage->put( m_pStringImage[m_iWhichEntry]->m_pSurf[0].m_pDDSurface, 
 			CPoint3D( iXOffset + iDelX, 0, 0),

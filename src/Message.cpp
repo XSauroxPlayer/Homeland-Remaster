@@ -11,6 +11,7 @@
 #include "FileErrors.h"
 #include "Money.h"
 #include "Walls.h"
+#include "Settings.h"
 #include "Sign.h"
 #include "Spells.h"
 #include "TimeOfDay.h"
@@ -110,7 +111,7 @@ int CMessageNode::MessageLoad() {
 
 	try
 	{
-		m_pFile = new CFile( m_szFileName, CFile::modeRead | CFile::shareDenyNone );
+		m_pFile = new CFile( LangFile( m_szFileName ), CFile::modeRead | CFile::shareDenyNone );
  
 		m_pArchive = new CArchive ( m_pFile, CArchive::load );
 
@@ -2471,7 +2472,7 @@ int CMessageNode::Goto( CString &szPhrase ) {
 	m_iLineNum = 0;
 	try
 	{
-		m_pFile = new CFile( m_szFileName, CFile::modeRead | CFile::shareDenyNone );
+		m_pFile = new CFile( LangFile( m_szFileName ), CFile::modeRead | CFile::shareDenyNone );
  
 		m_pArchive = new CArchive ( m_pFile, CArchive::load );
 
