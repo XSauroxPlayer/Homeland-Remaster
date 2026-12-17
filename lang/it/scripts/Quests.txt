@@ -1,0 +1,63 @@
+== GUARDIENNE1_HELLO#1
+"Bene, bene, cosa abbiamo qui?" $LINE Questa donna gigante, con occhi, capelli e vestiti verdi, si china per esaminarti più da vicino. Annusa l'aria e annuncia: "Un mago? Di questi tempi se ne vedono sempre meno. Suppongo che tu venga a cercare l'Ammazzademoni?"
+
+== GUARDIENNE1_HELLO>1
+"No, vado per la mia strada."
+
+== GUARDIENNE1_HELLO>2
+"Sono qui a prendere l'Ammazzademoni."
+
+== GUARDIENNE1_HELLO>3
+"L'Ammazzademoni?"
+
+== GUARDIENNE2_HELLO#1
+"Vieni a cercare l'Ammazzademoni, eh? Credo che sia un errore."
+
+== GUARDIENNE2_HELLO>1
+"No, vado per la mia strada."
+
+== GUARDIENNE2_HELLO>2
+"Sono qui a prendere l'Ammazzademoni."
+
+== GUARDIENNE2_HELLO>3
+"L'Ammazzademoni?"
+
+== GUARDIENNE3_HELLO#1
+"È chiaro che sei venuto a cercare l'Ammazzademoni. Sono certa che le mie sorelle ti hanno avvertito, ma io sono l'ultima Guardiana, e devo avvertirti ancora una volta. Se mi sconfiggi e ottieni l'Ammazzademoni, stai pur certo che c'è chi verrà a cercarla. Rischi molto."
+
+== GUARDIENNE3_HELLO>1
+"Vado per la mia strada."
+
+== GUARDIENNE3_HELLO>2
+"Sono qui a prendere l'Ammazzademoni."
+
+== GUARDIENNE3_HELLO>3
+"L'Ammazzademoni?"
+
+== GUARDIENNE_FIGHT#1
+"Allora devi passare sul mio corpo. Non preoccuparti per me, perché molto probabilmente sarò io a distruggerti. E se anche mi sconfiggi, tornerò semplicemente al mio piano infernale ad aspettare una nuova missione."
+
+== GUARDIENNE_FIGHT>1
+Ti prepari.
+
+== GUARDIENNE_DEMONSLAYER#1
+"Non hai mai sentito parlare dell'Ammazzademoni? Interessante. L'Ammazzademoni è una spada, forgiata in un altro mondo, creata al solo scopo di uccidere chi viene dai reami considerati demoniaci."
+
+== GUARDIENNE_OPTIONS>1
+"Parlami dell'Ammazzademoni."
+
+== GUARDIENNE_OPTIONS>2
+"Demoniaci?"
+
+== GUARDIENNE_OPTIONS>3
+"Forgiata in un altro mondo?"
+
+== GUARDIENNE_OPTIONS>4
+"Devo ottenere l'Ammazzademoni."
+
+== GUARDIENNE_DEMONIC#1
+"Domanda interessante, questa... anche se non molto ben formulata. Esiste un sottoinsieme di piani del multiverso i cui abitanti sono di solito noti come 'Demoni'. Per lo più gli abitanti di questi piani si sono fatti per questo una pessima reputazione." $LINE "I Demoni di solito si classificano in base a due criteri. Il primo è che sono fabbricati con la magia. Questo non significa che, una volta creati, non possano procreare... alcuni possono e altri no. Ma di solito un Demone viene creato per uno scopo." $LINE "Il secondo criterio è che di solito sono noti per le loro azioni malvagie. Di solito è questo il loro unico scopo fin dalla creazione. Vengono mandati a uccidere qualcuno, o molti qualcuno, a volte un mondo intero. Da qui viene la loro cattiva reputazione." $LINE "A volte i confini sono sfumati... i Fratelli di Ghiaccio e le Sorelle del Fuoco sono entrambi Demoni, nel senso che furono creati dalla magia, per scopi ormai sconosciuti. In questo mondo ho visto entrambe le razze compiere azioni malvagie e atti di grande bontà. Eppure le Sorelle del Fuoco sono considerate più spesso Demoni, e i Fratelli di Ghiaccio no. In verità, o lo sono entrambi o nessuno dei due." $LINE "E poi, per fare un altro esempio, prendi me e le mie sorelle. Siamo state create per custodire l'Ammazzademoni, un'arma forgiata con la magia, in verità essa stessa un Demone, creata per uccidere altri Demoni. È vero che uccido chiunque tenti di raggiungere l'Ammazzademoni, ma non credo di essere malvagia per natura. Anzi, forse aiuto il multiverso. Perché se l'Ammazzademoni finisse nelle mani sbagliate..." ridacchia tra sé, "si scatenerebbe l'inferno." Sorride della sua stessa battuta.
+
+== GUARDIENNE_FORGED#1
+"Oh, sì. L'Ammazzademoni non è stata forgiata qui. È soltanto nascosta qui, e custodita da me e dalle mie sorelle, che siamo state create al solo scopo di custodirla. L'Ammazzademoni è un'arma potentissima, e può servire a commettere grandi atrocità." $LINE "L'Ammazzademoni fu forgiata all'Inferno, da un Diavolo molto potente. Quell'arma è essa stessa un Demone. Io sono qui per assicurarmi che non torni a chi l'ha creata... né a nessun altro."
+
