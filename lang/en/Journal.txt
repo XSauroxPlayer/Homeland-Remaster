@@ -1,0 +1,171 @@
+# The journal (J key, remaster): CMainFrame::OpenJournal shows the chapters with at least one
+# entry, each entry when its condition holds on the game's script variables (SET in the
+# scripts, 0 when never set). Conditions: Var=N, Var>=N, Var<N, joined by &.
+# "@key = text" are the window's own words. Lines of the game's book format: $PLAYER, $DOG.
+# The Italian file lang/it/Journal.txt has the same lines in the same order.
+@title = Journal
+@intro = You leaf through your journal.
+@empty = Your journal is still empty.
+@close = Close the journal.
+
+== WhiteWater
+NaegleFirst>=1 | Your father, Naegle, told you that a stranger in town is offering work far from the farm.
+KnowBadSales>=1 | Maleki has no work for you this year: his crops are poor, and Tjerry says the markets up north are bad.
+KnowBadSales>=3 | Tjerry says the Legions of Light are mobilizing, raising taxes and taking away the young men. Tavish is said to have once been with the Legions.
+TavishInLegion>=2 | Tavish admitted that she was a physician for the Legions of Light before she came to WhiteWater.
+TavishInLegion>=3 | According to Tavish, the Legions are a military cult whose only purpose now is to hunt and destroy magic.
+MalekiMission>=2 | Maleki asked you for some cheerful flowers. They grow on the bank of the river to the east, where it meets the sea.
+MalekiMission>=4 | The flowers are for Tavish, but Maleki is too shy to bring them himself.
+MalekiMission>=5 | You brought the flowers to Tavish.
+MalekiMission>=7 | Tavish asked Maleki to come by. Overjoyed, he gave you his grandfather's sword.
+TjerryJob>=2 | Tjerry asked you to fetch some plant seeds from Fyela.
+TjerryJob>=5 | Fyela will not part with her seeds. Tjerry suggests telling her who they are really for: Lupan.
+TjerryJob>=6 | At the mention of Lupan, Fyela handed over the seeds.
+MetLupan>=1 | Lupan grows plants with useful properties and sells the drinks he brews from them.
+FyelaQuest>=1 | Tavish thinks magic might save a sick woman, and that Fyela is rumored to have magical powers.
+FyelaQuest>=3 | Fyela angrily denies being a magician.
+FyelaQuest>=4 | Tavish fears the sick woman is lost.
+TjerrySandra>=2 | Tjerry wants to talk to the traveling stranger herself.
+SandraMission>=1 | The stranger, who calls herself Irene, hired you to retrieve the Stone of Night from ruins deep in the forest south of town. She says she cannot enter them herself.
+KeeganJoins>=1 | Keegan refuses to be left behind and is coming along.
+
+== The Ruins
+KnowBrocillius>=1 | The diary of Maglius tells how the Child Prophets sealed themselves inside this library, to preserve it for the return of the Lost Child.
+KnowBrocillius>=2 | A ghoulish prophet blamed Brocillius for the experiments that killed them.
+speaktobook>=1 | The Child Prophet Dianna asked you to fulfill the prophecy: retrieve the Stone and break the spell, so the prophets can rest.
+braccusdelay>=1 | Braccus is testing you with questions, to learn whether you are truly the One he has waited two hundred years for.
+LostStone>=1 | You handed the Stone of Night to Braccus. Its light turned to darkness, and he vanished with it, leaving you to rot in the pit.
+
+== Leaving WhiteWater
+LostStone>=2 | Back in WhiteWater you found Irene badly hurt, and healed her with a magic you did not know you had.
+outcast>=1 | Because you used magic, the town wants you banished.
+KeriOutcast>=1 | Your mother, Keri, is outraged that anyone would cast her son out for healing.
+SandraStory>=1 | Irene is really Sandra, Tobe's wife, who staged her own death to hide her magic. The mage Calidon trained her to stop the DeadLord.
+TobeLeaving>=1 | Tobe the tanner hates magic, but for your father's sake he will sell you what he can.
+KeeganJoins>=2 | You left WhiteWater with Sandra, through the gate Trenton opened for you.
+ParentsReturned>=1 | You came home at last, and told your parents the whole story of your journey.
+
+== Lauriston
+KnowSunkAndMurdered>=1 | In Lauriston, the Lady in Blue has sunk, and the wives of her sailors are being murdered. King Hafenwyd summoned Sandra at once.
+Detective>=1 | Since you are an outsider, the King trusts you more than anyone in the city. He asked you to talk to people and find out what is happening.
+MetClegg>=1 | Clegg, son of one of the sailors of the Lady in Blue, is withdrawn and lost in his thoughts.
+NwyfrePlan>=1 | Nwyfre plans to lock every door and window at night and keep watch with her daughter Llin.
+KnowMurder>=1 | Another wife of a sailor of the Lady in Blue has been murdered: Nwyfre, Llin's mother.
+PendrwinVoices>=1 | Pendrwin heard voices at night: Llin's, and a man's he could not place, though it sounded familiar.
+HroldisBreakin>=1 | Hroldis reports that his home was broken into and a knife was stolen.
+ErulfyddPendrwin>=1 | Erulfydd lost a load of fine weapons, bound for the BuolkaFulk, when the Lady in Blue sank.
+CleggKnowFarthimDead>=1 | Clegg has been seeing his dead father, who said things he would never have said in life.
+KnowGhosts>=2 | Farthim confessed: he used the children to summon the ghosts of their fathers and make them kill their wives, with power from the new Lord of the Dead. He fled through a secret door.
+FarthimDead>=1 | Farthim is dead. As he died, another voice spoke through him: "Hurry, $PLAYER. I am awaiting thee."
+KingKnowsMurderer>=1 | You told the King that Farthim was behind the murders.
+CleggEarth>=3 | You carried the knife to Llin, and her bead necklace to Clegg.
+MetCalidon>=1 | Calidon told you about the catacombs: tunnels built before the Wizard Wars to train young mages, with a way into the palace.
+TrainingDay>=1 | A book of training began to teach you the flows of earth.
+TrainingDay>=2 | The book taught you the flows of water.
+TrainingDay>=3 | The book taught you the flows of fire.
+TrainingDay>=4 | The book taught you the flows of air.
+EarthTestBegan=1 | Before the test of earth, you must name the Old God of Earth. Calidon sends you to the King.
+KnowSamirus>=1 | Clegg remembers the old stories: the Old God of Earth was Samirus.
+EarthTestBegan>=2 | You completed the test of earth.
+WaterTestBegan=1 | Before the test of water, you must name the Old God of Water. Hroldis of the BuolkaFulk would know.
+KnowPhebroze>=1 | Hroldis says Phebroze rules the water and the fates of the sailors.
+WaterTestBegan>=2 | You completed the test of water.
+FireTestBegan=1 | Before the test of fire, you must name the Old God of Fire. Glurath or Farthim, from volcanic Necru, would know.
+KnowEbomalurus>=1 | Glurath says the Old God of Fire was Ebomalurus.
+FireTestBegan>=2 | You completed the test of fire.
+AirTestBegan=1 | Before the test of air, you must name the Old God of Air. Only Calidon can help.
+KnowRaskad>=1 | Calidon told you of Raskad, the Old God of Air.
+AirTestBegan>=2 | You completed the test of air and became an Initiate. Your key opens the Archives.
+WizOfLight>=1 | The Wizards of Light, the magic arm of the Armies of Light, are bound to the Legions by an Oath.
+LegOfLight>=1 | The Legions of Light, the armed arm, are bound to the Wizards by their own Oath.
+GaveMedallion>=1 | The secret of the Wizard's Oath was lost generations ago. Calidon gave you a medallion: from the Altar north of Lauriston it teleports you into the Citadel of Light, in the Gilgamesh Forest.
+TrainingDay>=5 | Calidon warns that you are running out of time.
+MetTobe>=1 | Tobe, the tanner from WhiteWater, found Sandra alive.
+CalidonFlee>=1 | You must flee Lauriston. Hroldis has a fast ship and owes you a favor; Sandra stays with Calidon.
+TobeHasScales>=1 | Tobe will try to fashion a covering for $DOG out of dragon scales.
+CasMeeting>=1 | Cas, the strange beast, thanked you for ridding the land of the SnowPuffs, and took $DOG aside.
+AnimalSpeak>=1 | Cas taught $DOG the spell to speak with animals.
+HoundsLoose>=1 | Cas led her Hounds out into the world.
+
+== Buolkaloch
+KnowRyling>=1 | The words "Blood Debt" convinced Ryling to hide you among the BuolkaFulk.
+KalebSplit>=1 | Your training begins: you and $DOG train apart, $DOG with the Kennel Master.
+RylingMissions>=1 | You passed all the Training Tests. General Thogrir has your first mission.
+ThogrirMission1>=1 | First mission: gather sulfur in the Blizzurd Caves, the westernmost ice caves in the north.
+ShantraJoin>=1 | Shantra joined you for the mission.
+ThogrirMission1>=2 | Shantra warns that sulfur mixed with the Shard gives off great heat: it must be gathered with care.
+ThogrirMission1>=3 | The sulfur is delivered: your second mission awaits.
+ThogrirMission2>=1 | Second mission: shifting ice has trapped a search party in the Mendenes. Find it.
+IceBook>=1 | A book of ice shattered in your hands, and an angel appeared.
+ThogrirMission2>=2 | The IceBrother called you the Oath Breaker, the one who will lead him to his doom, and let you go.
+TM2B>=1 | The Blizzurds, long thought gone, are still alive deep in the ice.
+ThogrirMission3>=1 | Vendel's search party found the largest deposit of the Shard ever seen, in the Krystalls.
+ThogrirMission3>=2 | Ice crystals block the way to the Shard: Vendel hopes your fire can melt them.
+ThogrirMission3>=3 | Vendel betrayed you: he means to sink the Shard in the ocean, freeze the world and let the Blizzurds roam free.
+ThogrirMission>=4 | UgLi loaded the Shard onto Captain Sar's ship.
+KilledUg>=1 | The Ug brute was tougher than his kin: he must have had magical aid.
+KilledUg>=2 | General Thogrir paid you in tokens for the Ug, and let you keep its sword and amulet.
+ThaenaMission1>=1 | Thaena lent you White Death, a SnowCat, for your mission.
+ThaenaMission2>=1 | Thaena lent you Sheer Carnage, a ClearHound, to see through the shifting mountains.
+ThaenaMission3>=1 | Thaena suggests asking Vendel about the Familiar spell, to bond with $DOG.
+FamiliarDog>=1 | The Familiar spell bound you and $DOG.
+FamiliarKeegan>=2 | The Familiar spell bound you and Keegan.
+
+== Harbordale
+TjerryLetter>=1 | Lythis, now married and expecting, sent a letter through Tjerry: show it to the guards in Harbordale.
+GateOpen>=1 | The guard let you in: Lady Phylund is in the large building to the southeast.
+PhylundMet>=1 | Lythis begs her husband, Lord Urtos Phylund, not to leave again with the baby due any day.
+MetGast>=1 | Gast is a friend of the Phylund family.
+GastSpeech>=1 | Gast lost Lord Urtos in the northern Gilgamesh Forest one night, and found no trace of him.
+GastSeen>=1 | Urtos now drinks at the Thirsty Throat with men Gast would never have expected.
+KnowAlek>=1 | One of them is Alek Lenter, who will do anything for copper, as long as it is behind someone's back.
+GastSeen>=2 | Urtos admitted meeting the three men at the Thirsty Throat.
+AlekInform>=1 | The wolves wait in the crypt of the Phylund family for the baby to be born. A secret entrance leads there from the wharf.
+WolfAttack>=1 | Kharkos turned your blow aside: the wolf escaped with a cut over its eye.
+WolfAttack>=2 | Lord Phylund has a nasty cut over his eye...
+PhylundDone>=1 | The last wolf turned back into Lord Phylund, who ran to his wife and newborn child.
+AlekInform>=2 | Lord Urtos thanked you for saving his wife, his son and his soul.
+
+== Melcor's Tower
+SeenPicture>=1 | A portrait shows an old wizard in front of this tower, a book in his hand: Melcor.
+HaveMelcorsKey>=1 | You took the stone key from the neck of Melcor's statue.
+KnowReversal>=1 | Melcor's notes: the spell can be broken by a strong flow of fire. A fireball seems to do the trick.
+BraccusBond>=1 | Melcor is awake, and his bond with the Legions is renewed. But the Stone is part of the Void: used near him, it would fling him back to his homeworld.
+
+== The Isle of Winds
+KaerolMet>=1 | Kaerol greeted you at the mountain pass, amazed that a ship crossed the Sea of Storms.
+SuessMet>=1 | You met Mage Suess.
+VoidSeen>=1 | You saw the Void: a pit of blackness full of dancing lights, in patterns you seem to remember.
+HeardVoid>=2 | You told Kaerol your story: the Stone lost to Braccus, Melcor, Buolkaloch, and the Devourer of Souls who bars the Dragons' way back through the Void.
+DragonRescuePlan=1 | Kaerol has a plan to bring back a Dragon, and went to prepare it with Suess.
+DragonRescuePlan=-1 | You turned down Kaerol's plan.
+DragonRescuePlan>=2 | Gather Dragon scales in the Dragon Caves and set one in each of the four activators: the Void will open on a path to a Dragon in another world. Convince it to come back.
+KaerolDragon>=2 | Kaerol herself is the Dragon Suess once brought back through the Void.
+RetrievedDragon>=1 | The other-worlder you found ran into the Void shouting, "I am the Avatar!"
+DragonKaerolHello>=1 | The Dragon thanked you and taught you a spell to summon it for a ride, out in the open.
+DevourerKnows>=1 | The Devourer of Souls answered: "Go and get the Stone. I will aid thee."
+KnowAltar3>=1 | Braccus, half dead, keeps your pact: bring the Stone to the Isle of the Dead, through the Altar of Light on Necru.
+SuessDone>=1 | Suess congratulated you: you have done it.
+
+== The Isle of the Dead
+KnowBeliryn>=1 | Beliryn was Nassar's apprentice, before Nassar went down to stop this madness.
+KnowNassar>=1 | Nassar fell to the Soulless and became a DeadLord, yet he is still himself.
+GotBook>=1 | The gong rang, and Nassar went into the House of the Dead to look for the Book of Shadows.
+KnowMirror>=1 | The Book of Shadows explains the Spell of Mirrors, which swaps Life and its Shadow. Never cast it on the Void itself.
+KnowMaskim>=1 | The Maskim come from the vilest planes of Hell and are almost immune to magic. Rumor says only the DemonSlayer can defeat them; a bond with another life might keep you alive long enough to strike.
+MetGuardienne>=1 | The DemonSlayer is a sword forged in another world to slay demons. Three Guardiennes protect it.
+KnowElvenara>=1 | Elvenara looks sixteen but is fifty-five: her potions keep her young.
+KnowAelor>=1 | Scribbled on an altar: 'Aelor'.
+KnowBiltar>=1 | Scribbled on an altar: 'Biltar'.
+KnowCaalee>=1 | Scribbled on an altar: 'Caalee'.
+KnowDom>=1 | Scribbled on an altar: 'Dom'.
+KnowEelor>=1 | Scribbled on an altar: 'Eelor'.
+KnowFiltar>=1 | Scribbled on an altar: 'Filtar'.
+KnowGaalee>=1 | Scribbled on an altar: 'Gaalee'.
+KnowHom>=1 | Scribbled on an altar: 'Hom'.
+KnowIelor>=1 | Scribbled on an altar: 'Ielor'.
+KnowJiltar>=1 | Scribbled on an altar: 'Jiltar'.
+KnowKaalee>=1 | Scribbled on an altar: 'Kaalee'.
+KnowLom>=1 | Scribbled on an altar: 'Lom'.
+KnowMelor>=1 | Scribbled on an altar: 'Melor'.
+KnowNiltar>=1 | Scribbled on an altar: 'Niltar'.

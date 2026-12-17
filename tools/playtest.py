@@ -265,7 +265,7 @@ WALK = {"1": (0x61, 79), "2": (0x62, 80), "3": (0x63, 81), "4": (0x64, 75), "6":
 def act(pid, frame, a):
     if a.startswith("key:"):
         k = a[4:]
-        vk = int(k, 0) if k.isdigit() or k.startswith("0x") else ord(k.upper())
+        vk = int(k, 0) if len(k) > 1 and (k.isdigit() or k.startswith("0x")) else ord(k.upper())  # key:1 is the 1 key
         h = focus(frame)
         u.PostMessageW(h, WM_KEYDOWN, vk, 0); u.PostMessageW(h, WM_KEYUP, vk, 0)
         a += f" -> {h:#x}{' (frame)' if h == frame else ''}"

@@ -447,6 +447,9 @@ void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		// editor's talk mode); trading starts from the talk, as with a click
 		if (!IsControlLocked() && !m_iImmobile) TalkToNearest();
 	}
+	else if (nChar == 'J') {  // remaster: the quest journal
+		if (!IsControlLocked()) OpenJournal();
+	}
 	else if (nChar == ' ' || nChar == 'P') { // space bar
 		if (!m_iImmobile && m_pTargetHolder != NULL) {
 			// found target for spell or use item 

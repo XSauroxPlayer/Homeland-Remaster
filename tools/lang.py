@@ -10,7 +10,9 @@ Check and build also do the interface texts (src/Translate.h): the lines
 (which wins), `#` comments, become <game dir>\Lang\<lang>\Strings.txt. A line with
 printf fields (%s, %d...) is a pattern: the translation must have the same fields
 in the same order. Build also makes the pictures of lang\<lang>\images.txt
-(tools/langimg.py) and copies lang\<lang>\*.html (the manual) next to the game.
+(tools/langimg.py), copies lang\<lang>\*.html (the manual) next to the game, and
+lang\en\Journal.txt (the J key's journal) there too, lang\<lang>\Journal.txt into
+<game dir>\Lang\<lang>.
 
 A script is lines of commands (NODE, IF, SET, OPTIONS, TAKEITEM $Item$ ...) and
 text. Only the text is translated, so the commands, flags, node and item names
@@ -274,6 +276,11 @@ def main():
         for page in (REPO / 'lang' / lang).glob('*.html'):  # the manual, next to the game
             (game / page.name).write_bytes(page.read_bytes())
             print(game / page.name)
+        # the journal (J key): English next to the game, a translation in Lang\<lang>
+        (game / 'Journal.txt').write_bytes((REPO / 'lang' / 'en' / 'Journal.txt').read_bytes())
+        if (REPO / 'lang' / lang / 'Journal.txt').exists() and lang != 'en':
+            (game / 'Lang' / lang / 'Journal.txt').write_bytes((REPO / 'lang' / lang / 'Journal.txt').read_bytes())
+            print(game / 'Lang' / lang / 'Journal.txt')
         if (REPO / 'lang' / lang / 'images.txt').exists():  # the words drawn in pictures
             subprocess.run([sys.executable, '-I', str(REPO / 'tools' / 'langimg.py'), str(game), lang], check=True)
 

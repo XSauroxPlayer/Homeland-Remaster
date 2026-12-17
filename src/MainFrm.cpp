@@ -1593,6 +1593,15 @@ BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
 		pMouse->OnMouseInput();
 	}
 
+	// remaster: 1-9 choose a talk answer (CTalkWnd::OnKeyDown), wherever the focus is
+	if (pMsg->message == WM_KEYDOWN && m_bTalking && m_pTalkWnd != NULL
+		&& pMsg->hwnd != m_pTalkWnd->GetSafeHwnd()
+		&& ((pMsg->wParam >= '1' && pMsg->wParam <= '9')
+			|| (pMsg->wParam >= VK_NUMPAD1 && pMsg->wParam <= VK_NUMPAD9))) {
+		m_pTalkWnd->PostMessage( WM_KEYDOWN, pMsg->wParam, pMsg->lParam );
+		return TRUE;
+	}
+
 	// remaster: the mouse wheel scrolls talk, trade and other lists (DDScrollBar.cpp)
 	if (pMsg->message == WM_MOUSEWHEEL) {
 		static int s_iDelta = 0;  // high-resolution wheels send less than a notch

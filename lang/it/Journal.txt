@@ -1,0 +1,168 @@
+# Il diario (tasto J, remaster): le stesse righe di lang/en/Journal.txt, nello stesso ordine e
+# con le stesse condizioni; cambiano solo i testi.
+@title = Diario
+@intro = Sfogli il tuo diario.
+@empty = Il tuo diario è ancora vuoto.
+@close = Chiudi il diario.
+
+== WhiteWater
+NaegleFirst>=1 | Tuo padre, Naegle, ti ha detto che una straniera in paese offre lavoro lontano dalla fattoria.
+KnowBadSales>=1 | Quest'anno Maleki non ha lavoro per te: i raccolti sono scarsi, e Tjerry dice che i mercati del nord vanno male.
+KnowBadSales>=3 | Tjerry dice che le Legioni della Luce si stanno mobilitando, alzano le tasse e portano via i giovani. Si dice che Tavish un tempo fosse con le Legioni.
+TavishInLegion>=2 | Tavish ha ammesso di essere stata medico delle Legioni della Luce, prima di venire a WhiteWater.
+TavishInLegion>=3 | Secondo Tavish, le Legioni sono una setta militare che ormai ha un solo scopo: dare la caccia alla magia e distruggerla.
+MalekiMission>=2 | Maleki ti ha chiesto dei fiori allegri. Crescono sulla riva del fiume a est, dove il fiume sfocia nel mare.
+MalekiMission>=4 | I fiori sono per Tavish, ma Maleki è troppo timido per portarglieli.
+MalekiMission>=5 | Hai portato i fiori a Tavish.
+MalekiMission>=7 | Tavish ha invitato Maleki a passare da lei. Al settimo cielo, lui ti ha regalato la spada di suo nonno.
+TjerryJob>=2 | Tjerry ti ha chiesto di andare a prendere dei semi da Fyela.
+TjerryJob>=5 | Fyela non vuole separarsi dai suoi semi. Tjerry suggerisce di dirle per chi sono davvero: per Lupan.
+TjerryJob>=6 | Appena hai nominato Lupan, Fyela ti ha dato i semi.
+MetLupan>=1 | Lupan coltiva piante dalle virtù utili e vende le bevande che ne ricava.
+FyelaQuest>=1 | Tavish pensa che la magia potrebbe salvare una donna malata, e che si dice che Fyela abbia poteri magici.
+FyelaQuest>=3 | Fyela nega con rabbia di essere una maga.
+FyelaQuest>=4 | Tavish teme che la donna malata sia perduta.
+TjerrySandra>=2 | Tjerry vuole parlare lei stessa con la straniera di passaggio.
+SandraMission>=1 | La straniera, che si fa chiamare Irene, ti ha ingaggiato per recuperare la Pietra della Notte dalle rovine nel profondo della foresta a sud del paese. Dice di non poterci entrare lei stessa.
+KeeganJoins>=1 | Keegan non vuole saperne di restare a casa e viene con te.
+
+== Le rovine
+KnowBrocillius>=1 | Il diario di Maglius racconta come i Profeti Bambini si chiusero dentro questa biblioteca, per conservarla fino al ritorno del Bambino Perduto.
+KnowBrocillius>=2 | Un profeta ridotto a uno spettro ha dato la colpa a Brocillius degli esperimenti che li hanno uccisi.
+speaktobook>=1 | La Profetessa Bambina Dianna ti ha chiesto di compiere la profezia: recuperare la Pietra e spezzare l'incantesimo, perché i profeti possano riposare.
+braccusdelay>=1 | Braccus ti mette alla prova con le sue domande, per capire se sei davvero colui che aspetta da duecento anni.
+LostStone>=1 | Hai dato la Pietra della Notte a Braccus. La sua luce si è fatta oscurità, e lui è sparito con la Pietra, lasciandoti a marcire nella fossa.
+
+== Addio a WhiteWater
+LostStone>=2 | Tornato a WhiteWater, hai trovato Irene gravemente ferita e l'hai guarita con una magia che non sapevi di avere.
+outcast>=1 | Siccome hai usato la magia, il paese vuole bandirti.
+KeriOutcast>=1 | Tua madre, Keri, è indignata che qualcuno voglia cacciare suo figlio per aver guarito una persona.
+SandraStory>=1 | Irene in realtà è Sandra, la moglie di Tobe, che ha finto la propria morte per nascondere la sua magia. Il mago Calidon l'ha addestrata per fermare il Signore dei Morti.
+TobeLeaving>=1 | Tobe il conciatore odia la magia, ma per riguardo a tuo padre ti venderà quello che può.
+KeeganJoins>=2 | Hai lasciato WhiteWater con Sandra, dal cancello che Trenton ti ha aperto.
+ParentsReturned>=1 | Finalmente sei tornato a casa, e hai raccontato ai tuoi genitori tutta la storia del tuo viaggio.
+
+== Lauriston
+KnowSunkAndMurdered>=1 | A Lauriston la Dama in Azzurro è affondata, e le mogli dei suoi marinai vengono assassinate. Re Hafenwyd ha convocato subito Sandra.
+Detective>=1 | Siccome vieni da fuori, il Re si fida di te più che di chiunque in città. Ti ha chiesto di parlare con la gente e scoprire cosa sta succedendo.
+MetClegg>=1 | Clegg, figlio di uno dei marinai della Dama in Azzurro, è chiuso in sé e perso nei suoi pensieri.
+NwyfrePlan>=1 | Nwyfre ha intenzione di sprangare porte e finestre la notte e di vegliare insieme a sua figlia Llin.
+KnowMurder>=1 | Un'altra moglie di un marinaio della Dama in Azzurro è stata assassinata: Nwyfre, la madre di Llin.
+PendrwinVoices>=1 | Pendrwin ha sentito delle voci di notte: quella di Llin, e quella di un uomo che non è riuscito a riconoscere, anche se gli era familiare.
+HroldisBreakin>=1 | Hroldis riferisce che gli sono entrati in casa e gli hanno rubato un coltello.
+ErulfyddPendrwin>=1 | Erulfydd ha perso un carico di armi pregiate per i BuolkaFulk, affondato con la Dama in Azzurro.
+CleggKnowFarthimDead>=1 | Clegg vedeva il padre morto, che diceva cose che da vivo non avrebbe mai detto.
+KnowGhosts>=2 | Farthim ha confessato: usava i bambini per evocare gli spettri dei loro padri e far uccidere loro le mogli, con il potere avuto dal nuovo Signore dei Morti. È fuggito da una porta segreta.
+FarthimDead>=1 | Farthim è morto. Morendo, un'altra voce ha parlato attraverso di lui: "Affrettati, $PLAYER. Ti sto aspettando."
+KingKnowsMurderer>=1 | Hai detto al Re che dietro gli omicidi c'era Farthim.
+CleggEarth>=3 | Hai portato il coltello a Llin, e la sua collana di perline a Clegg.
+MetCalidon>=1 | Calidon ti ha parlato delle catacombe: gallerie costruite prima delle Guerre dei Maghi per addestrare i giovani maghi, con un passaggio verso il palazzo.
+TrainingDay>=1 | Un libro di addestramento ha cominciato a insegnarti i flussi della terra.
+TrainingDay>=2 | Il libro ti ha insegnato i flussi dell'acqua.
+TrainingDay>=3 | Il libro ti ha insegnato i flussi del fuoco.
+TrainingDay>=4 | Il libro ti ha insegnato i flussi dell'aria.
+EarthTestBegan=1 | Prima della prova della terra devi dire il nome dell'Antico Dio della Terra. Calidon ti manda dal Re.
+KnowSamirus>=1 | Clegg ricorda le antiche storie: l'Antico Dio della Terra era Samirus.
+EarthTestBegan>=2 | Hai superato la prova della terra.
+WaterTestBegan=1 | Prima della prova dell'acqua devi dire il nome dell'Antico Dio dell'Acqua. Hroldis dei BuolkaFulk dovrebbe saperlo.
+KnowPhebroze>=1 | Hroldis dice che Phebroze governa l'acqua e il destino dei marinai.
+WaterTestBegan>=2 | Hai superato la prova dell'acqua.
+FireTestBegan=1 | Prima della prova del fuoco devi dire il nome dell'Antico Dio del Fuoco. Glurath o Farthim, che vengono dalla vulcanica Necru, dovrebbero saperlo.
+KnowEbomalurus>=1 | Glurath dice che l'Antico Dio del Fuoco era Ebomalurus.
+FireTestBegan>=2 | Hai superato la prova del fuoco.
+AirTestBegan=1 | Prima della prova dell'aria devi dire il nome dell'Antico Dio dell'Aria. Solo Calidon può aiutarti.
+KnowRaskad>=1 | Calidon ti ha parlato di Raskad, l'Antico Dio dell'Aria.
+AirTestBegan>=2 | Hai superato la prova dell'aria e sei diventato Iniziato. La tua chiave apre gli Archivi.
+WizOfLight>=1 | I Maghi della Luce, il braccio magico delle Eserciti della Luce, sono legati alle Legioni da un Giuramento.
+LegOfLight>=1 | Le Legioni della Luce, il braccio armato, sono legate ai Maghi da un Giuramento loro.
+GaveMedallion>=1 | Il segreto del Giuramento dei Maghi è andato perduto generazioni fa. Calidon ti ha dato un medaglione: dall'Altare a nord di Lauriston ti teletrasporta nella Cittadella della Luce, nella Foresta di Gilgamesh.
+TrainingDay>=5 | Calidon ti avverte che il tempo sta per scadere.
+MetTobe>=1 | Tobe, il conciatore di WhiteWater, ha ritrovato Sandra viva.
+CalidonFlee>=1 | Devi fuggire da Lauriston. Hroldis ha una nave veloce e ti deve un favore; Sandra resta con Calidon.
+TobeHasScales>=1 | Tobe proverà a ricavare con le scaglie di drago una protezione per $DOG.
+CasMeeting>=1 | Cas, la strana creatura, ti ha ringraziato per aver liberato la terra dai Piumini di neve, e ha preso da parte $DOG.
+AnimalSpeak>=1 | Cas ha insegnato a $DOG l'incantesimo per parlare con gli animali.
+HoundsLoose>=1 | Cas ha condotto i suoi Segugi fuori, nel mondo.
+
+== Buolkaloch
+KnowRyling>=1 | Le parole "Debito di Sangue" hanno convinto Ryling a nasconderti tra i BuolkaFulk.
+KalebSplit>=1 | Comincia l'addestramento: tu e $DOG vi addestrate separati, $DOG con il Maestro del Canile.
+RylingMissions>=1 | Hai superato tutte le Prove d'Addestramento. Il Generale Thogrir ha la tua prima missione.
+ThogrirMission1>=1 | Prima missione: raccogliere zolfo nelle Grotte dei Blizzurd, le grotte di ghiaccio più a ovest, a nord.
+ShantraJoin>=1 | Shantra si è unita a te per la missione.
+ThogrirMission1>=2 | Shantra avverte che lo zolfo mescolato alla Scheggia sprigiona un gran calore: va raccolto con cautela.
+ThogrirMission1>=3 | Lo zolfo è consegnato: ti aspetta la seconda missione.
+ThogrirMission2>=1 | Seconda missione: il ghiaccio in movimento ha intrappolato una squadra di ricerca nei Mendenes. Trovala.
+IceBook>=1 | Un libro di ghiaccio ti è andato in frantumi tra le mani, ed è apparso un angelo.
+ThogrirMission2>=2 | Il Fratello di Ghiaccio ti ha chiamato Spezzagiuramento, colui che lo condurrà alla rovina, e ti ha lasciato andare.
+TM2B>=1 | I Blizzurd, che si credevano scomparsi, sono ancora vivi nel profondo del ghiaccio.
+ThogrirMission3>=1 | La squadra di Vendel ha trovato nei Krystalls il più grande giacimento di Scheggia mai visto.
+ThogrirMission3>=2 | Dei cristalli di ghiaccio sbarrano la strada verso la Scheggia: Vendel spera che il tuo fuoco li sciolga.
+ThogrirMission3>=3 | Vendel ti ha tradito: vuole affondare la Scheggia nell'oceano, gelare il mondo e lasciare i Blizzurd liberi.
+ThogrirMission>=4 | UgLi ha caricato la Scheggia sulla nave di Capitan Sar.
+KilledUg>=1 | L'Ug bruto era più forte dei suoi simili: deve aver avuto un aiuto magico.
+KilledUg>=2 | Il Generale Thogrir ti ha pagato in gettoni per l'Ug, e ti ha lasciato la sua spada e il suo amuleto.
+ThaenaMission1>=1 | Thaena ti ha prestato Morte Bianca, un Gatto delle nevi, per la tua missione.
+ThaenaMission2>=1 | Thaena ti ha prestato Strage Totale, un Segugio trasparente, per vederci chiaro tra le montagne che si spostano.
+ThaenaMission3>=1 | Thaena ti consiglia di chiedere a Vendel dell'incantesimo Famiglio, per legarti a $DOG.
+FamiliarDog>=1 | L'incantesimo Famiglio ha legato te e $DOG.
+FamiliarKeegan>=2 | L'incantesimo Famiglio ha legato te e Keegan.
+
+== Harbordale
+TjerryLetter>=1 | Lythis, ora sposata e in attesa di un figlio, ti ha mandato una lettera tramite Tjerry: mostrala alle guardie di Harbordale.
+GateOpen>=1 | La guardia ti ha fatto entrare: Lady Phylund è nel grande edificio a sud-est.
+PhylundMet>=1 | Lythis supplica il marito, Lord Urtos Phylund, di non partire di nuovo, ora che il bambino può nascere da un giorno all'altro.
+MetGast>=1 | Gast è un amico della famiglia Phylund.
+GastSpeech>=1 | Una notte Gast ha perso di vista Lord Urtos nella parte nord della Foresta di Gilgamesh, e non ne ha trovato traccia.
+GastSeen>=1 | Ora Urtos va a bere alla Gola Assetata con uomini che Gast non si sarebbe mai aspettato.
+KnowAlek>=1 | Uno di loro è Alek Lenter, che farebbe qualunque cosa per del rame, purché alle spalle di qualcuno.
+GastSeen>=2 | Urtos ha ammesso di incontrarsi con i tre uomini della Gola Assetata.
+AlekInform>=1 | I lupi aspettano nella cripta della famiglia Phylund che nasca il bambino. Un ingresso segreto ci porta dal molo.
+WolfAttack>=1 | Kharkos ti ha deviato il colpo: il lupo è fuggito con un taglio sopra l'occhio.
+WolfAttack>=2 | Lord Phylund ha un brutto taglio sopra l'occhio...
+PhylundDone>=1 | L'ultimo lupo è tornato a essere Lord Phylund, che è corso dalla moglie e dal neonato.
+AlekInform>=2 | Lord Urtos ti ha ringraziato per aver salvato sua moglie, suo figlio e la sua anima.
+
+== La Torre di Melcor
+SeenPicture>=1 | Un ritratto mostra un vecchio mago davanti a questa torre, con un libro in mano: Melcor.
+HaveMelcorsKey>=1 | Hai preso la chiave di pietra dal collo della statua di Melcor.
+KnowReversal>=1 | Gli appunti di Melcor: l'incantesimo si spezza con un forte flusso di fuoco. Una palla di fuoco sembra bastare.
+BraccusBond>=1 | Melcor è sveglio, e il suo legame con le Legioni è rinnovato. Ma la Pietra fa parte del Vuoto: usata vicino a lui, lo ricaccerebbe nel suo mondo d'origine.
+
+== L'Isola dei Venti
+KaerolMet>=1 | Kaerol ti è venuta incontro al passo tra le montagne, stupita che una nave abbia attraversato il Mare delle Tempeste.
+SuessMet>=1 | Hai conosciuto il mago Suess.
+VoidSeen>=1 | Hai visto il Vuoto: un pozzo di tenebra pieno di luci danzanti, in disegni che ti sembra di ricordare.
+HeardVoid>=2 | Hai raccontato a Kaerol la tua storia: la Pietra perduta per mano di Braccus, Melcor, Buolkaloch, e il Divoratore di Anime che sbarra ai Draghi la strada del ritorno attraverso il Vuoto.
+DragonRescuePlan=1 | Kaerol ha un piano per riportare indietro un Drago, ed è andata a prepararlo con Suess.
+DragonRescuePlan=-1 | Hai rifiutato il piano di Kaerol.
+DragonRescuePlan>=2 | Raccogli scaglie di drago nelle Grotte del Drago e mettine una in ciascuno dei quattro attivatori: il Vuoto si aprirà su un sentiero verso un Drago in un altro mondo. Convincilo a tornare.
+KaerolDragon>=2 | Kaerol stessa è il Drago che Suess un tempo riportò indietro attraverso il Vuoto.
+RetrievedDragon>=1 | L'abitante dell'altro mondo che hai trovato è corso nel Vuoto gridando: "Sono l'Avatar!"
+DragonKaerolHello>=1 | Il Drago ti ha ringraziato e ti ha insegnato un incantesimo per chiamarlo e farti portare in volo, all'aperto.
+DevourerKnows>=1 | Il Divoratore di Anime ha risposto: "Va' a prendere la Pietra. Ti aiuterò."
+KnowAltar3>=1 | Braccus, mezzo morto, tiene fede al vostro patto: porta la Pietra all'Isola dei Morti, attraverso l'Altare della Luce su Necru.
+SuessDone>=1 | Suess si è congratulato con te: ce l'hai fatta.
+
+== L'Isola dei Morti
+KnowBeliryn>=1 | Beliryn era l'apprendista di Nassar, prima che Nassar scendesse laggiù a fermare questa follia.
+KnowNassar>=1 | Nassar è caduto per mano dei Senz'anima ed è diventato un Signore dei Morti, ma è ancora se stesso.
+GotBook>=1 | Il gong ha suonato, e Nassar è entrato nella Casa dei Morti a cercare il Libro delle Ombre.
+KnowMirror>=1 | Il Libro delle Ombre spiega l'Incantesimo degli Specchi, che scambia la Vita con la sua Ombra. Mai lanciarlo sul Vuoto stesso.
+KnowMaskim>=1 | I Maskim vengono dai piani più infami dell'Inferno e sono quasi immuni alla magia. Si dice che solo l'Ammazzademoni possa sconfiggerli; un legame con un'altra vita potrebbe tenerti in vita abbastanza da colpire.
+MetGuardienne>=1 | L'Ammazzademoni è una spada forgiata in un altro mondo per uccidere i demoni. Tre Guardiane la custodiscono.
+KnowElvenara>=1 | Elvenara sembra avere sedici anni, ma ne ha cinquantacinque: le sue pozioni la mantengono giovane.
+KnowAelor>=1 | Scarabocchiato su un altare: 'Aelor'.
+KnowBiltar>=1 | Scarabocchiato su un altare: 'Biltar'.
+KnowCaalee>=1 | Scarabocchiato su un altare: 'Caalee'.
+KnowDom>=1 | Scarabocchiato su un altare: 'Dom'.
+KnowEelor>=1 | Scarabocchiato su un altare: 'Eelor'.
+KnowFiltar>=1 | Scarabocchiato su un altare: 'Filtar'.
+KnowGaalee>=1 | Scarabocchiato su un altare: 'Gaalee'.
+KnowHom>=1 | Scarabocchiato su un altare: 'Hom'.
+KnowIelor>=1 | Scarabocchiato su un altare: 'Ielor'.
+KnowJiltar>=1 | Scarabocchiato su un altare: 'Jiltar'.
+KnowKaalee>=1 | Scarabocchiato su un altare: 'Kaalee'.
+KnowLom>=1 | Scarabocchiato su un altare: 'Lom'.
+KnowMelor>=1 | Scarabocchiato su un altare: 'Melor'.
+KnowNiltar>=1 | Scarabocchiato su un altare: 'Niltar'.

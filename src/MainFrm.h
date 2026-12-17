@@ -364,6 +364,7 @@ public:
 	Player *GetPlayer( const int &iPlayerNum );
 	int GetPlayerNum( Player *pPlayer );
 	void TalkToNearest();  // remaster: the T key
+	void OpenJournal();  // remaster: the J key, Journal.cpp
 	CFont				m_Font;
 	CButton				m_PrevButton, m_NextButton;
 	CDDProgress			m_HP1, m_Mana1;

@@ -35,7 +35,8 @@ CString LangFile( const CString &szPath );
 // Tab, F1..F12), moves an action of the game to another key; the old key then does
 // nothing, unless another action takes it. Actions and their keys: Equipment Q,
 // Items I, Spells C, Water W, Earth E, Air A, Fire F, Status S, Skills K, Target X,
-// Pause Space, Formation Enter, NextTarget Tab, QuickSave F5, Speed V, Talk T.
+// Pause Space, Formation Enter, NextTarget Tab, QuickSave F5, Speed V, Talk T,
+// Journal J.
 // The key OnKeyDown should handle for a pressed one (vk): its action's original key,
 // or 0 for none.
 UINT RemapKey( UINT vk );

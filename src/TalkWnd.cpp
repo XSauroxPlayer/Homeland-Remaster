@@ -525,6 +525,19 @@ void CTalkWnd::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		DestroyWindow();
 		return;
 	}
+
+	// remaster: 1-9 (top row or keypad) choose the answer with that number
+	int iAnswer = -1;
+	if (nChar >= '1' && nChar <= '9') iAnswer = nChar - '1';
+	else if (nChar >= VK_NUMPAD1 && nChar <= VK_NUMPAD9) iAnswer = nChar - VK_NUMPAD1;
+	if (iAnswer >= 0 && iAnswer < m_Responses.GetCount()) {
+		m_Responses.SetCurSel( iAnswer );
+		m_Responses.m_iValid = 1;
+		HWND hWnd = m_hWnd;
+		OnSelchangeResponses();  // may close the window and delete this
+		if (::IsWindow( hWnd ))
+			::RedrawWindow( hWnd, NULL, NULL, RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_UPDATENOW );
+	}
 }
 
 void CTalkWnd::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags) 
