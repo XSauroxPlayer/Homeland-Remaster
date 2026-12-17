@@ -1,0 +1,1029 @@
+== UG_HELLO#1
+Uno di questi bruti massicci ti si avvicina. La luce scintilla su qualcosa che ha in mano mentre alza le braccia. Vedi una spada di ghiaccio che nelle mani del bruto sembra grande come un pugnale, e una pietra rosso fuoco appesa a una collana intorno al suo collo. Poi il bruto comincia a menare colpi.
+
+== UG_HELLO>1
+Ti difendi.
+
+== UG_DIE#1
+Quel bruto era di sicuro più forte dei suoi simili. C'è da chiedersi se avesse un aiuto magico.
+
+== UG_DIE>1
+Prosegui.
+
+== FISHERMAN_HELLO#1
+Il pescatore aspetta un momento che tu dica qualcosa di importante, poi prosegue.
+
+== FISHERMAN_HELLO>1
+Prosegui.
+
+== SOLDIER_HELLO#1
+Il soldato fa un cenno con la testa, poi continua la sua ronda.
+
+== SOLDIER_HELLO>1
+Prosegui.
+
+== DOG_HELLO#1
+Il segugio ti guarda incuriosito, ma non ha niente da dire.
+
+== DOG_HELLO>1
+Prosegui.
+
+== CAT_HELLO#1
+Il Gatto delle nevi ti guarda incuriosito, ma non ha niente da dire.
+
+== CAT_HELLO>1
+Prosegui.
+
+== HARBILD_HELLO#1
+Nota di Steven per i collaudatori: questo tizio verrà tolto, ma non ci sono ancora arrivato. $LINE $LINE - Steven$LINE
+
+== HARBILD_HELLO>1
+Prosegui.
+
+== THOGRIR_HELLO#1
+"Consegneresti un messaggio per me?"
+
+== THOGRIR_HELLO>1
+"No."
+
+== THOGRIR_HELLO>2
+"Non c'è niente che possa fare per guadagnare gettoni più in fretta?"
+
+== THOGRIR_HELLO>3
+"Ho sconfitto gli Ug nel vecchio forte."
+
+== THOGRIR_HELLO>4
+"Ho una lettera per te."
+
+== THOGRIR_HELLO>5
+"Sì."
+
+== THOGRIR_HELLO0#1
+"Non ti conosco. Va' a parlare con Ryling, se vuoi incontrarmi."
+
+== THOGRIR_HELLO0>1
+Prosegui.
+
+== THOGRIR_EARN#1
+"Sì, una cosa c'è. C'è un vecchio forte a nord del cippo di confine 4. Facciamo molta fatica a tenerlo, perché è vicino alle montagne. Di recente l'abbiamo perso per colpa di una banda di Ug. Di solito non è troppo difficile riprenderlo... a volte gli Ug se ne vanno perfino da soli quando il cibo finisce. Stavolta però sembrano intenzionati a restare, e c'è un bruto in particolare che ci sta dando più filo da torcere del solito. Se scopri come fa e fermi quella bestia, posso pagarti sei gettoni. $LINE
+
+== THOGRIR_EARN2#1
+"Molto bene. E che cosa aveva di tanto speciale il bruto là dentro?" $LINE Gli racconti della spada e dell'amuleto. $LINE "Ah, capisco. Be', quelli te li sei guadagnati combattendo. Ed ecco i gettoni che ti avevo promesso. Ottimo lavoro." $LINE
+
+== THOGRIR_EARN3#1
+"Ah, quella collana..." la guarda con grande attenzione, poi sospira. "Dei Maghi che per primi suggellarono il destino di Buolkaloch dietro un muro di ghiaccio, Fiorra era l'unica che sapesse usare il Fuoco. Al collo portava un talismano... la Fiamma di Fiorra. Ma si perse durante una spedizione sulle montagne, combattendo i Blizzurd." $LINE "Quando gli oggetti perduti ritornano, crediamo che annuncino il ritorno dei tempi in cui apparvero l'ultima volta." $LINE
+
+== THOGRIR_HAVE_LETTER#1
+"Hai qualcosa per me?"
+
+== THOGRIR_HAVE_LETTER>1
+"No."
+
+== THOGRIR_HAVE_LETTER>2
+"Ho una lettera per te."
+
+== THOGRIR_YES#1
+Ti porge una lettera.
+
+== THOGRIR_YES>1
+Vai per la tua strada.
+
+== THOGRIR_MESSAGE#1
+RANDOM_MESSAGE $LINE Generale Thogrir
+
+== THOGRIR_MESSAGE>1
+Chiudi la lettera.
+
+== THOGRIR_LETTER#1
+Gli consegni la lettera e lui ti dà un gettone.
+
+== THOGRIR_LETTER>1
+"Ciao."
+
+== THOGRIR_MISSIONS#1
+"Il tuo servizio presso di noi è concluso."
+
+== THOGRIR_MISSIONS>1
+"Ciao."
+
+== THOGRIR_MISSION1A#1
+"La tua prima missione, $PLAYER, è recuperare un po' di zolfo dalle Grotte dei Blizzurd. È una prima missione piuttosto comune. Devi solo raccogliere un po' di zolfo e riportarlo. Quando hai lo zolfo, portalo alle grotte sotterranee tra Buolkaloch Est e Ovest. Dovresti portare con te Shantra, che ti mostrerà la strada. Puoi portare con te uno degli animali del canile."
+
+== THOGRIR_MISSION1A>1
+"Ciao."
+
+== THOGRIR_MISSION1B#1
+"Congratulazioni per aver portato a termine con successo la tua prima missione, $PLAYER." $LINE
+
+== THOGRIR_MISSION1C#1
+"Per favore, riporta il Gatto delle nevi a Thaena, poi torna a rapporto per la seconda missione."
+
+== THOGRIR_MISSION1C>1
+"D'accordo."
+
+== THOGRIR_MISSION1D#1
+"Segui le istruzioni di Shantra e porta lo Zolfo a Solgar, alle Sorgenti Sulfuree. Le Sorgenti si trovano a metà strada tra qui e Buolka Ovest."
+
+== THOGRIR_MISSION1D>1
+"D'accordo."
+
+== THOGRIR_MISSION2A#1
+"La tua seconda missione è più urgente. Di recente il ghiaccio si è spostato in modo insolito. Alcuni di questi spostamenti hanno aperto nuove parti dei Mendenes. Un'altra squadra, mandata a esplorare alcune di queste grotte appena scoperte, è rimasta intrappolata quando il ghiaccio si è spostato di nuovo. Uno dei membri della squadra, Darien Strobridge, ne è uscito sano e salvo. Devi prenderlo con te e tornare sul luogo del crollo. Vedi se puoi essere d'aiuto. Anche stavolta puoi prendere un animale dal canile."
+
+== THOGRIR_MISSION2A>1
+"Ciao."
+
+== THOGRIR_MISSION2BA#1
+"Come ho detto, va' nei Mendenes con Darien e cerca di salvare la squadra intrappolata."
+
+== THOGRIR_MISSION2BA>1
+"Ciao."
+
+== THOGRIR_MISSION2B#1
+Riferisci quello che hai trovato nei Mendenes. $LINE "Quindi i Blizzurd sono ancora vivi? Suppongo che si siano nascosti nelle profondità del ghiaccio. E non avrei creduto al tuo incontro con il Fratello di Ghiaccio, se non l'avesse visto anche Darien. Incredibile!" $LINE "Avrei proprio voluto che fossi riuscito a salvare Shantra. Era una risorsa preziosa e una brava persona. Senza di lei ne soffriremo." $LINE "Darien, ora puoi andare." Darien fa un cenno con la testa e si congeda.
+
+== THOGRIR_MISSION2B#2
+$LINE "Per favore, riporta il Segugio trasparente al canile, e ti parlerò della prossima missione." $LINE
+
+== THOGRIR_MISSION2B>1
+Molto bene.
+
+== THOGRIR_MISSION2B2#1
+$LINE "Per favore, riporta il Segugio trasparente al canile, e ti parlerò della prossima missione." $LINE
+
+== THOGRIR_MISSION2B2>1
+Molto bene.
+
+== THOGRIR_MISSION2D#1
+$LINE "Ah, hai riportato il Segugio trasparente. Ora veniamo agli affari." $LINE
+
+== THOGRIR_MISSION3A#1
+"Mentre eri nei Mendenes, la squadra di ricerca guidata da Vendel Larnian esplorava i Krystalls. La sua squadra si è imbattuta nel più grande giacimento di Scheggia che abbiamo mai trovato. Se la descrizione di Vendel è esatta, questo solo giacimento di Scheggia potrebbe tenere al caldo Buolkaloch per centinaia di anni." $LINE "Vendel ha chiesto il tuo aiuto per riportare la Scheggia. A quanto pare pensa che la tua capacità di usare la magia del fuoco aiuterà a recuperarla. Dice che si è formata un'insenatura dove un pezzo di ghiaccio si è staccato ed è finito in mare. Il capitano Sar è stato mandato a cercare questa insenatura. Tu proseguirai con Vendel attraverso i Krystalls e troverai l'insenatura dal lato di terra. Una volta lì, aiuterai il capitano Sar a caricare la Scheggia e a riportarla a Buolkaloch." $LINE "Vendel ti aspetta alla taverna. Anche per questa missione puoi prendere un animale. Credo che entrambi i tuoi vecchi compagni, Keegan e $DOG, siano disponibili per questa missione."
+
+== THOGRIR_MISSION3A>1
+"Vado!"
+
+== THOGRIR_MISSION3B#1
+"Prendi Vendel e va' nei Krystalls a cercare la Scheggia gigante!"
+
+== THOGRIR_MISSION3B>1
+"D'accordo, vado."
+
+== BARRI_HELLO#1
+"Consegneresti un messaggio per me?"
+
+== BARRI_HELLO>1
+"No."
+
+== BARRI_HELLO>2
+"Sì."
+
+== BARRI_HELLO>3
+"Ho una lettera per te."
+
+== BARRI_HELLO0#1
+"Non ti conosco. Va' a parlare con Ryling, se vuoi incontrarmi."
+
+== BARRI_HELLO0>1
+Prosegui.
+
+== BARRI_HAVE_LETTER#1
+"Hai qualcosa per me?"
+
+== BARRI_HAVE_LETTER>1
+"No."
+
+== BARRI_HAVE_LETTER>2
+"Ho una lettera per te."
+
+== BARRI_YES#1
+Ti porge una lettera.
+
+== BARRI_YES>1
+Vai per la tua strada.
+
+== BARRI_LETTER#1
+Le consegni la lettera e lei ti dà un gettone.
+
+== BARRI_LETTER>1
+"Ciao."
+
+== BARRI_MESSAGE#1
+RANDOM_MESSAGE $LINE Generale Barri
+
+== BARRI_MESSAGE>1
+Chiudi la lettera.
+
+== CHILD_HELLO#1
+Qui i bambini sembrano vivere tutti insieme in un unico grande stanzone, sorvegliati dalla comunità. Sono seri, cercano di imitare i genitori, ma nei più piccoli vedi un po' della stessa giocosità che hanno tutti i bambini.
+
+== CHILD_HELLO>1
+Prosegui.
+
+== RYLING_HELLO#1
+"Uno straniero," dice l'uomo, squadrandoti. "Ho saputo che navighi sul Soffio Gelido, eppure non sei dei suoi. Dov'è Hroldis?"
+
+== RYLING_HELLO>1
+"Hroldis mi ha prestato la sua nave."
+
+== RYLING_FIRST2#1
+"Ti ha prestato la sua nave? Ti presterebbe prima la sua donna o la sua spada. Hai una preferenza su come vorresti morire?"
+
+== RYLING_FIRST2>1
+"Era il pagamento di un Debito di Sangue."
+
+== RYLING_FIRST3#1
+"Un Debito di Sangue? Tu? Un Figlio della Primavera?" Il suo stupore lascia presto il posto alla riflessione. "Be', Hroldis non ti avrebbe detto quelle parole se non le pensasse. Molto bene." $LINE "Allora immagino che tu debba nasconderti qui per un po'?"
+
+== RYLING_FIRST3>1
+"No. Ripartirò presto."
+
+== RYLING_FIRST3>2
+"Sì. Mi serve del tempo per capire come salvare la mia gente."
+
+== RYLING_NO#1
+"Allora faresti meglio ad andartene in fretta. Qui gli stranieri non sono i benvenuti."
+
+== RYLING_NO>1
+Lo fulmini con lo sguardo e te ne vai.
+
+== RYLING_HELLO10#1
+"Salve. Hai deciso di restare?"
+
+== RYLING_HELLO10>1
+"No. Ripartirò presto."
+
+== RYLING_HELLO10>2
+"Sì. Mi serve del tempo per capire come salvare la mia gente."
+
+== RYLING_YES#1
+"Buolkaloch è una terra letale. Non so da cosa fuggi, ma se Hroldis ha pensato che qui saresti stato più al sicuro, allora la minaccia dev'essere davvero terribile. Ai BuolkaFulk gli stranieri non piacciono. Se vuoi restare qui, devi diventare un BuolkaFulk." $LINE "Per diventare BuolkaFulk devi arruolarti nel nostro esercito. Qui ogni uomo e ogni donna si arruola quando raggiunge la maggiore età, e tu la maggiore età l'hai più che raggiunta." Si ferma un momento, e ti chiedi se dovesse essere una battuta. $LINE "Sei disposto?"
+
+== RYLING_YES>1
+"No. Credo sia meglio che io vada avanti."
+
+== RYLING_YES>2
+"Sì, lo farò."
+
+== RYLING_YES2#1
+"Molto bene. Quel cane è il tuo famiglio?"
+
+== RYLING_YES2>1
+"Il mio cosa?"
+
+== RYLING_FAM#1
+"Vedo che sei un mago. Sei legato magicamente a quel cane?"
+
+== RYLING_FAM>1
+"Temo di non capire cosa intendi."
+
+== RYLING_FAM2#1
+"Più avanti nel tuo addestramento avrai modo di trovare un famiglio. Per ora basta così." $LINE "L'addestramento comincia subito, ma ognuno di voi si addestrerà per conto suo. Il cane sarà addestrato dal Maestro del Canile. Voi due vi addestrerete ciascuno al proprio ritmo." $LINE
+
+== RYLING_TEST#1
+"Proprio a nord c'è la 'Sala d'Addestramento'. Puoi guadagnare dei gettoni che ti permetteranno di entrare nella Sala d'Addestramento. Ogni volta che ci vai imparerai a combattere meglio. Quando sei pronto, puoi andare subito a ovest della Sala d'Addestramento, nella Camera della Prova. Lì puoi usare i tuoi gettoni per tentare di superare una prova. Devi superare la prova tre volte, poi torna da me ed entrerai nell'Esercito dei BuolkaFulk."
+
+== RYLING_TRAIN#1
+"Parla con il generale Thogrir, subito a ovest di questa stanza. Avrà dei messaggi che potrai consegnare al generale Barri a Buolkaloch Ovest."
+
+== RYLING_HELLO20#1
+"Salve, $PLAYER." $LINE
+
+== RYLING_HELLO21#1
+"So che hai superato con successo la Prova d'Addestramento. Altri due successi e sarai pronto per l'esercito."
+
+== RYLING_HELLO22#1
+"Ora hai superato la Prova d'Addestramento due volte. Ancora una e sarai pronto per l'esercito."
+
+== RYLING_HELLO23#1
+"Ah, hai completato con successo tutte le Prove d'Addestramento. Ora sei pronto per la tua prima missione. Va' a parlare con il generale Thogrir."
+
+== RYLING_HELLO30#1
+"Hai completato l'addestramento. Dovresti parlare con il generale Thogrir delle tue missioni."
+
+== RYLING_OPTIONS>1
+Ti volti.
+
+== RYLING_OPTIONS>2
+"Come ottengo i gettoni per l'addestramento?"
+
+== RYLING_OPTIONS>3
+"Parlami di nuovo della prova, per favore."
+
+== RYLING_PASS#1
+"buon per te."
+
+== RYLING_PASS>1
+"Ciao."
+
+== SAR_HELLO#1
+Questo vecchio marinaio burbero ti saluta con un'aria piuttosto cordiale per un BuolkaFulk, vale a dire che non sembra dover per forza ucciderti in questo preciso istante. Non solo il suo atteggiamento, ma anche il suo aspetto contrasta con gli altri BuolkaFulk. Ha i capelli scuri, e anche la pelle. E non indossa il tradizionale abito bianco degli altri BuolkaFulk. $LINE "Salve," dice.
+
+== SAR_HELLO>1
+"Salve. Mi chiamo $PLAYER."
+
+== SAR_HELLO2#1
+"Puoi chiamarmi Sar... Capitan Sar. Comando la Shardine. Ne abbiamo fatti di viaggi insieme, io e lei, e la nostra ciurma, s'intende. Ug Li e Moneghbach sono legati alla Shardine quasi quanto me." Ti sussurra: "Non farti ingannare dal loro aspetto, sono la migliore ciurma che una nave possa avere."
+
+== SAR_HELLO2>1
+"Grazie, Capitan Sar. Ciao."
+
+== SAR_HELLO3#1
+"Salve, $PLAYER."
+
+== SAR_OPTIONS>1
+"Ciao."
+
+== SAR_M3_SHARD#1
+"Se riesci a togliere di mezzo quei cristalli, sono sicuro che Ug Li potrebbe sollevare quel pezzo di roccia e caricarlo sulla nave."
+
+== SAR_M3_DONE#1
+"Bel lavoro con quelle lucertole. Sono sicuro che ce la saremmo cavata, ma visto che ci hai aiutati, sono disposto a ricambiare il favore. Dopo aver riportato questa Scheggia, ti porterò per mare dovunque tu debba andare." $LINE "Sali a bordo."
+
+== SAR_M3_DONE>1
+"Andiamo!"
+
+== SAR_M3_BACK#1
+Tornate al porto, e il capitano Sar fa scaricare la Scheggia a UgLi. $LINE "Be', compare, ce l'abbiamo fatta a tornare. Te l'avevo detto che ti avrei portato dovunque volessi. Usa questo sestante per aiutarci a tenere la rotta." Ti porge un sestante.
+
+== SAR_HELLO10#1
+"Vuoi andare da qualche parte?"
+
+== SAR_HELLO10>1
+"Sì, per favore."
+
+== SAR_HELLO10>2
+"No, grazie."
+
+== SAR_HELLO11#1
+"Siamo in viaggio... tu usa quel sestante e assicurati che siamo in rotta."
+
+== SAR_OPTIONS2>1
+"Andiamo all'Isola dei Draghi."
+
+== SAR_OPTIONS2>2
+"Torniamo a Buolkaloch."
+
+== SAR_OPTIONS2>3
+"Andiamo all'Isola dei Morti."
+
+== SAR_OPTIONS2>4
+"Ciao."
+
+== WINDS#1
+"L'Isola dei Draghi è circondata dal Mare delle Tempeste. Ma sei fortunato: io so come attraversarlo. L'Isola dei Draghi si trova a (719, 600)."
+
+== FIRE#1
+"Ah, l'Isola dei Morti. Si trova a (582, 304), ma l'ingresso della loro baia è nascosto, e non so come entrarci. Non ha senso andarci."
+
+== BUOLKALOCH#1
+"Casa dolce casa. Buolkaloch si trova a (355, 813)."
+
+== CHANGELING_HELLO#1
+"Salve, umano," dice il Mutaforma con la sua vocina acuta e stridula. Questa piccola creatura sembra irrequieta, si muove e si agita di continuo.
+
+== CHANGELING_HELLO>1
+"Come mai lavori per Capitan Sar?"
+
+== CHANGELING_HELLO>2
+"Che ci fai tra gli umani, Mutaforma?"
+
+== CHANGELING_HELLO>3
+Prosegui.
+
+== CHANGELING_HOW#1
+"Sono stato cacciato dalla società dei Mutaforma," squittisce. "Vedi, ho perso la capacità di cambiare forma. Quindi sono più un Mutaniente," ride sguaiato.
+
+== CHANGELING_OPTIONS>1
+"Cacciato?"
+
+== CHANGELING_OPTIONS>2
+"Come hai perso la capacità di cambiare forma?"
+
+== CHANGELING_OPTIONS>3
+Prosegui.
+
+== CHANGELING_CASTOUT#1
+"La mia gente vive qua e là e dappertutto. Ora ci vedi, ora non ci vedi più! Abracadabra, gambe di capra! Ma la MIA casa era a Octavia... avevamo una fortezzina accogliente nel nord-ovest della foresta di Gilgamesh. Casa è dove c'è il cuore... del legno." Ride, tutto contento.
+
+== CHANGELING_HOW2#1
+"Come si perde qualcosa? Ho dimenticato dove l'avevo messa." Il Mutaforma si piega di nuovo in due dalle risate. Decidi che il Mutaforma non ti dirà altro.
+
+== UGLI_HELLO#1
+Questa bestia massiccia ti sovrasta di quanto tu sovrasti il Mutaforma. Le sue gambe sono grandi quasi quanto il tuo busto, e le sue braccia somigliano più a macigni che a carne. Noti che il terreno trema quando la creatura cammina, e che ha la tendenza a battere i suoi pugni possenti sulla terra dura. $LINE
+
+== UGLI_HELLO4#1
+"Ug!" dice, con il volto di pietra contorto in uno sguardo minaccioso.
+
+== UGLI_HELLO4>1
+Decidi che è saggio andarsene.
+
+== UGLI_HELLO4>2
+"Ehm, Ug?"
+
+== UGLI_HELLO3#1
+"Ug?" chiede la grande bestia.
+
+== UGLI_HELLO2#1
+Senti un rumore di sassolini che si spezzano mentre la creatura si apre in un sorriso. "Ah, che arguzia. In verità la tua intelligenza non ha eguali," dice la bestia. "Mai si udì replica più assennata, salvo forse quella del grande filosofo Yorit, che, mentre stava per spirare sotto un cumulo di pietre che i suoi colleghi gli avevano posato addosso a causa delle sue idee, disse: 'Ahi'."
+
+== UGLI_HELLO2>1
+La bestia ti lascia a balbettare.
+
+== UGLI_OPTIONS>1
+Decidi che è saggio andarsene.
+
+== UGLI_OPTIONS>2
+"Perché dici sempre 'Ug'?"
+
+== UGLI_OPTIONS>3
+"Perché lavori per Sar?"
+
+== UGLI_WHY_UG#1
+"La maggior parte degli Ug dice 'Ug' perché è l'unica parola che conosce. Io, invece, dico 'Ug' per diverse ragioni. Una è che mi serve da amaro promemoria: la mia intelligenza superiore mi separa dalla mia stessa specie. Una seconda ragione è che, siccome sono diverso, quasi tutti mi trattano male. Convincerli che sono una bestia minacciosa che dice 'Ug' tiene la maggior parte della gente a distanza di sicurezza. Quelli che vanno oltre l'Ug di solito sono persone che vale la pena conoscere, come il nostro buon Capitan Sar."
+
+== UGLI_SAR#1
+"Capitan Sar mi incontrò durante uno dei suoi viaggi per raccogliere la Scheggia. Fino a quel momento avevo visto solo bruti massicci come me che andavano in giro a prendere a pugni rocce, sassi e qualunque cosa vivente dicendo 'Ug'." La bestia sembra piuttosto eccitata. Il rumore dei suoi pugni che si stringono ti ricorda una valanga che hai sentito una volta. "Poi la nave di Capitan Sar entrò nel porto vicino al nostro accampamento, come un raggio di sole in una giornata nuvolosa. Vidi come la nave scivolava sull'acqua, come le cime reggevano le vele, e seppi che il mio posto nella vita era fuori dalle caverne degli Ug." $LINE La sua risata tonante rimbomba. "Avresti dovuto vedere la faccia di Capitan Sar quando corsi verso la sua nave e saltai a bordo."
+
+== THAENA_HELLO#1
+"Salve, viaggiatore."
+
+== THAENA_HELLO>1
+"Salve. Mi chiamo $PLAYER."
+
+== THAENA_HELLO2#1
+"Piacere di conoscerti, $PLAYER. Io sono Thaena." $LINE "Lavoro al Canile. Se mai ti servisse un animale per una missione, parla con me."
+
+== THAENA_HELLO10#1
+"Salve, $PLAYER."
+
+== THAENA_OPTIONS>1
+"Ciao."
+
+== THAENA_OPTIONS>2
+"Come sta $DOG?"
+
+== THAENA_OPTIONS>3
+"Posso avere un animale per la mia prima missione?"
+
+== THAENA_OPTIONS>4
+"Ho completato la mia prima missione."
+
+== THAENA_OPTIONS>5
+"Posso avere un animale per la mia seconda missione?"
+
+== THAENA_OPTIONS>6
+"Ho completato la mia seconda missione."
+
+== THAENA_OPTIONS>7
+"Posso avere un animale per la mia terza missione?"
+
+== THAENA_OPTIONS>8
+"Posso avere un animale per la mia terza missione?"
+
+== THAENA_MISSION1#1
+"Certo. Credo che un Gatto delle nevi sarebbe adatto alla tua prima missione."
+
+== THAENA_MISSION1F#1
+"Hai già il Gatto delle nevi nel tuo gruppo, $PLAYER. Non posso fare altro."
+
+== THAENA_MISSION1B#1
+"E hai riportato 'Morte Bianca' sano e salvo. Grazie, $PLAYER."
+
+== THAENA_MISSION1BF#1
+"Lo so. Congratulazioni."
+
+== THAENA_MISSION2#1
+"Certo. Credo che un Segugio trasparente potrebbe aiutarti a individuare le cose quando tutto continua a spostarsi su queste montagne... si chiama 'Strage Totale'."
+
+== THAENA_MISSION2F#1
+"Hai già 'Strage Totale' nel tuo gruppo, $PLAYER. Non posso fare altro."
+
+== THAENA_MISSION2B#1
+"E hai riportato 'Strage Totale' sano e salvo. Grazie, $PLAYER."
+
+== THAENA_MISSION2BF#1
+"Lo so. Congratulazioni."
+
+== THAENA_MISSION3#1
+"Certo. Quasi tutti gli animali sono fuori..." $LINE "Che ne dici di prendere il tuo vecchio amico, $DOG?" $LINE
+
+== THAENA_MISSION3>1
+"Mi piacerebbe tantissimo!"
+
+== THAENA_MISSION3B#1
+"Sai, dovresti parlare con Vendel dell'incantesimo 'Famiglio'. Lui sa come lanciarlo, e potrebbe darsi che tu riesca a legarti a $DOG. Abbiamo molti guerrieri che hanno stabilito un legame simile, e da allora sembrano cavarsela tutti molto meglio in combattimento."
+
+== THAENA_MISSION3F#1
+"Hai già $DOG nel tuo gruppo, $PLAYER. Non posso fare altro."
+
+== THAENA_KALEB#1
+"$DOG sta bene. Lo stanno addestrando a combattere. Potrebbe darsi che un giorno ti affidino una missione in cui servirà lui, quindi dev'essere pronto."
+
+== HELGA_HELLO#1
+"Salve, viaggiatore."
+
+== HELGA_HELLO>1
+"Salve. Mi chiamo $PLAYER."
+
+== HELGA_HELLO2#1
+"Piacere di conoscerti, $PLAYER. Io sono Helga." $LINE "Lavoro al Canile. Se mai ti servisse un animale per una missione, parla con me."
+
+== HELGA_HELLO10#1
+"Salve, $PLAYER."
+
+== HELGA_OPTIONS>1
+"Ciao."
+
+== HELGA_OPTIONS>2
+"Come sta $DOG?"
+
+== HELGA_KALEB#1
+"$DOG sta bene. Lo stanno addestrando a combattere. Potrebbe darsi che un giorno ti affidino una missione in cui servirà lui, quindi dev'essere pronto."
+
+== SHANTRA_HELLO#1
+Questa giovane donna ti guarda con scetticismo. Sembra sul punto di farti una domanda, ma poi ci ripensa.
+
+== SHANTRA_HELLO>1
+Prosegui.
+
+== SHANTRA_HELLO10#1
+Questa giovane donna ti guarda con scetticismo. Sembra sul punto di farti una domanda, ma poi ci ripensa.
+
+== SHANTRA_HELLO10>1
+"Thogrir mi ha detto che puoi aiutarmi a trovare dello zolfo."
+
+== SHANTRA_HELLO11#1
+Inarca le sopracciglia, in una manifestazione di stupore sorprendente per una di Buolkaloch. "Allora stai diventando un BuolkaFulk." Sorride, esitante. "Ti aiuterò a trovare lo zolfo, se prima mi racconterai della terra da cui vieni."
+
+== SHANTRA_HELLO11>1
+"Affare fatto."
+
+== SHANTRA_HELLO11>2
+"Fatti gli affari tuoi."
+
+== SHANTRA_HELLO12#1
+Le descrivi Whitewater, il paese in cui sei cresciuto. Sembra affascinata dall'idea dell'erba e degli uccelli colorati, di un posto dove ci si può rilassare e godersi il mondo che scorre. $LINE Quando le racconti del tuo viaggio a Lauriston e poi nella foresta di Gilgamesh, sembra persa in un sogno. Ti ritrovi a riversare dettagli su luoghi e suoni... e lei se li beve tutti. $LINE Alla fine il tuo racconto arriva alla fuga verso Buolkaloch. $LINE Con un altro gesto insolito per una di Buolkaloch, Shantra sospira, poi si alza e dice: "Andiamo a cercare un po' di zolfo."
+
+== SHANTRA_HELLO12>1
+"Dove andiamo?"
+
+== SHANTRA_HELLO13#1
+Shantra ti guarda con freddezza. "Buona fortuna a trovare lo zolfo da solo."
+
+== SHANTRA_HELLO13>1
+Ti lascia a balbettare.
+
+== SHANTRA_HELLO14#1
+Shantra ti guarda con freddezza. "Sì?"
+
+== SHANTRA_HELLO14>1
+"Ti racconterò della mia terra."
+
+== SHANTRA_HELLO14>2
+"Ehi, Thogrir mi ha detto che mi avresti aiutato a trovare lo zolfo."
+
+== SHANTRA_DOTHRAKI_CAVES#1
+"Le Grotte dei Blizzurd sono la serie di grotte sul bordo più occidentale delle montagne di ghiaccio a nord. Un tempo erano abitate da una razza di creature simili a lucertole che vivevano nel gelo, i Blizzurd. Quando gli umani fuggirono per la prima volta in questa landa ghiacciata, centinaia di anni fa, i Blizzurd ci accolsero... con le spade. Non abbiamo mai saputo perché fossero così ostili verso di noi; forse il nostro spostamento verso nord era una minaccia per loro. Comunque sia, ci siamo difesi, e alla fine abbiamo vinto. Le grotte sono piene di passaggi segreti, quasi tutti inesplorati. Lì incontriamo ancora creature pericolose, Gatti delle nevi, Ug e simili, ma Blizzurd non ce ne sono più."
+
+== SHANTRA_WHY_SULFUR#1
+"Lo zolfo si combina con pezzi di Scheggia in acqua dolce. In acqua salata la Scheggia gela, ma se la si mescola con lo zolfo in acqua dolce diventa calda. Zolfo e Scheggia servono a mantenere delle sorgenti calde sotto la parte abitata di Buolkaloch. $LINE La tua prima missione è piuttosto comune. Devi recuperare un po' di zolfo dalle Grotte dei Blizzurd e portarlo a Solgar, il custode delle Sorgenti Sulfuree."
+
+== SULFUR#1
+Vedi un pezzo di zolfo che spunta dal terreno.
+
+== SULFUR>1
+Ne stacchi un pezzo.
+
+== SULFUR>2
+Prosegui.
+
+== BOOM#1
+Bum!
+
+== BOOM>1
+"Aiuto!"
+
+== KNOW_SULFUR#1
+Conoscendo il trucco per raccogliere lo zolfo, congeli in fretta il pezzo che sporge dal pavimento ghiacciato.
+
+== KNOW_SULFUR>1
+Raccogli un campione e te ne vai.
+
+== SHANTRA_SULFUR3#1
+Shantra spiega: "Il metodo per raccogliere lo zolfo è un po' delicato. Quando lo zolfo si mescola con la Scheggia può generare moltissimo calore. Nel livello più alto delle Grotte dei Blizzurd ci sono tracce di zolfo e di Scheggia. Se provi a tagliare o staccare un pezzo di zolfo, la presenza della Scheggia nell'aria provoca un'esplosione." $LINE "Il metodo giusto per estrarlo è congelare ancora di più lo zolfo..." la vedi usare un rapido incantesimo per congelare la poca umidità rimasta nell'aria intorno allo zolfo. "...poi staccare in fretta lo zolfo..." usa il coltello per staccarne un pezzo. $LINE [Impari l'incantesimo Congela mostro.]$LINE "Ora prova tu," dice. $LINE Ti porge il coltello, guidandoti nell'incantesimo e mostrandoti i movimenti per staccare lo zolfo. Finito il lavoro, le sue mani indugiano un momento sulle tue. $LINE "A volte penso di lasciare Buolkaloch, $PLAYER." Ti guarda negli occhi, e vedi il desiderio di... qualcosa. $LINE
+
+== SHANTRA_SULFUR3>1
+"Non puoi andartene?"
+
+== SHANTRA_SULFUR4#1
+"È difficile," risponde. "Siamo solo in due a saper lanciare l'incantesimo per estrarre lo zolfo. Se me ne andassi, resterebbe solo Vendel a garantire la vita dei BuolkaFulk. Non credo che potrei correre questo rischio."
+
+== SHANTRA_SULFUR4>1
+"Anch'io so lanciare l'incantesimo."
+
+== SHANTRA_SULFUR5#1
+"Comunque tre non sono tanti. Non so..." Torna a guardarti negli occhi e sorride per un attimo. Si sporge e ti dà un bacetto sulla guancia. "È un'offerta generosa. Capisco cosa ci trova Keegan in te. Per anni ho sperato di avere l'occasione di vedere il mondo... forse, quando avrai un po' più di esperienza, partirò per un po'." $LINE "Ma per ora dovremmo portare lo zolfo a Solgar, alle Sorgenti Sulfuree."
+
+== SHANTRA_SULFUR5>1
+Prosegui.
+
+== SHANTRA_FIND_SULFUR#1
+"La più occidentale delle grotte di ghiaccio a nord si chiama Grotte dei Blizzurd. È lì che dovremmo cercare lo zolfo."
+
+== SHANTRA_FIND_SULFUR>1
+"Andiamo."
+
+== SHANTRA_SULFUR_SPRINGS#1
+"Dovremmo portare quello zolfo a Solgar, alle Sorgenti Sulfuree. L'ingresso delle Sorgenti si trova a metà strada tra Buolka Est e Buolka Ovest."
+
+== SHANTRA_SULFUR_SPRINGS>1
+"Andiamo."
+
+== SHANTRA_OPTIONS2>1
+"Cosa sono le Grotte dei Blizzurd?"
+
+== SHANTRA_OPTIONS2>2
+"Perché ci serve lo zolfo?"
+
+== SHANTRA_OPTIONS2>3
+"Andiamo."
+
+== BLOOD_WARNING#1
+Su un pezzo di pergamena è scritto col sangue l'avvertimento: $LINE "Trappola. Blizzurd."
+
+== BLOOD_WARNING>1
+Prosegui.
+
+== SOLGAR_HELLO#1
+Questa caverna sembra l'unico posto caldo di Buolkaloch. In mezzo a questa caverna ghiacciata c'è un lago... che dà un relativo tepore. $LINE
+
+== SOLGAR_HELLO#2
+"Salve. Io sono Solgar."
+
+== SOLGAR_HELLO>1
+"Salve. Io sono $PLAYER."
+
+== SOLGAR_NAME#1
+"Benvenuto alle Sorgenti Sulfuree."
+
+== SOLGAR_OPTIONS>1
+"Perché si chiamano Sorgenti Sulfuree?"
+
+== SOLGAR_OPTIONS>2
+"Devo andare."
+
+== SOLGAR_SULFUR#1
+"Il termine Sorgenti è improprio. L'acqua di questo lago in realtà è ghiaccio sciolto e poi mescolato con piccole quantità di Scheggia e di zolfo. La reazione scalda l'acqua, e così scioglie altro ghiaccio. Il mio compito è tenere in equilibrio le proporzioni di acqua, zolfo e Scheggia. Senza questo lago la nostra esistenza qui durerebbe poco."
+
+== SOLGAR_M1#1
+"Salve, Shantra. Vedo che hai guidato un'altra recluta sana e salva nella sua prima missione." $LINE "Sì," risponde Shantra. "E si è dimostrato molto forte anche nella magia. $PLAYER potrebbe essere abbastanza forte da diventare un Cercatore." $LINE "Ah, molto bene. Sarà bello avere un terzo Cercatore. Se tu o Vendel doveste incontrare il nostro creatore, noialtri vi seguiremmo presto." Sorride pregustando. $LINE
+
+== SOLGAR_M1>1
+"Ho portato lo zolfo."
+
+== SOLGAR_MISSION1B#1
+"Molto bene, molto bene." Prende lo zolfo che gli porgi. $LINE
+
+== SOLGAR_MISSION1B>1
+"E ora cosa faccio?"
+
+== SOLGAR_M1C#1
+"Ora sei pronto per la tua seconda missione. Fai rapporto al generale Thogrir." "Questo mi ricorda," continua, "che il generale Thogrir doveva vedere Shantra. Credo che avesse a che fare con quella scossa." $LINE "Molto bene," risponde Shantra, lasciandoti con Solgar.
+
+== SOLGAR_M1THRU#1
+"Mi hai portato lo zolfo. Per favore, continua il tuo addestramento."
+
+== SOLGAR_DEAD#1
+Con l'ultimo respiro, Solgar tira fuori di tasca un piccolo congegno. Preme un pulsante, e vedi un contenitore posato su una delle sculture di ghiaccio cadere nell'acqua. $LINE Hai appena il tempo di intuire cosa debba esserci in quel contenitore prima che la stanza esploda. $LINE
+
+== SOLGAR_DEAD>1
+Muori.
+
+== DARIEN_HELLO#1
+Anche se tutti i BuolkaFulk sembrano duri per natura, quest'uomo sembra più pericoloso degli altri. È la differenza tra una lama pulita e ben forgiata e una seghettata e arrugginita. Sono letali tutte e due, ma una è più minacciosa dell'altra.
+
+== DARIEN_HELLO>1
+"Salve, io sono $PLAYER."
+
+== DARIEN_HELLO>2
+"Il generale Thogrir mi ha mandato ad accompagnarti in una missione di soccorso."
+
+== DARIEN_IGNORE#1
+Con un gesto villano, non si degna nemmeno di accorgersi di te per dirti di sparire.
+
+== DARIEN_IGNORE>1
+"Piacere di conoscerti anche a te... cafone." $LINE L'ultima parola, naturalmente, la borbotti sottovoce.
+
+== DARIEN_INVITE#1
+"Tu?" dice. "Hanno scelto TE per accompagnarmi nei Mendenes... uno straniero?!?"
+
+== DARIEN_INVITE>1
+"Non credo che ci fosse molta scelta."
+
+== DARIEN_HELLO2#1
+"Suppongo di no. Tutti gli altri o stanno esplorando i Mendenes o ci sono intrappolati..." sospira, visibilmente frustrato. "Be', non c'è tempo da perdere. I Mendenes, mio caro straniero, sono i ghiacciai a nord-est. L'ingresso è più o meno a metà della curva interna della catena."
+
+== DARIEN_HELLO2>1
+"Andiamo."
+
+== DARIEN_HURRY#1
+"Non ho né il tempo né la voglia di fare conversazione con te."
+
+== DARIEN_HURRY>1
+"Ah..."
+
+== DARIEN_HURRY>2
+"Allora andiamo: dov'erano quei Mendenes, di nuovo?"
+
+== DARIEN_LETS_GO#1
+"...a nord-est, lungo il bordo interno."
+
+== DARIEN_LETS_GO>1
+"Ah, già, grazie."
+
+== MISSION2#1
+Il libro stesso sembra scolpito nel ghiaccio. Sulla copertina sono incise delle parole: "La Fine È Vicina".
+
+== MISSION2>1
+Apri il libro.
+
+== MISSION2>2
+Te ne vai.
+
+== MISSION2DONE#1
+I piccoli frammenti rimasti sono illeggibili.
+
+== MISSION2DONE>1
+Te ne vai.
+
+== MISSION2_OPEN#1
+Il libro va in frantumi quando lo apri, e le schegge di ghiaccio volano via rompendosi ancora di più. $LINE Mentre il tintinnio dei pezzetti si spegne, senti un ronzio basso che cresce rapidamente di volume. C'è un lampo di luce, e davanti a te compare un angelo. $LINE
+
+== MISSION2_OPEN>1
+...
+
+== ICEBROTHER_HELLO#1
+A prima vista quest'uomo sembra fatto di ghiaccio. I suoi occhi e i suoi capelli azzurri sembrano congelati sulla testa. Dalla schiena gli spuntano ali bianche, che si protendono verso il soffitto di questa grande sala. $LINE Darien sembra piuttosto intimorito e senza parole, e capisci perché. Ti sta scrutando con molta attenzione. $LINE "Dunque," dice, con il fiato che gela nell'aria, "sei tu lo Spezzagiuramento."
+
+== ICEBROTHER_HELLO>1
+"Spezzagiuramento? Io? Non ho spezzato nessun giuramento."
+
+== ICEBROTHER_HELLO>2
+"Rimangiati quello che hai detto, falso angelo!"
+
+== ICEBROTHER3#1
+I suoi occhi ti trafiggono la testa, trasmettendo in qualche modo la sua insofferenza per la tua impertinenza. $LINE
+
+== ICEBROTHER2#1
+"Invece lo sei. Se non lo fossi, non saresti qui... e se non credessi che tu sia lo Spezzagiuramento, ti ucciderei qui dove sei."
+
+== ICEBROTHER2>1
+"Non sono così facile da uccidere."
+
+== ICEBROTHER4#1
+"Sei più facile da uccidere di quanto credi. Ma in realtà," dice, con gli occhi che sorridono in modo raccapricciante, "mi basterebbe andarmene e moriresti. Non c'è altra via d'uscita se non quella che ti rivelerò io." $LINE Ti senti sprofondare lo stomaco quando capisci che ha ragione. Non conosci nessuna via d'uscita.
+
+== ICEBROTHER4>1
+"Perché mi chiami Spezzagiuramento?"
+
+== ICEBROTHER5#1
+"Per il Giuramento che hai spezzato con l'Oscuro. Non provare a negarlo. L'ho visto. Ti ho visto, nel profondo delle sale di quelle..." sputa le parole, "Sorelle!" Senti il disgusto che emana da lui. "Ti trovi sulla porta dell'Inferno e spezzi il tuo Giuramento all'Oscuro." Ti guarda intensamente. "L'ho VISTO!"
+
+== ICEBROTHER5>1
+"Cosa? La porta dell'inferno? Di cosa stai parlando?!?"
+
+== ICEBROTHER6#1
+"Nei vulcani di Necru." $LINE La confusione totale sul tuo volto deve in qualche modo convincere questo essere di ghiaccio. $LINE
+
+== ICEBROTHER6>1
+"Ma io non sono mai stato a Necru!"
+
+== ICEBROTHER7#1
+L'angelo allunga una mano e ti tocca il viso. Senti la mente sussultare mentre una forza vi si fa strada a spinte. Fitte d'agonia ti trafiggono il cervello, trascinando fuori ricordi da tempo dimenticati, tutti mescolati. Attraverso il dolore vedi frammenti della tua infanzia mescolati alle Prove di Magia di Lauriston. Vedi i lavori nei campi di casa mescolati alla Cittadella della Luce. Intravedi per un attimo un allarmante mare di oscurità, così vasto da far sembrare insignificante il cielo notturno. $LINE Poi, all'improvviso com'era arrivato, il dolore si attenua, e senti un soffio di guarigione e di energia mentre la mano dell'angelo ti sfiora la guancia. $LINE "Dici la verità. Non sei stato a Necru."
+
+== ICEBROTHER7>1
+"Vedi," dici, un po' ansimante, "non sono io lo Spezzagiuramento."
+
+== ICEBROTHER8#1
+Vedi sul volto dell'angelo l'ombra di un sorriso. "Oh, lo Spezzagiuramento sei tu. E rallegratene, perché se non lo fossi vi ucciderei tutti senza alcun dubbio." $LINE L'angelo si allontana da te. $LINE "Sei tu lo Spezzagiuramento. Sei tu colui che mi condurrà alla rovina. Ma il tempo non è ancora giunto. Devi ancora spezzare il tuo Giuramento. Ci rivedremo." $LINE C'è un lampo di luce, e quando torni a vedere l'angelo non c'è più. Un rombo ti fa pensare che l'angelo ti abbia aperto una via d'uscita.
+
+== ICEBROTHER8>1
+Prosegui.
+
+== VENDEL_HELLO#1
+Quest'uomo ti guarda di sbieco. "Tu sei $PLAYER?" $LINE Annuisci, e lui ti saluta: "Salve, $PLAYER. Io sono Vendel." $LINE Così da vicino senti che questo giovane è fortissimo nella magia... non ti era mai capitato di sentire la magia emanare da qualcuno. $LINE
+
+== VENDEL_HELLO>1
+Dovrai vedere se può darti qualche consiglio... più tardi.
+
+== VENDEL_BUSY#1
+Questo giovane sembra completamente assorto in qualche studio arcano.
+
+== VENDEL_BUSY>1
+Decidi di lasciarlo concentrare.
+
+== VENDEL1#1
+"Va' a prendere un animale al canile e cominceremo."
+
+== VENDEL1>1
+"Torno subito."
+
+== VENDEL_HELLO2#1
+"Piacere, $PLAYER. Adesso sono un po' impegnato ad aiutare Keegan con il suo addestramento, ne parliamo più tardi."
+
+== VENDEL_HELLO2>1
+"Certo, ci vediamo dopo."
+
+== VENDEL2#1
+"Mettiamoci in marcia. Ci sono dei cristalli di ghiaccio che bloccano la strada tra la Scheggia e l'insenatura in cui sta entrando il capitano Sar. Prima di essere uccisa, Shantra ha accennato alla tua capacità di usare il fuoco. Pensavo che potessi usare qualche incantesimo per sciogliere i cristalli di ghiaccio."
+
+== VENDEL2>1
+Prosegui.
+
+== VENDEL_FAMILIAR#1
+Chiedi a Vendel dell'incantesimo 'Famiglio' di cui ha parlato Thaena. $LINE Vendel ti spiega come stabilire un legame tra te e un'altra creatura. Dev'essere una creatura che conosci molto bene, perché c'è un momento, durante il lancio dell'incantesimo, in cui sei del tutto vulnerabile a colui a cui ti stai legando. "Se non conosci bene il bersaglio, di solito non vieni accolto bene," dice con un sorriso ironico. "Credimi, sono uno dei pochi sopravvissuti a un'esperienza del genere. Una volta ho provato a legarmi a una delle creature che ho incontrato sulle montagne... ma torniamo all'argomento." Ti insegna a lanciare l'incantesimo 'Famiglio'.
+
+== VENDEL_FAMILIAR>1
+Prosegui.
+
+== VENDEL_HELLO3#1
+"Andiamo a cercare quell'enorme pezzo di Scheggia!"
+
+== VENDEL_HELLO3>1
+Prosegui.
+
+== UG_M3#1
+"Che impressione! Hai attraversato i Krystalls senza che i miei simili ti 'Ug-assero' allegramente a morte." $LINE
+
+== UG_M3A#1
+Questo enorme Ug sembra molto più loquace dei suoi simili. Si presenta come UgLi.
+
+== UG_M3B#1
+"Sembra che ora ci sia abbastanza spazio. Vado a prendere la Scheggia." $LINE
+
+== UG_M3B#2
+UgLi sembra sollevare senza fatica l'enorme pezzo di Scheggia. Va a caricarlo sulla nave, poi il Mutaforma e il capitano Sar cominciano a legarlo. $LINE Senti un rombo lontano...
+
+== UG_M3B>1
+Aspetti che UgLi finisca con la Scheggia.
+
+== UG_M3C#1
+"Il capitano Sar ha la barca che aspetta poco più avanti. Se riesci a togliere di mezzo quei cristalli, dovrei avere abbastanza spazio per caricare quella Scheggia." $LINE "Fammi sapere quando li hai tolti."
+
+== UG_M3C>1
+"D'accordo."
+
+== UG_M3_DONE#1
+"Bel combattimento, ometto. Hai salvato le chiappe al vecchio Capitan Sar, anche se lui non lo ammetterà mai. Se mai ti servisse il miglior marinaio del mondo, scommetto che ti darà una mano."
+
+== UG_M3_DONE>1
+"Grazie. Ciao."
+
+== VENDEL_FIGHT#1
+Gli occhi di Vendel quasi gli schizzano fuori dalla testa. "Ora," dice, "finisce il regno del terrore degli umani. Porteremo la Scheggia con la nave di Sar in mezzo all'oceano. Gettato in mare, un pezzo così grande congelerà buona parte del mondo. Allora i Blizzurd potranno di nuovo vagare liberi alla luce del giorno." Vendel prepara un incantesimo, e in lontananza senti il rombo di passi.
+
+== VENDEL_FIGHT>1
+Ti prepari.
+
+== ARION_HELLO#1
+"Se cerchi armi che sfruttino l'elemento in cui viviamo, non cercare oltre. Anche se abbiamo perso la capacità di forgiare noi stessi armi incantate del genere, ogni tanto qualcuna torna a galla."
+
+== ARION_HELLO>1
+"Facciamo affari."
+
+== ARION_HELLO>2
+"Grazie. Forse più tardi."
+
+== TALMO_HELLO#1
+Il fabbro sembra molto impegnato a riparare un vasto assortimento di armi e armature. Ti saluta con un cenno, ma continua il suo lavoro.
+
+== TALMO_HELLO>1
+"Hai qualcosa da vendere?"
+
+== TALMO_HELLO>2
+Prosegui.
+
+== TALMO_WORK#1
+"No, temo di no. Fornisco armi e armature alle guardie, e ne faccio un po' per i mercanti, ma non ho tempo per le richieste dei singoli. Se ti serve qualcosa, parla con i mercanti appena a sud di qui." $LINE Torna al suo lavoro.
+
+== TALMO_WORK>1
+Prosegui.
+
+== NIRENDOR_HELLO#1
+"Il freddo può essere spietato, e molte creature di questa terra usano il freddo come arma. Il modo migliore per proteggersi è un'armatura magica che resista al freddo. Abbiamo un po' della leggendaria armatura incantata 'Cuore di Ghiaccio', ma non costa poco."
+
+== NIRENDOR_HELLO>1
+"Facciamo affari."
+
+== NIRENDOR_HELLO>2
+"Grazie. Forse più tardi."
+
+== MIRDIMIR_HELLO#1
+"Vendo 'articoli speciali' che potresti trovare utili nel tuo mestiere. Compro anche le gemme che trovi sulle montagne, e le mando a vendere in altre terre."
+
+== MIRDIMIR_HELLO>1
+"Facciamo affari."
+
+== MIRDIMIR_HELLO>2
+"Articoli speciali?"
+
+== MIRDIMIR_HELLO>3
+"Grazie. Forse più tardi."
+
+== MIRDIMIR_SPECIALTY#1
+"Sì, vendo un intruglio che potresti trovare interessante. Con piccole quantità di 'Scheggia' in una soluzione di zolfo si può creare una piccola esplosione. Vendo queste Bombe incendiarie. Devi stare attento a usarle: togli il separatore, poi corri! $LINE "Procurarsi pezzi di 'Scheggia' costa caro, quindi le bombe non costano poco... ma possono essere molto utili."
+
+== MIRDIMIR_SPECIALTY>1
+"Facciamo affari."
+
+== MIRDIMIR_SPECIALTY>2
+"Vado per la mia strada."
+
+== ANARYA_HELLO#1
+"Ho raccolto una vasta scorta di pergamene e pozioni, utili per avere un rapido vantaggio in combattimento in questa terra."
+
+== ANARYA_HELLO>1
+"Facciamo affari."
+
+== ANARYA_HELLO>2
+"Grazie. Forse più tardi."
+
+== DOTHRAKI#1
+Quando gli umani arrivarono a Buolkaloch, all'inizio la terra sembrava inabitabile e disabitata. Per i coloni fu una grande sorpresa scoprire che le grotte di ghiaccio erano abitate da una razza di rettili adattati al freddo. Questi rettili semi-intelligenti erano abbastanza evoluti da aver sviluppato una loro lingua e da usare alcuni attrezzi, ma non avevano ancora imparato a costruire strutture più complesse come case, né a usare la magia. Certo, la terra stessa non offriva molti materiali, quindi non avevano davvero le risorse per progredire oltre. $LINE All'inizio i rapporti tra i Blizzurd e gli Umani sembravano buoni. Ma gli umani scoprirono presto il calore magico che si genera quando pezzi di Scheggia si mescolano con lo zolfo che si trova nelle grotte dei Blizzurd. Gli umani cercarono dapprima di ottenere lo zolfo dai Blizzurd in cambio di altro, ma i Blizzurd desideravano ben poco. Alla fine, nei lunghi e freddi inverni al termine delle guerre contro il Divoratore, gli umani ebbero bisogno dello zolfo per sopravvivere. Attaccarono i Blizzurd e presero lo zolfo che serviva loro. $LINE Segnato il loro destino, Blizzurd e umani si fecero guerra, e gli umani erano molto più bravi a fare la guerra. I Blizzurd furono completamente annientati.
+
+== DOTHRAKI>1
+Chiudi il libro.
+
+== ICE_BROTHERS#1
+I Fratelli di Ghiaccio sono una leggenda tra i BuolkaFulk. Si dice che siano uomini che vivono nel profondo delle grotte di ghiaccio. Si somigliano tutti: bellezza e forza divine, con ali d'angelo. $LINE Ci sono molte ragioni per cui esseri simili non potrebbero esistere. Per cominciare, come potrebbe sopravvivere una specie fatta solo di uomini? E poi, a cosa servono le ali a chi vive in una caverna? Ma questi dettagli concreti non sminuiscono il fascino che i Fratelli di Ghiaccio esercitano sugli uomini. Intorno a loro è nata una tale leggenda che ogni volta che succede qualcosa di inatteso, la si attribuisce ai Fratelli di Ghiaccio. Si dice che il nostro grande condottiero Hrold fosse figlio di un Fratello di Ghiaccio, e che anche la sua morte, alla fine delle guerre contro i Blizzurd, sia avvenuta per mano di un Fratello di Ghiaccio.
+
+== ICE_BROTHERS>1
+Chiudi il libro.
+
+== BUOLKALOCH_NOTES#1
+Questo tomo contiene informazioni sulla vita a Buolkaloch.
+
+== BUOLKALOCH_NOTES>1
+La maternità a Buolkaloch.
+
+== BUOLKALOCH_NOTES>2
+La cultura dei BuolkaFulk.
+
+== BUOLKALOCH_NOTES>3
+Le origini dei BuolkaFulk.
+
+== BUOLKALOCH_NOTES>4
+Chiudi il libro.
+
+== BUOLKALOCH_ARRIVAL#1
+Quando infuriava la grande guerra tra l'Uomo e il Divoratore di Anime, i Maghi dell'Acqua pensarono di salvare il loro popolo portandolo a Buolkaloch, la terra del ghiaccio. Una volta che il loro popolo ebbe raggiunto questa terra gelida, fu innalzato un grande muro di ghiaccio, che proteggeva la gente dagli eserciti del Divoratore di Anime... ma che costò la vita alla maggior parte dei maghi. Al sicuro dal Divoratore di Anime, molti caddero vittime dei pericoli di questa terra aspra... il freddo pungente, la mancanza di cibo e le strane bestie sconosciute che percorrevano la terra. $LINE I pochi superstiti diventarono duri e forti per sopravvivere a questa terra aspra. Questi pochi superstiti tenaci sono gli antenati dei BuolkaFulk. $LINE
+
+== BUOLKALOCH_CULTURE#1
+I BuolkaFulk sono freddi e aspri come la terra in cui vivono. La loro cultura è di stampo militare... ogni persona deve arruolarsi nell'esercito al raggiungimento dell'età adulta. L'addestramento in sé non è facile. Per entrare nell'esercito bisogna superare una serie di prove. Le camere delle prove furono create da alcuni dei nostri antenati più portati per la magia. Morire nella camera delle prove non pone fine alla vita. Questo aiuta a garantire un certo livello di capacità all'ingresso nell'esercito. $LINE Una volta nell'esercito, si viene mandati in missioni decise dai capi dell'esercito. Le missioni riguardano la sicurezza dei BuolkaFulk. La più temuta delle responsabilità è quella di proteggere Buolkaloch dai problemi esterni... il ruolo di Ambasciatore. I BuolkaFulk non sopportano molto bene la mollezza del mondo esterno. $LINE
+
+== BUOLKALOCH_MOTHERHOOD#1
+A Buolkaloch la vita familiare è molto diversa da quella del continente. I nomi si tramandano per linea materna, non paterna. Il padre non ha alcun diritto né pretesa sul figlio. Quando il bambino è abbastanza grande per stare lontano dalla madre, viene tenuto in un edificio comune con tutti gli altri bambini, e comincia l'addestramento alla vita dura di Buolkaloch.
+
+== FAMILIAR_DOG#1
+Lanci l'incantesimo, concentrandoti sul legame tra te e $DOG. Dopo qualche istante cominci a sentire più forte l'odore familiare e confortante del tuo amico a quattro zampe. Non sei preparato all'ondata di informazioni che ti inonda il cervello. Annaspi tra pensieri, emozioni, sensazioni... stranamente estranei eppure molto familiari. È come vedere la tua vita attraverso occhi alieni e da una prospettiva che non avresti mai immaginato. La tua anima è esposta all'assalto, e sei grato che il tuo buon amico ti riconosca e accetti il legame. $LINE Dopo qualche minuto il legame comincia a sembrarti più confortevole. Riesci a rilassarti. Senti $DOG attraverso il legame, e senti che $DOG sente te. In caso di bisogno potresti prestare a $DOG un po' della tua forza, e $DOG sembra disposto a fare lo stesso per te.
+
+== FAMILIAR_DOG>1
+Prosegui.
+
+== FAMILIAR_DOG_SET#1
+Lanciare l'incantesimo non ha alcun effetto, perché il legame è già stabilito.
+
+== FAMILIAR_DOG_SET>1
+Prosegui.
+
+== FAMILIAR_KEEGAN_YES#1
+Parli con Keegan e le spieghi la tua intuizione: il legame vi proteggerà tutti dall'attrazione dei Maskim. Lei risponde: "Ho sempre pensato che fossimo fatti per stare insieme, ma speravo in un matrimonio a White Water, non in un legame stretto sulla parola di uno scheletro in tunica (senza offesa, Nassar)." $LINE Il pensiero di una vita senza Keegan ti sembra strano, quasi impensabile. Non hai alcun dubbio che un legame con la compagna della tua vita sarebbe una cosa buona. $LINE Lanci l'incantesimo, concentrandoti sul legame tra te e Keegan.
+
+== FAMILIAR_KEEGAN_YES2#1
+Dopo l'esperienza con questo incantesimo su $DOG, sei preparato al peggio.
+
+== FAMILIAR_KEEGAN_YES3#1
+Mentre il legame tra te e Keegan cresce, provi curiosità, e percepisci una curiosità simile alla tua. Il legame non ti travolge, non ti sommerge: sono due fiumi che confluiscono, e le loro acque si mescolano diventando una sola.
+
+== FAMILIAR_KEEGAN_YES3>1
+Prosegui.
+
+== FAMILIAR_KEEGAN_NO#1
+"$PLAYER," dice Keegan con dolcezza, "non credo che siamo ancora pronti per questo. Da quel che ho capito, questo legame ci renderebbe 'una cosa sola' in un modo che al confronto il matrimonio impallidisce. Sai che ci tengo moltissimo a te, ma sei sicuro che siamo pronti per questo passo?"
+
+== FAMILIAR_KEEGAN_NO>1
+"Hai ragione. Aspetteremo."
+
+== FAMILIAR_ENEMY#1
+Lanci l'incantesimo, concentrandoti per stabilire un legame. Senti il primo tocco incerto del legame. Non sei preparato all'ondata di informazioni che ti inonda il cervello. Annaspi tra pensieri, emozioni, sensazioni... tutte estranee e furiose per questa intrusione. Mentre la tua mente è aperta al legame, il bersaglio ha per qualche istante il controllo totale. Non riconoscendoti per altro che un intruso, il bersaglio ti distrugge la mente.
+
+== FAMILIAR_ENEMY>1
+Muori.
+
+== FAMILIAR_GROUP#1
+Lanci l'incantesimo, concentrandoti per stabilire un legame. Senti il primo tocco incerto del legame. Il bersaglio si accorge di quello che stai facendo, ma rifiuta il legame. L'incantesimo fallisce.
+
+== FAMILIAR_GROUP>1
+Prosegui.
+
