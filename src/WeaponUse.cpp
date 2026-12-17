@@ -51,6 +51,7 @@ int Weapon::ChanceToHit( Player *pAtt, Player *pDef, int iMindSense ) {
 	if (pAtt!=NULL && pAtt->m_pMagicProp->m_iInvisible && !iMindSense) iChance += 30;
 	if (pDef->m_pMagicProp->m_iConfused) iChance += 20;
 	if (pAtt!=NULL && pAtt->m_pMagicProp->m_iConfused) iChance -= 20;
+	if (pDef->m_pMagicProp->m_iEthereal) iChance -= 40;  // remaster: the Etherealize spell
 
 	if (pDef->m_pMagicProp->m_iHaste < 0) iChance += 2000 / (-pDef->m_pMagicProp->m_iHaste);
 	else if (pDef->m_pMagicProp->m_iHaste > 0) iChance -= 2000 / (pDef->m_pMagicProp->m_iHaste);

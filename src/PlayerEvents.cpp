@@ -335,6 +335,10 @@ int Player::Do(unsigned long int time, MapMaster *map_master) {
 		if (m_dAlertness < 25 && m_pMagicProp->m_iPoison > 0) iHPRegenTime *= 10;
 		int iPoisonTime = m_pMagicProp->m_iPoison / 10;
 		if (m_pMagicProp->m_iPoison > 0) iHPRegenTime /= ( (iPoisonTime == 0) ? 1 : iPoisonTime );
+		// remaster: regeneration (armour, the Regeneration spell) was shown but did nothing:
+		// R% makes wounds close 1 + R/10 times as fast
+		if (m_pMagicProp->m_iRegeneration > 0 && m_pMagicProp->m_iPoison <= 0)
+			iHPRegenTime = iHPRegenTime * 10 / (10 + m_pMagicProp->m_iRegeneration);
 		if (iHPRegenTime == 0) iHPRegenTime = 1;
 
 		if (m_iHPRegenNext == 0) m_iHPRegenNext = time;
@@ -621,7 +625,7 @@ int Player::DefaultDo(unsigned long true_time, MapMaster *map_master) {
 		return 0;
 	}
 
-	if (m_pMagicProp->m_iFrozen > 0) {
+	if (m_pMagicProp->m_iFrozen > 0 || m_pMagicProp->m_iStoned > 0) {  // remaster: stone holds too
 		AddMove( true_time, pos );
 		return 1;
 	}

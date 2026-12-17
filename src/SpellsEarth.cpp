@@ -351,16 +351,8 @@ void Materialize::Serialize(CArchive& ar) {
 	EarthSpell::Serialize( ar );
 }
 
-Materialize::Materialize() : EarthSpell("Materialize") {
-    m_iManaNeeded = 5;
-};
 
-Materialize::~Materialize() {}
 
-int Materialize::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Toughskin, EarthSpell, VERSIONABLE_SCHEMA|2 );
@@ -925,16 +917,8 @@ void Etherealize::Serialize(CArchive& ar) {
 	EarthSpell::Serialize( ar );
 }
 
-Etherealize::Etherealize() : EarthSpell("Etherealize") {
-    m_iManaNeeded = 5;
-};
 
-Etherealize::~Etherealize() {}
 
-int Etherealize::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Revive, EarthSpell, 1 );
@@ -943,16 +927,8 @@ void Revive::Serialize(CArchive& ar) {
 	EarthSpell::Serialize( ar );
 }
 
-Revive::Revive() : EarthSpell("Revive") {
-    m_iManaNeeded = 5;
-};
 
-Revive::~Revive() {}
 
-int Revive::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Depetrification, EarthSpell, 1 );
@@ -961,16 +937,8 @@ void Depetrification::Serialize(CArchive& ar) {
 	EarthSpell::Serialize( ar );
 }
 
-Depetrification::Depetrification() : EarthSpell("Depetrification") {
-    m_iManaNeeded = 5;
-};
 
-Depetrification::~Depetrification() {}
 
-int Depetrification::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Petrify, EarthSpell, 1 );
@@ -1083,13 +1051,5 @@ void Earthquake::Serialize(CArchive& ar) {
 	EarthSpell::Serialize( ar );
 }
 
-Earthquake::Earthquake() : EarthSpell("Earthquake") {
-    m_iManaNeeded = 5;
-};
 
-Earthquake::~Earthquake() {}
 
-int Earthquake::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}

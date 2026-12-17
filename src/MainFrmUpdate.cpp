@@ -23,6 +23,7 @@
 #include "StateButton.h"
 #include "NewWorld.h"
 #include "Magic.h"
+#include "Spells.h"
 #include "Missile.h"
 #include "MoveLand.h"
 #include "UnusedNumber.h"
@@ -169,11 +170,50 @@ CMainFrame::Update( UINT &time )
 		lb_down = 0;
 		m_bStatusing = 0; // so that the timer won't mess things up
 	}
+	if (m_bRecallPending) {  // remaster: the Recall spell
+		m_bRecallPending = FALSE;
+		m_bStatusing = 1;
+		CPoint ptPos( GetScriptVar( "RemasterRecallX" ) - 1, GetScriptVar( "RemasterRecallY" ) - 1 );
+		ChangeWorld( CString( open_file ), ptPos );
+		lb_down = 0;
+		m_bStatusing = 0;
+	}
 
 	// remaster: the save after a change of map, once no window or fight is open
 	// (HOMELAND_AUTOSAVETEST: once at the start, for tests)
 	static bool bAutoSaveTest = GetEnvironmentVariableA( "HOMELAND_AUTOSAVETEST", NULL, 0 ) > 0;
 	if (bAutoSaveTest && !m_bErase && traveller != NULL) bAutoSaveTest = false, m_bAutoSavePending = TRUE;
+	// (HOMELAND_ALLSPELLS: the hero knows every spell, with skill and mana for them, for tests;
+	// a number instead: one first spell of each element and that skill, to find the rest)
+	extern void MakeSpellList();
+	extern CObList SpellList;
+	static char szAllSpells[16] = "";
+	static bool bAllSpellsTest = GetEnvironmentVariableA( "HOMELAND_ALLSPELLS", szAllSpells, 16 ) > 0;
+	if (bAllSpellsTest && !m_bErase && traveller != NULL) {
+		bAllSpellsTest = false;
+		if (SpellList.IsEmpty()) MakeSpellList();
+		float fSkill = (float) atoi( szAllSpells );
+		for (POSITION POS = SpellList.GetHeadPosition(); POS != NULL; ) {
+			Spell *pSpell = (Spell *) SpellList.GetNext( POS );
+			CString szName = pSpell->GetSpecialName();
+			if (fSkill > 0 && szName != "Light" && szName != "Hesitation" && szName != "Shock" && szName != "Heal")
+				continue;
+			traveller->AddSpell( pSpell );
+		}
+		Magic *pMagic = traveller->magic;
+		if (fSkill <= 0) fSkill = 70.0f;
+		pMagic->m_fEarth = pMagic->m_fAir = pMagic->m_fWater = pMagic->m_fFire = fSkill;
+		pMagic->m_iTotMana = pMagic->m_iRemMana = 500;
+	}
+	// remaster: new spells found by practice (SpellsRemaster.cpp), every three seconds
+	extern void DiscoverSpells( CMainFrame *pMainFrame );
+	static unsigned long s_iNextDiscovery = 0;
+	if (!m_bErase && traveller != NULL && (m_time >= s_iNextDiscovery || m_time + 10000 < s_iNextDiscovery)) {
+		s_iNextDiscovery = m_time + 3000;
+		DiscoverSpells( this );
+	}
+	extern void SpellCastTest( CMainFrame *pMainFrame, unsigned long iTime );  // HOMELAND_CASTTEST
+	if (!m_bErase && traveller != NULL) SpellCastTest( this, m_time );
 	if (m_bAutoSavePending && !m_bErase && !m_bMajorSave && !m_bMajorLoad && CanSaveHere())
 		AutoSave();
 

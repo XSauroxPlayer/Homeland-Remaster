@@ -530,3 +530,13 @@ Bottom's Up = Alla Salute!
 AleHouse = Birreria
 Smithy = Fucina
 Market = Mercato
+
+# remaster: the spells written for the remaster (src/SpellsRemaster.cpp), new names and messages
+Regeneration = Rigenerazione
+Clarity = Lucidità
+Protect from Cold = Protezione dal gelo
+Recall = Ritorno
+%s is revived! = %s si rialza!
+There is nowhere to return to. = Non c'è nessun luogo in cui tornare.
+Spells: page %d of %d = Incantesimi: pagina %d di %d
+%s has discovered the spell %s! = %s ha scoperto l'incantesimo %s!

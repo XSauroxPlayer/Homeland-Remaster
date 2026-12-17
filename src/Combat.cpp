@@ -742,6 +742,7 @@ void Player::Hit(int iDamage, int iHitType, Weapon *pWeapon, int iFamiliar ) {
 		m_stats->Update();
 	}
 	*/
+	if (m_iHPRem == 0 && Revive::SaveFromDeath( this )) return;  // remaster: the Revive spell
 	if (m_iHPRem == 0) Dead(); 
 	//PlaySound( HitSound() );
 	HitSound();

@@ -44,7 +44,7 @@ Image *CInventory::m_pItemButton;
 Image *CInventory::m_pBagImages;
 
 CInventory::CInventory( int iExternal ) : m_pPlayer( NULL ), m_pBackgroundImage( NULL ),
-	m_iWhichItem( 0 ), m_iFocus( -1 ), m_iMode( 0 ), 
+	m_iWhichItem( 0 ), m_iFocus( -1 ), m_iMode( 0 ), m_iSpellPage( 0 ), 
 	m_pCurrentBag( NULL ), m_iLBClicked( 0 ),
 	m_pMoveItem( NULL ), m_pTopLevelBag( NULL )
 {
@@ -367,6 +367,17 @@ void CInventory::SetItems() {
 	for (i=0; i<m_iTotItems; i++) m_pItem[i] = NULL;
 	CObList TempList;
 	i=0;
+	// remaster: more spells than slots: they go in order, a page at a time (PageSpells)
+	if (m_iMode == SPELLS && pList->GetCount() > m_iTotItems) {
+		int iPages = (pList->GetCount() + m_iTotItems - 1) / m_iTotItems;
+		if (m_iSpellPage >= iPages || m_iSpellPage < 0) m_iSpellPage = 0;
+		POS = pList->FindIndex( m_iSpellPage * m_iTotItems );
+		for (i = 0; i < m_iTotItems && POS != NULL; i++) {
+			m_pItem[i] = (Object *) pList->GetNext( POS );
+			m_pItem[i]->m_iInventoryNum = i;
+		}
+		POS = NULL;
+	}
 	while (POS != NULL && i < m_iTotItems) {
 		Object *pObject = (Object *) pList->GetNext( POS );
 		int &iInvNum = pObject->m_iInventoryNum;
@@ -400,6 +411,19 @@ void CInventory::SetItems() {
 	if (pMouse != NULL)
 		ExternalMouseMove( 0, CPoint( pMouse->m_xPos, pMouse->m_yPos ) );
 	RedrawWindow();
+}
+
+// remaster: the next (iDelta 1) or previous (-1) page of spells, when they are more than the slots
+void CInventory::PageSpells( int iDelta ) {
+	if (m_iMode != SPELLS || m_pCurrentBag == NULL) return;
+	int iCount = (int) m_pCurrentBag->Items().GetCount();
+	int iPages = (iCount + m_iTotItems - 1) / m_iTotItems;
+	if (iPages <= 1) return;
+	m_iSpellPage = (m_iSpellPage + iDelta + iPages) % iPages;
+	SetItems();
+	CString sz;
+	sz.Format( "Spells: page %d of %d", m_iSpellPage + 1, iPages );
+	DisplayInfoText( sz );
 }
 
 void CInventory::DrawItem( int iWhich ) {
@@ -552,6 +576,7 @@ void CInventory::SetInventory( CBag *pBag ) {
 }
 
 void CInventory::SetSpells( Player *pPlayer, int iSpellType ) {
+	if (iSpellType != m_iSpellType || pPlayer != m_pPlayer) m_iSpellPage = 0;
 	m_iSpellType = iSpellType;
 	m_pTopLevelBag = m_pCurrentBag = m_pPlayer->magic->GetSpells( m_iSpellType ) ;
 	m_pPlayer = pPlayer;
@@ -963,7 +988,13 @@ void CInventory::ClickInBag( CPoint point ) {
 		point -= m_rcBag.TopLeft();
 		int iXHalf = ( point.x > m_rcBag.Width()/2 );
 		int iYHalf = ( point.y > m_rcBag.Height()/2 );
-		m_iSpellType = 1 + iYHalf * 2 + iXHalf;
+		int iSpellType = 1 + iYHalf * 2 + iXHalf;
+		if (iSpellType == m_iSpellType) {  // remaster: the open kind again: its next page
+			PageSpells( 1 );
+			return;
+		}
+		m_iSpellType = iSpellType;
+		m_iSpellPage = 0;
 		SetItems();
 		return;
 	}
@@ -1020,7 +1051,7 @@ void CInventory::OnRButtonDown(UINT nFlags, CPoint point)
 				|| pMainFrame->m_bDialog ) {
 				DDMessageBox("Cannot use here.");
 				return;
-			} else if (m_pPlayer->m_pMagicProp->m_iFrozen > 0) {
+			} else if (m_pPlayer->m_pMagicProp->m_iFrozen > 0 || m_pPlayer->m_pMagicProp->m_iStoned > 0) {
 				CString szMsg;
 				szMsg.Format("%s cannot use that while frozen.", (LPCSTR) m_pPlayer->GetSpecialName());
 				DDMessageBox(szMsg);
@@ -1063,7 +1094,7 @@ void CInventory::OnRButtonDown(UINT nFlags, CPoint point)
 			break;
 		case SPELLS: {
 			Spell *pSpell = (Spell *) pObj;
-			if (m_pPlayer->m_pMagicProp->m_iFrozen <= 0)
+			if (m_pPlayer->m_pMagicProp->m_iFrozen <= 0 && m_pPlayer->m_pMagicProp->m_iStoned <= 0)
 				pSpell->Use( m_pPlayer );
 			break;
 					 }

@@ -1148,6 +1148,39 @@ int CMainFrame::ChangeWorld( CString pWorldName, CPoint ptCell ) {
 	RemoveDuplicatePlayers();
 
 	m_bAutoSavePending = TRUE;  // remaster: Update saves once nothing is going on
+	SetScriptVar( "RemasterRecallX", ptCell.x + 1 );  // remaster: for the Recall spell (0: none)
+	SetScriptVar( "RemasterRecallY", ptCell.y + 1 );
+	return 1;
+}
+
+int CMainFrame::GetScriptVar( const CString &szName ) {
+	for (POSITION POS = m_MessageVars.GetHeadPosition(); POS != NULL; ) {
+		Object *pVar = (Object *) m_MessageVars.GetNext( POS );
+		if (pVar->GetName() == szName) return pVar->GetValue();
+	}
+	return 0;
+}
+
+void CMainFrame::SetScriptVar( const CString &szName, int iValue ) {
+	for (POSITION POS = m_MessageVars.GetHeadPosition(); POS != NULL; ) {
+		Object *pVar = (Object *) m_MessageVars.GetNext( POS );
+		if (pVar->GetName() == szName) {
+			pVar->SetValue( iValue );
+			return;
+		}
+	}
+	Object *pVar = new Object( szName );
+	pVar->SetValue( iValue );
+	m_MessageVars.AddHead( pVar );
+}
+
+// the Recall spell: Update makes the journey, like the stairs'
+int CMainFrame::RequestRecall() {
+	if (GetScriptVar( "RemasterRecallX" ) <= 0) {
+		DisplayInfoText( "There is nowhere to return to." );
+		return 0;
+	}
+	m_bRecallPending = TRUE;
 	return 1;
 }
 

@@ -573,7 +573,7 @@ void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 			Player *pPlayer = FindPlayer( m_pHotKeys[iWhich].m_iPlayerNum );
 			Spell *pSpell = m_pHotKeys[iWhich].m_pSpell;
 			if (pPlayer == NULL) return;
-			if (pPlayer->m_pMagicProp->m_iFrozen <= 0)
+			if (pPlayer->m_pMagicProp->m_iFrozen <= 0 && pPlayer->m_pMagicProp->m_iStoned <= 0)
 				pSpell->Use( pPlayer );
 		}
 

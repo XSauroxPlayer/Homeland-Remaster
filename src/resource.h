@@ -1469,6 +1469,33 @@
 #define IDB_GAE                         1535
 #define IDC_GAME12                      1519
 #define IDB_LOAD_GAME_SELECT2           1536
+#define IDB_SPELL_DAZZLE                1537
+#define IDB_SPELL_MAJORDAZZLE           1538
+#define IDB_SPELL_FLAMEWEAPON           1539
+#define IDB_SPELL_AURASIGHT             1540
+#define IDB_SPELL_INCINERATE            1541
+#define IDB_SPELL_FIREAURA              1542
+#define IDB_SPELL_IMMOLATION            1543
+#define IDB_SPELL_INVOKEDAEMON          1544
+#define IDB_SPELL_ALERTNESS             1545
+#define IDB_SPELL_DISPELTHIRST          1546
+#define IDB_SPELL_REGENERATION          1547
+#define IDB_SPELL_CLARITY               1548
+#define IDB_SPELL_MINDSHIELD            1549
+#define IDB_SPELL_PFC                   1550
+#define IDB_SPELL_QUENCHFIRE            1551
+#define IDB_SPELL_SHELTER               1552
+#define IDB_SPELL_DISPEL                1553
+#define IDB_SPELL_SUMMONANIMALS         1554
+#define IDB_SPELL_FORCEBARRIER          1555
+#define IDB_SPELL_STORM                 1556
+#define IDB_SPELL_RECALL                1557
+#define IDB_SPELL_FORCEBLAST            1558
+#define IDB_SPELL_MATERIALIZE           1559
+#define IDB_SPELL_ETHEREALIZE           1560
+#define IDB_SPELL_REVIVE                1561
+#define IDB_SPELL_DEPETRIFY             1562
+#define IDB_SPELL_EARTHQUAKE            1563
 #define IDB_G1U                         1400
 #define IDC_FILENAME                    1400
 #define IDB_G1S                         1401
@@ -1794,7 +1821,7 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
-#define _APS_NEXT_RESOURCE_VALUE        1537
+#define _APS_NEXT_RESOURCE_VALUE        1564
 #define _APS_NEXT_COMMAND_VALUE         32796
 #define _APS_NEXT_CONTROL_VALUE         1520
 #define _APS_NEXT_SYMED_VALUE           175

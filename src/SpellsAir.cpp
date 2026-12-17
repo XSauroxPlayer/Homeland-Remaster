@@ -244,8 +244,7 @@ int Telekinesis::Cast( Player *pCaster, Object *pObj ) {
 }
 
 int Telekinesis::CanUseOn( Object *pObject ) { 
-	if (Spell::CanUseOn( pObject )) return 1;
-
+	// remaster: levers only (it does nothing to people)
     if (pObject->Type() == SCENERY && 
 		((Scenery *) pObject)->SType() == IDB_LEVER_2STATE) {
 		return 1;
@@ -260,16 +259,8 @@ void Shelter::Serialize(CArchive& ar) {
 	AirSpell::Serialize( ar );
 }
 
-Shelter::Shelter() : AirSpell("Shelter") {
-    m_iManaNeeded = 5;
-};
 
-Shelter::~Shelter() {}
 
-int Shelter::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Dispel, AirSpell, 1 );
@@ -278,16 +269,8 @@ void Dispel::Serialize(CArchive& ar) {
 	AirSpell::Serialize( ar );
 }
 
-Dispel::Dispel() : AirSpell("Dispel") {
-    m_iManaNeeded = 5;
-};
 
-Dispel::~Dispel() {}
 
-int Dispel::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Blink, AirSpell, 1 );
@@ -422,16 +405,8 @@ void SummonAnimals::Serialize(CArchive& ar) {
 	AirSpell::Serialize( ar );
 }
 
-SummonAnimals::SummonAnimals() : AirSpell("SummonAnimals") {
-    m_iManaNeeded = 5;
-};
 
-SummonAnimals::~SummonAnimals() {}
 
-int SummonAnimals::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( LightningBolt, AirSpell, 1 );
@@ -778,16 +753,8 @@ void ForceBarrier::Serialize(CArchive& ar) {
 	AirSpell::Serialize( ar );
 }
 
-ForceBarrier::ForceBarrier() : AirSpell("ForceBarrier") {
-    m_iManaNeeded = 5;
-};
 
-ForceBarrier::~ForceBarrier() {}
 
-int ForceBarrier::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( WeatherChange, AirSpell, 1 );
@@ -796,16 +763,8 @@ void WeatherChange::Serialize(CArchive& ar) {
 	AirSpell::Serialize( ar );
 }
 
-WeatherChange::WeatherChange() : AirSpell("WeatherChange") {
-    m_iManaNeeded = 5;
-};
 
-WeatherChange::~WeatherChange() {}
 
-int WeatherChange::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Teleport, AirSpell, 1 );
@@ -814,16 +773,8 @@ void Teleport::Serialize(CArchive& ar) {
 	AirSpell::Serialize( ar );
 }
 
-Teleport::Teleport() : AirSpell("Teleport") {
-    m_iManaNeeded = 5;
-};
 
-Teleport::~Teleport() {}
 
-int Teleport::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( ForceBlast, AirSpell, 1 );
@@ -833,14 +784,6 @@ void ForceBlast::Serialize(CArchive& ar) {
 	AirSpell::Serialize( ar );
 }
 
-ForceBlast::ForceBlast() : AirSpell("ForceBlast") {
-    m_iManaNeeded = 5;
-};
 
-ForceBlast::~ForceBlast() {}
 
-int ForceBlast::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 

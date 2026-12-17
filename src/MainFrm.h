@@ -250,6 +250,12 @@ public:
 	saved_struct		saved_games[NUM_SLOTS];
 	BOOL				m_bAutoSavePending;
 	int					m_iSpeedMult;  // remaster: game clock multiplier, V key
+	// remaster: the Recall spell (SpellsRemaster.cpp) takes the party back to where it came
+	// into this map; ChangeWorld keeps that place in script variables, so saves carry it
+	BOOL				m_bRecallPending;
+	int					RequestRecall();
+	int					GetScriptVar( const CString &szName );
+	void				SetScriptVar( const CString &szName, int iValue );
 	int					CanSaveHere();
 	void				AutoSave();
 	int					which_saved;

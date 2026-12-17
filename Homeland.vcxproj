@@ -278,6 +278,7 @@
     <ClCompile Include="src\SpellsEarth.cpp" />
     <ClCompile Include="src\SpellsFire.cpp" />
     <ClCompile Include="src\SpellsWater.cpp" />
+    <ClCompile Include="src\SpellsRemaster.cpp" />
     <ClCompile Include="src\Splash.cpp" />
     <ClCompile Include="src\SpriteInfo.cpp" />
     <ClCompile Include="src\SpriteTest.cpp" />

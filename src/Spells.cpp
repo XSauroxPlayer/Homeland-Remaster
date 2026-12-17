@@ -70,10 +70,13 @@ int Player::CastSpell( Spell *pSpell, Object *pObj, int requid ) {
 		// try casting pSpell
 		int iSuccess = 1;
 		if (::rand()%100 >= pSpell->ChanceToCast( this, pObj ) ) iSuccess = 0;
-		if (iSuccess) { // test for prot against magic
+		// test for prot against magic (remaster: not against a friend's help, which it used to stop
+		// too, and spells of the mind against a MindShield)
+		if (iSuccess && pSpell->Target() != Spell::FRIEND) {
 			if (pObj && pObj->Type() == PLAYER) {
 				Player *pTarget = (Player *) pObj;
 				if (::rand() %100 < pTarget->m_pMagicProp->m_iMagicProt) iSuccess = 0;
+				if (MindShieldStops( pSpell, pTarget )) iSuccess = 0;
 			}
 			if (pObj && pObj->Type() == GROUP) {
 				Group *pGroup = (Group *) pObj;
@@ -488,6 +491,9 @@ CBag *Magic::GetSpells( const int &iType ) {
 	m_BagWater.EmptyBag();  m_BagWater.m_iBagType = CBag::SPELLS_WATER;
 	m_BagEarth.EmptyBag();  m_BagEarth.m_iBagType = CBag::SPELLS_EARTH;
 	m_BagFire.EmptyBag();  m_BagFire.m_iBagType = CBag::SPELLS_FIRE;
+	// remaster: more than the ten a bag holds (the spell panel has pages, CInventory::SetItems)
+	m_BagAir.SetMaxSize( 100 );  m_BagWater.SetMaxSize( 100 );
+	m_BagEarth.SetMaxSize( 100 );  m_BagFire.SetMaxSize( 100 );
 
 	POSITION POS = m_SpellsKnown.GetHeadPosition();
 	while (POS != NULL) {

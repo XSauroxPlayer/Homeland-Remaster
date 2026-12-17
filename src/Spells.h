@@ -15,7 +15,9 @@ public:
     UINT m_iManaNeeded;
 	int m_iDuration;
 	enum {NOT_DURATION, PFF, GROUND, STR, LIGHT, WEAK, SHOCK, LEV, 
-		MIND, HESITATE, HASTE, INVIS, FREEZE, CONFUSE, CHARMED, SKIN, PETRIFY, ALL}; // duration spells
+		MIND, HESITATE, HASTE, INVIS, FREEZE, CONFUSE, CHARMED, SKIN, PETRIFY, ALL,
+		// remaster (SpellsRemaster.cpp)
+		FLAMEWEAPON, FIREAURA, REGEN, MINDSHIELD, COLDPROT, SHELTER, BARRIER, STORM, MATERIAL, ETHEREAL, WARD}; // duration spells
 	virtual int DurationType() { return NOT_DURATION; }
 	unsigned long m_iCastTime;
 	unsigned long int m_iTimeWhenCast;
@@ -105,6 +107,12 @@ public:
     virtual ~Dazzle();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return ENEMY; }
+	virtual int DurationType() { return CONFUSE; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class FlameDart : public FireSpell {
@@ -128,6 +136,12 @@ public:
     virtual ~FlameWeapon();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int DurationType() { return FLAMEWEAPON; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class ProtectFromFire : public FireSpell {
@@ -167,6 +181,11 @@ public:
     virtual ~Aurasight();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int DurationType() { return MIND; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Incinerate : public FireSpell {
@@ -176,6 +195,11 @@ public:
     virtual ~Incinerate();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return ENEMY; }
+	virtual int DamageIfHit( Player *pCaster, Player *pDef);
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class FireAura : public FireSpell {
@@ -185,6 +209,14 @@ public:
     virtual ~FireAura();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int DurationType() { return FIREAURA; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int Do(unsigned long int time);
+	virtual int CreateBitmap();
+private:
+	unsigned long m_iNextTick;
+	static Image m_DDImage;
 };
 
 class Fireball : public FireSpell {
@@ -209,6 +241,12 @@ public:
     virtual ~MajorDazzle();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int DurationType() { return CONFUSE; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Immolation : public FireSpell {
@@ -218,6 +256,10 @@ public:
     virtual ~Immolation();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class InvokeDaemon : public FireSpell {
@@ -227,6 +269,12 @@ public:
     virtual ~InvokeDaemon();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int Do(unsigned long int time);
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
+	unsigned long m_iNextTick;
 };
 
 
@@ -254,6 +302,10 @@ public:
    	virtual int CombatType( ) { return DEFEND | NONCOMBAT; }
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class DispelThirst : public WaterSpell {
@@ -263,6 +315,10 @@ public:
     virtual ~DispelThirst();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Familiar : public WaterSpell {
@@ -285,6 +341,12 @@ public:
     virtual ~WaterWalk();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int DurationType() { return REGEN; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Hesitation : public WaterSpell {
@@ -311,6 +373,10 @@ public:
     virtual ~Translation();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class MindSense : public WaterSpell {
@@ -337,6 +403,12 @@ public:
     virtual ~MindShield();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int DurationType() { return MINDSHIELD; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class ColdRay : public WaterSpell {
@@ -379,6 +451,12 @@ public:
     virtual ~WaterBreathing();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int DurationType() { return COLDPROT; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class QuenchFire : public WaterSpell {
@@ -388,6 +466,10 @@ public:
     virtual ~QuenchFire();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return ANYONE; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Confusion : public WaterSpell {
@@ -511,7 +593,7 @@ public:
     virtual ~Telekinesis();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual int CreateBitmap();
-	virtual int Target() { return NO_TARGET; }
+	virtual int Target() { return ANYONE; }  // remaster: a lever (was NO_TARGET: no way to aim it)
 	virtual void Serialize( CArchive &ar );
 	virtual int CanUseOn( Object *pObject ); // must override for the stupid statue
 private:
@@ -525,6 +607,12 @@ public:
     virtual ~Shelter();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int DurationType() { return SHELTER; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Dispel : public AirSpell {
@@ -534,6 +622,10 @@ public:
     virtual ~Dispel();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return ANYONE; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Blink : public AirSpell {
@@ -564,6 +656,12 @@ public:
     virtual ~SummonAnimals();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int Do(unsigned long int time);
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
+	unsigned long m_iNextTick;
 };
 
 class LightningBolt : public AirSpell {
@@ -637,6 +735,12 @@ public:
     virtual ~ForceBarrier();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int DurationType() { return BARRIER; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class WeatherChange : public AirSpell {
@@ -646,6 +750,13 @@ public:
     virtual ~WeatherChange();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int DurationType() { return STORM; }
+	virtual int Do(unsigned long int time);
+	virtual int CreateBitmap();
+private:
+	unsigned long m_iNextTick;
+	static Image m_DDImage;
 };
 
 class Teleport : public AirSpell {
@@ -655,6 +766,10 @@ public:
     virtual ~Teleport();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class ForceBlast : public AirSpell {
@@ -664,6 +779,10 @@ public:
     virtual ~ForceBlast();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 
@@ -753,6 +872,12 @@ public:
     virtual ~Materialize();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int DurationType() { return MATERIAL; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Toughskin : public EarthSpell {
@@ -865,15 +990,27 @@ public:
     virtual ~Etherealize();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int DurationType() { return ETHEREAL; }
+	virtual void ModifyPlayer( Player *pPlayer );
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Revive : public EarthSpell {
     DECLARE_SERIAL( Revive )
 public:
+	static int SaveFromDeath( Player *pPlayer );
     Revive();
     virtual ~Revive();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int DurationType() { return WARD; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Depetrification : public EarthSpell {
@@ -883,6 +1020,10 @@ public:
     virtual ~Depetrification();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return FRIEND; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
 class Petrify : public EarthSpell {
@@ -910,7 +1051,15 @@ public:
     virtual ~Earthquake();
     virtual int Cast( Player *pCaster, Object *pOb );
 	virtual void Serialize( CArchive &ar );
+	virtual int Target() { return NO_TARGET; }
+	virtual int CreateBitmap();
+private:
+	static Image m_DDImage;
 };
 
+
+// SpellsRemaster.cpp
+void RecountMindSense( Spell *pEnding );
+int MindShieldStops( Spell *pSpell, Player *pTarget );
 
 #endif

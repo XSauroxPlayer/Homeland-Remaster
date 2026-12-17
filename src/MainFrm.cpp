@@ -260,6 +260,7 @@ CMainFrame::CMainFrame()
 		saved_games[i].saved = 0;
 	}
 	m_bAutoSavePending = FALSE;
+	m_bRecallPending = FALSE;
 	m_iSpeedMult = 1;
 	which_saved = 0;
 	last_loaded = 0;
@@ -1609,6 +1610,15 @@ BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
 		int iNotches = s_iDelta / WHEEL_DELTA;
 		s_iDelta -= iNotches * WHEEL_DELTA;
 		CPoint pt( GET_X_LPARAM( pMsg->lParam ), GET_Y_LPARAM( pMsg->lParam ) );  // screen
+		if (iNotches != 0 && m_pInventory != NULL && m_pInventory->m_iMode == CInventory::SPELLS
+			&& m_pInventory->GetSafeHwnd() != NULL) {  // the spell panel: its pages
+			CRect rc;
+			m_pInventory->GetWindowRect( rc );
+			if (rc.PtInRect( pt )) {
+				m_pInventory->PageSpells( iNotches > 0 ? -1 : 1 );
+				return TRUE;
+			}
+		}
 		if (iNotches != 0) CDDScrollBar::Wheel( pt, iNotches );
 		return TRUE;
 	}

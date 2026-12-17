@@ -202,16 +202,8 @@ void Dazzle::Serialize(CArchive& ar) {
 	FireSpell::Serialize( ar );
 }
 
-Dazzle::Dazzle() : FireSpell("Dazzle") {
-    m_iManaNeeded = 5;
-};
 
-Dazzle::~Dazzle() {}
 
-int Dazzle::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( FlameDart, FireSpell, 1 );
@@ -291,16 +283,8 @@ void FlameWeapon::Serialize(CArchive& ar) {
 	FireSpell::Serialize( ar );
 }
 
-FlameWeapon::FlameWeapon() : FireSpell("Flame Weapon") {
-    m_iManaNeeded = 5;
-};
 
-FlameWeapon::~FlameWeapon() {}
 
-int FlameWeapon::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( ProtectFromFire, FireSpell, 1 );
@@ -517,16 +501,8 @@ void Aurasight::Serialize(CArchive& ar) {
 	FireSpell::Serialize( ar );
 }
 
-Aurasight::Aurasight() : FireSpell("Aurasight") {
-    m_iManaNeeded = 5;
-};
 
-Aurasight::~Aurasight() {}
 
-int Aurasight::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Incinerate, FireSpell, 1 );
@@ -535,16 +511,8 @@ void Incinerate::Serialize(CArchive& ar) {
 	FireSpell::Serialize( ar );
 }
 
-Incinerate::Incinerate() : FireSpell("Incinerate") {
-    m_iManaNeeded = 5;
-};
 
-Incinerate::~Incinerate() {}
 
-int Incinerate::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( FireAura, FireSpell, 1 );
@@ -553,16 +521,8 @@ void FireAura::Serialize(CArchive& ar) {
 	FireSpell::Serialize( ar );
 }
 
-FireAura::FireAura() : FireSpell("FireAura") {
-    m_iManaNeeded = 5;
-};
 
-FireAura::~FireAura() {}
 
-int FireAura::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Fireball, FireSpell, 1 );
@@ -720,16 +680,8 @@ void MajorDazzle::Serialize(CArchive& ar) {
 	FireSpell::Serialize( ar );
 }
 
-MajorDazzle::MajorDazzle() : FireSpell("Major Dazzle") {
-    m_iManaNeeded = 5;
-};
 
-MajorDazzle::~MajorDazzle() {}
 
-int MajorDazzle::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Immolation, FireSpell, 1 );
@@ -738,16 +690,8 @@ void Immolation::Serialize(CArchive& ar) {
 	FireSpell::Serialize( ar );
 }
 
-Immolation::Immolation() : FireSpell("Immolation") {
-    m_iManaNeeded = 5;
-};
 
-Immolation::~Immolation() {}
 
-int Immolation::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( InvokeDaemon, FireSpell, 1 );
@@ -757,14 +701,6 @@ void InvokeDaemon::Serialize(CArchive& ar) {
 	FireSpell::Serialize( ar );
 }
 
-InvokeDaemon::~InvokeDaemon() {}
 
-InvokeDaemon::InvokeDaemon() : FireSpell("Invoke Daemon") {
-    m_iManaNeeded = 5;
-};
 
-int InvokeDaemon::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 

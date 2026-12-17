@@ -74,16 +74,8 @@ void Alertness::Serialize(CArchive& ar) {
 	WaterSpell::Serialize( ar );
 }
 
-Alertness::Alertness() : WaterSpell("Alertness") {
-    m_iManaNeeded = 5;
-};
 
-Alertness::~Alertness() {}
 
-int Alertness::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( DispelThirst, WaterSpell, 1 );
@@ -92,16 +84,8 @@ void DispelThirst::Serialize(CArchive& ar) {
 	WaterSpell::Serialize( ar );
 }
 
-DispelThirst::DispelThirst() : WaterSpell("Dispel Thirst") {
-    m_iManaNeeded = 5;
-};
 
-DispelThirst::~DispelThirst() {}
 
-int DispelThirst::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Familiar, WaterSpell, 1 );
@@ -143,16 +127,8 @@ void WaterWalk::Serialize(CArchive& ar) {
 	WaterSpell::Serialize( ar );
 }
 
-WaterWalk::WaterWalk() : WaterSpell("Water Walk") {
-    m_iManaNeeded = 5;
-};
 
-WaterWalk::~WaterWalk() {}
 
-int WaterWalk::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Hesitation, WaterSpell, 1 );
@@ -262,16 +238,8 @@ void Translation::Serialize(CArchive& ar) {
 	WaterSpell::Serialize( ar );
 }
 
-Translation::Translation() : WaterSpell("Translation") {
-    m_iManaNeeded = 5;
-};
 
-Translation::~Translation() {}
 
-int Translation::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( MindSense, WaterSpell, 1 );
@@ -309,8 +277,8 @@ MindSense::~MindSense() {
 	CMainFrame *pMainFrame = (CMainFrame *) AfxGetMainWnd();
 	if (pMainFrame == NULL) return;
 
-	// turn off protection
-	pMainFrame->m_iMindSense = 0;
+	// turn off protection (remaster: unless Aurasight or another MindSense still lasts)
+	RecountMindSense( this );
 
 	CObList &Spells = pMainFrame->m_SpellsInUse;
 	POSITION POS = Spells.GetHeadPosition(), POS2;
@@ -363,16 +331,8 @@ void MindShield::Serialize(CArchive& ar) {
 	WaterSpell::Serialize( ar );
 }
 
-MindShield::MindShield() : WaterSpell("MindShield") {
-    m_iManaNeeded = 5;
-};
 
-MindShield::~MindShield() {}
 
-int MindShield::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 
@@ -556,16 +516,8 @@ void WaterBreathing::Serialize(CArchive& ar) {
 	WaterSpell::Serialize( ar );
 }
 
-WaterBreathing::WaterBreathing() : WaterSpell("WaterBreathing") {
-    m_iManaNeeded = 5;
-};
 
-WaterBreathing::~WaterBreathing() {}
 
-int WaterBreathing::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( QuenchFire, WaterSpell, 1 );
@@ -574,16 +526,8 @@ void QuenchFire::Serialize(CArchive& ar) {
 	WaterSpell::Serialize( ar );
 }
 
-QuenchFire::QuenchFire() : WaterSpell("QuenchFire") {
-    m_iManaNeeded = 5;
-};
 
-QuenchFire::~QuenchFire() {}
 
-int QuenchFire::Cast( Player *pCaster, Object *pObj ) {
-    // add to list
-    return Spell::Cast( pCaster, pObj );
-}
 
 
 IMPLEMENT_SERIAL( Confusion, WaterSpell, 1 );

@@ -299,15 +299,17 @@ def act(pid, frame, a):
             r = rect(h)
             log(f"  {h:#x} id={u.GetDlgCtrlID(h)} {cls(h)} parent={u.GetParent(h):#x} "
                 f"{r.left},{r.top}-{r.right},{r.bottom}")
-    elif "," in a:
-        x, y = map(int, a.split(","))
+    elif "," in a:  # x,y left click, rclick:x,y right click (screen coordinates)
+        right = a.startswith("rclick:")
+        x, y = map(int, a.split(":")[-1].split(","))
         hs = [h for h in windows(pid) if rect(h).left <= x < rect(h).right and rect(h).top <= y < rect(h).bottom]
         if not hs:
             return log(f"nothing at {a}")
         h = min(hs, key=lambda h: (rect(h).right - rect(h).left) * (rect(h).bottom - rect(h).top))
         r = rect(h); lp = ((y - r.top) << 16) | (x - r.left)
-        u.PostMessageW(h, WM_MOUSEMOVE, 0, lp); u.PostMessageW(h, WM_LBUTTONDOWN, 1, lp)
-        time.sleep(0.1); u.PostMessageW(h, WM_LBUTTONUP, 0, lp)
+        down, up, flag = (0x0204, 0x0205, 2) if right else (WM_LBUTTONDOWN, WM_LBUTTONUP, 1)
+        u.PostMessageW(h, WM_MOUSEMOVE, 0, lp); u.PostMessageW(h, down, flag, lp)
+        time.sleep(0.1); u.PostMessageW(h, up, 0, lp)
     else:
         hs = with_id(pid, int(a))
         if not hs:

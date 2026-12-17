@@ -44,6 +44,8 @@ public:
 
 	enum { PLAYER_ITEMS, INVENTORY_ITEMS, SPELLS };
 	int m_iMode, m_iSpellType, m_iSaveMode, m_iSaveSpellType;
+	int m_iSpellPage;  // remaster: more spells of a kind than slots: pages of them
+	void PageSpells( int iDelta );
 	Player *m_pSavePlayer;
 	void SaveMode() { 
 		m_iSaveMode = m_iMode;
