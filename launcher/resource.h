@@ -4,3 +4,5 @@
 #define IDC_ITALIAN 102
 #define IDC_ENGLISH 103
 #define IDC_DONT_ASK 104
+#define IDC_DIFF_GROUP 105
+#define IDC_DIFFICULTY 106

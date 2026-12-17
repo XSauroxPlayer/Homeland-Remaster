@@ -13,6 +13,7 @@ static const struct { const char *name; int iValue; } s_Defaults[] = {
 	{ "HDCharacters", 1 },
 	{ "AutoSave", 1 },  // save after each change of map
 	{ "FastSpeed", 2 },  // the V key's game speed, 2 to 4
+	{ "Difficulty", 1 },  // 0 easy, 1 normal, 2 hard (Combat.cpp)
 };
 
 static CString IniPath()

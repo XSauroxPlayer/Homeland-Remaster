@@ -39,6 +39,7 @@ static char THIS_FILE[] = __FILE__;
 #include "Combat.h"
 #include "Story.h"
 #include "MagicProperties.h"
+#include "Settings.h"
 
 
 /*
@@ -669,9 +670,23 @@ int Player::CastAttack(unsigned long true_time, Player *pDefender, Weapon *pWeap
 } 
 
 #define COMBAT_DEBUG
+// remaster: Homeland.ini Difficulty (0 easy, 1 normal, 2 hard) weighs every blow, spell and
+// poison: on the party's people 60, 100 or 140 percent, on everyone else 125, 100 or 90.
+static int DifficultyDamage( Player *pPlayer, int iDamage )
+{
+	static int s_iLevel = -1;
+	if (s_iLevel < 0) s_iLevel = max( 0, min( 2, GetSetting( "Difficulty" ) ) );
+	if (s_iLevel == 1 || iDamage <= 0) return iDamage;
+	static const int s_iOnParty[3] = { 60, 100, 140 }, s_iOnOthers[3] = { 125, 100, 90 };
+	CMainFrame *pMainFrame = (CMainFrame *) AfxGetMainWnd();
+	const bool bParty = pMainFrame != NULL && pMainFrame->GetPlayerNum( pPlayer ) != -1;
+	return max( 1, iDamage * (bParty ? s_iOnParty[s_iLevel] : s_iOnOthers[s_iLevel]) / 100 );
+}
+
 void Player::Hit(int iDamage, int iHitType, Weapon *pWeapon, int iFamiliar ) { 
 	if (living < 1) return;
 	if (iDamage == 0) return;
+	if (!iFamiliar) iDamage = DifficultyDamage( this, iDamage );  // a share passed on is weighed already
 
 	if (iHitType == RANDOM_HIT) {
 		iHitType = ::rand() % RANDOM_HIT; // sets type of hit

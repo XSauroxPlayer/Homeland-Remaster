@@ -11,7 +11,8 @@
 // ScreenScale (0 = automatic), HDCharacters, Language (en, it; auto or missing =
 // Italian on an Italian Windows, else English; the launcher writes it), AutoSave
 // (1: save into the AutoSave slot after each change of map), FastSpeed (2-4: the
-// speed of the V key's fast game). A missing
+// speed of the V key's fast game), Difficulty (0 easy, 1 normal, 2 hard: the
+// launcher writes it; Combat.cpp). A missing
 // key has the value the original installer wrote, or 0. HOMELAND_INI=<path>
 // (tests) names another file.
 

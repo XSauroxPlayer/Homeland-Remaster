@@ -2,8 +2,8 @@
 
    Homeland.exe [arguments...]   (the arguments go to the game; with arguments nothing is asked)
 
-   The choice is written to Homeland.ini next to this program ([Homeland] Language = it or en, read by the
-   game's Settings.cpp). [Launcher] Ask=0 ("don't ask again") starts the game at once; holding Shift while
+   The choice is written to Homeland.ini next to this program ([Homeland] Language = it or en, Difficulty =
+   0 easy, 1 normal, 2 hard, read by the game's Settings.cpp). [Launcher] Ask=0 ("don't ask again") starts the game at once; holding Shift while
    starting shows the choice again. Nothing goes outside the game folder or to the registry. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -17,12 +17,27 @@ static void set_texts(HWND d, BOOL it)
 {
     static const struct { int id; const WCHAR *it, *en; } texts[] = {
         { IDC_LANG_GROUP, L"Lingua", L"Language" },
+        { IDC_DIFF_GROUP, L"Difficoltà", L"Difficulty" },
         { IDC_DONT_ASK, L"Non chiedere più (tieni premuto Maiusc all'avvio per vedere di nuovo questa finestra)",
           L"Don't ask again (hold Shift while starting to see this window again)" },
         { IDOK, L"Gioca", L"Play" },
         { IDCANCEL, L"Esci", L"Quit" },
     };
     for (int i = 0; i < ARRAYSIZE(texts); i++) SetDlgItemTextW(d, texts[i].id, it ? texts[i].it : texts[i].en);
+
+    /* the difficulties, the choice kept */
+    static const WCHAR *levels[][2] = {
+        { L"Facile: i nemici colpiscono meno forte", L"Easy: enemies hit softer" },
+        { L"Normale: come il gioco originale", L"Normal: as the original game" },
+        { L"Difficile: i nemici colpiscono più forte e resistono di più", L"Hard: enemies hit harder and last longer" },
+    };
+    HWND combo = GetDlgItem(d, IDC_DIFFICULTY);
+    LRESULT sel = SendMessageW(combo, CB_GETCURSEL, 0, 0);
+    if (sel == CB_ERR) sel = GetPrivateProfileIntW(L"Homeland", L"Difficulty", 1, g_ini);
+    if (sel < 0 || sel > 2) sel = 1;
+    SendMessageW(combo, CB_RESETCONTENT, 0, 0);
+    for (int i = 0; i < ARRAYSIZE(levels); i++) SendMessageW(combo, CB_ADDSTRING, 0, (LPARAM)levels[i][it ? 0 : 1]);
+    SendMessageW(combo, CB_SETCURSEL, (WPARAM)sel, 0);
 }
 
 static INT_PTR CALLBACK choice_proc(HWND d, UINT msg, WPARAM wp, LPARAM lp)
@@ -53,6 +68,11 @@ static INT_PTR CALLBACK choice_proc(HWND d, UINT msg, WPARAM wp, LPARAM lp)
         case IDOK:
             WritePrivateProfileStringW(L"Homeland", L"Language",
                                        IsDlgButtonChecked(d, IDC_ITALIAN) == BST_CHECKED ? L"it" : L"en", g_ini);
+            {
+                WCHAR v[4];
+                wsprintfW(v, L"%d", (int)SendDlgItemMessageW(d, IDC_DIFFICULTY, CB_GETCURSEL, 0, 0));
+                WritePrivateProfileStringW(L"Homeland", L"Difficulty", v, g_ini);
+            }
             WritePrivateProfileStringW(L"Launcher", L"Ask",
                                        IsDlgButtonChecked(d, IDC_DONT_ASK) == BST_CHECKED ? L"0" : L"1", g_ini);
             EndDialog(d, IDOK);
