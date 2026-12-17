@@ -1,0 +1,99 @@
+# Homeland: the words drawn inside pictures, in Italian (tools/langimg.py).
+# pictures  box (x0,y0,x1,y1 at 1x)  options = English = Italiano
+
+# right panel buttons: normal, selected, off; the title screen's copy; the in-game menu
+IDB_BUT_OPTIONS_NORM,IDB_BUT_OPTIONS_SEL,IDB_BUT_OPTIONS_OFF 8,3,83,18 = Options = Opzioni
+IDB_BUT_EQUIP_NORM,IDB_BUT_EQUIP_SEL,IDB_BUT_EQUIP_OFF 8,3,83,18 = Equipment = Inventario
+IDB_BUT_STAT_NORM,IDB_BUT_STAT_SEL,IDB_BUT_STAT_OFF 8,3,83,18 = Status = Stato
+IDB_BUT_SKILLS_NORM,IDB_BUT_SKILLS_SEL,IDB_BUT_SKILLS_OFF 8,3,83,18 = Skills = Abilità
+IDB_BUT_SPELLS_NORM,IDB_BUT_SPELLS_SEL,IDB_BUT_SPELLS_OFF 8,3,83,18 = Cast Spells = Incantesimi
+IDB_BACKGROUND 551,262,629,280 = Options = Opzioni
+IDB_BACKGROUND 551,283,629,301 = Equipment = Inventario
+IDB_BACKGROUND 551,304,629,322 = Status = Stato
+IDB_BACKGROUND 551,325,629,343 = Skills = Abilità
+IDB_BACKGROUND 551,346,629,364 = Cast Spells = Incantesimi
+IDB_MENU_ACTION 10,2,86,20 = Options = Opzioni
+IDB_MENU_ACTION 10,23,86,41 = Equipment = Inventario
+IDB_MENU_ACTION 10,44,86,62 = Status = Stato
+IDB_MENU_ACTION 10,65,86,83 = Skills = Abilità
+IDB_MENU_ACTION 10,86,86,104 = Cast Spells = Incantesimi
+
+# title screen
+IDB_NEW_GAME_UP2,IDB_NEW_GAME_DOWN2,IDB_NEW_GAME_MOUSE2 8,2,150,30 = New Game = Nuova partita
+IDB_LOAD_GAME_UP2,IDB_LOAD_GAME_DOWN2,IDB_LOAD_GAME_MOUSE2 8,2,150,30 = Load Game = Carica partita
+IDB_EXIT_UP2,IDB_EXIT_DOWN2,IDB_EXIT_MOUSE2 8,2,150,30 w=122 dx=-8 = Exit Game = Esci dal gioco
+IDB_CREDITS_UP,IDB_CREDITS_DOWN,IDB_CREDITS_MOUSE 8,2,150,30 = View Credits = Crediti
+IDB_VIEW_INTRO_UP,IDB_VIEW_INTRO_DOWN,IDB_VIEW_INTRO_MOUSE 8,2,150,30 = Play Intro = Vedi intro
+
+# options menu
+IDB_OPTIONS_TITLE 10,0,201,30 goudy = Options Menu = Menu opzioni
+IDB_CONTINUE_UP,IDB_CONTINUE_DOWN,IDB_CONTINUE_DIS 14,6,144,34 = Continue = Continua
+IDB_NEW_GAME_UP,IDB_NEW_GAME_DOWN 14,6,144,34 = New Game = Nuova partita
+IDB_LOAD_GAME_UP,IDB_LOAD_GAME_DOWN 14,6,144,34 = Load Game = Carica partita
+IDB_SAVE_GAME_UP,IDB_SAVE_GAME_DOWN,IDB_SAVE_GAME_DIS 14,6,144,34 = Save Game = Salva partita
+IDB_QUICK_LOAD_UP,IDB_QUICK_LOAD_DOWN 14,6,144,34 = Quick Load = Carica rapido
+IDB_EXIT_UP,IDB_EXIT_DOWN 14,6,144,34 = Exit = Esci
+IDB_MUSIC 0,0,54,22 key noshadow w=54 = Music = Musica
+IDB_SOUND 0,0,54,22 key noshadow w=54 = Sound = Suoni
+
+# load and save
+IDB_LOAD_TITLE 6,0,176,32 goudy = Load Game = Carica partita
+IDB_SAVE_TITLE 6,0,176,32 goudy = Save Game = Salva partita
+IDB_SL_GAME_DESC 6,0,185,24 goudy = Game Description = Descrizione partita
+IDB_SL_CANCEL_UP,IDB_SL_CANCEL_DOWN 16,6,119,33 = Cancel = Annulla
+IDB_SL_LOAD_UP,IDB_SL_LOAD_DOWN,IDB_SL_LOAD_INACTIVE 16,6,119,33 = Load = Carica
+IDB_SL_SAVE_UP,IDB_SL_SAVE_DOWN,IDB_SL_SAVE_INACTIVE 16,6,119,33 = Save = Salva
+IDB_LOAD_GAME_SELECT,IDB_SAVE_GAME_SELECT 24,12,104,34 w=100 = Game 1 = Partita 1
+IDB_LOAD_GAME_SELECT,IDB_SAVE_GAME_SELECT 24,42,104,64 w=100 = Game 2 = Partita 2
+IDB_LOAD_GAME_SELECT,IDB_SAVE_GAME_SELECT 24,72,104,94 w=100 = Game 3 = Partita 3
+IDB_LOAD_GAME_SELECT,IDB_SAVE_GAME_SELECT 24,102,104,124 w=100 = Game 4 = Partita 4
+IDB_LOAD_GAME_SELECT,IDB_SAVE_GAME_SELECT 24,132,104,154 w=100 = Game 5 = Partita 5
+IDB_LOAD_GAME_SELECT,IDB_SAVE_GAME_SELECT 152,12,236,34 w=100 = Game 6 = Partita 6
+IDB_LOAD_GAME_SELECT,IDB_SAVE_GAME_SELECT 152,42,236,64 w=100 = Game 7 = Partita 7
+IDB_LOAD_GAME_SELECT,IDB_SAVE_GAME_SELECT 152,72,236,94 w=100 = Game 8 = Partita 8
+IDB_LOAD_GAME_SELECT,IDB_SAVE_GAME_SELECT 152,102,236,124 w=100 = Game 9 = Partita 9
+IDB_LOAD_GAME_SELECT,IDB_SAVE_GAME_SELECT 152,132,240,154 w=100 = Game 10 = Partita 10
+IDB_LOAD_GAME_SELECT 78,158,181,180 w=230 = QuickSave = Salvataggio rapido
+
+# new game
+IDB_NEWGAME_NAME 10,0,215,26 = Character's Name = Nome del personaggio
+IDB_NEWGAME_DOG 8,0,144,27 = Dog's Name = Nome del cane
+IDB_NEWGAME_BONUS 42,4,196,28 = Bonus Points = Punti bonus
+IDB_NEWGAME_BONUS 199,10,350,29 = (must be distributed) = (da distribuire)
+IDB_NEWGAME_ATT_TXT 26,3,132,29 = Strength = Forza
+IDB_NEWGAME_ATT_TXT 20,40,136,66 = Dexterity = Destrezza
+IDB_NEWGAME_ATT_TXT 6,78,149,104 = Intelligence = Intelligenza
+
+# status
+IDB_STATUS_BACKGROUND 26,62,196,92 goudy left w=340 = Player Status = Stato del personaggio
+IDB_STATUS_BACKGROUND 70,96,130,118 right w=120 h=12 = Name = Nome
+IDB_STATUS_BACKGROUND 46,121,126,144 right w=120 h=12 = Health = Salute
+IDB_STATUS_BACKGROUND 74,147,282,171 right w=270 h=12 = Armour Absorbtion = Assorbimento armatura
+IDB_STATUS_BACKGROUND 84,188,214,209 h=12 = Resistances = Resistenze
+IDB_STATUS_BACKGROUND 296,198,396,221 right w=130 h=12 = Strength = Forza
+IDB_STATUS_BACKGROUND 293,223,403,246 right w=130 h=12 = Dexterity = Destrezza
+IDB_STATUS_BACKGROUND 276,248,416,271 right w=140 h=12 = Intelligence = Intelligenza
+IDB_STATUS_BACKGROUND 62,298,147,321 h=12 = Burden = Carico
+IDB_STATUS_BACKGROUND 244,298,354,321 h=12 = Movement = Movimento
+IDB_STATUS_MAGIC 38,3,170,24 h=12 = Resistances = Resistenze
+
+# skills
+IDB_SKILLS_MAIN 36,27,100,55 h=17 = Skill = Abilità
+IDB_SKILLS_MAIN 166,27,242,55 h=17 = Level = Livello
+IDB_SKILLS_MAIN 256,24,449,43 h=10 ink=colour boxcentre dy=-2 = Experience = Esperienza
+IDB_SKILLS_MAIN 255,40,347,58 h=9 ink=colour boxcentre dy=1 = Current = Attuale
+IDB_SKILLS_MAIN 354,42,414,58 h=9 ink=colour boxcentre w=80 dy=1 = Next = Prossimo
+IDB_SKILLS_MAIN 4,57,102,81 h=15 w=110 = Overall = Generale
+IDB_SKILLS_MAIN 28,82,92,106 h=15 w=110 = Melee = Mischia
+IDB_SKILLS_MAIN 24,107,164,133 h=15 = Long Range = Distanza
+IDB_SKILLS_MAIN 26,133,98,158 h=15 w=110 = Magic = Magia
+IDB_SKILLS_MAGIC 6,0,50,22 left size=1 = Fire = Fuoco
+IDB_SKILLS_MAGIC 6,25,84,48 left = Water = Acqua
+IDB_SKILLS_MAGIC 6,50,46,73 left = Air = Aria
+IDB_SKILLS_MAGIC 6,75,70,98 left = Earth = Terra
+
+# equipment
+IDB_ITEM_PROPERTIES 22,5,178,27 goudy w=185 = Item Properties = Proprietà oggetto
+
+# skills: the party's formation
+IDB_FORMATION_UP,IDB_FORMATION_DOWN 8,3,146,33 goudy size=1 bold=0.02 = Formation = Formazione

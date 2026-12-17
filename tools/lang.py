@@ -9,7 +9,8 @@ Check and build also do the interface texts (src/Translate.h): the lines
 `English = translation` of lang\<lang>\glossary.txt and then lang\<lang>\strings.txt
 (which wins), `#` comments, become <game dir>\Lang\<lang>\Strings.txt. A line with
 printf fields (%s, %d...) is a pattern: the translation must have the same fields
-in the same order.
+in the same order. Build also makes the pictures of lang\<lang>\images.txt
+(tools/langimg.py).
 
 A script is lines of commands (NODE, IF, SET, OPTIONS, TAKEITEM $Item$ ...) and
 text. Only the text is translated, so the commands, flags, node and item names
@@ -27,6 +28,7 @@ original scripts' mistakes in every language.
 Texts are UTF-8 here and Windows-1252 in the scripts (the game's 8-bit text).
 """
 import re
+import subprocess
 import sys
 import textwrap
 from pathlib import Path
@@ -269,6 +271,8 @@ def main():
             dst = game / 'Lang' / lang / 'Strings.txt'
             dst.write_bytes(''.join(f'== {k}\r\n{v}\r\n\r\n' for k, v in strings.items()).encode('cp1252'))
             print(dst)
+        if (REPO / 'lang' / lang / 'images.txt').exists():  # the words drawn in pictures
+            subprocess.run([sys.executable, '-I', str(REPO / 'tools' / 'langimg.py'), str(game), lang], check=True)
 
 
 if __name__ == '__main__':

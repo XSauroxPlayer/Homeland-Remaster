@@ -14,6 +14,7 @@
 #include "BMInfo.h"
 #include "FileErrors.h"
 #include "colors.h"
+#include "Settings.h"
 
 //-----------------------------------------------------------------
 // MFC Debugging Support
@@ -287,6 +288,15 @@ CDIBitmap::Save(const CString &sFileName )
 BOOL
 CDIBitmap::Create(CDC* pdc, UINT uiResID, HMODULE hmod, BOOL bRemapToPal)
 {
+	// remaster: a picture with words has its translation in Lang\<language>\res\<ID>.bmp
+	// (tools/langimg.py), a BMP of the same depth as the resource
+	{
+		CString szRes;
+		szRes.Format( "%sres\\%u.bmp", (LPCSTR) GetGameDir(), uiResID );
+		const CString szLang = LangFile( szRes );
+		if (szLang != szRes && Create( pdc, szLang, bRemapToPal )) return TRUE;
+	}
+
 	// Free any previous DIB info
 	Free();
 

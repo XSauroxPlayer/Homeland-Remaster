@@ -23,6 +23,7 @@
 #include "DIBPal.h"
 #include "Money.h"
 #include "Globals.h"
+#include "Settings.h"
 #include "Container.h"
 #include "Inventory.h"
 #include "LightSource.h"
@@ -921,7 +922,10 @@ BOOL Image::DirectDrawInit() {
 				const int iName = szHD.ReverseFind( '\\' ) + 1, iDot = szHD.ReverseFind( '.' );
 				if (iDot > iName) szHD = szHD.Left( iName ) + "HD\\" + szHD.Mid( iName, iDot - iName ) + ".png";
 				else szHD.Empty();
-			} else szHD.Format( "%sImages\\HD\\res\\%d.png", (LPCSTR) GetBasePath(), m_pSurf[ i ].m_iDIB );
+			} else {
+				szHD.Format( "%sImages\\HD\\res\\%d.png", (LPCSTR) GetGameDir(), m_pSurf[ i ].m_iDIB );
+				szHD = LangFile( szHD );  // translated pictures: Lang\<language>\Images\HD\res
+			}
 			const bool bHD = !szHD.IsEmpty() && ::GetFileAttributes( szHD ) != INVALID_FILE_ATTRIBUTES;
 			static char szLog[MAX_PATH] = { 1 };  // HOMELAND_HDLOG=<file>: every picture looked up
 			if (szLog[0] == 1 && !::GetEnvironmentVariableA( "HOMELAND_HDLOG", szLog, MAX_PATH )) szLog[0] = 0;
