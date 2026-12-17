@@ -1,11 +1,15 @@
-"""Makes the HD (2x) interface pictures the game loads from Images\\HD\\res\\.
+"""Makes the HD (2x) resource pictures the game loads from Images\\HD\\res\\.
 
-    python -I tools/hdui.py <game dir> [IDB_NAME ...]
+    python -I tools/hdui.py <game dir> [--new] [IDB_NAME ...]
 
 For every bitmap resource the interface code uses (the IDB_ names found in
 UI_SOURCES), every item's inventory picture (SetImageID on an *Inventory* image
-in any source), or only the given names, this writes
-<game dir>\\Images\\HD\\res\\<resource ID>.png: the bitmap upscaled 2x.
+in any source), the map's floors, wall pegs and objects (MAP_SOURCES), or only
+the given names, this writes <game dir>\\Images\\HD\\res\\<resource ID>.png:
+the bitmap upscaled 2x. Without names it also does the pictures the game loads
+from <game dir>\\Images\\*.bmp that are not character sheets (tools/hdsprites.py
+does those): talk portraits, book pictures, magic items, equipment screens, into
+<game dir>\\Images\\HD\\<name>.png. --new skips the pictures that already exist.
 
 - Real-ESRGAN x4plus, scaled down to 2x, then with the original's colours: the
   difference between the original and the result's 2x2 averages is added back,
@@ -16,34 +20,49 @@ in any source), or only the given names, this writes
   red, magenta...: the colour of the first pixel in the file for 8 bits, of the
   top-left one for 24 bits, as Image::DirectDrawInit picks them), the other
   colours are spread over it first, so the model does not blend it into the
-  edges. Item pictures are always drawn with their transparent colour, so for
-  them it is spread over whatever the colour is.
+  edges. Item and spell pictures are always drawn with their transparent
+  colour, so for them it is spread over whatever the colour is.
+- Floor tiles (the 14 pixel high bitmaps of DDObjects.cpp: 45 pixel cells, a
+  parallelogram 32 wide) are laid as MapMaster draws them, x = 32 i - 14 j,
+  y = 14 j, and the mosaic is upscaled whole: the middle tile, cut out, meets its
+  neighbours without seams. Wall pegs (IDB_PEG_*, blocks with a top, a front and
+  a right side) the same way along a front wall (x = 32 i, the right neighbour
+  covers the side) and a side wall (x = -14 j, y = 14 j, the front neighbour
+  covers the front): each pixel comes from the row where it shows.
+- The other pictures of the map's objects (MAP_SOURCES: scenery, doors, things
+  on the ground) are renders like the characters: realesr-animevideov3, as
+  tools/hdsprites.py, always keyed.
 - The font (FONT) is a stencil: the letters are its transparent colour on black.
   Its picture is Arial Bold drawn at twice the size, each letter centred on the
   original's ink box and sharing its bottom, black with alpha 0 on the letters
   (SoftDraw then takes transparency from the alpha). No Real-ESRGAN.
 
-Needs Pillow, numpy and realesrgan-ncnn-vulkan (REALESRGAN env var, default
-D:\\Programmi\\realesrgan\\realesrgan-ncnn-vulkan.exe).
+Needs Pillow, numpy and ncnn: Real-ESRGAN runs on the CPU through tools/esrgan.py.
+Never use realesrgan-ncnn-vulkan: it hangs the graphics card (see esrgan.py).
 """
-import os
 import re
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-ESRGAN = os.environ.get('REALESRGAN', r'D:\Programmi\realesrgan\realesrgan-ncnn-vulkan.exe')
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves it out
+from esrgan import upscale_array
+
 SRC = Path(__file__).resolve().parent.parent / 'src'
 UI_SOURCES = ['MainFrm.cpp', 'DirectDraw.cpp', 'MenuFlipWnd.cpp', 'EquipWnd.cpp', 'NewGame.cpp', 'SetupWnd.cpp',
               'DDString.cpp', 'GroupControls.cpp', 'GroupFormation.cpp', 'GroupOrdering.cpp', 'TradeWnd.cpp',
               'StatusWnd.cpp', 'TalkWnd.cpp', 'ControlPanel.cpp', 'Inventory.cpp', 'MessageBox.cpp',
               'CombatButtons.cpp', 'SaveGame.cpp', 'LoadGame.cpp', 'Credits.cpp', 'XferWnd.cpp',
-              'ChoosePlayerImage.cpp', 'DDScrollBar.cpp', 'MainFrmControls.cpp']
+              'ChoosePlayerImage.cpp', 'DDScrollBar.cpp', 'MainFrmControls.cpp', 'PlayerInfo3.cpp', 'Players.cpp']
 ANIME = {'IDB_BACKGROUND'}
+BRICKS = {'IDB_BRICK_TILE'}  # a map object set up in DDObjects.cpp; x4plus keeps its mortar lines
+MAP_SOURCES = ['Scenery.cpp', 'Sign.cpp', 'Useable.cpp', 'LightSource.cpp', 'Container.cpp', 'Traps.cpp',
+               'Weapon.cpp', 'Armour.cpp', 'Missile.cpp', 'Potions.cpp', 'FireBomb.cpp', 'Money.cpp', 'Keys.cpp',
+               'Bag.cpp', 'Scroll.cpp', 'Walls.cpp', 'Object.cpp']
+FLOOR_SOURCE, FLOOR_CELL, FLOOR_H = 'DDObjects.cpp', 45, 14
+MOSAIC = 9  # tiles along each direction
 FONT = 'IDB_ALPHABET3'
 FONT_CELL, FONT_ROW, FONT_LETTER = (13, 16), 48, 2  # CDDString::BuildAlphabet: cell, letters per row, letter colour
 FONT_TTF, FONT_SIZE = r'C:\Windows\Fonts\arialbd.ttf', 24
@@ -68,12 +87,36 @@ def ui_names(res):
     return sorted(used & res.keys())
 
 
+def names_in(sources, res):
+    used = set()
+    for s in sources:
+        used |= set(re.findall(r'\bIDB_\w+', re.sub(r'//[^\n]*', '', (SRC / s).read_bytes().decode('latin-1'))))
+    return used & res.keys()
+
+
+def floor_names(res):
+    return sorted(n for n in names_in([FLOOR_SOURCE], res) if is_floor(res[n][1]))
+
+
+def peg_names(res):
+    return sorted(n for n in names_in(['Walls.cpp'], res) if n.startswith('IDB_PEG_'))
+
+
 def item_names(res):
     used = set()
     for p in SRC.glob('*.cpp'):
         used |= set(re.findall(r'\w*Inventory\w*(?:\[[^\]]*\])?\s*(?:\.|->)\s*SetImageID\(\s*(IDB_\w+)',
                                p.read_bytes().decode('latin-1')))
+    for p in SRC.glob('Spells*.cpp'):
+        used |= set(re.findall(r'\bIDB_SPELL_\w+', p.read_bytes().decode('latin-1')))
     return sorted(used & res.keys())
+
+
+def file_names(game):
+    """The game's Images\\*.bmp that are not character sheets."""
+    from hdsprites import sheet_names
+    sheets = {n.lower() for n in sheet_names(game / 'Images')}
+    return sorted(p.name for p in (game / 'Images').glob('*.bmp') if p.name.lower() not in sheets)
 
 
 def load(path, keyed=False):
@@ -112,6 +155,68 @@ def font(path):
     return rgba
 
 
+def lay(tile, mask, steps, n=MOSAIC):
+    """The tile drawn n times along each step (dx, dy), later ones over earlier
+    ones, on a canvas with room around: the canvas (colours spread over the
+    empty part), the index of the tile shown at each pixel (-1: none), the
+    middle tile's index and position."""
+    h, w = mask.shape
+    pos = [(sum(k * s[0] for k, s in zip(ks, steps)), sum(k * s[1] for k, s in zip(ks, steps)))
+           for ks in np.ndindex(*(n,) * len(steps))]
+    x0, y0 = min(p[0] for p in pos), min(p[1] for p in pos)
+    pos = [(x - x0, y - y0) for x, y in pos]
+    W, H = max(p[0] for p in pos) + w, max(p[1] for p in pos) + h
+    canvas, owner = np.zeros((H, W, 3), np.uint8), np.full((H, W), -1)
+    for k, (x, y) in enumerate(pos):
+        canvas[y:y + h, x:x + w][mask] = tile[mask]
+        owner[y:y + h, x:x + w][mask] = k
+    mid = np.ravel_multi_index((n // 2,) * len(steps), (n,) * len(steps))
+    have = owner >= 0
+    return (bleed(canvas, have) if not have.all() else canvas), owner, mid, pos[mid]
+
+
+def tile_hd(tile, mask, steps):
+    """The tile upscaled inside its mosaic, and where it shows there (2x)."""
+    canvas, owner, mid, (x, y) = lay(tile, mask, steps)
+    h, w = mask.shape
+    hd = x4plus(canvas)[2 * y:2 * (y + h), 2 * x:2 * (x + w)]
+    shown = np.repeat(np.repeat(owner[y:y + h, x:x + w] == mid, 2, 0), 2, 1)
+    return hd, shown
+
+
+def is_floor(path):
+    return Image.open(path).height == FLOOR_H
+
+
+def floor(path):
+    """Each 45 pixel cell from its mosaic; the transparent colour is the top-left pixel."""
+    idx, rgb = np.array(Image.open(path)), np.array(Image.open(path).convert('RGB'))
+    hd = x4plus(bleed(rgb, idx != idx[0, 0]))  # columns past the last cell
+    for c in range(rgb.shape[1] // FLOOR_CELL):
+        cell = np.s_[:, c * FLOOR_CELL:(c + 1) * FLOOR_CELL]
+        hd[:, 2 * c * FLOOR_CELL:2 * (c + 1) * FLOOR_CELL] = \
+            tile_hd(rgb[cell], idx[cell] != idx[0, 0], [(32, 0), (-14, 14)])[0]
+    return hd
+
+
+def peg(path):
+    rgb, mask = load(path, True)
+    front, shown = tile_hd(rgb, mask, [(32, 0)])
+    side, _ = tile_hd(rgb, mask, [(-14, 14)])
+    return np.where(shown[..., None], front, side)
+
+
+def x4plus(rgb):
+    """Real-ESRGAN x4plus scaled down to 2x, with the original's colours."""
+    h, w = rgb.shape[:2]
+    big = Image.fromarray(upscale_array('realesrgan-x4plus', 4, rgb))
+    return colour_fix(rgb, np.array(big.resize((w * 2, h * 2), Image.LANCZOS)))
+
+
+def anime(rgb):
+    return upscale_array('realesr-animevideov3', 2, rgb)
+
+
 def colour_fix(orig, hd):
     """hd plus the difference between orig and hd's 2x2 averages, spread bilinearly."""
     o = orig.astype(np.float32)
@@ -123,39 +228,52 @@ def colour_fix(orig, hd):
     return (a + up).clip(0, 255).astype(np.uint8)
 
 
-def upscale(model, scale, src, dst):
-    """One process per picture: given many, realesrgan-ncnn-vulkan turns some of them into noise."""
-    subprocess.run([ESRGAN, '-i', str(src), '-o', str(dst), '-n', model, '-s', str(scale), '-f', 'png'],
-                   check=True, capture_output=True)
-
-
 def main():
-    game = Path(sys.argv[1])
+    args = sys.argv[1:]
+    new = '--new' in args
+    args = [a for a in args if a != '--new']
+    game = Path(args[0])
     res = resources()
-    items = item_names(res)
-    names = sys.argv[2:] or sorted(set(ui_names(res)) | set(items))
+    ui, items = set(ui_names(res)), set(item_names(res))
+    floors, pegs = set(floor_names(res)), set(peg_names(res))
+    objects = (names_in(MAP_SOURCES, res) | BRICKS) - ui - items - floors - pegs
+    names = args[1:] or sorted(ui | items | floors | pegs | objects)
     out = game / 'Images' / 'HD' / 'res'
     out.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
-        for n in names:
-            if n == FONT:
-                Image.fromarray(font(res[n][1])).save(out / f'{res[n][0]}.png', optimize=True)
-                continue
-            rgb, mask = load(res[n][1], n in items)
+    made = 0
+    for n in names:
+        dst = out / f'{res[n][0]}.png'
+        if new and dst.exists():
+            continue
+        if n == FONT:
+            Image.fromarray(font(res[n][1])).save(dst, optimize=True)
+            continue
+        if n in floors:
+            hd = floor(res[n][1])
+        elif n in pegs:
+            hd = peg(res[n][1])
+        else:
+            rgb, mask = load(res[n][1], n in items or n in objects)
             o = bleed(rgb, mask) if not mask.all() else rgb
-            h, w = o.shape[:2]
-            Image.fromarray(o).save(tmp / 'in.png')
-            if n in ANIME:
-                upscale('realesr-animevideov3', 2, tmp / 'in.png', tmp / 'out.png')
-                hd = np.array(Image.open(tmp / 'out.png').convert('RGB'))
-            else:
-                upscale('realesrgan-x4plus', 4, tmp / 'in.png', tmp / 'out.png')
-                big = Image.open(tmp / 'out.png').convert('RGB')
-                hd = colour_fix(o, np.array(big.resize((w * 2, h * 2), Image.LANCZOS)))
-            assert hd.shape[:2] == (h * 2, w * 2), n
-            Image.fromarray(hd).save(out / f'{res[n][0]}.png', optimize=True)
-    print(len(names), 'bitmaps ->', out)
+            hd = anime(o) if n in ANIME or (n in objects and n not in BRICKS) else x4plus(o)
+        w, h = Image.open(res[n][1]).size
+        assert hd.shape[:2] == (h * 2, w * 2), n
+        Image.fromarray(hd).save(dst, optimize=True)
+        made += 1
+        print(n, dst.name, flush=True)
+    for n in [] if args[1:] else file_names(game):
+        src, dst = game / 'Images' / n, out.parent / (Path(n).stem + '.png')
+        if new and dst.exists():
+            continue
+        if is_floor(src):
+            hd = floor(src)
+        else:
+            rgb, mask = load(src)
+            hd = x4plus(bleed(rgb, mask) if not mask.all() else rgb)
+        Image.fromarray(hd).save(dst, optimize=True)
+        made += 1
+        print(n, dst.name, flush=True)
+    print(made, 'pictures ->', out.parent)
 
 
 if __name__ == '__main__':

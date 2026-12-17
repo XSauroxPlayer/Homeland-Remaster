@@ -923,6 +923,16 @@ BOOL Image::DirectDrawInit() {
 				else szHD.Empty();
 			} else szHD.Format( "%sImages\\HD\\res\\%d.png", (LPCSTR) GetBasePath(), m_pSurf[ i ].m_iDIB );
 			const bool bHD = !szHD.IsEmpty() && ::GetFileAttributes( szHD ) != INVALID_FILE_ATTRIBUTES;
+			static char szLog[MAX_PATH] = { 1 };  // HOMELAND_HDLOG=<file>: every picture looked up
+			if (szLog[0] == 1 && !::GetEnvironmentVariableA( "HOMELAND_HDLOG", szLog, MAX_PATH )) szLog[0] = 0;
+			if (szLog[0] && i == 0) {
+				FILE *pLog = NULL;
+				if (fopen_s( &pLog, szLog, "a" ) == 0) {
+					fprintf( pLog, "%s %s %dx%d\n", bHD ? "HD" : "--",
+						m_pSurf[ i ].m_iFile ? (LPCSTR) m_pSurf[ i ].m_szFileName : (LPCSTR) szHD, width, height );
+					fclose( pLog );
+				}
+			}
 			SoftDrawSetHiSource( m_pSurf[ i ].m_pDDSurface, bHD ? (LPCSTR) szHD : NULL, 2 * x, 2 * y,
 				m_pSurf[ i ].m_iLight );
 		}
