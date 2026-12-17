@@ -1,0 +1,549 @@
+== LIGHTNING#1
+Il mare delle tempeste vi sballotta, e uno degli imprevedibili fulmini colpisce il vostro albero maestro! La nave prende fuoco, e le onde gigantesche la fanno presto a pezzi.
+
+== LIGHTNING>1
+I tuoi ultimi pensieri sono per l'acqua, il fuoco e il vento, mentre desideri la terra.
+
+== LIGHTNING_HARMLESS#1
+Il mare delle tempeste vi sballotta, e uno degli imprevedibili fulmini colpisce Moneghbach! Stranamente la cosa sembra ripetersi, e Moneghbach resta lì in piedi, illeso! $LINE "Vedete," dice Capitan Sar, "perché lo tengo a bordo? Da bambino perse la capacità di cambiare forma, quando lo colpì un fulmine. Anche se non può più cambiare forma, fa da parafulmine molto ricettivo, e assorbe i danni senza conseguenze per sé o per la nostra nave."
+
+== LIGHTNING_HARMLESS>1
+"Incredibile!"
+
+== VOID#1
+Vedi questo pozzo di oscurità, più nero di un cielo senza luna, eppure pieno di piccoli punti di luce. A differenza del cielo notturno, le luci danzano, turbinando in disegni... disegni che ti sembrano vagamente familiari... come se stessi rileggendo parte di una storia letta da bambino, di cui però non ricordi più i particolari. Il canto dell'oscurità e delle luci ti attira, e provi uno strano senso di perdita quando la tua mano si ferma di colpo davanti a questo obelisco.
+
+== VOID>1
+Resti un momento a guardare i disegni.
+
+== VOID3#1
+Resti un momento a cercare di dare un senso a questi disegni che sembrano chiamarti.
+
+== VOID3>1
+Prosegui.
+
+== VOID_ENTER#1
+Ti avvicini al misterioso portale.
+
+== VOID_ENTER>1
+Entri nel Canto del Vuoto.
+
+== VOID_ENTER2#1
+Senti di nuovo quella presenza oscura nel Vuoto: "Perché torni? Va' a prendere la Pietra! Ti aiuterò."
+
+== VOID_ENTER2>1
+Prosegui.
+
+== VOID_TO_HOMELAND#1
+Ti avvicini al misterioso portale.
+
+== VOID_TO_HOMELAND>1
+Esci dal Canto del Vuoto.
+
+== VOID_TO_EARTH#1
+Ti avvicini al misterioso portale.
+
+== VOID_TO_EARTH>1
+Esci dal Canto del Vuoto.
+
+== VOID_EARTHSIDE#1
+Ti avvicini al misterioso portale.
+
+== VOID_EARTHSIDE>1
+Entri nel Canto del Vuoto.
+
+== KAEROL_HELLO#1
+Mentre ti avvicini al passo tra le montagne, ti viene incontro una donna. È piuttosto anonima, di mezza età, e ha un'aria curiosa. $LINE "Visitatori. Non pensavo che una nave potesse attraversare il Mare delle Tempeste."
+
+== KAEROL_HELLO>1
+Capitan Sar risponde: "A quanto pare, qualcuno ci riesce."
+
+== KAEROL_HELLO2#1
+"Ciao, $PLAYER."
+
+== KAEROL_SEA#1
+È chiaro che Capitan Sar non vuole che il suo segreto venga svelato. $LINE La donna lo guarda e annuisce. "Così pare." Vi squadra di nuovo tutti, e giureresti che ti stia guardando fin dentro l'anima. Il suo sguardo si sofferma su di te. "Mi chiamo Kaerol."
+
+== KAEROL_SEA>1
+Presenti i tuoi compagni e te stesso.
+
+== KAEROL_SEA2#1
+"Se seguite questa strada," dice, "arriverete al Rifugio del Drago, il paese abitato dai Votati al Drago. Non so cosa cerchiate, ma con ogni probabilità è là, più che qui con me."
+
+== KAEROL_OPTIONS>1
+"Suess ha detto che potevi parlarmi del Drago che ha liberato."
+
+== KAEROL_OPTIONS>2
+"Ho cambiato idea, viaggerò attraverso il Vuoto."
+
+== KAEROL_OPTIONS>3
+"Cosa devo fare adesso?"
+
+== KAEROL_OPTIONS>4
+"Buona giornata, Kaerol."
+
+== KAEROL_OPTIONS2>1
+"Suess ha detto che dovevo dirti che ho sentito il Canto del Vuoto."
+
+== KAEROL_OPTIONS2>2
+"Ho cambiato idea, viaggerò attraverso il Vuoto."
+
+== KAEROL_OPTIONS2>3
+"Cosa devo fare adesso?"
+
+== KAEROL_OPTIONS2>4
+"Buona giornata, Kaerol."
+
+== KAEROL_DRAGON_PLAN1#1
+"Parla con il Mago Suess. Vedi quali preparativi servono perché tu possa viaggiare attraverso il Vuoto."
+
+== KAEROL_DRAGON#1
+"Oh, sì, certo che posso. Vedi, è me che ha liberato." $LINE Sorride del tuo sguardo perplesso. $LINE "Lascia che ti spieghi. Ero in un altro mondo, in forma umana, come mi vedi ora. Vendevo magliette in un centro commerciale in un posto chiamato Austin, nel Texas. Era buffo, ma già allora SAPEVO di essere stata qualcosa di più in una vita precedente... un'idea che in quel mondo non è molto rispettata." Sorride amaramente. $LINE "Un giorno stavo badando al mio banco, quando un temporale improvviso fece saltare la corrente nel centro commerciale." Vedendo la tua confusione, aggiunge: "Si spensero tutte le luci." $LINE "Davanti a me l'aria cominciò a crepitare, poi apparve un'oscurità, più nera della notte, e da lì uscì il Mago Suess." $LINE "Mi disse che era venuto ad aiutarmi, ma che dovevo sbrigarmi e andare con lui. Non avevo mai visto niente del genere, eppure mi sembrava familiare, come un ricordo lontano. Poco mi legava a quella vita, e avevo sempre desiderato viaggiare, così andai." $LINE "Arrivai qui. Dopo una vita intera, mi viene molto naturale portare questa forma umana, ma quando mi trasformo nella mia forma di drago... non c'è niente come la sensazione di librarsi nei cieli." $LINE "L'unico problema è che sono l'unica. Ricordo quando queste grotte erano piene dei miei simili. Spero che quel giorno torni ancora."
+
+== KAEROL_DRAGON>1
+"Come può succedere, se sei l'unica?"
+
+== KAEROL_DRAGON2#1
+"Spero che troveremo un modo per viaggiare attraverso il Vuoto e recuperare un altro Drago. Ne abbiamo localizzati diversi, ma nessuno riesce a superare la Cosa che aspetta nel Vuoto." $LINE
+
+== KAEROL_HEARD_VOID#1
+Gli occhi di Kaerol cominciano ad ardere di un fuoco interiore. $LINE "Amico mio, credo sia ora che tu mi racconti la TUA storia." $LINE Le racconti di come hai recuperato la Pietra della Notte, solo per perderla a favore di Braccus, poi dell'incontro con Melcor, che diceva di essere il padre della tua Anima, e di come l'hai perso all'improvviso per la magia di Braccus. Le ricordi le tue tribolazioni a Buolkaloch, e infine il tuo arrivo qui, in cerca di notizie sulla Pietra della Notte, così che, se mai recuperassi la Pietra, sapresti come usarla contro il Divoratore di Anime, proprio la creatura che ora sbarra la strada nel Vuoto, impedendo il ritorno dei Draghi. $LINE Per un momento i suoi occhi ardono mentre ti fissa DENTRO, nel profondo. $LINE "Davvero," dice, "la tua Anima sembra diversa da quella degli altri umani che vedo qui. Al tuo posto crederei al racconto di Melcor." $LINE Si ferma a riflettere, poi i suoi occhi tornano ad ardere: "Forse... magari... può essere che TU abbia un modo speciale per sfuggire a questo Divoratore di Anime?"
+
+== KAEROL_HEARD_VOID>1
+"Cosa?" chiedi, sbalordito.
+
+== KAEROL_DRAGON4#1
+"Be', PENSACI! La tua anima ha passato CENTINAIA di anni nel Vuoto, intrappolata con quella Cosa! E non sei mai stato preso! Dici di sentire il Canto del Vuoto! Devi conoscere un modo per sfuggirle!" Nella sua eccitazione irradia calore come una forgia.
+
+== KAEROL_DRAGON4>1
+"Aspetta! Anche se fosse vero, non ricordo niente di prima della mia nascita!"
+
+== KAEROL_DRAGON5#1
+"Non deve importare!" È chiaro che non riuscirai a smorzare il suo entusiasmo. "Se la tua anima è sopravvissuta, dev'essere qualcosa di innato o d'istintivo. Forse il Divoratore non riesce proprio a vederti. Forse l'UNICA volta che ha potuto vederti è stata quando hai aperto un portale per tornare in questo mondo, dando così a Suess l'occasione di salvarmi!" $LINE "Ti prego. DEVI provare ad avventurarti nel Vuoto e salvare un altro Drago!" Le leggi la disperazione negli occhi. $LINE E per di più, nelle sue parole senti l'eco della verità.
+
+== KAEROL_DRAGON5>1
+"Forse posso provarci..."
+
+== KAEROL_DRAGON5>2
+"Mi stai chiedendo di rischiare la mia stessa Anima..."
+
+== KAEROL_DRAGON_DENY#1
+"Hai ragione," dice. "Non è stato giusto da parte mia." L'ardore nei suoi occhi si spegne, e all'improvviso la giornata sembra davvero molto fredda.
+
+== KAEROL_DRAGON_ACCEPT#1
+"Funzionerà! Lo so!" Si avvia verso la Rocca del Drago, borbottando: "Dobbiamo fare i preparativi... parlare con Suess, vedere cosa ci serve."
+
+== SUESS_HELLO#1
+"Cos'è questo? Un visitatore? Non credo che ne abbiamo mai avuti prima. Non in questo mondo." $LINE Allunga la mano, ti afferra la destra e la scuote con vigore... a quanto pare un'usanza di saluto.
+
+== SUESS_INTRO#1
+"Mi chiamo Suess." $LINE
+
+== SUESS_INTRO>1
+"Io sono $PLAYER."
+
+== SUESS_HELLO20#1
+"Ciao, $PLAYER. In cosa posso aiutarti?"
+
+== SUESS_HELLO2#1
+"Piacere di conoscerti, $PLAYER." Ti lascia la mano. $LINE "Allora, cosa ti porta sulla nostra piccola isola?"
+
+== SUESS_HELLO2>1
+"Cerco notizie sulla Pietra della Notte."
+
+== SUESS_HELLO3#1
+"La Pietra della Notte? Cos'è?"
+
+== SUESS_HELLO3>1
+"Speravo che fossi TU a dirlo a ME."
+
+== SUESS_HELLO4#1
+"Mmm. Dimmi di più su questa pietra e sul perché pensavi che potessi aiutarti." $LINE Gli racconti la storia della Pietra della Notte, come l'hai appresa dal libro che ti ha dato Sandra, e la storia più personale che ti ha descritto Melcor, che diceva di essere il padre della tua anima. Gli dici che Melcor ha fatto notare l'assenza dei maghi dell'Isola dei Draghi quando si trattò di fermare il Divoratore di Anime, e che i maghi di quest'isola dovrebbero essere esperti del Vuoto, il luogo dove è intrappolato il Divoratore. $LINE
+
+== SUESS_HELLO4>1
+"Sei l'unica pista che mi resta."
+
+== SUESS_HELLO5#1
+"Ah, capisco." Il mago resta lì per un minuto, immerso nei pensieri. "Credo di POTERTI dire qualcosa su questa Pietra della Notte, ma non vedo come possa aiutarti." $LINE "Se ho capito bene tutto quello che mi hai detto, il tuo nemico è lo stesso mio. Il tuo 'Divoratore di Anime' mi aspetta là fuori, nel Vuoto. Mi impedisce di adempiere al mio giuramento, e mi piacerebbe molto vederlo sparire." $LINE
+
+== SUESS_OPTIONS>1
+"Quale giuramento ti impedisce di adempiere il Divoratore di Anime?"
+
+== SUESS_OPTIONS>2
+"Ti prego, dimmi cosa sai della Pietra della Notte."
+
+== SUESS_OPTIONS>3
+"Come hai attraversato il Vuoto?"
+
+== SUESS_OPTIONS>4
+"Cos'è successo al Drago che hai liberato?"
+
+== SUESS_OPTIONS>5
+"Quali preparativi servono perché io possa viaggiare attraverso il Vuoto?"
+
+== SUESS_OPTIONS>6
+"Puoi ripetermi quali preparativi servono perché io possa viaggiare attraverso il Vuoto?"
+
+== SUESS_OPTIONS>7
+"Cosa devo fare con queste Scaglie di drago?"
+
+== SUESS_OPTIONS>8
+"Ciao."
+
+== SUESS_OATH#1
+"Ah, questa è una storia." $LINE "Uomini e Draghi, storicamente, non sono mai stati grandi amici. Anzi, i Draghi consideravano l'uomo il parassita di questo pianeta, e l'uomo considerava l'uccisione dei Draghi un modo per dimostrare il proprio valore." $LINE "Diverse generazioni fa i miei antenati giurarono ai Draghi che avrebbero garantito il loro ritorno sicuro su questo pianeta, se loro si fossero avventurati attraverso il Vuoto per provare a vivere una vita da Uomo. L'idea fu dei Draghi, non degli Uomini... i Draghi sono sempre stati molto più disposti a dare una possibilità all'Uomo che il contrario."
+
+== SUESS_OATH>1
+"Cosa c'entra questo con il Divoratore di Anime?"
+
+== SUESS_OATH2#1
+"Ci sto arrivando." $LINE "I Draghi viaggiarono attraverso il Vuoto verso pianeti dominati dall'Uomo, dove la magia dei Draghi sarebbe stata debole. Là ciascuno avrebbe abitato il corpo di un uomo per tutta la sua vita, come ho detto." $LINE "Purtroppo, a quanto pare, fu proprio mentre erano in quegli altri mondi che il tuo antenato cercò di intrappolare il Divoratore di Anime nel Vuoto." $LINE "Mise completamente a soqquadro i nostri strumenti, e perdemmo le tracce di tutti i Draghi. E, peggio ancora, la Pietra, il frammento che si staccò dal Vuoto, concede al Divoratore una certa libertà nel Vuoto. Anche se ora abbiamo localizzato diversi Draghi perduti, non riusciamo ad attraversare il Vuoto per riportarli a casa. Sono intrappolati a vivere una vita dopo l'altra in quei mondi banali."
+
+== SUESS_OATH2>1
+"Non riuscite a superarlo nel Vuoto?"
+
+== SUESS_OATH3#1
+"Io l'ho superato, una volta. Ci fu un momento in cui nel Vuoto avvenne un disturbo. Corsi il rischio e attraversai il Vuoto, tornando con un Drago. Da quello che mi hai detto di un'Anima Perduta, immagino che quell'Anima Perduta si sia liberata dal Vuoto proprio allora, distraendo o disturbando il Divoratore di Anime e dandomi l'occasione che mi serviva."
+
+== SUESS_OATH3>1
+"Posso fare qualcosa per aiutare?"
+
+== SUESS_OATH4#1
+"Devo riportare a casa i Draghi. Il mio popolo si chiama Votati al Drago per il nostro Giuramento di riportare i Draghi. Per farlo mi serve che il Divoratore venga liberato, o che venga rinchiuso meglio. Immagino che la Pietra sia la Chiave, ma non so come usarla. Forse, se studi con me per un po', riusciremo a capirlo."
+
+== SUESS_STONE#1
+"Credo che questa Pietra della Notte sia una breccia nella prigione che trattiene il Divoratore di Anime nel Vuoto. Non so come usarla, ma forse, se studiassimo insieme per un po', riusciremmo a capirlo."
+
+== SUESS_DRAGON#1
+"Il Drago che ho liberato?" Ridacchia sommessamente. $LINE "Di questo dovresti parlare con Kaerol."
+
+== SUESS_VOID#1
+"Attraversare il Vuoto è pericoloso anche nel migliore dei casi. Abbiamo dei modi per seguire la posizione dei Draghi negli altri mondi. Questi congegni sono in sostanza ricevitori di un segnale trasmesso dai Draghi... e ogni Drago ha il suo segnale." $LINE
+
+== SUESS_VOID>1
+Lo fissi confuso.
+
+== SUESS_VOID2#1
+"È come quando sei lontano da qualcuno e lo saluti con la mano. Il tuo saluto è un segnale, e gli occhi dell'altro sono i ricevitori di quel segnale. Questi ricevitori magici sono come occhi che aspettano che i Draghi li salutino." $LINE
+
+== SUESS_VOID2>1
+Annuisci, avendo capito.
+
+== SUESS_VOID3#1
+"Dunque, come dicevo, questi ricevitori magici sono sintonizzati sui Draghi. Quasi tutti i collegamenti si sono interrotti, come se fosse calata una nebbia, ma in alcuni casi siamo riusciti a penetrarla." $LINE "Con alcuni incantesimi potenti possiamo entrare nel Vuoto e seguire il segnale fino alla sua fonte, lasciando una traccia da seguire per tornare indietro." $LINE "Purtroppo il Divoratore ci aspetta. Quando entriamo, attacca. Abbiamo perso molti uomini valorosi cercando di superare il Divoratore. La mia è stata l'unica traversata riuscita, e solo perché il Divoratore era distratto."
+
+== SUESS_VOID_SEEN#1
+Il Mago Suess sembra perplesso dal tuo interesse per l'obelisco. "Riesci a vedere i disegni, vero?" chiede.
+
+== SUESS_VOID_SEEN>1
+"Altro che vederli, li sento. Cantano per me."
+
+== SUESS_VOID_SEEN2#1
+"Cosa cantano?" chiede, pieno di sincera curiosità.
+
+== SUESS_VOID_SEEN2>1
+"Non lo so. Ma l'ho già sentito."
+
+== SUESS_VOID_SEEN3#1
+"Affascinante. Me lo dirai quando te ne ricorderai, vero?" Non sembra prenderti in giro, ma essere sinceramente curioso. "I Draghi parlavano spesso del Canto del Vuoto. Io non l'ho mai sentito... con anni di calcoli riesco a dare un senso ad alcuni dei disegni, a trovare i sentieri che indicano i Draghi Perduti. Ma i Draghi lo sentivano, ne udivano il canto." $LINE "Dovresti parlarne a Kaerol."
+
+== SUESS_VOID_SEEN3>1
+Vi rendete conto all'improvviso di non esservi presentati.
+
+== SUESS_VOID_SEEN3>2
+"Te lo dirò, se riuscirò a capirlo io stesso."
+
+== SUESS_RESCUEPLAN1#1
+"Kaerol mi ha parlato della sua teoria." Il Mago Suess ti esamina da vicino. "So che lei riesce a vedere cose che io non vedo, e non dubito che veda qualcosa di diverso nella tua anima..."
+
+== SUESS_RESCUEPLAN1>1
+"Sì, hai qualche dubbio?"
+
+== SUESS_RESCUEPLAN2#1
+"Tieni solo presente... è un Drago senza compagno. Vale la pena rischiare la tua stessa Anima per quello che potrebbe essere soltanto il suo DESIDERIO che tu sia in qualche modo immune ai poteri di questo Divoratore di Anime?" $LINE Ci rifletti un momento. "Non posso dire di capire tutto quello che ho visto e sentito... solo da poco ho cominciato a credere che potrei essere qualcosa di più del contadino che ero nato per essere... ma..." ti fermi, cercando le parole, "mi sento attratto dal Vuoto... sento la sua musica nelle ossa..." Ti fermi ancora. "Mi hanno detto che il mio destino è combattere il Divoratore. Non ho ancora la Pietra, ma ho la sensazione di dover capire meglio questo Vuoto per combattere il Divoratore. Penso che questo viaggio possa essere la cosa giusta da fare." $LINE Il Mago Suess sorride. "Allora sono qui per te, amico mio."
+
+== SUESS_RESCUEPLAN2>1
+"Cosa mi servirà per il viaggio?"
+
+== SUESS_RESCUEPLAN10#1
+"Entra nelle Grotte del Drago. Raccogli delle scaglie di drago. Servono per aiutare ad aprire il Vuoto. Io traccerò il sentiero verso uno dei Draghi." $LINE "Quando il sentiero sarà tracciato e le scaglie saranno qui, una in ciascuno dei quattro attivatori, il Vuoto si aprirà e dovrai solo attraversarlo. Traccerò il sentiero per portarti da uno dei Draghi. Seguirai il sentiero tracciato e raggiungerai un altro mondo. Una volta là potrai comunicare grazie a un incantesimo che ti verrà lanciato quando entrerai nel Vuoto. Devi convincere quello dell'altro mondo a tornare da noi."
+
+== SUESS_RESCUEPLAN10>1
+"Raccoglierò le scaglie."
+
+== EARTHLING_HELLO#1
+Questo giovane non può avere più dei tuoi anni. È alto e allampanato, con capelli neri ondulati. Sugli occhi porta quegli aggeggi di vetro che a volte vedi addosso agli anziani. Come c'era da aspettarsi, sembra piuttosto sorpreso di trovarti nella sua stanza, e anche dello strano ingresso al Vuoto alle tue spalle. Hai fretta, e cerchi di sfruttare a tuo vantaggio la tua entrata trionfale.
+
+== EARTHLING_HELLO>1
+"Il mio mondo è in grave pericolo. Abbiamo bisogno di te per salvare i Draghi e il mondo."
+
+== EARTHLING_SAVE#1
+La sua reazione ti sorprende ancora di più. Si alza e corre come un matto attraverso il varco nel Vuoto, gridando: "Sono l'Avatar! Sono l'Avatar!"
+
+== EARTHLING_SAVE>1
+Lo segui.
+
+== DOS_HELLO#1
+Mentre stai per varcare il portale e uscire dal Vuoto, ti si avvicina una sfera di oscurità, e nella mente senti una presenza vagamente familiare. $LINE "Perché non hai seguito il piano?" ruggisce una voce nella tua mente. $LINE
+
+== DOS_HELLO>1
+Senza volerlo, ti senti dire: "Sapevamo che potevano esserci complicazioni."
+
+== DOS_HELLO2#1
+"Complicazioni!?" tuona la voce. "Non hai la Pietra!" Senti la rabbia repressa. "È semplicissimo! Senza la Pietra non possiamo fare niente!" $LINE "E poi cosa ci fai qui!?! Avevamo deciso di non incontrarci finché non avessi avuto la Pietra!"
+
+== DOS_HELLO2>1
+"Dovevo venire qui per capire come usare la Pietra."
+
+== DOS_HELLO3#1
+Senti l'entità che ci riflette. "Mi avevi avvertito che potevi perdere la memoria. Molto bene, il nostro piano teneva conto di questa possibilità." Senti l'entità ritrarsi. $LINE "Va' a prendere la Pietra. Ti aiuterò."
+
+== DOS_HELLO3>1
+Esci dal Canto del Vuoto.
+
+== DUMMY_BRACCUS#1
+"Devo sistemare questa cosa."
+
+== DUMMY_BRACCUS>1
+Prosegui.
+
+== SUESS_RETURNED#1
+"Be', congratulazioni, amico mio, ce l'hai fatta!"
+
+== SUESS_RETURNED>1
+"L'uomo è tornato sano e salvo?"
+
+== SUESS_OPTIONS2#1
+"Come posso aiutarti?"
+
+== SUESS_OPTIONS2>1
+"Cosa devo fare con queste Scaglie di drago?"
+
+== SUESS_OPTIONS2>2
+"Vado per la mia strada."
+
+== SUESS_RETURNED2#1
+"Oh, sì. Sta più che bene. Dovresti uscire a vederlo... e anche Kaerol." $LINE "A proposito, perché ci hai messo tanto?"
+
+== SUESS_RETURNED2>1
+"Ho avuto un incontro piuttosto strano... con la creatura nel Vuoto."
+
+== SUESS_RETURNED3#1
+"COSA!?! Cos'è successo?"
+
+== SUESS_RETURNED3>1
+"A dire il vero, parlava come se ci conoscessimo."
+
+== SUESS_RETURNED4#1
+"Ahh, come supponevamo. Vecchie inimicizie. La tua anima era intrappolata nel Vuoto con il Divoratore. Deve odiarti oltre ogni immaginazione."
+
+== SUESS_RETURNED4>1
+"Mi sembrava piuttosto che mi trattasse da amico."
+
+== SUESS_RETURNED5#1
+"È un qualche inganno. Puoi starne certo. Ho sentito alcune leggende sul Divoratore di Anime. È l'ingannatore per eccellenza." $LINE "Sta' in guardia."
+
+== SUESS_RETURNED5>1
+"Lo farò."
+
+== SUESS_RETURNED6#1
+"Oh, un'ultima cosa..." $LINE "Uno dei miei allievi mi ha mostrato un libro trovato per caso nella biblioteca, con un riferimento piuttosto... ehm... arcano al Vuoto. Parlava di un libro, il Libro delle Ombre."
+
+== SUESS_RETURNED6>1
+"Il Libro delle Ombre?"
+
+== SUESS_RETURNED7#1
+"Sì. È un libro che usa le magie ultraterrene dei Morti. Immagino che potresti trovarne una copia a Necru, l'Isola dei Morti. Penso che questo Libro delle Ombre possa contenere la chiave della tua Pietra della Notte."
+
+== SUESS_RETURNED7>1
+"Ah, grazie del tuo aiuto."
+
+== SUESS_SCALES#1
+"Nei tempi antichi le Scaglie di drago si potevano lavorare per farne armature. Si dice che proteggano moltissimo! Purtroppo temo che quell'arte sia ormai perduta. Se solo qualcuno sapesse lavorare le scaglie, potresti avere un'armatura davvero ottima."
+
+== SUESS_SCALES1#1
+"Dovresti mettere le scaglie sugli Attivatori Magici per aprire un sentiero attraverso il Vuoto."
+
+== KAEROL_DRAGON_HELLO#1
+"$PLAYER! Non potrò mai ringraziarti abbastanza! Finalmente uno della mia specie. Come ricompensa ti mostrerò questo incantesimo di Richiamo. Ogni volta che ti serve un passaggio, fammelo sapere. Ricorda che l'incantesimo funziona solo all'aperto, non negli edifici né sottoterra." $LINE [Impari Richiamo del drago.] $LINE
+
+== KAEROL_DRAGON_HELLO#2
+Kaerol fa per volare via, poi si ferma. "Un'ultima cosa. Mi pare di ricordare che, prima di lasciare questo mondo per la Terra, ho lasciato qui delle Uova. Le Uova di drago possono durare moltissimo da sole. Se ti capitasse di trovarne uno, fammelo sapere." $LINE Kaerol vola via.
+
+== KAEROL_DRAGON_HELLO>1
+"Sono contento che tu sia felice."
+
+== EARTHLING_DRAGON_HELLO#1
+"Non è quello che mi aspettavo. È anche meglio!" $LINE
+
+== EARTHLING_DRAGON_HELLO#2
+Il Drago terrestre vola via.
+
+== EARTHLING_DRAGON_HELLO>1
+"Sono contento che tu sia felice."
+
+== DRAGON_EARTHLING2#1
+"Credo che Kaerol abbia una specie di regalo per te." $LINE Il Drago terrestre vola via.
+
+== DRAGON_EARTHLING2>1
+"Grazie. Vado a parlarle."
+
+== DRAGON_RIDE#1
+"Hai chiamato?" $LINE "Scusa, un po' di umorismo terrestre."
+
+== DRAGON_RIDE>1
+"Andiamo."
+
+== DRAGON_RIDE_DONE#1
+"Grazie per aver volato con Drago Airlines... di nuovo umorismo terrestre."
+
+== DRAGON_RIDE_DONE>1
+"Grazie."
+
+== DRAGON_RIDE_DONE_NOT#1
+"Non credo che dovresti scendere qui. Proviamo da un'altra parte."
+
+== DRAGON_RIDE_DONE_NOT>1
+"Andiamo."
+
+== MAN_DRAGON_WAR#1
+Scritto da Fargoth dei Votati al Drago: $LINE La guerra tra l'Umanità e i Draghi finì non per merito degli Uomini, ma dei Draghi. $LINE I Draghi hanno un modo unico di vedere la vita, in parte, senza dubbio, per la loro capacità di toccare il Vuoto. Questo sembra concedere loro un piccolo sguardo sul futuro, o forse sulle sue possibilità. $LINE Se questa preveggenza dà loro qualche indizio sulla strada da scegliere per il proprio bene, offre anche uno sguardo sulla parte che essi hanno nel multiverso. Vedono, e credono, che l'universo non ruoti intorno a loro, e che forse la strada migliore non sia sempre quella che li avvantaggia. $LINE Sapendo questo, per le ragioni che vedono, scelsero di porre fine alla guerra.
+
+== MAN_DRAGON_WAR>1
+Chiudi il libro.
+
+== SPELLBOOK1#1
+Sembra un vecchio libro degli incantesimi, quasi tutto strappato e con la rilegatura di cuoio screpolata. C'è una sola sezione leggibile, che descrive come lanciare un incantesimo chiamato 'Balzo'. A quanto pare si può usare su amici o nemici (o su se stessi). Descrive l'attrazione tangenziale che il Vuoto esercita su questo universo nel suo moto, e come ci si possa spostare rapidamente in questo universo toccando il Vuoto per un breve istante. Purtroppo questo breve contatto non permette molto controllo, e la posizione finale del bersaglio dell'incantesimo sembra casuale. $LINE [Impari l'incantesimo Balzo.]
+
+== SPELLBOOK1>1
+Chiudi il libro.
+
+== BRACCUS_DEATH#1
+All'improvviso Braccus ti appare davanti. $LINE "Avresti dovuto scappare e non tornare mai più, mio caro amico." $LINE "Ora non solo morirai, ma la tua anima sarà consumata per sempre!" $LINE Braccus solleva la pietra, invocandone il potere.
+
+== BRACCUS_DEATH#2
+Senti strappare via la fibra stessa del tuo essere. Negli ultimi, strazianti momenti capisci non solo la tua rovina totale, ma la rovina del tuo mondo intero.
+
+== BRACCUS_DEATH>1
+Fine.
+
+== BRACCUS_DEATH2#1
+Senti un leggero strattone all'anima, e poi una traccia della presenza che avevi avvertito nel Vuoto. $LINE Sul volto di Braccus si dipinge un panico crescente. $LINE Con un urlo terrificante Braccus cade a terra, senz'anima e morto. $LINE
+
+== BRACCUS_DEATH2>1
+Ti avvicini al corpo.
+
+== BRACCUS_DEATH3#1
+Mentre ti avvicini, un soffio di vita non morta si agita nel corpo di Braccus. La sua testa si solleva da terra, e con voce inumana dice: "Ti ho aiutato. Ora possiamo compiere il nostro patto. Porta la Pietra all'Isola dei Morti. A Necru c'è un Altare della Luce... usalo per teletrasportarti là." Nella tua mente appare l'immagine di un Altare della Luce. "Ti aspetto." $LINE
+
+== BRACCUS_DEATH3#2
+Detto questo, il corpo di Braccus si accascia di nuovo.
+
+== BRACCUS_DEATH3>1
+Prosegui.
+
+== DRAGONS_EGG#1
+Sembra un uovo enorme, dai colori vivaci e duro come la pietra.
+
+== DRAGONS_EGG>1
+Prosegui.
+
+== DRAGONS_EGG2#1
+$LINE Con l'incantesimo che ti ha insegnato Kaerol, la evochi. $LINE "$PLAYER!" esclama. "Hai trovato una delle uova che abbiamo lasciato. Ancora una volta sono in debito con te. Lascia che ti mostri una cosetta in segno di gratitudine." $LINE [Ti mostra come lanciare Invisibilità]$LINE Kaerol scompare, portando con sé l'Uovo.
+
+== DRAGONS_EGG2>1
+Prosegui.
+
+== STATUE_DRAGON#1
+Queste immagini, costruite in modo meraviglioso, mostrano una bellezza maestosa ben diversa dai tuoi sogni d'infanzia di combattere i Draghi.
+
+== STATUE_DRAGON>1
+Prosegui.
+
+== DRAGONSWORN_HELLO#1
+"Salve. Sono dei Votati al Drago."
+
+== DRAGONSWORN_HELLO>1
+"Votati al Drago?"
+
+== DRAGONSWORN_HELLO>2
+Prosegui.
+
+== DRAGONSWORN2#1
+"Sì. Noi che abbiamo dedicato la vita a riportare i Draghi in questo mondo ci siamo chiamati Votati al Drago." $LINE "Alcuni di noi hanno qualche piccola abilità magica, in cui riceviamo un po' di addestramento dai Votati al Drago. Il Mago Suess è il nostro capo."
+
+== DRAGONSWORN2>1
+"Buona fortuna."
+
+== CARIEL_HELLO#1
+"Le armi qui sono costruite sui nostri punti di forza... possono dare risultati piuttosto 'elettrizzanti'," ridacchia.
+
+== CARIEL_HELLO>1
+Prosegui.
+
+== CARIEL_HELLO>2
+"Facciamo affari."
+
+== MILDIR_HELLO#1
+"In questa terra è facilissimo imbattersi in scariche elettriche. Ho armature che possono proteggerti."
+
+== MILDIR_HELLO>1
+Prosegui.
+
+== MILDIR_HELLO>2
+"Facciamo affari."
+
+== GELEPH_HELLO#1
+"Usa le nostre pozioni e pergamene magiche per stare più al sicuro lontano da casa."
+
+== GELEPH_HELLO>1
+Prosegui.
+
+== GELEPH_HELLO>2
+"Facciamo affari."
+
+== GERWEN_HELLO#1
+"Vieni da me quando ti servono provviste."
+
+== GERWEN_HELLO>1
+Prosegui.
+
+== GERWEN_HELLO>2
+"Facciamo affari."
+
+== ARANTHAEL_HELLO#1
+"Salve, $PLAYER."
+
+== ARANTHAEL_HELLO>1
+Prosegui.
+
+== SPELLBOOK_BRACCUS#1
+Questo libro degli incantesimi, a differenza degli altri che hai trovato finora, sembra abbastanza recente. Dentro ci sono molti incantesimi. Lo scorri in fretta per vedere di cosa vorresti leggere di più.
+
+== SPELLBOOK_BRACCUS_OPTIONS>1
+'Cura superiore'.
+
+== SPELLBOOK_BRACCUS_OPTIONS>2
+'Cura di gruppo'.
+
+== SPELLBOOK_BRACCUS_OPTIONS>3
+'Lampo diffuso'.
+
+== SPELLBOOK_BRACCUS_OPTIONS>4
+Chiudi il libro.
+
+== B_MAJOR_HEAL#1
+Leggi in fretta gli appunti di Braccus sull'incantesimo 'Cura superiore'. Sembra molto simile all'incantesimo Cura, ma più potente e più difficile da lanciare.
+
+== B_GROUP_HEAL#1
+Leggi in fretta gli appunti di Braccus sull'incantesimo 'Cura di gruppo'. Questo potentissimo incantesimo di Cura può curare tutti i membri di un gruppo insieme. È però più difficile da lanciare, e costa più energia.
+
+== B_SHEET_LIGHTNING#1
+Leggi in fretta gli appunti di Braccus sull'incantesimo 'Lampo diffuso'. Questo incantesimo scaglia fulmini su tutti i nemici vicini. È più difficile da lanciare di un normale fulmine, ma è molto efficace quando si è attaccati da gruppi.
+
+== COMPUTER#1
+Vedi una scritta proiettata con una specie di luce magica su un riquadro di vetro sul davanti di una scatola. Ti sorprende riuscire a leggerla... forse la capisci perché è magica. Mostra un'immagine dei Dorthraki che combattono una donna rossa simile a un demone, e scrive il testo "Homeland", poi sotto "La Pietra della Notte". Incuriosito, premi in fretta i numerosi pulsanti sotto il congegno magico. $LINE Lo schermo cambia e mostra la scritta "Lock Error 4", e comincia a strillare senza sosta!
+
+== COMPUTER>1
+Ti allontani in fretta!
+
