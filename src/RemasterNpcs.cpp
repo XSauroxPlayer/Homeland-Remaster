@@ -23,6 +23,8 @@
 #include "Useable.h"
 #include "Potions.h"
 #include "Traps.h"
+#include "Bag.h"
+#include "Container.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -105,9 +107,19 @@ static void DumpWorld( CMainFrame *pMainFrame, const char *szFile )
 					ObjectHolder *pOH = list.GetNext( pos );
 					Object *pObj = pOH != NULL ? pOH->ob : NULL;
 					if (pObj == NULL) continue;
-					fprintf( f, "object %d,%d %s name=%s pos=%d,%d,%d\n", (a + mm->tx) % mm->worldcellx,
+					fprintf( f, "object %d,%d %s name=%s pos=%d,%d,%d", (a + mm->tx) % mm->worldcellx,
 						(b + mm->ty) % mm->worldcelly, pObj->GetRuntimeClass()->m_lpszClassName,
 						(LPCTSTR) pObj->GetSpecialName(), pOH->pos.x, pOH->pos.y, pOH->pos.z );
+					if (pObj->IsKindOf( RUNTIME_CLASS( Container ) ) && ((Container *) pObj)->m_pBag != NULL) {  // its contents
+						fprintf( f, " holds:" );
+						CObList &items = ((Container *) pObj)->m_pBag->Items();
+						for (POSITION p2 = items.GetHeadPosition(); p2 != NULL; ) {
+							Object *pItem = (Object *) items.GetNext( p2 );
+							fprintf( f, " [%s %s x%d magic=%d]", pItem->GetRuntimeClass()->m_lpszClassName,
+								(LPCTSTR) pItem->GetSpecialName(), pItem->m_iBulkNum, pItem->m_pMagicProp != NULL );
+						}
+					}
+					fprintf( f, "\n" );
 				}
 			}
 		}
@@ -170,6 +182,9 @@ void WorldDumpTest( CMainFrame *pMainFrame )
 				*pComma = 0;
 				pMainFrame->ChangeWorld( szWorld, CPoint( x, y ) );
 				pMainFrame->m_iImmobile = 0;  // the opening talk, cut short by the move, held the party
+				if (GetEnvironmentVariableA( "HOMELAND_TELEPORT", szCell, sizeof(szCell) )  // and on from there
+					&& sscanf_s( szCell, "%d,%d", &x, &y ) == 2)
+					pMainFrame->Teleport( CPoint( x, y ) );
 				s_dwTeleported = GetTickCount();
 				return;
 			}

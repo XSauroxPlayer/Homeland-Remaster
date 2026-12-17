@@ -217,6 +217,8 @@
 #define IDB_MACE                        290
 #define IDB_SCYTHE                      291
 #define IDB_SPEAR                       292
+#define IDB_INV_SPEAR                   1564
+#define IDB_INV_SCYTHE                  1565
 #define IDB_FRONT_WALL_STONE_GREY       293
 #define IDB_FRONT_WALL_BRICK_RED        294
 #define IDB_FRONT_WALL_STONE_RED        295
@@ -1821,7 +1823,7 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
-#define _APS_NEXT_RESOURCE_VALUE        1564
+#define _APS_NEXT_RESOURCE_VALUE        1566
 #define _APS_NEXT_COMMAND_VALUE         32796
 #define _APS_NEXT_CONTROL_VALUE         1520
 #define _APS_NEXT_SYMED_VALUE           175

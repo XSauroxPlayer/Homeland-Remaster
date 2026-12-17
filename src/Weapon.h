@@ -165,7 +165,8 @@ public:
 	virtual WeaponType WType() { return SCYTHE; }
 	virtual void Serialize( CArchive &ar );
 	virtual int CreateBitmap();
-	static Image m_DDImage;
+	virtual Image *GetInventoryImage();
+	static Image m_DDImage, m_DDInventoryImage;
 };
 
 class Spear: public Weapon {
@@ -175,7 +176,8 @@ public:
 	virtual WeaponType WType() { return SPEAR; }
 	virtual void Serialize( CArchive &ar );
 	virtual int CreateBitmap();
-	static Image m_DDImage;
+	virtual Image *GetInventoryImage();
+	static Image m_DDImage, m_DDInventoryImage;
 };
 
 class Spell;

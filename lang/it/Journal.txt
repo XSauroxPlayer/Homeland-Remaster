@@ -84,6 +84,15 @@ CasMeeting>=1 | Cas, la strana creatura, ti ha ringraziato per aver liberato la 
 AnimalSpeak>=1 | Cas ha insegnato a $DOG l'incantesimo per parlare con gli animali.
 HoundsLoose>=1 | Cas ha condotto i suoi Segugi fuori, nel mondo.
 
+== Le Profondità
+RemasterDepthMax>=1 | Sotto le Catacombe di Lauriston un'apertura porta giù nelle Profondità, un labirinto diverso ogni volta che si scende. Il livello più profondo raggiunto: {RemasterDepthMax}.
+RemasterDepthMax>=5 | Ogni quinto livello delle Profondità è tenuto da un guardiano, nella stanza più lontana dalla scala.
+RemasterGuard5>=1 | Avete sconfitto il guardiano del quinto livello. Nel suo forziere c'era l'Amuleto delle Profondità, che protegge dalla magia, dal fuoco e dal freddo.
+RemasterGuard10>=1 | Avete sconfitto il guardiano del decimo livello. Nel suo forziere c'era la Lancia delle Profondità, fredda come la roccia del sottosuolo.
+RemasterGuard15>=1 | Avete sconfitto il guardiano del quindicesimo livello. Nel suo forziere c'era la Mietitrice delle Profondità, una falce ardente che dà forza a chi la impugna.
+RemasterGuard20>=1 | Avete sconfitto il guardiano del ventesimo livello. Nel suo forziere c'era l'Anello delle Profondità, che chiude le ferite e protegge dalla magia.
+RemasterGuard25>=1 | Più in basso, i guardiani custodiscono solo oro ed elisir.
+
 == Buolkaloch
 KnowRyling>=1 | Le parole "Debito di Sangue" hanno convinto Ryling a nasconderti tra i BuolkaFulk.
 KalebSplit>=1 | Comincia l'addestramento: tu e $DOG vi addestrate separati, $DOG con il Maestro del Canile.

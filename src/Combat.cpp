@@ -809,10 +809,14 @@ int Player::Dead() {
 	}
 
 
-	if (m_bRandomEncounter) {
+	// remaster: only the numbers the pool gave out (-1 to -1000) go back to it; the Depths number
+	// their monsters below (RemasterDepths.cpp), and a guardian falling there is noted
+	if (m_bRandomEncounter && m_iPlayerNum >= -1000 && m_iPlayerNum <= -1) {
 		CMainFrame *pMainFrame = (CMainFrame *) AfxGetMainWnd();
 		pMainFrame->m_pRandomPlayerNums->Reinsert( m_iPlayerNum );
 	}
+	extern void RemasterDepthsDied( Player * );
+	RemasterDepthsDied( this );
 
 	//PlaySound( DieSound() );
 	DieSound();

@@ -87,6 +87,15 @@ CasMeeting>=1 | Cas, the strange beast, thanked you for ridding the land of the 
 AnimalSpeak>=1 | Cas taught $DOG the spell to speak with animals.
 HoundsLoose>=1 | Cas led her Hounds out into the world.
 
+== The Depths
+RemasterDepthMax>=1 | Beneath the Catacombs of Lauriston an opening leads down into the Depths, a maze that is different every time you go down. The deepest you have been: level {RemasterDepthMax}.
+RemasterDepthMax>=5 | Every fifth level of the Depths is held by a guardian, in the room farthest from the stair.
+RemasterGuard5>=1 | You defeated the guardian of the fifth level. Its chest held the Amulet of the Depths, which wards off magic, fire and cold.
+RemasterGuard10>=1 | You defeated the guardian of the tenth level. Its chest held the Spear of the Depths, cold as the deep rock.
+RemasterGuard15>=1 | You defeated the guardian of the fifteenth level. Its chest held the Reaper of the Depths, a burning scythe that lends strength to its wielder.
+RemasterGuard20>=1 | You defeated the guardian of the twentieth level. Its chest held the Ring of the Depths, which closes wounds and wards off magic.
+RemasterGuard25>=1 | Further down, the guardians keep only gold and elixirs.
+
 == Buolkaloch
 KnowRyling>=1 | The words "Blood Debt" convinced Ryling to hide you among the BuolkaFulk.
 KalebSplit>=1 | Your training begins: you and $DOG train apart, $DOG with the Kennel Master.

@@ -611,7 +611,7 @@ Scythe::Scythe() : Weapon(90, 10, 3, 5, 40, "Scythe") {
 	m_iValue = 25;
 	CreateBitmap();
 }
-Image Scythe::m_DDImage;
+Image Scythe::m_DDImage, Scythe::m_DDInventoryImage;
 int Scythe::CreateBitmap() {
 	m_DDImage++;
 	if (m_DDImage.m_iNumInUse == 1) {
@@ -626,8 +626,22 @@ int Scythe::CreateBitmap() {
 		}
 		m_DDImage.DirectDrawInit();
 	}
+	// remaster: a picture for the inventory too (the game never gave out one of these and drew none)
+	m_DDInventoryImage++;
+	if (m_DDInventoryImage.m_iNumInUse == 1) {
+		m_DDInventoryImage.SetCells( 1, 1 );
+		m_DDInventoryImage.SetSurfaceCnt( 1 );
+		m_DDInventoryImage.SetSize( 36, 33 );
+		m_DDInventoryImage.SetHotPoint( 0, 0 );
+		m_DDInventoryImage.SetShading( 0, 1 );
+		m_DDInventoryImage.SetImageID( IDB_INV_SCYTHE, 0, 1, 0 ); 
+		m_DDInventoryImage.DirectDrawInit();
+	}
 
 	return 1;
+}
+Image *Scythe::GetInventoryImage() {
+	return &m_DDInventoryImage;
 }
 
 
@@ -645,7 +659,7 @@ Spear::Spear() : Weapon(90, 10, 3, 7, 50, "Spear") {
 	m_iValue=20;
 	CreateBitmap();
 }
-Image Spear::m_DDImage;
+Image Spear::m_DDImage, Spear::m_DDInventoryImage;
 int Spear::CreateBitmap() {
 	m_DDImage++;
 	if (m_DDImage.m_iNumInUse == 1) {
@@ -660,8 +674,22 @@ int Spear::CreateBitmap() {
 		}
 		m_DDImage.DirectDrawInit();
 	}
+	// remaster: a picture for the inventory too (the game never gave out one of these and drew none)
+	m_DDInventoryImage++;
+	if (m_DDInventoryImage.m_iNumInUse == 1) {
+		m_DDInventoryImage.SetCells( 1, 1 );
+		m_DDInventoryImage.SetSurfaceCnt( 1 );
+		m_DDInventoryImage.SetSize( 36, 33 );
+		m_DDInventoryImage.SetHotPoint( 0, 0 );
+		m_DDInventoryImage.SetShading( 0, 1 );
+		m_DDInventoryImage.SetImageID( IDB_INV_SPEAR, 0, 1, 0 ); 
+		m_DDInventoryImage.DirectDrawInit();
+	}
 
 	return 1;
+}
+Image *Spear::GetInventoryImage() {
+	return &m_DDInventoryImage;
 }
 
 IMPLEMENT_SERIAL( Sword, Weapon, 1 )

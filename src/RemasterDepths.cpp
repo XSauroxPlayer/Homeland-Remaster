@@ -29,6 +29,11 @@
 #include "Traps.h"
 #include "Walls.h"
 #include "Dungeon.h"
+#include "Armour.h"
+#include "Weapon.h"
+#include "MagicProperties.h"
+#include "Inventory.h"
+#include "LightSource.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -56,6 +61,12 @@ const int GATE_X = 5203, GATE_Y = 6226;            // map units
 
 // the level just written, for the word on arrival
 int s_iArrived = 0;
+
+// Every fifth level a guardian (numbered GUARDIAN_NUM - level / 5) holds a room with a chest: the
+// first four times a thing found nowhere else, then gold and elixirs. Its fall sets the script
+// variable RemasterGuard<level> (the journal's Depths chapter).
+const int GUARDIAN_EVERY = 5;
+const int GUARDIAN_NUM = -2000;
 
 bool Floor( Dungeon &d, int x, int y )
 {
@@ -233,6 +244,97 @@ Player *MakeMonster( int iDepth )
 	}
 }
 
+CString GuardVar( int iDepth )
+{
+	CString sz;
+	sz.Format( "RemasterGuard%d", iDepth );
+	return sz;
+}
+
+Player *MakeGuardian( int iDepth, int iParty, int iGroup )
+{
+	Player *pGuard;
+	switch ((iDepth / GUARDIAN_EVERY - 1) % 4) {
+	case 0: pGuard = new GolemStone(); break;
+	case 1: pGuard = new SnakeHuge(); break;
+	case 2: pGuard = new FireHound(); break;
+	default: pGuard = new Ug(); break;
+	}
+	const int iSpeed = pGuard->m_iBaseSpeed;
+	pGuard->SetLevel( iParty + 1 + iDepth / GUARDIAN_EVERY );
+	pGuard->CalculateLevels();
+	pGuard->m_iCurrentSpeed = pGuard->m_iBaseSpeed = iSpeed;
+	pGuard->m_iHPRem = pGuard->m_iHPTot = pGuard->m_iHPTot * 3;
+	pGuard->special_name = CString( "Guardian of the Depths" );
+	pGuard->m_iAlertedAction = Player::ATTACK;
+	pGuard->m_bRandomEncounter = 1;
+	pGuard->m_iInGroup = iGroup;
+	pGuard->m_iPlayerNum = GUARDIAN_NUM - iDepth / GUARDIAN_EVERY;
+	return pGuard;
+}
+
+MagicProperties *NewMagic( Object *pItem )
+{
+	pItem->m_iMagicProp = 1;
+	if (pItem->m_pMagicProp == NULL) pItem->m_pMagicProp = new MagicProperties();
+	return pItem->m_pMagicProp;
+}
+
+// what the guardian of a level keeps: on the first win at levels 5, 10, 15 and 20 a thing of its own
+void GuardianTreasure( CObList &items, int iDepth, bool bFirst )
+{
+	const int iGuard = iDepth / GUARDIAN_EVERY;
+	if (bFirst && iGuard == 1) {
+		Amulet *pAmulet = new Amulet( Amulet::NECKLACE );
+		pAmulet->m_iModified = 1;
+		pAmulet->special_name = CString( "Amulet of the Depths" );
+		pAmulet->m_iDamageAbsorption = 6;
+		pAmulet->m_iValue = 1500;
+		MagicProperties *m = NewMagic( pAmulet );
+		m->m_iMagicProt = 25;
+		m->m_iFireProt = m->m_iColdProt = 30;
+		items.AddTail( pAmulet );
+	} else if (bFirst && iGuard == 2) {
+		Spear *pSpear = new Spear();  // never in the original game
+		pSpear->special_name = CString( "Spear of the Depths" );
+		pSpear->m_iDamBase = 9;
+		pSpear->m_iDamRange = 18;
+		pSpear->m_iToHit = 10;
+		pSpear->m_iValue = 2000;
+		NewMagic( pSpear )->m_iColdDamage = 50;
+		items.AddTail( pSpear );
+	} else if (bFirst && iGuard == 3) {
+		Scythe *pScythe = new Scythe();  // never in the original game
+		pScythe->special_name = CString( "Reaper of the Depths" );
+		pScythe->m_iDamBase = 12;
+		pScythe->m_iDamRange = 20;
+		pScythe->m_iValue = 3000;
+		MagicProperties *m = NewMagic( pScythe );
+		m->m_iFireDamage = 60;
+		m->m_iStr = 5;
+		items.AddTail( pScythe );
+	} else if (bFirst && iGuard == 4) {
+		Ring *pRing = new Ring( Ring::RING );
+		pRing->m_iModified = 1;
+		pRing->special_name = CString( "Ring of the Depths" );
+		pRing->m_iDamageAbsorption = 8;
+		pRing->m_iValue = 4000;
+		MagicProperties *m = NewMagic( pRing );
+		m->m_iRegeneration = 10;
+		m->m_iMagicProt = 30;
+		items.AddTail( pRing );
+	}
+	Money *pGold = new Money();
+	pGold->m_iBulkNum = 60 * iDepth + ::rand() % (40 * iDepth + 1);
+	items.AddTail( pGold );
+	static const int s_iRare[] = { Potion::ELIXIR_STR, Potion::ELIXIR_DEX, Potion::ELIXIR_INT, Potion::ELIXIR_POWER };
+	for (int n = 0; n < 2; n++) {
+		Potion *pPotion = new Potion();
+		pPotion->SetType( s_iRare[::rand() % _countof( s_iRare )] );
+		items.AddTail( pPotion );
+	}
+}
+
 }  // namespace
 
 // Called by CMainFrame::ChangeWorld between saving the world left and opening the new one: going
@@ -247,7 +349,9 @@ void RemasterDepthsPrepare( CMainFrame *pMainFrame, const CString &szFrom, const
 	pMainFrame->SetScriptVar( "RemasterDepth", iDepth );
 	if (iDepth > pMainFrame->GetScriptVar( "RemasterDepthMax" )) pMainFrame->SetScriptVar( "RemasterDepthMax", iDepth );
 
-	::srand( GetTickCount() );  // not the level of the last run when the game has just started
+	char szSeed[16];  // test aid: HOMELAND_DEPTHSEED=<n>, the same level every time
+	::srand( GetEnvironmentVariableA( "HOMELAND_DEPTHSEED", szSeed, sizeof(szSeed) ) ? (unsigned) atoi( szSeed )
+		: GetTickCount() );  // not the level of the last run when the game has just started
 	const CString szDir = pMainFrame->base_dir + pMainFrame->temp_dir;
 	Dungeon *pDungeon = new Dungeon( DEPTH_W, DEPTH_H );
 	Dungeon &d = *pDungeon;
@@ -304,6 +408,30 @@ void RemasterDepthsPrepare( CMainFrame *pMainFrame, const CString &szFrom, const
 	const int iChests = 2 + iDepth / 2, iGroups = 4 + iDepth;
 	const int iParty = pMainFrame->traveller != NULL ? (int) pMainFrame->traveller->GetLevel() : 1;
 	static const CPoint s_Offsets[] = { CPoint( 0, 0 ), CPoint( CELLX, 0 ), CPoint( 0, CELLY ), CPoint( -CELLX, 0 ) };
+
+	// the guardian, in the room farthest from the stair, its chest beside it
+	if (iDepth % GUARDIAN_EVERY == 0 && rooms.GetSize() > 0) {
+		int iFar = 0;
+		for (int n = 1; n < rooms.GetSize(); n++)
+			if (abs( rooms[n].x - ptArrive.x ) + abs( rooms[n].y - ptArrive.y )
+				> abs( rooms[iFar].x - ptArrive.x ) + abs( rooms[iFar].y - ptArrive.y )) iFar = n;
+		const CPoint pt = rooms[iFar];
+		CPoint ptChest = pt;  // a room cell next to it
+		for (int n = 0; n < rooms.GetSize() && ptChest == pt; n++)
+			if (abs( rooms[n].x - pt.x ) + abs( rooms[n].y - pt.y ) == 1) ptChest = rooms[n];
+		for (int n = (int) rooms.GetSize() - 1; n >= 0; n--)
+			if (abs( rooms[n].x - pt.x ) <= 2 && abs( rooms[n].y - pt.y ) <= 2) rooms.RemoveAt( n );
+		Player *pGuard = MakeGuardian( iDepth, iParty, -2 - iGroups );
+		pGuard->pos = CellMiddle( pt.x, pt.y );
+		pLand->part.AddHead( new ObjectHolder( pGuard->pos, pGuard ) );
+		if (ptChest != pt) {
+			Chest *pChest = new Chest();
+			CObList items;
+			GuardianTreasure( items, iDepth, pMainFrame->GetScriptVar( GuardVar( iDepth ) ) == 0 );
+			while (!items.IsEmpty()) pChest->m_pBag->AddItem( (Object *) items.RemoveHead() );
+			pLand->part.AddHead( new ObjectHolder( CellMiddle( ptChest.x, ptChest.y ), pChest ) );
+		}
+	}
 	int iMonster = 0;
 	for (int k = 0; k < iChests + iGroups && rooms.GetSize() > 0; k++) {
 		const CPoint pt = rooms[::rand() % rooms.GetSize()];
@@ -315,6 +443,7 @@ void RemasterDepthsPrepare( CMainFrame *pMainFrame, const CString &szFrom, const
 			Chest *pChest = new Chest();
 			const int iItems = 1 + ::rand() % 3;
 			for (int n = 0; n <= iItems; n++) pChest->m_pBag->AddItem( MakeLoot( iDepth, n ) );
+			if (k == 0) pChest->m_pBag->AddItem( new Torch() );  // the Depths are dark
 			pLand->part.AddHead( new ObjectHolder( ptAt, pChest ) );
 			continue;
 		}
@@ -372,9 +501,44 @@ void RemasterDepthsArrived( CMainFrame *pMainFrame )
 {
 	if (s_iArrived == 0) return;
 	CString sz;
-	sz.Format( "The Depths, level %d.", s_iArrived );
+	if (s_iArrived % GUARDIAN_EVERY == 0 && pMainFrame->GetScriptVar( GuardVar( s_iArrived ) ) == 0)
+		sz.Format( "The Depths, level %d. A guardian holds this level.", s_iArrived );
+	else
+		sz.Format( "The Depths, level %d.", s_iArrived );
 	DisplayInfoText( sz );
 	s_iArrived = 0;
+}
+
+// Called by Player::Dead: a guardian of the Depths has fallen.
+void RemasterDepthsDied( Player *pPlayer )
+{
+	if (!pPlayer->m_bRandomEncounter || pPlayer->m_iPlayerNum > GUARDIAN_NUM - 1 || pPlayer->m_iPlayerNum < GUARDIAN_NUM - 999) return;
+	CMainFrame *pMainFrame = (CMainFrame *) AfxGetMainWnd();
+	if (pMainFrame == NULL || pMainFrame->open_file.CompareNoCase( DEPTHS_WORLD ) != 0) return;
+	const int iDepth = (GUARDIAN_NUM - pPlayer->m_iPlayerNum) * GUARDIAN_EVERY;
+	if (pMainFrame->GetScriptVar( GuardVar( iDepth ) ) != 0) return;
+	pMainFrame->SetScriptVar( GuardVar( iDepth ), 1 );
+	DisplayInfoText( "The guardian of the Depths has fallen." );
+}
+
+// test aid: HOMELAND_KILLGUARDIAN=1 strikes the guardian in memory down, as a blow would
+void KillGuardian( CMainFrame *pMainFrame )
+{
+	if (pMainFrame->open_file.CompareNoCase( DEPTHS_WORLD ) != 0 || !GetEnvironmentVariableA( "HOMELAND_KILLGUARDIAN", NULL, 0 )) return;
+	for (POSITION pos = pMainFrame->RandomEncounters->member.GetHeadPosition(); pos != NULL; ) {
+		Member *pMem = (Member *) pMainFrame->RandomEncounters->member.GetNext( pos );
+		if (pMem->Type() != GROUP) continue;
+		Group *pGroup = (Group *) pMem;
+		for (POSITION p2 = pGroup->member.GetHeadPosition(); p2 != NULL; ) {
+			Member *pM = (Member *) pGroup->member.GetNext( p2 );
+			if (pM->Type() != PLAYER) continue;
+			Player *p = (Player *) pM;
+			if (p->m_iPlayerNum <= GUARDIAN_NUM - 1 && p->living) {
+				p->Hit( p->m_iHPRem );
+				return;
+			}
+		}
+	}
 }
 
 // Called from CMainFrame::Update: the stair down, made in the Catacombs the first time they are in
@@ -386,6 +550,22 @@ void PlaceDepthsGate( CMainFrame *pMainFrame )
 	if ((LONG) (dwNow - s_dwNext) < 0) return;
 	s_dwNext = dwNow + 2000;
 	if (pMainFrame->traveller == NULL || pMainFrame->m_bMajorLoad || pMainFrame->m_bMajorSave) return;
+	KillGuardian( pMainFrame );
+	static bool s_bGiven = false;  // test aid: HOMELAND_GIVEREWARDS=1, the four guardians' things in the pack
+	static DWORD s_dwFirst = dwNow;  // (once the new game has settled)
+	if (!s_bGiven && dwNow - s_dwFirst > 20000 && GetEnvironmentVariableA( "HOMELAND_GIVEREWARDS", NULL, 0 )) {
+		s_bGiven = true;
+		for (int iDepth = GUARDIAN_EVERY; iDepth <= 4 * GUARDIAN_EVERY; iDepth += GUARDIAN_EVERY) {
+			CObList items;
+			GuardianTreasure( items, iDepth, true );
+			while (!items.IsEmpty()) {
+				Object *pItem = (Object *) items.RemoveHead();
+				if (pItem->IsKindOf( RUNTIME_CLASS( Useable ) )) pMainFrame->traveller->AddItem( pItem );
+				else delete pItem;
+			}
+		}
+		if (pMainFrame->m_pInventory != NULL) pMainFrame->m_pInventory->SetPlayer( pMainFrame->traveller, 1 );
+	}
 	if (pMainFrame->GetScriptVar( GATE_VAR ) != 0 || pMainFrame->open_file.CompareNoCase( GATE_WORLD ) != 0) return;
 	MapMaster *pMap = pMainFrame->map_master;
 	CPoint ptRel;

@@ -4,7 +4,7 @@
 // chapters ("== name") and entries ("condition | text"); an entry is shown when its
 // condition holds on the script variables (CMainFrame::m_MessageVars, set by SET in the
 // scripts and saved with the game). Conditions: Var=N, Var>=N, Var<N, joined by &; a
-// variable never set is 0. "@key = text" lines are the window's words.
+// variable never set is 0. "{Var}" in a text is the value. "@key = text" lines are the window's words.
 // The journal opens as a book: the entries now true are written into Journal.smb, in the
 // scrambled script format CMessageNode reads, and a CTalkWnd shows it.
 
@@ -116,6 +116,14 @@ void CMainFrame::OpenJournal()
 			if (i > 0 && Holds( m_MessageVars, sz.Left( i ) )) {
 				CString szText = sz.Mid( i + 1 );
 				szText.Trim();
+				// {Var}: the variable's value
+				for (int iOpen; (iOpen = szText.Find( '{' )) >= 0; ) {
+					const int iClose = szText.Find( '}', iOpen );
+					if (iClose < 0) break;
+					CString szValue;
+					szValue.Format( "%d", VarValue( m_MessageVars, szText.Mid( iOpen + 1, iClose - iOpen - 1 ) ) );
+					szText = szText.Left( iOpen ) + szValue + szText.Mid( iClose + 1 );
+				}
 				texts[texts.GetSize() - 1]->Add( szText );
 			}
 		}
