@@ -1,5 +1,2238 @@
+== SANDRAHELLO#1
+Appena entri nella locanda ti si avvicina una donna misteriosa di mezza età, avvolta in una ruvida stoffa marrone. I suoi occhi castani, attenti, ti dicono che fa sul serio. "Ho sentito che cerchi lavoro."
+
+== SANDRAHELLO>1
+Fai una faccia sorpresa e dici: "Be', sì, in effetti."
+
+== SANDRAHELLO>2
+La squadri con sospetto e dici: "Chi sei? Tu non sei di queste parti!"
+
+== SANDRAHELLO>3
+Fai una smorfia disgustata e dici: "Ehm... no, grazie."
+
+== SANDRAWHO#1
+"Be', viaggio molto, e non passavo da queste parti da parecchi anni. Ma non ho tempo per le chiacchiere: ti stavo offrendo un lavoro."
+
+== SANDRAWHO>1
+Alzi le spalle e dici: "Certo, raccontami."
+
+== SANDRAWHO>2
+Scuoti la testa e dici: "Mi spiace, non lavoro per gli sconosciuti."
+
+== SANDRAHELLOWORK#1
+La donna misteriosa ti guarda avvicinarti. "Allora... hai ripensato alla mia offerta di lavoro?"
+
+== SANDRAHELLOWORK>1
+"Sì, ci ho ripensato."
+
+== SANDRAHELLOWORK>2
+"No, volevo solo chiederti se per caso hai visto il mio cane..."
+
+== SANDRANOWORK#1
+"Scusa, ho sbagliato persona."$LINE La donna misteriosa ti volta le spalle.
+
+== SANDRANOWORK>1
+Te ne vai.
+
+== SANDRAWORK#1
+"Molto bene. Ho un lavoro da far fare."$LINE La donna ti squadra da capo a piedi, poi esita, come se stesse per ritirare l'offerta.$LINE Socchiude gli occhi e serra la mascella. "D'accordo, ma prima di accettare questo lavoro devi promettermi che lo porterai a termine e che non ne parlerai con NESSUNO."
+
+== SANDRAWORK>1
+Annuisci e dici: "Mi sembra giusto. D'accordo, lo prometto."
+
+== SANDRAWORK>2
+Ti mostri diffidente e dici: "È troppo pericoloso. Non posso prometterlo."
+
+== SANDRAWORK2#1
+La donna sorride. "Bene. Ti servirà tutta la tua forza. A proposito, ho sentito che ti chiami $PLAYER, giusto? Tu puoi chiamarmi Irene."$LINE "Nel profondo della foresta a sud di qui ci sono delle rovine. Mi hanno mandata a recuperare da quelle rovine un manufatto prezioso, ma mi hanno detto che io non posso entrarci. A quanto pare, per una con le mie... capacità è più pericoloso."$LINE Sembra irritata, ma passa oltre in fretta. "Ti darò una chiave delle rovine e qualche notizia sul manufatto che devi recuperare. Si chiama Pietra della Notte e, per ragioni storiche, ha un grande valore per chi mi ha mandata. Questa pietra ha avuto un ruolo importante nel passato del nostro mondo. Se mi porterai la Pietra della Notte ti pagherò con una gemma che vale almeno 100 monete d'oro. Aspetterò qui alla locanda il tuo ritorno. Prendi questa Pietra Azzurra come segno della mia buona fede." $LINE Ti consegna una chiave, una pietra e due libri.
+
+== SANDRAHELLO2#1
+"Hai qualche domanda?"
+
+== SANDRAASK>1
+"Che cos'è una Pietra Azzurra?"
+
+== SANDRAASK>2
+"Perché è così pericoloso per te?"
+
+== SANDRAASK>3
+"Qual è la storia di questa Pietra?"
+
+== SANDRAASK>4
+"Perché non posso dirlo a nessuno?"
+
+== SANDRAASK>5
+"Cosa devo fare, di preciso?"
+
+== SANDRAASK>6
+"Tornerò con la Pietra della Notte."
+
+== SANDRAWHAT#1
+"Va' alle rovine nel profondo della foresta a sud di qui. Usa la chiave che ti ho dato per entrare. Da qualche parte all'interno troverai la Pietra della Notte... i libri che ti ho dato dicono di più sulla Pietra. Riportami la Pietra della Notte."
+
+== SANDRASKILL#1
+"Temo di non saperlo spiegare bene. Potresti chiamarla una maledizione. Di certo io non ne uscirei viva. Anche per te può essere pericoloso, ma molto meno. Ti consiglio di portare un'arma."
+
+== SANDRANIGHT#1
+"A dire il vero non lo so di preciso. Non sono una studiosa di storia. Credo che fosse incastonata nel trono di un antico re, o qualcosa del genere."
+
+== SANDRAWHY#1
+"Non voglio che tutto il villaggio lo sappia. I pettegolezzi si spargono come un incendio nella sterpaglia. Come forse sai, quelle rovine hanno una pessima fama, e non credo che la gente del posto gradirebbe che ti mandassi laggiù."
+
+== SANDRABLUESTONE#1
+Per un attimo il contegno della donna misteriosa si fa più leggero. "Ah, la gioventù." $LINE "Per tradizione la Pietra Azzurra si dona per suggellare le promesse più solenni. Te ne ho data una come promessa della ricompensa, se mi porterai la Pietra della Notte."
+
+== SANDRAKEEGAN#1
+Lo sguardo della donna cade su Keegan, che si è piazzata accanto a te in modo piuttosto vistoso. La donna diventa rossa in viso, poi guarda te. La rabbia sul suo volto ti fa arretrare di un passo. $LINE Socchiude gli occhi fino a ridurli a due fessure e sibila: "Tu! Non ti avevo detto di non parlare a nessuno della tua missione?!"
+
+== SANDRAKEEGAN>1
+Arrabbiato, rispondi: "Ma io non gliel'ho detto! Mi sta seguendo!"
+
+== SANDRAKEEGAN>2
+Sorridi con noncuranza e dici: "Di lei puoi fidarti, la conosco da una vita."
+
+== SANDRAKEEGAN2#1
+La donna ringhia: "Ti sta seguendo?" $LINE
+
+== SANDRATRUST#1
+Ti studia per un momento, e la sua rabbia si spegne. $LINE All'improvviso scoppia a ridere. "Be', come potevo pretendere che tu fermassi una donna decisa a seguirti?!" Strizza l'occhio a Keegan con aria complice, e Keegan le risponde con una smorfia.$LINE "Molto bene. Se lei verrà con te, puoi raccontarle di che si tratta. Ma a nessun altro, intesi?"$LINE In fretta, voi due spiegate a Keegan in cosa consiste il lavoro. L'idea sembra entusiasmarla. "Vi darò una mano io!" dice Keegan. "Avrete bisogno di me! Senza di me vi perdereste." $LINE "Be', credo che voi due ce la possiate fare," conclude la straniera. "C'è altro che vuoi sapere?"
+
+== SANDRALOSTSTONE#1
+Mentre ti avvicini alla figura immobile della straniera, vedi che è davvero ferita gravemente. Tavish ha fatto del suo meglio per fasciare e coprire le ferite e applicare impiastri, ma è chiaro che non basterà. Molti abitanti del paese vegliano su colei che li ha protetti dal pericolo. Stranamente, quando guardi la donna dritto in viso, la sua immagine sembra tremolare, come vista attraverso la nebbia o l'acqua. Ti sembra quasi di scorgere, oltre la nebbia, un volto diverso da quello che porta. Mentre ti avvicini senti una stretta allo stomaco e la testa comincia a pulsarti. Ti senti attratto verso di lei e guardi incredulo le tue mani posarsi su di lei. La stretta allo stomaco si scioglie e nella testa ti rimbomba un tuono...$LINE $LINE Quando ti risvegli, vedi la straniera viva e in salute, china su di te, con un sorriso triste sul volto. "Sono contenta di essere viva," dice, "ma la tua vita ha appena preso una brutta piega." Mentre ti aiuta ad alzarti, vedi che tutti gli abitanti del paese, gente che conosci da tutta la vita, si tengono a distanza da te. Esitante, Tavish prende la parola: "$PLAYER, che cosa hai fatto?". La straniera risponde subito: "Mi ha CURATA. Mi ha aiutata a vivere. Sì," annuisce lentamente. "Sì, è magia." Dalla folla si leva un sussulto. "Gente!" grida la straniera. "Conoscete $PLAYER da tutta la vita! Mi ha appena CURATA! È una cosa BUONA." La folla sembra a disagio, non sa cosa fare. Nella confusione la straniera si volta verso di te. "Ti consiglio di lasciare il paese alla svelta. Se ci sbrighiamo non ci fermeranno."
+
+== SANDRALOSTSTONE>1
+Triste, annuisci.
+
+== SANDRA_LEAVETOWN#1
+"Credo che dovremmo andarcene dal paese il prima possibile. Non si sa quando l'umore della gente potrebbe cambiare." $LINE "Ti spiegherò meglio quando saremo lontani da WhiteWater."
+
+== SANDRA_LEAVETOWN>1
+"D'accordo."
+
+== SANDRA_TOBE#1
+"In questa parte del tuo viaggio resterò qui, $PLAYER. Io e Tobe abbiamo molte cose di cui parlare."
+
+== SANDRA_TOBE>1
+Prosegui.
+
+== SANDRA_STORY#1
+Mentre si spegne il rumore del ponte che si abbassa, la tua misteriosa compagna di viaggio comincia a parlare. "È ora che ti racconti la mia storia." Ti volti verso di lei e trattieni il fiato: davanti a te c'è una donna molto diversa da quella di pochi istanti fa. I suoi capelli castani si sono fatti neri come la notte, e le arrivano solo alle spalle invece di essere lunghi. I suoi occhi castani sono diventati di un azzurro profondo, e i suoi lineamenti tondi si sono fatti molto più affilati. $LINE "La persona che vedevi prima era un'illusione, che usavo perché nessuno mi riconoscesse a WhiteWater." Ti gira la testa mentre ti chiedi chi possa essere. "Eri piccolo quando ho lasciato il villaggio... mi chiamo Sandra." Il nome ti suona familiare. "La moglie di Tobe." $LINE Resti a bocca aperta quando capisci che sostiene di essere la moglie morta di Tobe. Sorride appena della tua reazione, ma nei suoi occhi vedi una grande tristezza. "Mi fa molto male dovermi nascondere così a mio marito, ma credo che capirai. Vedi, la mia storia somiglia alla tua." $LINE
+
+== SANDRA_STORY>1
+La fissi a bocca aperta.
+
+== SANDRA2#1
+"A quei tempi lavoravo molto nei boschi, proprio i boschi dove hai trovato le rovine. Anzi, quella notte ero vicinissima a quelle rovine." Sembra perdersi nei ricordi. "La notte era più fredda del solito, come se stesse per scoppiare una tempesta. Avevo montato il campo e acceso un piccolo fuoco, quando all'improvviso tutto si fece silenzioso... un silenzio di morte. Non avevo mai provato in vita mia un silenzio del genere. E poi una figura entrò nel mio accampamento. Non riuscivo a vedere chi fosse, perché era avvolta nella notte stessa. Avanzò verso di me, camminando sul fuoco. Senza farsi alcun male, la creatura spense il fuoco, avvolgendosi nella notte. Mi venne addosso e... be'... come te quando mi hai curata, attinsi a qualcosa dentro di me, e all'improvviso ci fu luce. Davanti alle mie mani fluttuava una sfera di luce abbagliante. La tenni sollevata come se fosse la mia unica speranza di respingere l'oscurità. Davanti a me, la creatura risucchiò la luce. Era come se la notte stessa ridacchiasse di me in silenzio. Poi, all'improvviso come era calato il silenzio, i rumori della foresta ripresero. La notte tornò com'era, con i grilli che cantavano e le rane che gracidavano. Non mi era mai sembrata così bella." $LINE Sandra si interrompe, persa nei ricordi.
+
+== SANDRA2>1
+"Be', continua," dici impaziente.
+
+== SANDRA3#1
+"Ma poi, piano piano, capii che sapevo usare la magia. Hai visto come ha reagito il villaggio alla tua magia. Avevo paura non solo per me, ma anche per mio marito. Feci quello che mi sembrava giusto. Inscenai la mia morte e sparii verso nord, per il mondo." $LINE "Vivevo da un po' nella foresta di Gilgamesh quando alla mia porta si presentò un uomo. Si chiamava Calidon, e già allora non era giovane. Disse di essere un mago e di sapere che lo ero anch'io. Voleva istruirmi. A me della magia non importava nulla, e non volevo nessun addestramento. Ma lui mi disse che stava arrivando il tempo in cui il Signore dei Morti (la creatura del mio accampamento) si sarebbe scatenato sul mondo, e che gli serviva il mio aiuto per impedirlo. Non avevo nulla da perdere, così andai con lui. Venire a prendere la Pietra era solo un'altra parte del suo piano per salvare il mondo. $LINE "Ora dovremmo tornare indietro e far sapere a Calidon cos'è successo. Calidon vive a Lauriston, a nord-est di qui. Forse è meglio tenersi lontani dalla foresta di Gilgamesh e andare verso est fino alla costa, poi seguirla a nord fino a Lauriston." $LINE "Ricorda che Lauriston è il quartier generale delle Legioni della Luce. Ti uccideranno all'istante se scoprono che sai usare la magia. Calidon vive nell'occhio del ciclone: è il bibliotecario delle Legioni della Luce. Quando arriviamo a Lauriston, va' alla Fortezza della Luce e cerca la biblioteca. Probabilmente saprà già che stiamo arrivando." Sorride mentre lo dice.
+
+== SANDRA3>1
+"Andiamo a Lauriston, allora."
+
+== SANDRA_LAURISTON#1
+"Dovremmo raggiungere il quartier generale delle Legioni della Luce a Lauriston e cercare Calidon."
+
+== SANDRA_LAURISTON>1
+"D'accordo."
+
+== SANDRA_MET_CALIDON#1
+"Credo che tu debba sostenere le Prove di Magia."
+
+== SANDRA_MET_CALIDON>1
+Prosegui.
+
+== SANDRA_FINISHED_TESTS#1
+"Ora che hai superato le Prove di Magia, credo che tu debba recuperare la Pietra della Notte da Braccus."
+
+== SANDRA_FINISHED_TESTS>1
+Prosegui.
+
 == NAEGLE_HELLO#1
 "Buone notizie per te, figliolo. So che il lavoro qui alla fattoria non ti ha mai reso del tutto felice. Francamente," dice con un mezzo sorriso, "non riesco proprio a capirlo. Non c'è niente di meglio che sentire la terra grassa tra le dita... ma ne abbiamo già parlato." $LINE "Ho sentito che alla Locanda di Fine Strada c'è una donna che viene da fuori... cerca qualcuno per un certo lavoro. Forse dovresti andare a parlarle."
 
 == NAEGLE_HELLO>1
 "Grazie, papà. Vado a parlarle."
+
+== NAEGLE_HELLO2#1
+"Ehi, $PLAYER. Se ti interessa un lavoro lontano da questa fattoria, dovresti andare a parlare con quella straniera."
+
+== NAEGLE_HELLO2>1
+"Grazie, papà. Vado a parlarle."
+
+== NAEGLE_OUTCAST#1
+"Figlio mio. Qualunque 'magia' tu abbia, resti sempre mio figlio. Se mai avessi bisogno di noi..." fa quel sorriso che ami tanto, "... per qualunque faccenda di fattoria...". Ti stringe in un grande abbraccio. "Saremo sempre i tuoi genitori, e ci saremo sempre per te. Basta chiedere."
+
+== NAEGLE_OUTCAST>1
+"Grazie, padre." Speri di non dover mai chiedere.
+
+== NAEGLE_RETURNED#1
+"Figlio mio!" Ti afferra e ti stringe in uno dei suoi famigerati abbracci stritola-costole. Dopo lunghi istanti ti lascia andare. Chiama tua madre, che ti ricopre di affetto e di lacrime. $LINE Ti fanno raccontare tutta la storia del tuo viaggio da quando hai lasciato Whitewater. Tralasci la parte in cui Melcor sostiene di essere il padre della tua anima... non ti sembra il caso di farli preoccupare per questo. $LINE La visita ti fa piacere, ma sai che non puoi fermarti a lungo. Lo accettano e, tristi, ti lasciano andare.
+
+== NAEGLE_RETURNED>1
+Prosegui.
+
+== NAEGLE_OPTIONS2#1
+Tuo padre ti saluta con affetto e ti ricorda che potrai sempre tornare a casa, quando sarai pronto.
+
+== NAEGLE_OPTIONS2>1
+Prosegui.
+
+== KERI_HELLO#1
+Tua madre sorride con affetto quando ti vede. "Ciao, vermetto." $LINE
+
+== KERI_HELLO>1
+"Ciao, mamma."
+
+== KERI_OUTCAST#1
+"È ridicolo. Nessuno caccerà MIO figlio dal paese. E allora, hai CURATO qualcuno. Tavish lo fa di continuo. Voglio dire, tutti noi PREGHIAMO perché il Creatore ci aiuti... perché tu dovresti essere bandito solo perché quell'aiuto ti è stato concesso? Che differenza c'è!?!" $LINE
+
+== KERI_OUTCAST>1
+"Mamma, va tutto bene."
+
+== KERI_OUTCAST2#1
+"No, non va tutto bene. Tu non te ne vai!"
+
+== KERI_OUTCAST2>1
+"Mamma, io voglio andare."
+
+== KERI_OUTCAST3#1
+"Non m'importa cosa... cos'hai detto?" $LINE Spieghi a tua madre che le voci si spargeranno e che, piaccia o no, attireranno l'attenzione delle Legioni della Luce. Tavish ti ha spiegato quanto male potrebbe venirne al paese. Non vuoi essere la causa di guai per i tuoi amici e la tua famiglia, perciò devi andartene. $LINE Dopo un po' tua madre comincia a calmarsi e ad accettarlo. $LINE
+
+== KERI_OUTCAST4#1
+"D'accordo, vermetto mio. Se mai ti servisse aiuto, faccelo sapere, mi raccomando. Perché se vengo a sapere che là fuori ti stai facendo male..." Non finisce la frase.
+
+== KERI_OUTCAST4>1
+La abbracci in fretta e te ne vai.
+
+== KERI_MOM#1
+"Ho sentito che c'è una donna venuta da fuori che cerca qualcuno per aiutarla in un lavoro. Spero che tu non abbia intenzione di lasciare il paese."
+
+== KERI_MOM>1
+"No, mamma."
+
+== KERI_MOM>2
+"Forse dovrò farlo, madre."
+
+== KERI_STAY#1
+"Ah, be', allora va bene," dice sorridendo.
+
+== KERI_STAY>1
+Ricambi il sorriso.
+
+== KERI_LEAVE#1
+"Immagino che dovrei prepararmi. Immagino. Ma nessuno se ne va da Whitewater. Mi dispiacerebbe davvero vederti partire." Parla con affetto ma con tristezza, sapendo che forse dovrai andartene per trovare il tuo futuro.
+
+== KERI_LEAVE>1
+"Lo so, mamma. Anche a me dispiacerebbe partire." (più o meno)
+
+== KERI_RETURNED#1
+"$PLAYER!" Tua madre ti ricopre di affetto. Dopo un momento pieno di lacrime si ricompone. "Oh, tuo padre era così in pensiero per te." Chiama tuo padre, che ti stringe in uno dei suoi famigerati abbracci stritola-costole. $LINE Ti fanno raccontare tutta la storia del tuo viaggio da quando hai lasciato Whitewater. Tralasci la parte in cui Melcor sostiene di essere il padre della tua anima... non ti sembra il caso di farli preoccupare per questo. $LINE La visita ti fa piacere, ma sai che non puoi fermarti a lungo. Lo accettano e, tristi, ti lasciano andare.
+
+== KERI_RETURNED>1
+Prosegui.
+
+== KERI_OPTIONS2#1
+Tua madre ti saluta con affetto e ti ricorda che potrai sempre tornare a casa, quando sarai pronto.
+
+== KERI_OPTIONS2>1
+Prosegui.
+
+== CLARAILLE_HELLO#1
+"Buongiorno a te, $PLAYER. Sei venuto di nuovo a corteggiare la mia dolce figliola?" La madre di Keegan ti strizza l'occhio con malizia. $LINE
+
+== CLARAILLE_HELLO>1
+Arrossisci e balbetti un buongiorno e un arrivederci.
+
+== CLARAILLE_KEEGAN_JOINED#1
+Claraille ti guarda con sospetto. "Spero che le tue intenzioni verso mia figlia siano buone. Non mi piace che se ne vada in giro a cacciarsi nei pericoli." $LINE Keegan sembra esasperata. "Mamma!" $LINE "Va bene, va bene," dice la madre di Keegan. "Non si riesce mai a far ragionare i giovani. Tu sta' attenta."
+
+== CLARAILLE_KEEGAN_JOINED>1
+Imbarazzato, prosegui.
+
+== CLARAILLE_RETURNED#1
+"Be', vedo che mi hai riportato mia figlia sana e salva... ammesso che sia mai stata sana di mente, s'intende." Stringe a sé la figlia, notando tutte le nuove cicatrici e i muscoli da guerriera. "Non posso dire che tu l'abbia tenuta lontana dai pericoli, però. Sei rinsavita, tesoro, e sei tornata a casa per sistemarti con un bravo contadino?" $LINE Keegan sorride. Sei certo che, quando ha lasciato Whitewater, Keegan si sarebbe imbarazzata, ma ora sembra sicura di sé e delle sue scelte. "No, mamma. Io ripartirò. Magari io e $PLAYER ci proveremo sul serio, quando avremo finito questa faccenda della Pietra della Notte."
+
+== CLARAILLE_RETURNED>1
+Incuriosito, prosegui.
+
+== FYELAHELLO#1
+Vedi Fyela, una guardaboschi della zona. Viene di rado in paese, e per questo alcuni diffidano di lei. Si dice che abbia dei poteri magici, ma quasi nessuno ci crede. La gente del paese teme la sua rapidità con le armi, perciò non osa davvero cacciarla senza una 'prova' concreta dei suoi poteri magici. A parte questo sai poco di lei: le hai parlato solo una volta o due, e sempre di sfuggita.$LINE
+
+== FYELASTANDARD#1
+Mentre ti avvicini, Fyela si volta verso di te prima ancora che tu parli. Deve averti sentito arrivare, nonostante i tuoi sforzi di non fare rumore.$LINE "Sì, che c'è?"
+
+== FYELAMENU>1
+Sorridi e dici: "Ciao, Fyela. Come va la vita qui nella foresta?"
+
+== FYELAMENU>2
+"Hai qualcosa da vendere?"
+
+== FYELAMENU>3
+Chiedi educatamente: "Sto cercando lavoro. Ti serve aiuto?"
+
+== FYELAMENU>4
+Chiedi timidamente: "È vero che hai dei poteri magici?"
+
+== FYELAMENU>5
+Rispondi in fretta: "In paese c'è una persona ferita gravemente. Puoi aiutarci?"
+
+== FYELAMENU>6
+Rispondi in fretta: "Tavish dice che le serve un aiuto magico, e pensa che tu possa darlo."
+
+== FYELAMENU>7
+"Cosa mi sai dire delle foreste di qui?"
+
+== FYELAMENU>8
+"Sei mai stata alle rovine, Fyela?"
+
+== FYELAMENU>9
+"Tjerry ha detto che avevi dei semi per lei."
+
+== FYELAMENU>10
+Esclami: "Che cosa c'è di sconsiderato nel piantare dei semi?!"
+
+== FYELAMENU>11
+"Tjerry mi ha detto che i semi erano per un certo Lupan."
+
+== FYELAMENU>12
+"Che semi sono questi?"
+
+== FYELAMENU>13
+Scuoti la testa e dici: "Lascia stare."
+
+== FYELAHEAL#1
+"Bah! Chiedi a Tavish, la guaritrice è lei. Perché dovrei aiutare la gente del paese, visto come mi tratta?"
+
+== FYELAHEAL2#1
+"PERCHÉ nessuno mi crede mai? NON sono una maga! TOGLITI DALLA MIA VISTA!"
+
+== FYELAHEAL2>1
+"Scusa... me ne vado."
+
+== FYELASEED#1
+"Non credo proprio, quei semi non vanno usati alla leggera."
+
+== FYELARECK#1
+"Che ne sai tu delle piante? No, non puoi averli."
+
+== FYELASEEDS#1
+Quando nomini Lupan vedi un lampo di riconoscimento nei suoi occhi. A quanto pare lo conosce. "Molto bene, se è Lupan a chiederlo. Ecco i semi."$LINE Fyela ti porge un sacchetto di semi. Non riconosci di che tipo siano.
+
+== FYELAWHAT#1
+"Non sono affari tuoi."
+
+== FYELABLAH#1
+Ti guarda con durezza... ti trapassa con lo sguardo, sembra. "Tranquilla," dice, "proprio come piace a me. Se cerchi chiacchiere, va' da un'altra parte."
+
+== FYELAJOB#1
+"No. Te lo dico come l'ho detto a tutti gli altri: io... lavoro... DA SOLA!"
+
+== FYELAMAGIC#1
+Il suo volto si fa furioso, e la sua mano scivola verso la spada che porta alla cintura. Poi sembra ripensarci.$LINE "Almeno tu cerchi di verificare se quello che dice la gente è vero. No, non sono una maga, sono solo chiacchiere. E preferirei che non venissero ripetute."
+
+== FYELAWILD#1
+"Non si può descrivere a parole. Devi sentire le foglie intorno a te. Va' e scoprilo da solo. Non è pericoloso, checché ne dica la gente."
+
+== FYELARUINS#1
+"Un tempo era un'intera città, secoli fa... Si chiamava Mandelin. Non sono una studiosa di storia, ma so che adesso là è pericoloso. Se hai un po' di giudizio, starai alla larga."
+
+== FYELAOUT1>1
+Rispondi triste: "Mi cacciano da Whitewater perché sono un mago."
+
+== FYELAOUT#1
+Fyela sputa di lato, disgustata. "Sono degli sciocchi. Un mago capace di guarire sarebbe una ricchezza per il villaggio. Non ti chiederò se lo sei davvero: non mi interessa saperlo. Ma allora, che cosa mi chiedi?"
+
+== FYELAOUTOPT>1
+"Se lascio questa zona, dove posso andare?"
+
+== FYELADIR#1
+"Ma come, $PLAYER, là fuori c'è un MONDO intero da esplorare!"
+
+== FYELADIR>1
+Senza riuscire a entusiasmarti quanto lei, prosegui.
+
+== FYELAWTF#1
+Lo sguardo di Fyela torna normale. "Scusa, cosa mi chiedevi?" dice.
+
+== FYELA_RETURNED#1
+$LINE "Ma guarda, $PLAYER, sei tornato!" Fa un gran sorriso. "È bello vederti di ritorno, mago o no."
+
+== FYELA_RETURNED>1
+"Grazie, Fyela." Prosegui.
+
+== KEEGANHELLO#1
+Keegan è una ragazza più o meno della tua età. Ha corti capelli ricci castano-ramati e occhi azzurri con una perenne scintilla di malizia. È raro vederla senza un sorriso stampato in faccia. Siete cresciuti insieme a Whitewater, e vi conoscete da quella che sembra un'eternità. Quasi tutto il villaggio vi considera fidanzati, e girano sempre voci di matrimonio. Ma Keegan si sente troppo giovane per mettere su casa e vuole prima vedere un po' di mondo. Da un lato le dai ragione, ma dall'altro temi in segreto che stia cercando qualcun altro.$LINE
+
+== KEEGANHELLO#2
+"Ma guarda, se non è il famoso, eroico, impavido pastore $PLAYER! Ah, aspetta, quello era la settimana scorsa, prima che ti licenziassero perché ti eri addormentato, giusto? Te l'avevo detto di non contare sempre quelle pecore!" Sorride. Per qualche motivo non riesce a dire due frasi di fila senza un po' di sarcasmo. "Immagino che tu non abbia ancora trovato un nuovo lavoro?"
+
+== KEEGANMENU>1
+"No, sto ancora cercando."
+
+== KEEGANMENU>2
+"Dicono che l'economia vada male, perciò non c'è lavoro."
+
+== KEEGANMENU>3
+Dici sulla difensiva: "Be', neanche tu hai un lavoro, mi pare."
+
+== KEEGANMENU>4
+"Hai mai visto una Pietra Azzurra come questa?"
+
+== KEEGANMENU>5
+Sorridi felice: "Un lavoro adesso CE L'HO! E pagano anche bene!"
+
+== KEEGANMENU>6
+"Ho dei fiori per te, Keegan."
+
+== KEEGANMENU>7
+"Ho da fare, Keegan, adesso non ho tempo di parlare."
+
+== KEEGANFLOWERSHOME#1
+Keegan sorride. "Che carino, $PLAYER. Grazie."
+
+== KEEGANSALE#1
+"Non cercare di confondermi con i paroloni, $PLAYER. Il lavoro c'è, se sai dove cercarlo. Uno sveglio come te dovrebbe trovare qualcosa. Chiedi in giro: sono sicura che troverai qualcosa."
+
+== KEEGANSALE>1
+Dai un colpetto a un sasso con lo stivale: "Già, immagino di sì."
+
+== KEEGANNOPE#1
+"Be', in paese ci sarà pure qualcuno a cui serve un paio di braccia in più. Soprattutto in questo periodo dell'anno."
+
+== KEEGANNOPE>1
+"Già, probabilmente hai ragione."
+
+== KEEGANANDYOU#1
+"Certo che no, caro $PLAYER." Sorride con malizia e sbatte le ciglia con grazia. "Sono solo una ragazza. Non mi serve un lavoro, mi basta trovare un uomo ricco da sposare. Non dovrebbe essere così difficile, ce ne sono tanti in giro. Come Gharry, non lo trovi carino?"
+
+== KEEGANANDYOU>1
+Farfugli: "Gharry?! Ma ha il DOPPIO dei tuoi anni!"
+
+== KEEGANANDYOU>2
+Sorridi beffardo e dici: "Sta' a vedere, sarò ricco prima che tu te ne accorga."
+
+== KEEGANANDYOU>3
+"Molto divertente, Keegan. Credo che sia meglio che me ne vada."
+
+== KEEGANRICH#1
+"Lo dici da quando avevamo dieci anni. Finora hai speso tutti i tuoi soldi per dar da mangiare al tuo piccolo $DOG. Ma se vuoi diventare ricco, perché non vai a cercarti qualcosa da fare? Stando qui impalato non guadagnerai un soldo, a meno che bighellonare non sia diventato redditizio."
+
+== KEEGANRICH>1
+"È colpa dell'economia se non c'è lavoro."
+
+== KEEGANRICH>2
+"Sì, sì. Hai ragione. Be', allora vado!"
+
+== KEEGANGHARRY#1
+"E allora? Vuol dire che morirà prima, e io erediterò tutti i suoi soldi," risponde con la malizia che le danza negli occhi. "E poi, alla sua età è saggio ed esperto, cosa che di te non si può proprio dire!"
+
+== KEEGANGHARRY>1
+"Ma io sto imparando. E sono ancora giovane e forte..."
+
+== KEEGANGHARRY>2
+Ma perché sto ancora parlando con te?
+
+== KEEGANYOUNG#1
+"Giovane, sì. Forte, be'..." Ti squadra da capo a piedi. "Lasciamo perdere, d'accordo?"
+
+== KEEGANYOUNG>1
+Raccogli tutta la tua dignità e dici: "Hmpf."
+
+== KEEGANSTANDARD#1
+"Ciao, $PLAYER. Trovata qualche grande avventura? O, meglio ancora, un lavoro?"
+
+== KEEGANBLUESTONE#1
+"Una Pietra Azzurra??? $PLAYER, non penserai che la prenda e diventi 'tua'. Non adesso, comunque. Lo sai che voglio vivere qualche avventura prima di impegnarmi a sposarmi. E poi cosa ti salta in mente? Non hai neanche un LAVORO!" $LINE Il tono pungente di Keegan ti dà proprio sui nervi.
+
+== KEEGANBLUESTONE>1
+Ti accigli e rispondi: "Ah! Per tua informazione, il lavoro CE L'HO!"
+
+== KEEGANBLUESTONE>2
+Sorridi imbarazzato e dici: "Be', neanche tu. Quindi siamo una bella coppia."
+
+== KEEGANBLUESTONE>3
+Aggrotti la fronte e dici: "E chi ha detto che questa pietra è per te?"
+
+== KEEGANNOTFORYOU#1
+Anche se non smette del tutto di sorridere, dall'espressione dei suoi occhi capisci che l'idea non le piace. "Così all'improvviso hai un'amante misteriosa? Senza che nessuno al villaggio ne sappia niente? Questo è... interessante. E chi sarebbe questa donna?"
+
+== KEEGANNOTFORYOU>1
+"Non te lo dico."
+
+== KEEGANNOTFORYOU>2
+"Non è niente del genere. Però un lavoro ce l'ho!"
+
+== KEEGANNOTFORYOU>3
+"Che ne dici di Tavish?"
+
+== KEEGANTAVISH#1
+"Tavish? No, non lo farebbe mai. E poi è troppo vecchia per te. Che se ne farebbe di un ragazzino che ha la metà dei suoi anni e non riesce nemmeno a trovarsi un lavoro decente?"
+
+== KEEGANTAVISH>1
+"Ma il lavoro CE L'HO!"
+
+== KEEGANTAVISH>2
+"Be', per ora lo terrò segreto."
+
+== KEEGANJOB#1
+"Ah, davvero," dice sprezzante, "e a fare cosa, se posso chiedere?" $LINE Ti ricordi in ritardo che il lavoro dovrebbe essere un segreto.
+
+== KEEGANJOB>1
+"Ah, ehm, non posso dirtelo."
+
+== KEEGANJOB>2
+"Te lo dico dopo, adesso devo andare."
+
+== KEEGANJOB>3
+"Tornerò a fare il pastore!"
+
+== KEEGANJOB>4
+"A Smithy servirebbe un aiuto."
+
+== KEEGANSHEPHERD#1
+"Ah, certo, dopo che la settimana scorsa ti hanno cacciato. Non credo proprio. Stai menteeendo!" Ti fa gli occhi storti. Non le dona molto.
+
+== KEEGANSHEPHERD2>1
+"Be'... va bene, ho mentito, ma non posso dirti qual è il mio vero lavoro."
+
+== KEEGANSHEPHERD2>2
+"Lo dici tu. Be', ci vediamo!"
+
+== KEEGANSHEPHERD2>3
+"Scherzavo. Andrò a lavorare alla fucina."
+
+== KEEGANSMITHY#1
+Ridacchia. "Be', allora faresti meglio a cominciare a farti un po' di muscoli." Ti stringe il braccio con la mano. "Perché qui non ne sento. No, Smithy non ti vorrebbe così. Allora, dove andrai a lavorare davvero?" $LINE Hai la sensazione che mentire non funzioni granché con qualcuno che ti conosce bene come Keegan. È difficile nasconderle qualcosa.
+
+== KEEGANSMITHY2>1
+"Non te lo dico! Ciao."
+
+== KEEGANSMITHY2>2
+"Be', tornerò a fare il pastore."
+
+== KEEGANSMITHY2>3
+"Chi mi ha assunto mi ha detto di non dirtelo."
+
+== KEEGANNOBYE#1
+Mentre te ne vai ti afferra per un braccio. "Oh no, non ci provare! Mi stavi raccontando di questo tuo meraviglioso nuovo lavoro! Mi piacerebbe proprio saperne di più, sai," dice, sfoderando il suo sorriso più dolce.
+
+== KEEGANNOBYE>1
+"Ti prego, Keegan, non posso proprio dirtelo! È un segreto!"
+
+== KEEGANJOB2#1
+"Be', allora dovrò seguirti dappertutto finché non lo scopro, no?"
+
+== KEEGANJOB2>1
+"Keegan, non puoi!"
+
+== KEEGANJOB2>2
+Sospiri e dici: "Va bene, Keegan. Immagino che si possa fare."
+
+== KEEGANJOB3#1
+"$PLAYER, voglio vedere come fai a fermarmi!"
+
+== KEEGANOK>1
+Brontoli e te ne vai pestando i piedi, imprecando sottovoce.
+
+== KEEGANSHOCKED#1
+"Ho saputo del tuo nuovo lavoro. Non posso credere che tu sia partito senza di me. Farò in modo che un simile crimine non si ripeta."
+
+== KEEGANSHOCKED>1
+Prosegui, con una persona in più nella tua allegra compagnia.
+
+== KEEGANWHATISJOB#1
+Keegan ti sta ancora seguendo. Sembra proprio che non sopporti di non sapere in ogni momento cosa stai facendo. Quando le parli alza lo sguardo, impaziente. "Allora? Mi dici qual è il tuo lavoro, o devo aspettare che me lo mostri?"
+
+== KEEGANWHATISJOB>1
+"Dai, Keegan, non posso proprio dirtelo. Ti prego, smettila di seguirmi."
+
+== KEEGANWHATISJOB>2
+"Te lo mostrerò." Decidi di parlarne con chi ti ha assunto.
+
+== KEEGANLEAVENOW#1
+"Non ti libererai di me così facilmente, $PLAYER."
+
+== KEEGANLEAVENOW>1
+Fissi il terreno digrignando i denti per la frustrazione.
+
+== KEEGANMISS#1
+"Cerco di non pensarci troppo. Ma lo sai che ho sempre voluto viaggiare, solo che non ne ho mai avuto l'occasione. Quindi, in un certo senso, è perfetto."
+
+== KEEGANDANGER#1
+"Certo. E senza di me chi ti protegge? Secondo me dovresti restare qui tu: se è pericoloso, vado io a dare un'occhiata. Dovrei cavarmela."
+
+== KEEGANDANGER>1
+"Ehm, lascia stare. Andiamo insieme."
+
+== KEEGANDANGER>2
+"No, davvero, dovresti restare qui."
+
+== KEEGANREALLY#1
+"Be', $PLAYER, la risposta breve è no. In questa faccenda sono con te."
+
+== KEEGANSPEAKBOOK#1
+"Libri parlanti? Andiamo, è ridicolo. Secondo me quel fetido spettro è matto come tutti gli altri! Se a Whitewater ti vedessero parlare con i libri, ti proclamerebbero il nuovo scemo del villaggio."
+
+== KEEGANBRACCUS#1
+"Spero che non lo incontreremo di nuovo, anche se ho la sensazione che succederà. Mi ha fatto proprio paura con quel suo numero della sparizione. Chissà cosa farà con la Pietra della Notte!"
+
+== KEEGANSTONEAGAIN#1
+"Be', non ancora. Ma forse più avanti. E forse prima di quanto pensi..." Ti sorride enigmatica.
+
+== KEEGANMAGIC#1
+Si volta verso di te. "Che vuol dire, cacciato?! Non penseranno mica che sia colpa tua?"
+
+== KEEGANMAGICASK>1
+"Sembra che io sia un mago. E la cosa non piace per niente."
+
+== KEEGANMAGICASK>2
+"Mi dispiace, Keegan. Temo che questo sia un addio..."
+
+== KEEGANMAGICASK>3
+"Verresti con me?"
+
+== KEEGANMAGICASK>4
+"Ah, non preoccuparti."
+
+== KEEGANNEVERMIND#1
+"Non preoccuparmi!? Che vuol dire 'non preoccuparti'?! Parlami! Ma che diavolo ti prende?!"
+
+== KEEGANEXPLAIN#1
+"Capisco. So come sono fatti. La magia non li affascina, li spaventa. Faresti meglio a lasciare Whitewater, e per sempre! Altrimenti probabilmente non vivrai a lungo...$LINE Ti mancherà questo posto, vero?"
+
+== KEEGANGO#1
+"Un addio? Credi che ti lascerei andartene così, a vivere tutte quelle belle avventure da solo? Neanche per sogno, $PLAYER, non ti libererai di me così facilmente! E poi hai bisogno di qualcuno che ti guardi le spalle, mago o no. Vengo con te!"
+
+== KEEGANJOINAGAIN>1
+Dici con affetto: "Grazie, Keegan. Significa molto per me."
+
+== KEEGANCOME#1
+"Vuoi che lasci questo bel paesino per seguirti chissà dove, e magari farmi ammazzare da qualche brutto mostro o morire di fame lungo la strada? Credi che mi piacerebbe?" $LINE Rattristato dalla sua reazione, fai per voltarti. All'improvviso ti getta le braccia al collo. "$PLAYER? Ma certo che vengo! Non vorrei perdermi l'avventura... e nemmeno te. Non m'importa se sei un mago: mi avevi già stregata tanto tempo fa."
+
+== KEEGANDEAD#1
+Keegan crolla a terra, morta!
+
+== KEEGANDEAD>1
+"NO!! Keegan!!!!"
+
+== KEEGANGROUP#1
+"Interessante il lavoro che stiamo facendo, eh, $PLAYER?"
+
+== KEEGANSTUFF>1
+"Sei sicura di non volere la Pietra Azzurra?"
+
+== KEEGANSTUFF>2
+"Che ne pensi del libro parlante?"
+
+== KEEGANSTUFF>3
+"Dove credi che sia andato Braccus?"
+
+== KEEGANSTUFF>4
+"Faresti meglio a restare qui, potrebbe essere pericoloso."
+
+== KEEGANSTUFF>5
+"Ho dei fiori per te."
+
+== KEEGANSTUFF>6
+"Andiamo avanti!"
+
+== KEEGAN_OPTIONS3>1
+"Non ti manca Whitewater?"
+
+== KEEGAN_OPTIONS3>2
+"Puoi unirti a me per questa missione?"
+
+== KEEGAN_OPTIONS3>3
+"Puoi unirti a me per questa missione?"
+
+== KEEGAN_OPTIONS3>4
+"Puoi unirti a me per questa missione?"
+
+== KEEGAN_OPTIONS3>5
+Prosegui.
+
+== KEEGANJOINNO1B#1
+Keegan guarda Shantra con diffidenza, poi ti dà un bacio veloce sulla guancia. "Devo partire per una missione con Vendel. Ma tu sta' attento," aggiunge, lanciando un'altra occhiata storta a Shantra.
+
+== KEEGANJOINNO1B>1
+"Sarà per la prossima volta."
+
+== KEEGANJOINNO2#1
+"Tra poco dovrei cominciare un'altra missione con Vendel. Sembra che i nostri tempi non coincidano." Fa un sorriso ironico. "Sono contenta che stavolta tu vada con Darien invece che con Shantra... di quella ragazzina non mi fido," dice, calcando sulla parola 'ragazzina', e conclude con un altro bacio. Stavolta sei preparato, e il bacio dura a lungo, piacevolmente.
+
+== KEEGANJOINNO2>1
+"Sarà per la prossima volta," dici sorridendo.
+
+== KEEGANJOINNO#1
+"Temo di dovermi addestrare... spero che potremo presto partire insieme per una missione."
+
+== KEEGANJOINNO>1
+Ti volti, triste.
+
+== KEEGANJOIN#1
+"Finalmente siamo liberi tutti e due nello stesso momento. Andiamo!"
+
+== KEEGANJOIN>1
+Prosegui, felice.
+
+== KEEGANJOIN2#1
+"Ehm, sono già NEL tuo gruppo, $PLAYER."
+
+== KEEGANJOIN2>1
+Prosegui.
+
+== KEEGANFLOWERS#1
+"Che carino!" dice sorridendo. "Ma visto che sono in viaggio con te, non ho davvero un posto dove metterli. Forse è meglio che per ora li tenga tu."
+
+== DOGHELLO#1
+"Bau," proclama $DOG con sicurezza.
+
+== DOGHELLO>1
+"Bau a te."
+
+== CALEB_TALK1#1
+"Vorrei che mi dicessi perché quella creatura doveva incontrarti da solo, $DOG." $LINE $DOG ti guarda e dice: "Facile. Mi ha insegnato l'incantesimo per parlare con gli animali. Ha pensato che potesse tornare utile."
+
+== CALEB_TALK1>1
+"Lei?"
+
+== CALEB_TALK1>2
+"Ah. Capisco."
+
+== CALEB_SHE#1
+"Sì, lei. Anzi, sembra molto simpatica."
+
+== CALEB_SHE>1
+"Mmm. Capisco."
+
+== CALEB_TALK2#1
+"Che cosa pensi che dovremmo fare con Cas?" chiedi a $DOG. $LINE "Be', credo che dovremmo trovarle una via d'uscita," risponde $DOG.
+
+== CALEB_TALK2>1
+"Mmm. Capisco."
+
+== TOBEFIRSTHELLO#1
+"Ahh, bongiorno a te! Io mi chiamo Tobe."
+
+== TOBEHELLO#1
+"Posso interessarti a un bel paio di stivali, oggi? Da 'ste parti c'è sempre bisogno di stivali." Tobe si sporge in avanti e si guarda intorno nella bottega vuota, come se qualcuno potesse ascoltare. "O magari cerchi qualcosa di un po' diverso..."
+
+== TOBEHELLO>1
+Inarchi un sopracciglio e dici: "Cosa intendi?"
+
+== TOBEHELLO>2
+Sorridi e dici: "No, grazie."
+
+== TOBEHELLO>3
+"Cosa sai delle Pietre Azzurre?"
+
+== TOBELEAVING#1
+"Non mi piace! Son venuto a WhiteWater per scappare dalla piaga della magia. La magia m'ha fatto solo del male!" La sua espressione furiosa si calma un po'. "Ma il tuo babbo è sempre stato buono con me. M'ha aiutato a mettermi in piedi qui, eh sì... e m'ha fatto conoscere Sandra... Ti vendo quello che ti serve per andartene dal paese, ma fa' presto, prima che ci ripenso."
+
+== TOBELEAVING>1
+"Facciamo affari..."
+
+== TOBELEAVING>2
+"Grazie, Tobe. Adesso vado."
+
+== TOBELEAVING2#1
+"T'ho detto di sbrigarti a sparire! Ti serve qualcos'altro?!?"
+
+== TOBELEAVING2>1
+"Sì, per favore."
+
+== TOBELEAVING2>2
+"No, grazie. Me ne vado."
+
+== TOBELOSTSTONE#1
+"Avessi visto! C'erano topi e serpi dappertutto! Strisciavano e correvano, come se scappavano da qualcosa... non c'è dubbio, ragazzo mio. Se non c'era quella straniera, ci avrebbero travolti di sicuro! Ho sentito che chiede di te, $PLAYER. Faresti meglio a correre da lei."
+
+== TOBELOSTSTONE>1
+"D'accordo, grazie."
+
+== TOBEHELLO2#1
+"Ahh, bongiorno a te, ragazzo mio!" Tobe si sporge in avanti e si guarda intorno nella bottega vuota, come se qualcuno potesse ascoltare. "Hai avuto fortuna con quelle bestie che strisciano?"
+
+== TOBEHELLO2>1
+Annuisci con entusiasmo e dici: "Sì, ne ho qualcuna qui."
+
+== TOBEHELLO2>2
+"No, non ancora."
+
+== TOBEHELLO2>3
+"Cosa sai delle Pietre Azzurre?"
+
+== TOBEBLUESTONE#1
+Gli occhi di Tobe brillano mentre dice: "Ahh, una l'ho data a mia moglie quando le ho chiesto di sposarmi. Somigliava tanto a quella che c'hai lì."
+
+== TOBEBLUESTONE>1
+"Grazie."
+
+== TOBEBLUESTONE>2
+"Grazie."
+
+== TOBEYES#1
+"Allora non perdiamo tempo a chiacchierare e veniamo agli affari."
+
+== TOBEYES>1
+"Facciamo affari..."
+
+== TOBEYES>2
+"Ciao."
+
+== TOBENO#1
+"Be', allora. Buona fortuna, se decidi di dargli la caccia."
+
+== TOBENO>1
+"Intanto, cosa puoi vendermi..."
+
+== TOBENO>2
+"Ciao."
+
+== TOBEDIFFERENT#1
+Gli occhi di Tobe si illuminano. "Eh, ho capito come fare vestiti più resistenti del cuoio, sissignore. E per farli uso le bestiacce del posto, eh sì. Uso nientemeno che le serpi che infestano 'sta foresta. E guarda..." prende una camicia verde di pelle di serpente e ci pianta dentro il pugnale. Il pugnale schizza di lato, graffiando appena la superficie. "Eh, quelle serpi c'hanno la pelle più dura della pietra, sissignore. L'unico guaio è acchiapparle. Sai, ti darei 1 moneta d'oro per ogni serpe che mi porti, se ti interessa..." Lo sguardo di Tobe si perde in un altro tempo. "Una volta era mia moglie che gli dava la caccia."
+
+== TOBEDIFFERENT>1
+Pieghi la testa di lato e dici: "Tua moglie?"
+
+== TOBEWIFE#1
+"Ahimè, la mia povera Sandra l'ho persa un anno fa, ormai." Sorride malinconico e ti strizza l'occhio. "Era la cacciatrice più brava di 'ste parti, accidenti. E quanto le piaceva il suo lavoro! Scuoiava una serpe più svelta e più pulita di tutte le guardie. Ah, ma senza di lei la mia vita è vuota."
+
+== TOBEWIFE>1
+"Che cosa le è successo?"
+
+== TOBEWIFESDEATH#1
+"Ah, pare che sia andata a caccia una volta di troppo. Ho trovato un po' delle sue ossa e il suo coltello da scuoiare. Senza quel coltello non sarebbe mai uscita. È lì che ho capito che era morta. Ahh, vedere 'sto coltello è troppo duro." Lo guarda un'ultima volta, poi te lo porge. "Tieni, prendilo tu. Non ce la faccio più a guardarlo. Mi spezza il cuore." Tobe ti volta le spalle e si asciuga una lacrima.
+
+== TOBEWIFESDEATH>1
+Afflitto, rispondi: "Mi dispiace per la tua perdita. Ne farò buon uso."
+
+== TOBENODIFFERENT#1
+"Va bene, va bene. Fammi sapere se ti serve qualcosa."
+
+== TOBENODIFFERENT>1
+"Che ne dici di mostrarmi cosa vendi..."
+
+== TOBENODIFFERENT>2
+"Ciao."
+
+== SMITHYHELLO#1
+"Buongiorno, $PLAYER." Il fabbro sembra preso dal suo lavoro. "Fammi sapere se posso fare qualcosa per te."
+
+== SMITHYHELLO>1
+"C'è del lavoro, oggi?"
+
+== SMITHYHELLO>2
+"Cosa vendi?"
+
+== SMITHYHELLO>3
+"Ciao."
+
+== SMITHYLOSTSTONE#1
+"Ho cercato di fermarli, giuro. Ho cercato di farne fuori più che potevo, ma erano troppi. Se solo avessimo saputo che stavano arrivando... Per fortuna c'era quella donna... non ho mai visto nessuno combattere così. Colpiva come un fulmine. Ma erano davvero troppi. L'ho sentita chiedere di te, $PLAYER. Dovresti andare da Tavish a trovarla, prima che sia troppo tardi."
+
+== SMITHYLOSTSTONE>1
+"Buona idea."
+
+== SMITHYLEAVING#1
+"Ho visto quello che hai fatto, $PLAYER. Non è giusto. Per amore di tuo padre ti darò il tempo di andartene dal paese. Ma va' presto, o potrei cambiare idea."
+
+== SMITHYLEAVING>1
+"Me ne andrò presto."
+
+== SMITHYWORK#1
+Smithy smette per un momento di martellare. "Mi dispiace, $PLAYER, ma con il mercato fiacco al nord i contadini guadagnano poco. Così non comprano attrezzi nuovi, e io ho meno lavoro. Non ho proprio niente da farti fare."
+
+== SMITHYWORK>1
+Sogghigni e dici: "Hai solo paura che io lavori meglio di te, vero?"
+
+== SMITHYWORK>2
+"Ah. Grazie lo stesso."
+
+== SMITHYRUDE#1
+Smithy scoppia in una risata profonda. "Con quelle braccine... non sono preoccupato."
+
+== SMITHYRUDE>1
+"Vista la tua 'passione' per i cavalli, le tue braccia forti non mi stupiscono."
+
+== SMITHYRUDE>2
+Ti volti e te ne vai.
+
+== SMITHYRUDE2#1
+La risata di Smithy diventa un urlo di rabbia: afferra il martello e comincia a menare colpi.
+
+== SMITHYRUDE2>1
+Ti difendi.
+
+== SMITHY_RETURNED#1
+"Non dovevi tornare qui, $PLAYER. La magia è lo strumento del diavolo. Qui porterai solo guai. E ora fuori dalla mia bottega!"
+
+== SMITHY_RETURNED>1
+Deluso, prosegui.
+
+== GHARRYHELLO#1
+Gharry è il locandiere della "Locanda di Fine Strada". È un uomo piuttosto robusto, perciò con i clienti ubriachi capitano di rado dei guai: anche i forestieri ci pensano due volte, e se non lo fanno ci pensa lui a farglielo capire. Con la gente del villaggio, però, è molto cordiale. Sa anche molte cose di quello che succede fuori da Whitewater, perché spesso i viaggiatori parlano prima di tutto con lui.$LINE
+
+== GHARRYSTANDARD#1
+"Buongiorno, $PLAYER." Gharry è indaffarato come al solito. "Fammi sapere se posso fare qualcosa per te," dice con un sorriso paterno mentre si muove per la locanda.
+
+== GHARRYLEAVENOW#1
+Gharry ti guarda torvo. "Faresti meglio ad andartene dal paese, $PLAYER. A Whitewater la stregoneria non la tolleriamo."
+
+== GHARRYLEAVENOW>1
+"Ma..." Sospiri e scuoti la testa.
+
+== GHARRYHELLO2#1
+Gharry sembra stare un po' meglio, ma è ancora scosso per l'attacco. "Sei stato da Tavish, $PLAYER? Spero che quella donna sopravviva..."
+
+== GHARRYLOSTSTONE#1
+Gharry è visibilmente sconvolto, cosa che non capita spesso. "$PLAYER, dove sei stato?!" Senza darti il tempo di rispondere, continua a raffica:
+
+== GHARRYLOSTSTONE2#1
+"Mentre eri via il paese è stato attaccato da topi giganti usciti dalla foresta. Quella donna che alloggiava qui è uscita a difendere il paese: era straordinaria con l'arco e con la spada! Senza il suo aiuto probabilmente non saremmo più qui! Ma è rimasta ferita, e temo che Tavish non riuscirà ad aiutarla. È un miracolo che sia sopravvissuta fin qui: con tutti quei morsi e quei graffi, quasi chiunque sarebbe morto da un pezzo! Ora è da Tavish."
+
+== GHARRYQUESTIONS>1
+"Gharry, chi è la donna misteriosa?"
+
+== GHARRYQUESTIONS>2
+"Come vanno i commerci quest'anno?"
+
+== GHARRYQUESTIONS>3
+"Hai un lavoro per me?"
+
+== GHARRYQUESTIONS>4
+Arricci il naso e dici: "È la tua cucina che sento, o è morto uno dei clienti?"
+
+== GHARRYQUESTIONS>5
+"Che significato ha una Pietra Azzurra?"
+
+== GHARRYQUESTIONS>6
+"Cosa mi sai dire delle rovine a sud del paese?"
+
+== GHARRYQUESTIONS>7
+"Cos'è successo mentre ero via, di nuovo?"
+
+== GHARRYQUESTIONS>8
+"Ci vediamo!"
+
+== GHARRYQUESTIONS>9
+"Che merci hai da vendere?"
+
+== GHARRYRUDE1#1
+Gharry resta interdetto. "Scusa, devo aver capito male... cos'hai detto?"
+
+== GHARRYRUDE1>1
+"Oh, niente."
+
+== GHARRYRUDE1>2
+Sorridi con malignità e dici: "Errore mio. Saranno solo le rane in quella brodaglia che chiami birra."
+
+== GHARRYRUDE1>3
+Fai un gesto di sufficienza e dici: "Dovevo immaginarlo che eri sordo."
+
+== GHARRYRUDE2#1
+Gharry socchiude gli occhi e diventa paonazzo. "Brutto piccolo..."
+
+== GHARRYRUDE2>1
+Schivi il suo primo pugno.
+
+== GHARRYBLUESTONE#1
+Gharry ride di gusto. "Be', credo che dovresti chiederlo a Keegan, non trovi? Starebbe bene su un anello, a dire il vero."
+
+== GHARRYJOB#1
+"Lo sai che me la cavo bene da solo, quindi non mi serve nessuno. Mi dispiace, $PLAYER. Però ho sentito quella straniera dire che le serviva un aiuto..."
+
+== GHARRYTRADE#1
+"Oh, ho sentito che quest'anno al nord se la passano male. Ma Whitewater sta in piedi da sola da generazioni, e andremo avanti qualunque cosa accada. Se vuoi saperne di più, dovresti chiedere a Maleki."
+
+== GHARRYRUINS#1
+"Be', credo che un tempo fosse il castello di un duca o di un conte che viveva qui. Ma è stato tanto tempo fa. Ora che non abbiamo più un signore del genere, un castello non ci serve più. Qualcuno dice che è infestato, ma secondo me sono chiacchiere da vecchie comari. I fantasmi non esistono. Comunque non c'è molto da vedere, solo mura diroccate. Niente di interessante."
+
+== GHARRYMYSTERIOUSWOMAN#1
+"Credo che abbia detto di chiamarsi Irene... anche se fatico a ricordarmelo. È arrivata un paio di giorni fa, e ora alloggia qui. È un bene per gli affari, soprattutto perché ha pagato in anticipo. Credo che sia una specie di cantastorie: ha fatto un sacco di domande su Whitewater, sulla gente di qui e sulle storie che potremmo conoscere. Di sé non ha raccontato niente, né a me né a nessun altro."$LINE "Cercava qualcuno che facesse un lavoro per lei. Forse dovresti andare a parlarle? Sembra che tu abbia bisogno di soldi..."
+
+== GHARRY_RETURNED#1
+"$PLAYER, che sorpresa rivederti. Intendiamoci, speravo che te la cavassi, ma non mi aspettavo proprio che tornassi qui." Squadra te e Keegan. "Sembra che ve la passiate bene. Immagino che ora che avete visto il mondo, un posticino come Whitewater non vi basti più, eh?"
+
+== GHARRY_RETURNED>1
+"Non preoccuparti, ce ne andremo presto."
+
+== TRENTONHELLO#1
+"Ciao, $PLAYER! Non hai ancora trovato lavoro, eh?" Il buon carattere di Trenton toglie ogni punta alla battuta. Il tuo amico d'infanzia è un omone imponente, e la sua stazza ne fa la guardia perfetta per impedire che i guai del mondo esterno entrino a WhiteWater. Il suo aspetto da orso contrasta con i suoi modi da ragazzone cordiale... anche se l'hai visto fare la faccia cattiva con chi crea problemi.
+
+== TRENTONHELLO>1
+"Ho da fare, cerco lavoro... Devo andare."
+
+== TRENTONHELLO>2
+"Ehi Trenton, che ne dici di lasciarmi cercare lavoro fuori da WhiteWater?"
+
+== TRENTONLOSTSTONE#1
+"Mi sento malissimo, $PLAYER. Il paese viene invaso dai topi, e io me ne sto qui a fare la guardia al ponte nord e non ne so niente finché non è tutto finito. Voglio dire, è il mio LAVORO proteggere questo paese. Forse, se ci fossi stato io, quella povera donna non si sarebbe fatta male."
+
+== TRENTONLOSTSTONE>1
+Annuisci per incoraggiarlo. "Se l'avessi saputo, avresti aiutato."
+
+== TRYLEAVETOWN#1
+"$PLAYER, lo sai che non servirebbe. Tjerry dice che fuori da WhiteWater è anche peggio. Continua a cercare, qualcosa salterà fuori."
+
+== TRYLEAVETOWN>1
+"Sì, sì. Continuerò a cercare."
+
+== LEAVETOWN#1
+"$PLAYER." Trenton ti guarda di sbieco. "Mmm, te ne vai dal paese, eh? Probabilmente è saggio." È chiaro che il tuo vecchio amico non sa bene cosa pensare. $LINE
+
+== LEAVETOWN#2
+Apre il cancello e ti lascia passare, gridando: "Buona fortuna, $PLAYER!", poi richiude il cancello alle tue spalle.
+
+== LEAVETOWN>1
+Prosegui.
+
+== LEAVETOWN2#1
+"Prima di andare dovresti salutare Keegan."
+
+== LEAVETOWN2>1
+"Giusto."
+
+== TRENTON_RETURNED#1
+"$PLAYER!" Il tuo vecchio amico fa un gran sorriso quando ti vede. "Sai, $PLAYER, tutti pensano che io sia stupido. In parte è per via della mia stazza... la gente crede che i muscoli frenino la mente, ma in parte è anche perché mi piace pensarci bene prima di dire quello che penso." Sai che è tutto vero. E sai anche che Trenton NON è stupido. $LINE "Be', da quando te ne sei andato ho avuto il tempo di pensare. Non è giusto che tu venga cacciato da casa tua solo perché sei nato diverso. Io sono più grosso di tutti qui, e nessuno mi caccia per la mia stazza." $LINE "Quello che voglio dire è che, se vuoi restare qui, io starò dalla tua parte."
+
+== TRENTON_RETURNED>1
+"Grazie, Trenton." Sai che devi andare, ma è bello sapere di avere degli amici qui.
+
+== MALEKIHELLO#1
+Vedi Maleki, uno dei contadini del posto. $LINE
+
+== MALEKIHELLO#2
+Il contadino sorride mentre ti avvicini. "Ehi, $PLAYER, come stai?"
+
+== MALEKIASK>1
+"Hai un lavoro per me?"
+
+== MALEKIASK>2
+"Cosa sai delle Rovine?"
+
+== MALEKIASK>3
+"Non posso aiutarti in qualcosa?"
+
+== MALEKIASK>4
+"Ti ho trovato dei fiori!"
+
+== MALEKIASK>5
+"Hai già parlato con Tavish?"
+
+== MALEKIASK>6
+Per ora ciao.
+
+== MALEKICHEERFUL#1
+Noti che è fin troppo allegro. Ma del resto sai bene perché. Ti saluta con la mano, tutto eccitato.
+
+== MALEKIRUIN#1
+Maleki rabbrividisce. "Non nominarle! Porta sfortuna anche solo parlarne!"
+
+== MALEKIJOB#1
+Guarda i suoi raccolti che appassiscono e le sue pecore magre e sospira. "Mi dispiace, $PLAYER, ma non credo che quest'anno avrò lavoro per te. Vedi anche tu che il raccolto è scarso, e Tjerry dice che quest'anno i mercati al nord vanno male, quindi non posso aspettarmi grandi guadagni. Il che vuol dire che non posso permettermi di assumere nessuno."
+
+== MALEKISMALLJOB#1
+"Be', qui ho parecchio da fare. Mi troveresti dei bei fiori, per favore? Di quelli allegri. Te ne sarei davvero grato. Credo che ne crescano sulla riva del fiume a est, dove il fiume si getta nel mare."
+
+== MALEKIFLOWER#1
+"Non è molto carino prendermi in giro così, $PLAYER." Ti guarda accigliato, poi si volta.
+
+== MALEKIFLOWER>1
+"Scusa."
+
+== MALEKIREALLY#1
+"Caspita, grazie! Oh, e sono anche dei bei fiori." Arrossisce. Poi fa un passo avanti e ti sussurra all'orecchio: "Potresti... potresti portarli a qualcuno da parte mia? È una persona speciale, ma proprio non ho il coraggio di portarglieli io. Per favore?"
+
+== MALEKIREALLY>1
+"Mi spiace, non ho proprio tempo."
+
+== MALEKIREALLY>2
+"Chi è?"
+
+== MALEKIREALLY>3
+Alzi le spalle e dici: "Certo, lo farò."
+
+== MALEKIWHO#1
+"Non così forte! Qualcuno potrebbe sentire!" ti sussurra di nuovo all'orecchio, rosso come un peperone. "Sono per Tavish. Ti prego, portaglieli..."
+
+== MALEKIWHO>1
+"D'accordo."
+
+== MALEKIRESPONSE#1
+Ti guarda impaziente. "Cos'ha detto? Cos'ha detto?"
+
+== MALEKIRESPONSE>1
+"Non li ho ancora consegnati."
+
+== MALEKIRESPONSE>2
+"Non ho proprio tempo per queste cose."
+
+== MALEKIRESPONSE>3
+"I fiori le sono piaciuti tantissimo!"
+
+== MALEKIRESPONSE>4
+"Le sono piaciuti, ma non ha detto niente."
+
+== MALEKIRESPONSE>5
+"I fiori le sono piaciuti tantissimo, e ha accettato di sposare me!"
+
+== MALEKISAD#1
+"Oh." Sembra triste. Poi si volta.
+
+== MALEKISAD>1
+Alzi le spalle e lo lasci in pace.
+
+== MALEKILIE#1
+Maleki sembra tristissimo, come se stesse per scoppiare a piangere da un momento all'altro. "T-ti prego, lasciami in pace..." singhiozza.
+
+== MALEKILIE>1
+"Mi dispiace... sono cose che capitano."
+
+== MALEKIHAPPY#1
+"Ha chiesto davvero che passassi da lei? Wow!" Sembra sul punto di librarsi in aria dalla gioia. "Grazie, $PLAYER!" Maleki va a frugare sotto il letto, poi torna con una spada vecchia ma dall'aria robusta. "Questa era la spada di mio nonno," dice con una punta di solennità. "Mio padre non l'ha mai usata, e nemmeno io. Forse a te servirà." Ti porge la spada.
+
+== MALEKITAVISH#1
+"No," dice, e arrossisce di nuovo. "Ma lo farò stasera. Grazie mille per l'aiuto!"
+
+== MALEKICHASE#1
+Maleki borbotta tra sé: "oh oh, i malvagi sono venuti a prendermi..." Ti volta le spalle e si guarda bene dal guardarti, come se avessi il malocchio.
+
+== MALEKICHASE>1
+"Sciocco."
+
+== MALEKICHASE>2
+"Ehi, sto parlando con te!"
+
+== MALEKICHASE>3
+"Guarda che esisto anch'io!"
+
+== MALEKILOSTSTONE#1
+"Topi che mi devastano il raccolto... ci sono ancora serpenti e topi morti dappertutto. Vivo qui da sempre e non ho mai visto niente del genere! Per fortuna c'era quella donna. Non so nemmeno come si chiama... ormai non lo sapremo mai, immagino."
+
+== MALEKILOSTSTONE>1
+"Sì, siamo stati fortunati che fosse qui."
+
+== MALEKI_RETURNED#1
+Maleki ti vede e sussulta come se avesse visto un fantasma. "Tu..." balbetta.
+
+== MALEKI_RETURNED>1
+"Sì, sono io, Maleki."
+
+== MALEKI_RETURNED2#1
+Maleki impiega un momento a ricomporsi. Lentamente comincia ad annuire. "Mi... dispiace, $PLAYER." Fa fatica a trovare le parole. "Ho parlato con Tavish." Sembra cercare di spiegare qualcosa di difficile. "Lei mi dice che la magia non è malvagia. Cerco di ascoltarla, ma è dura. I miei genitori li ho persi per colpa della magia. Non riesco... non riesco proprio a superarlo."
+
+== MALEKI_RETURNED2>1
+"Va bene così, Maleki. Grazie di provarci."
+
+== MALEKI_RETURND5#1
+Maleki sembra a disagio in tua presenza, ma cerca di non darlo a vedere.
+
+== MALEKI_RETURND5>1
+Prosegui.
+
+== TJERRYHELLO#1
+"Buongiorno, $PLAYER. Come posso aiutarti?" La mercante ti sorride con calore.$LINE
+
+== TJERRYLETTER#1
+"Oh, dimenticavo, ho una lettera per te."
+
+== TJERRYMENU>1
+"Hai qualcosa da vendere?"
+
+== TJERRYMENU>2
+"Ho sentito che quest'anno al nord gli affari vanno male..."
+
+== TJERRYMENU>3
+"Di quale verità parli?"
+
+== TJERRYMENU>4
+"Che c'entra il modo di vedere le cose?"
+
+== TJERRYMENU>5
+"Hai visto la donna forestiera in paese?"
+
+== TJERRYMENU>6
+"Be', alloggia alla locanda."
+
+== TJERRYMENU>7
+"Puoi trovarmi un lavoro?"
+
+== TJERRYMENU>8
+"A proposito di quei semi..."
+
+== TJERRYMENU>9
+"Una lettera per me?"
+
+== TJERRYMENU>10
+"Mi compreresti questa gemma azzurra?"
+
+== TJERRYMENU>11
+"Vado per la mia strada."
+
+== TJERRYLETTER2#1
+"$PLAYER, ti ricordi di mia nipote, che da bambina veniva qui d'inverno? Ma certo che te ne ricordi. Tu, Lythis e Keegan eravate inseparabili."$LINE In effetti ti ricordi di aver giocato con una bambina bionda quando eri più piccolo. Non torna da molti anni, ma ricordi quanto ti mancò quella prima estate, quando scopristi che non sarebbe venuta.
+
+== TJERRYLETTER2>1
+"Sì, me la ricordo."
+
+== TJERRY_LETTER2#1
+"Be', ora è sposata, e aspetta un bambino. Mi ha dato questa lettera da consegnare a te e a Keegan. $LINE Dice che le guardie vi lasceranno entrare se mostrerete loro questa lettera."
+
+== TJERRYMENU2#1
+"Fallo, allora."
+
+== TJERRYWORK#1
+"Temo che sia il momento sbagliato per cercare lavoro. Con l'economia così instabile, pochi cercano aiuto, perché non se lo possono permettere."
+
+== TJERRYWORK>1
+"Che frustrazione! Non credo che troverò mai un lavoro!"
+
+== TJERRYWORK>2
+"Ma dai, ci sarà pure qualcosa in cui posso aiutarti!"
+
+== TJERRYWORK>3
+"Immagino che tu abbia ragione."
+
+== TJERRYSAD#1
+Tjerry sospira. "Sì, lo sappiamo che sei un povero ragazzo, $PLAYER."
+
+== TJERRYBOLD#1
+"Be', in effetti una cosa ci sarebbe, ma non è un lavoro che dura. Ho chiesto a Fyela dei semi, e a quanto pare non ha avuto tempo di portarmeli. Se andassi a prenderli tu te ne sarei grata," dice con un sorriso.
+
+== TJERRYFYELA#1
+"Vive al margine sud-ovest del paese... vicino alla foresta. È una persona piuttosto solitaria e non parla molto. Però è molto affidabile. Questo mi piace."
+
+== TJERRYDONE#1
+"Sì?"
+
+== TJERRYDONE>1
+"Ho i semi che volevi!"
+
+== TJERRYDONE>2
+"Dov'è che abita Fyela, di nuovo?"
+
+== TJERRYDONE>3
+"Fyela non vuole darmeli."
+
+== TJERRYDONE>4
+"Fyela non vuole darmeli."
+
+== TJERRYDONE>5
+"Mi pagherai se te li porto?"
+
+== TJERRYDONE>6
+"Ora non ho tempo di andarli a prendere."
+
+== TJERRYDONE>7
+"Vado subito a cercare i semi!"
+
+== TJERRYCASH#1
+"Andiamo, $PLAYER, prima fai il tuo lavoro, poi parleremo della paga. Non è mica un lavoro difficile. Se ti assumessi, che so, per una carovana, ALLORA avresti motivo di tormentarmi per la paga in anticipo."
+
+== TJERRYOOPS#1
+Tjerry aggrotta la fronte, chiaramente delusa. "Be', va bene, vorrà dire che prima o poi dovrò farlo da me."
+
+== TJERRYOOPS>1
+"Mi dispiace di non averti potuto aiutare."
+
+== TJERRYCANNOT#1
+"Strano: l'ultima volta che Lupan ha chiesto dei semi non ha fatto storie. Forse dovresti dirle per chi sono?"
+
+== TJERRYHAVEIT#1
+"Eccellente! Sono una buona merce di scambio, sai. Facili da portare in giro, non così vistosamente preziosi come un lingotto d'oro, e la gente li compra davvero. Almeno, conosco un paio di posti dove queste piante crescono poco e potrebbero servire. Comunque non ti annoierò a morte con queste storie. Ecco qualche soldo per il disturbo."
+
+== TJERRYLAPIS#1
+Tjerry sembra sorpresa e dà un'occhiata alla tua gemma. Poi fa un gran sorriso. "Non lo sai che quella è una Pietra Azzurra? Quelle non si vendono! E nemmeno si comprano, se è per questo. Non conosci il suo valore simbolico?! Si regalano a qualcuno come segno di fiducia assoluta."
+
+== TJERRYNOPE#1
+"No, non mi pare. Vuoi dire che c'è di nuovo un viaggiatore di passaggio in paese, vero? Non è niente di speciale. Ma forse ha notizie di altri paesi, o roba da comprare o vendere... Mi piacerebbe parlarle."
+
+== TJERRYSAN#1
+"Grazie! Prima o poi andrò a parlarle."
+
+== TJERRYBADSALES#1
+"Su questo hai ragione. In tutta la mia vita non ho mai visto le cose andare così male, né sentito tante voci. Tutta Octavia è messa male... bambini che spariscono, famiglie trovate massacrate. E la verità fa già abbastanza paura."
+
+== TJERRYTRUTH#1
+"La verità è che le Legioni della Luce si stanno mobilitando. Ora, io non ho gli informatori della Legione, ma non marcerebbero senza motivo. Forse dovresti parlarne con Tavish: ho sentito che un tempo stava con le Legioni. Il reclutamento fa salire le tasse e porta via i giovani, uomini e donne. Nessuno può permettersi niente. Ma per il mercato è ancora peggio il modo in cui la gente vede le cose."
+
+== TJERRYPERCEPTION#1
+"Il modo in cui la gente vede le cose pesa molto sul mercato. Quando i tempi sono buoni, la gente spende più volentieri. Adesso la gente sta perdendo la speranza. Compra solo lo stretto necessario... se se lo può permettere..." Tjerry borbotta sottovoce: "...e ruba tutto il resto che crede di aver bisogno."
+
+== TJERRYOUT#1
+Tjerry ti guarda con compassione. "Mi dispiace per quello che ti è capitato, $PLAYER. So che la maggior parte dei maghi non è poi tanto cattiva, ma vallo a spiegare alla gente di Whitewater. Temo di non poterti aiutare, ora, e nemmeno parlarti troppo, o ce l'avrebbero anche con me, e questo rovinerebbe i miei affari. Ma io viaggio molto, quindi forse ci rivedremo. Buona fortuna!" $LINE
+
+== TJERRYBYELETTER#1
+Tjerry fa per voltarsi, poi si gira di scatto e dice: "Oh, $PLAYER, quasi dimenticavo..." $LINE
+
+== TJERRYBYE>1
+"Buona fortuna anche a te."
+
+== TJERRY_RETURNED#1
+"$PLAYER, che bello rivederti! Ti è piaciuto il mondo fuori da Whitewater?"
+
+== TJERRY_RETURNED>1
+"Certe cose mi sono piaciute, altre no."
+
+== TJERRY_OUTSIDE#1
+"Parli come un vero saggio. Be', tornare a casa fa sempre piacere."
+
+== TJERRY_OUTSIDE>1
+"La saggezza genera saggezza."
+
+== TAVISHHELLO#1
+"Buongiorno, giovanotto." Alzando lo sguardo dal libro, la guaritrice ti rivolge quel mezzo sorriso ironico che è tutto ciò di cui sembra capace da quando la conosci. I suoi occhi hanno sempre trasmesso un sapere di cui si farebbe volentieri a meno. "Tutto quello che c'è sullo scaffale è in vendita."
+
+== TAVISHOUT#1
+"Mi dispiace che le cose siano andate così, $PLAYER. Ma ora sei un reietto, e preferirei non farmi vedere a parlare con te. Dovresti andartene da qui, prima che gli altri abitanti ti uccidano. Peggio ancora, le Legioni della Luce potrebbero mettersi sulle tue tracce, e se ti trovano qui, chissà cosa faranno a questo paese... Vattene ora, e prega di poter tornare un giorno."$LINE Si guarda intorno per assicurarsi che nessuno vi stia osservando. Poi conclude: "E prendi questo, potrebbe servirti." Ti porge tre fialette.
+
+== TAVISHOUT>1
+"Grazie, Tavish. Buona fortuna."
+
+== TAVISHOUT2#1
+Tavish non risponde ai tuoi richiami.
+
+== TAVISHOUT2>1
+Te ne vai, avvilito.
+
+== TAVISHQUESTIONS>1
+"Come sta la signora?"
+
+== TAVISHQUESTIONS>2
+"Fyela non verrà."
+
+== TAVISHQUESTIONS>3
+"È vero che un tempo stavi nelle Legioni della Luce?"
+
+== TAVISHQUESTIONS>4
+"Parlami delle Legioni."
+
+== TAVISHQUESTIONS>5
+"Ti ho portato dei fiori..."
+
+== TAVISHQUESTIONS>6
+"Cercherò di seguire il tuo consiglio."
+
+== TAVISHQUESTIONS>7
+"Parlami di nuovo delle Legioni della Luce, per favore."
+
+== TAVISHQUESTIONS>8
+"Sai qualcosa delle rovine a sud del paese?"
+
+== TAVISHQUESTIONS>9
+"Posso aiutarti in qualcosa?"
+
+== TAVISHQUESTIONS>10
+"Che merci hai da vendere?"
+
+== TAVISHQUESTIONS>11
+"Grazie. Ciao."
+
+== TAVISHFLOWERS2#1
+"Ma grazie! E sono anche dei fiori così belli!" Te li prende dalle mani e li sistema con cura in un vaso. "Ma credevo che tu e Keegan, ehm..."
+
+== TAVISHFLOWERS2>1
+"Oh, non sono da parte mia. Io li consegno e basta."
+
+== TAVISHFLOWERS2>2
+"No, io e Keegan è solo una diceria."
+
+== TAVISHFLOWERS2>3
+"Non c'è di che, ho pensato che potessero tirare su il morale ai malati."
+
+== TAVISHFLOWERS4#1
+"Altri fiori? Ma grazie! E sono anche dei fiori così belli!" Te li prende dalle mani e li sistema con cura in un vaso.
+
+== TAVISHFLOWERS4>1
+"Non sono da parte mia. Io li consegno e basta."
+
+== TAVISHFLOWERS4>2
+"Non c'è di che, ho pensato che potessero tirare su il morale ai malati."
+
+== TAVISHMALEKI2#1
+Tavish alza lo sguardo verso di te. "Ciao, $PLAYER."$LINE
+
+== TAVISHFLOWERS3#1
+"Sei sicuro di non potermi dire chi mi ha mandato i fiori? Li ho ancora, e sono molto belli."
+
+== TAVISHMALEKI#1
+"Avrei dovuto immaginarlo. Ma a dire il vero non ho la minima idea di chi li mandi. Puoi dirmelo, o è un segreto?"
+
+== TAVISHMALEKI3>1
+"No, non posso dirtelo."
+
+== TAVISHMALEKI3>2
+"È stato Gharry."
+
+== TAVISHMALEKI3>3
+"Me li ha dati Tobe da portarti."
+
+== TAVISHMALEKI3>4
+"Sono da parte di Maleki."
+
+== TAVISHMALEKI3>5
+"Li manda Smithy."
+
+== TAVISHCANTTELL#1
+"Fiori anonimi? Be', credo di avere un'idea di chi li abbia mandati. Sono molto belli, puoi dirglielo."
+
+== TAVISHGARTON#1
+"Be', in tal caso puoi riportarglieli subito. Digli che non voglio fiori da lui."
+
+== TAVISHTOBE#1
+"Strano. Credo che gli manchi ancora molto sua moglie. Ti ricordi di quando è scomparsa, un anno fa? Mi sembra strano che adesso mandi fiori a me."
+
+== TAVISHTOBE>1
+"Be', li ha mandati lui, chiediglielo."
+
+== TAVISHTOBE>2
+"Scusa, scherzavo."
+
+== TAVISHTOBE2#1
+"Certo, lo farò. Digli che lo ringrazio."
+
+== TAVISHTOBENO#1
+"E allora di chi sono questi fiori?"
+
+== TAVISHGHARRY#1
+"Oh, che pensiero gentile. Glielo diresti? E chiedigli di passare a trovarmi, una volta: sono sicura che gli farebbe piacere."
+
+== TAVISHNULL#1
+"Be', grazie, $PLAYER. Credo anch'io che lo faranno. Le piante possono avere un ottimo effetto sulle persone, e non per forza bisogna mangiarle."
+
+== TAVISHKEEGAN#1
+Tavish ti guarda dritto negli occhi. "Non so quanto tu faccia sul serio, ma non credi che io sia un po' troppo vecchia per te? Non credo che saremmo una bella coppia." $LINE "E poi, non so se potrei sposare qualcuno che ho aiutato a far nascere."
+
+== TAVISHKEEGAN>1
+"Forse hai ragione."
+
+== TAVISHKEEGAN>2
+"Io credo di sì."
+
+== TAVISHKEEGAN>3
+"Oh... be'... tienili lo stesso."
+
+== TAVISHKEEGAN>4
+"Mi hai aiutato a nascere?"
+
+== TAVISHDELIVER#1
+"Oh, sì. Proprio così. Non lo dimenticherò mai: fu uno dei parti più strani che abbia mai visto. Tua madre si era ammalata, e poi tu cercavi di uscire dalla parte sbagliata... e poi stavi soffocando con il cordone ombelicale. Quando finalmente sei uscito, avrei giurato che eri morto. Ma ti ho dato il solito schiaffetto di 'benvenuto al mondo', e hai spalancato subito gli occhi. Ti sei guardato intorno, a occhi sgranati, come se non credessi di avercela fatta davvero, e poi hai pianto come il vento che urla nei passi di montagna."
+
+== TAVISHDELIVER>1
+"Grazie per la descrizione dettagliata," dici con ironia.
+
+== TAVISHRELATE#1
+"No, dico sul serio, $PLAYER. Non funzionerebbe, mi dispiace."
+
+== TAVISHRELATE>1
+"Oh."
+
+== TAVISHKEEGAN2#1
+Keegan ti guarda con durezza. "$PLAYER... si può sapere cosa credi di fare?" dice.$LINE Tavish, diplomatica come sempre, sospira e prende i fiori. "Non credo proprio di poter accettare questi fiori. Perché non li dai a Keegan? Starebbero benissimo tra i suoi capelli."
+
+== TAVISHAID#1
+"Be', al momento non proprio. Sono contenta che di questi tempi non ci sia molta gente da curare: preferisco che le mie arti non servano."
+
+== TAVISHRUIN#1
+"No. Come sai non sono di queste parti, quindi non conosco davvero la storia di quelle rovine."
+
+== TAVISHNOAID#1
+"Con Irene, vuoi dire?" $LINE
+
+== TAVISHSANDRA#1
+"In realtà è messa molto male. Dubito che ce la farà: con infusi d'erbe e bende posso fare solo fino a un certo punto."
+
+== TAVISHSANDRA2>1
+"La magia potrebbe aiutare?"
+
+== TAVISHSANDRA2>2
+"Posso parlarle?"
+
+== TAVISHSANDRA2>3
+"Che cosa le è successo?"
+
+== TAVISHSANDRA2>4
+"Grazie del tuo aiuto."
+
+== TAVISHWHATHAP#1
+"Whitewater è stata attaccata, e lei ci ha difesi. Non ho mai visto una combattente così forte: sono stati soprattutto i suoi colpi a mettere in fuga i topi, e ne ha anche uccisi parecchi. Ma quelle bestiacce l'hanno morsa decine di volte. Saprai che i topi normali diffondono malattie; questi erano topi enormi, quindi diffondono cose molto peggiori. Per fortuna quasi tutti gli abitanti sono illesi, perché sono scappati."
+
+== TAVISHFYELA#1
+"Allora temo che per quella donna non ci sia speranza."
+
+== TAVISHSPEAKHER#1
+"Certo. Ma non so quanto riuscirà a sentire o a rispondere. Vacci piano con lei: ha difeso Whitewater con coraggio, e non voglio perderla finché c'è ancora speranza."
+
+== TAVISHMAGIC#1
+Tavish si guarda intorno, nervosa. "Sono stata cresciuta nell'odio per la magia in ogni sua forma, quindi non avrei mai pensato di dirlo: sì, potrebbe aiutare. Ma a Whitewater non ci sono maghi. Aspetta... potresti chiedere a Fyela: si dice che abbia dei poteri magici."
+
+== TAVISHINLEGION#1
+Sbatte le palpebre, presa per un attimo alla sprovvista. Sembra turbata e a disagio, ma dice: "Sì. Prima di venire a Whitewater ero medico delle Legioni. Anzi, è proprio da loro che cercavo di fuggire quando sono venuta qui." Sembra quasi soffrire, mentre la sua mente non può fare a meno di riportare a galla vecchi ricordi. "Credo che sia passato abbastanza tempo da poterne parlare di nuovo. E credo che certe lezioni sia meglio impararle di seconda mano."
+
+== TAVISHLEGION2#1
+Ti invita a sederti e comincia a raccontarti del suo passato. "Le Legioni della Luce sono un culto militare. Non conosco le loro origini... forse un tempo avevano uno scopo nobile. Ma ora il loro scopo è uno solo... dare la caccia alla magia e distruggerla. Considerano la magia malvagia per natura e vogliono cancellarne la presenza da questo mondo. Ora, l'odio per la magia fa parte della mia educazione, anche se di questi tempi mi chiedo se sia saggio, come mi chiedo di tutto il resto. Entrai nelle Legioni da giovane, piena di presunzione e convinta che avrei reso il mondo migliore aiutando a liberarlo dalla magia. Comunque sia, sono i mezzi che le Legioni usano per spegnere la magia ciò da cui sono fuggita. Danno la caccia alle voci, torturano la gente perché denunci gli amici come maghi e streghe, e non dimenticherò mai le urla quando il mio reparto ammassò un intero villaggio nella sua locanda e la diede alle fiamme. Le urla finirono presto, ma sento ancora l'odore dei corpi bruciati..." Aggrotta la fronte, addolorata, "e lo sguardo dei miei compagni 'benefattori' mentre guardavano la locanda bruciare." Si interrompe un momento, persa nel passato, poi scuote la testa come per schiarirsi le idee. "Quello che fanno è sbagliato, qualunque sia il risultato finale. Non potevo convivere con quello che facevo e che avevo fatto, così sono fuggita. Qui. Abbastanza lontano, spero, perché la Legione non mi trovi mai, dato che per loro lasciare la Legione è un segno che la magia ti ha corrotto." Ti guarda dritto negli occhi. "Dalla mia esperienza ho imparato due lezioni importanti. La prima è decidere da sola cosa è giusto e cosa è sbagliato. E la seconda... be', non dimenticare mai che quello che fai agli altri ricade anche su di te."
+
+== TAVISHADVICE#1
+Tavish sorride per incoraggiarti, ma con lo stesso mezzo sorriso ironico di sempre. Finalmente capisci quello sguardo, il sapere che è meglio imparare di seconda mano.
+
+== TAVISH_RETURNED#1
+"Ah, $PLAYER. Sono contenta di vedere che sei sopravvissuto al mondo là fuori."
+
+== TAVISH_RETURNED>1
+"Finora, Tavish. Finora."
+
+== TAVISH_RETURNED>2
+"Che merci hai da vendere?"
+
+== BACKSTERE_HELLO#1
+La stanza profuma di pane fresco. In un angolo ci sono parecchi sacchi di farina. Backstere, il fornaio, si volta. Ha le mani e la faccia coperte di farina. Dice: "Ciao, $PLAYER!"
+
+== BACKSTERE_OPTIONS>1
+"Ti serve aiuto?"
+
+== BACKSTERE_OPTIONS>2
+"Cosa mi sai dire della foresta?"
+
+== BACKSTERE_OPTIONS>3
+"Sai qualcosa delle rovine?"
+
+== BACKSTERE_OPTIONS>4
+"Parlami del tuo pane."
+
+== BACKSTERE_OPTIONS>5
+"Ciao."
+
+== BACKSTERE_WORK#1
+"Il tuo aiuto non mi dispiacerebbe, ma temo di non poterti pagare niente. Mi dispiace."
+
+== BACKSTERE_FOREST#1
+"Non si penserebbe che una foresta così vicina a casa nostra sia tanto pericolosa. Da lontano non sembra, ma la moglie di Tobe..." Si interrompe un momento. "Comunque, sarebbe una buona idea stare alla larga dalla foresta. Conoscendoti, prima o poi ci andrai di nascosto. Non farlo senza essere ben equipaggiato."
+
+== BACKSTERE_RUINS#1
+La tua domanda sembra sorprenderlo. Spiega: "Sulle rovine ci sono molti miti e leggende. Ma di queste leggende c'è tanta superstizione quanta verità."
+
+== BACKSTERE_BREAD#1
+L'hai chiesto solo per fare conversazione, ma il fornaio sembra felice che ti interessi al suo pane. Si dilunga all'infinito sul suo pane, e tu lo ascolti solo a metà.
+
+== BACKSTERE_LOSTSTONE#1
+"Mentre eri via il villaggio è stato attaccato. La donna della locanda ci ha difesi, ma è rimasta ferita. È da Tavish."
+
+== BACKSTERE_LOSTSTONE>1
+"Vado a trovarla."
+
+== BACKSTERE_LEAVENOW#1
+"Ciao, $PLAYER. Mi dispiace per quello che è successo, e non so proprio cosa dire. Per me è un'assurdità che tutti vogliano mandarti via perché hai salvato la vita a qualcuno. Ma quasi tutti in paese non la pensano così. Devi andartene prima che ti aggrediscano. Whitewater non sarà più la stessa senza di te. Buona fortuna."
+
+== BACKSTERE_LEAVENOW>1
+"Grazie, addio."
+
+== BACKSTERE_RETURNED#1
+"$PLAYER, che bello rivederti. Sono contento che tu sia sopravvissuto e che possa tornare a casa. Spero che ti fermerai un po'."
+
+== BACKSTERE_RETURNED>1
+"Ancora non posso. Forse presto."
+
+== LUPAN_HELLO#1
+"Salve. Cosa ti porta in queste terre sperdute?"
+
+== LUPAN_HELLO>1
+"Sono solo di passaggio. Grazie. Ciao."
+
+== LUPAN_HELLO>2
+"Sono in missione."
+
+== LUPAN_MISSION#1
+"Una missione, eh? E che genere di missione?"
+
+== LUPAN_MISSION>1
+"Una a cui farei meglio a tornare... buona giornata."
+
+== LUPAN_MISSION>2
+Gli racconti in breve la tua impresa.
+
+== LUPAN_MISSION2#1
+"Ah, capisco. Mi chiamo Lupan e ti aiuterò come posso. Qui coltivo molte cose. Alcune, ho scoperto, hanno certi benefici se usate in una bevanda. Prepararle non mi costa poco, ma sono disposto a venderle."
+
+== LUPAN_MISSION2>1
+"Grazie. Forse tornerò per i tuoi intrugli."
+
+== LUPAN_MISSION2>2
+"Sai qualcosa delle terre qui intorno?"
+
+== LUPAN_MISSION2>3
+"Vediamo cos'hai."
+
+== LUPAN_HELLO2#1
+"Salve. Ti interessano i miei intrugli?"
+
+== LUPAN_HELLO2>1
+"No, grazie. Forse più tardi."
+
+== LUPAN_HELLO2>2
+"Sai qualcosa delle terre qui intorno?"
+
+== LUPAN_HELLO2>3
+"Sì, facciamo affari."
+
+== LUPAN_RUMORS#1
+"Certo. Posso parlarti delle Guardiane, della Cittadella della Luce, dei Mutaforma o della città perduta di Aldar."
+
+== LUPAN_RUMORS2>1
+"Lascia stare. Devo andare."
+
+== LUPAN_RUMORS2>2
+"Possiamo fare affari?"
+
+== LUPAN_RUMORS2>3
+"Parlami di Aldar."
+
+== LUPAN_RUMORS2>4
+"Parlami dei Mutaforma."
+
+== LUPAN_RUMORS2>5
+"Parlami della Cittadella."
+
+== LUPAN_RUMORS2>6
+"Parlami delle Guardiane."
+
+== LUPAN_ALDAR#1
+"Aldar è una città abbandonata da tempo. Come Mandolin, cadde durante la guerra contro il Divoratore. Ma a differenza di Mandolin, che cadde in battaglia contro le forze del Divoratore, Aldar crollò su sé stessa. La gente si vendette a vicenda sperando di salvare la propria pelle. Quelli le cui anime sfuggirono alle grinfie del Divoratore sono condannati a infestare i luoghi del loro tradimento. Aldar è un posto molto pericoloso per i vivi. Sta' particolarmente attento alle mummie, perché possono prosciugarti l'esperienza, strappandoti la vita con un colpo."
+
+== LUPAN_CHANGELINGS#1
+"I Mutaforma sono creature molto strane. La loro forma naturale sembra quella di una piccola creatura azzurra, vagamente umana. Dopo aver morso una vittima, possono prenderne l'aspetto. Ne ho visti alcuni nel nord-ovest della foresta di Gilgamesh. Credo che lì debbano avere un covo."
+
+== LUPAN_GUARDIENNES#1
+"Le Guardiane, per quanto ne so, fanno la guardia alle cose. Credo che vengano da un altro piano dell'esistenza, e che la magia le richiami a custodire oggetti preziosi. Non so cosa custodisca quella di queste montagne."
+
+== LUPAN_CITADEL#1
+"La Cittadella della Luce era un tempo la sede delle Legioni della Luce. È abbandonata nel mezzo della foresta di Gilgamesh, che le è cresciuta intorno, infestata da ragni giganti e cose del genere. Faresti meglio a stare attento, se provi ad avventurarti da quelle parti."
+
+== BRACCUSHELLO#1
+Davanti a te siede un uomo di mezza età, con i capelli radi. Indossa un'elegante veste nera ricamata di simboli mistici. È così assorto nel libro che ha davanti che non si accorge di te finché non gli sei proprio sopra. Sorpreso, lancia una rapida occhiata alle sue spalle, verso la cucina. Ma qualunque cosa si aspettasse di vedere non c'è, e si volta di nuovo verso di te con sguardo torvo. Furioso, sbotta: "Era ora che arrivassi. Quant'è passato... oh, duecento anni! Pensavi che vivessi in eterno?!"
+
+== BRACCUSHELLO>1
+Ti mordi il labbro e dici: "Ehm... scusa?"
+
+== BRACCUSHELLO>2
+Aggrotti la fronte e dici: "Be', a quanto pare ci sei riuscito."
+
+== BRACCUSHELLO>3
+Ti accigli e dici: "Sei pazzo. Come hanno fatto a farti entrare?"
+
+== BRACCUSWELL#1
+Per un istante sembra sorridere, nonostante la rabbia. $LINE "Be', è vero, ma tutti gli altri non sono arrivati fin qui."
+
+== BRACCUSSORRY#1
+"Be', dovresti esserlo." La sua collera si attenua un po', ma vedi che è un uomo dal temperamento irascibile.
+
+== BRACCUSEXPLAIN#1
+"Mi chiamo Braccus. Ma questo naturalmente lo sapevi. Lo so, lo so... ti starai chiedendo cosa sia successo qui," dice comprensivo. "Ma aspetta. Anche se sembri proprio tu, devo essere sicuro che tu sia davvero l'Eletto."
+
+== BRACCUSEXPLAIN>1
+Con cautela dici: "Che vuol dire, l'Eletto?"
+
+== BRACCUSEXPLAIN>2
+Sorridi beffardo e dici: "CERTO che sono l'Eletto, lo vedrebbe anche un idiota!"
+
+== BRACCUSEXPLAIN>3
+Deciso, chiedi: "Cosa devo fare per dimostrarlo?"
+
+== BRACCUSEXPLAIN>4
+Indietreggiando piano dici: "Credo che tu stia cercando qualcun altro."
+
+== BRACCUSNOPE#1
+"Immagino di sì. Ma non posso permettermi di lasciarti girare quaggiù a ficcare il naso nelle mie faccende."
+
+== BRACCUSNOPE>1
+"Oh, aspetta, hai detto 'l'Eletto'... Avevo capito 'il letto'."
+
+== BRACCUSNOPE>2
+"Ehm, e allora cosa farai?"
+
+== BRACCUSBRAG#1
+I suoi occhi lampeggiano di rabbia, e per un attimo sembra che anche il suo corpo lo faccia. La temperatura della stanza sembra salire di un paio di gradi, ma con tua sorpresa cominci a tremare.$LINE "Osi dare dell'idiota a ME? L'unico che sia rimasto in vita ad aspettarti?! SEMPRE che tu sia davvero tu!"
+
+== BRACCUSBRAG>1
+"Darti dell'idiota sarebbe un insulto per gli altri idioti!"
+
+== BRACCUSBRAG>2
+"D'accordo, lo dimostrerò."
+
+== BRACCUSHUH#1
+Ti guarda con disprezzo, come se avessi appena detto una cosa del tutto idiota. $LINE "Se non sai nemmeno cosa significhi essere l'Eletto, probabilmente non lo sei. E visto che non lo sei, tanto vale ucciderti subito."
+
+== BRACCUSHUH>1
+"Ah! Uccidermi, vecchio? Sono io che ucciderò TE!"
+
+== BRACCUSHUH>2
+"Aspetta! Scherzavo! Sono io l'Eletto, e posso dimostrarlo!"
+
+== BRACCUSASK#1
+"Vuoi dimostrarlo?" Il suo volto si contorce in un ghigno. "Molto bene. Metterò alla prova il tuo sapere. Se sei davvero l'Eletto non avrai problemi. Se non lo sei," ridacchia, "be', allora sei un uomo morto."$LINE
+
+== BRACCUSQUES1#1
+"Quale disciplina della magia agisce direttamente sulla mente?"
+
+== BRACCUSQUES1>1
+Tutte.
+
+== BRACCUSQUES1>2
+Terra.
+
+== BRACCUSQUES1>3
+Ipergeometroidismo paratemporale.
+
+== BRACCUSQUES1>4
+Acqua.
+
+== BRACCUSQUES1>5
+Aria.
+
+== BRACCUSQUES1>6
+Translinguistica metadimensionale.
+
+== BRACCUSQUES1>7
+Spirito.
+
+== BRACCUSQUES1>8
+Fuoco.
+
+== BRACCUSQUES1>9
+Mentalismo.
+
+== BRACCUSQUES1>10
+Incantamento / Fascino.
+
+== BRACCUSQUES1>11
+"Fammici pensare."
+
+== BRACCUSQUES2#1
+"Esatto, ma di magia se ne intende parecchia gente. L'Eletto però saprebbe di più. Sai dirmi chi portò la Pietra della Notte alla Rocca dei Maghi?"
+
+== BRACCUSQUES2B#1
+"Allora, hai finito di pensare? Dimmi chi portò la Pietra."
+
+== BRACCUSQUES2C>1
+Nessuno: non è mai stata lì.
+
+== BRACCUSQUES2C>2
+Irene di Whitewater.
+
+== BRACCUSQUES2C>3
+Fu il diciottesimo Xarginothan di Mid-Aslirinix.
+
+== BRACCUSQUES2C>4
+Il conte Thirn di Sit'hak.
+
+== BRACCUSQUES2C>5
+La profetessa bambina Dianna.
+
+== BRACCUSQUES2C>6
+Fu l'Anima Perduta.
+
+== BRACCUSQUES2C>7
+Il principe Festval di Surcross.
+
+== BRACCUSQUES2C>8
+Lord Othar di Gnirlidin.
+
+== BRACCUSQUES2C>9
+Una persona misteriosa vestita tutta di rosso.
+
+== BRACCUSQUES2C>10
+Il famoso eroe Valtho il Possente.
+
+== BRACCUSQUES2C>11
+"Non ti ricordi? Sei stato tu a portarla!"
+
+== BRACCUSQUES2C>12
+"Mi tornerà in mente tra un secondo."
+
+== BRACCUSQUES3#1
+"Sono quasi convinto. Pochi impostori ci sarebbero riusciti. E infine, dovresti conoscere la nostra storia. Chi di noi Profeti Bambini cominciò a fare esperimenti, dopo che restammo intrappolati?"
+
+== BRACCUSQUES3B#1
+"Allora? La risposta dovresti saperla da secoli. Chi di noi fu?"
+
+== BRACCUSQUES3C>1
+Nessuno, perché non era permesso.
+
+== BRACCUSQUES3C>2
+Dianna.
+
+== BRACCUSQUES3C>3
+Brocillius.
+
+== BRACCUSQUES3C>4
+Alterax.
+
+== BRACCUSQUES3C>5
+Festval.
+
+== BRACCUSQUES3C>6
+Estohan.
+
+== BRACCUSQUES3C>7
+Salto.
+
+== BRACCUSQUES3C>8
+Maglius.
+
+== BRACCUSQUES3C>9
+Irene.
+
+== BRACCUSQUES3C>10
+Ithinim.
+
+== BRACCUSQUES3C>11
+"Tu, naturalmente... se sei davvero Braccus."
+
+== BRACCUSQUES3C>12
+"Posso pensarci un po'?"
+
+== BRACCUSWAIT#1
+"Molto bene, gioca quanto ti pare. Dopo duecento anni ho imparato ad aspettare. Ma torna presto, o potrei essere tentato di ucciderti, dopotutto." $LINE Si volta con uno sbuffo disgustato.
+
+== BRACCUSWAIT>1
+"Torno subito!"
+
+== BRACCUSPRO#1
+Braccus va su tutte le furie davanti alla tua ignoranza. $LINE "Quello non è nemmeno un Profeta! Dove diavolo ti è venuta un'idea del genere?! Ma non importa."
+
+== BRACCUSALL#1
+"Non è così. Lascia che te lo dimostri, impostore."$LINE
+
+== BRACCUSTOOLATE#1
+"Se non hai ancora trovato la risposta, devi essere un impostore."$LINE
+
+== BRACCUSWTF#1
+"Eh?" $LINE Per un attimo sembra confuso. Poi capisce, e lo capisci anche tu, che non era la risposta giusta. Riprendendosi in fretta, punta il dito contro di te. $LINE
+
+== BRACCUSDIE#1
+"Devi essere un pazzo per entrare qui. Ti distruggerò, poi aspetterò Colui che è davvero l'Eletto."
+
+== BRACCUSDIE>1
+"Ehm, potremmo saltare la parte della distruzione?"
+
+== BRACCUSDIE>2
+"Vedremo chi verrà distrutto, vecchio!"
+
+== BRACCUSRIGHT#1
+"Mmm... Sembra proprio che tu sia l'Eletto che abbiamo atteso tanto a lungo. Però avresti potuto venire anche un paio d'anni prima!" $LINE Si schiarisce la voce. "Be', sono un uomo impegnato. Ecco quello che devi sapere: sei in trappola. Su questa cosiddetta biblioteca," dice con disprezzo, "è stato lanciato il più grande Incantesimo di Conservazione che sia mai stato lanciato. Noi, i Profeti Bambini, lanciammo l'incantesimo per conservare le informazioni che ti servono e proteggere la Pietra della Notte in attesa del TUO ritorno." Il suo tono accusatorio ti lascia sbigottito e confuso. "Per una serie di sfortunati incidenti, tutti gli altri membri della nostra preziosa setta sono morti... ma grazie a questo ingegnoso Incantesimo di Conservazione non sono trapassati. I loro corpi vagano ancora qui intorno, a difesa della Pietra. Un altro incantesimo, lanciato prima dell'Incantesimo di Conservazione, nasconde l'uscita da questo inferno. Quindi, per andartene, dovrai scendere nelle tombe, recuperare la Pietra e portarla a me. Io posso usare la Pietra per sciogliere l'Incantesimo, e potremo andarcene da questo inferno! Domande?" Dal suo tono capisci che è meglio di no. Quasi senza pause aggiunge: "La porta delle tombe è in cucina. Ho gettato la chiave nella stanza dei giochi dei bambini, l'ultima volta che ho rinchiuso i miei fratelli non morti. Credo che ti servirà QUESTO per raggiungerla." Ti lancia un cubetto su cui sono disegnati dei cavalli, come li disegnerebbe un bambino. Ti congeda tornando bruscamente ai suoi libri.
+
+== BRACCUSRIGHT>1
+Ti accigli, poi te ne vai.
+
+== BRACCUSRIGHT>2
+"Ma... aspetta... non capisco..."
+
+== BRACCUSQUESTIONS#1
+"Senti, sono un uomo impegnato. Tu non hai la Pietra e io non ho tempo. La Pietra è nella tomba. La porta è in cucina. La chiave è nella stanza dei giochi. Va'."
+
+== BRACCUSOPTS>1
+"Grazie mille, vecchio bastardo bisbetico."
+
+== BRACCUSOPTS>2
+"Cosa mi sai dire di questa biblioteca?"
+
+== BRACCUSOPTS>3
+"Perché tu sei ancora vivo, quando tutti gli altri sono morti?"
+
+== BRACCUSOPTS>4
+"Che cosa è successo agli altri profeti?"
+
+== BRACCUSOPTS>5
+"Come hai fatto a trarre forza dalla cripta?"
+
+== BRACCUSOPTS>6
+"Ma la pietra ce l'HO."
+
+== BRACCUSOPTS>7
+"Lascia stare."
+
+== BRACCUSSTORY#1
+Continua a leggere, come se non avesse nemmeno sentito la tua domanda. L'aria stessa intorno a lui sembra irradiare la sua insofferenza per lo sciocco che crede tu sia.
+
+== BRACCUSALIVE#1
+"Credo di essere stato fortunato. Uno doveva restare, ed è toccato a me. Ero uno dei pochi rimasti sani di mente, e quasi tutti gli altri sono morti combattendo tra loro. Io ho cercato di restarne fuori, e ha funzionato. Ma non c'è tempo per queste chiacchiere: va' a cercare la PIETRA!"
+
+== BRACCUSCRYPT#1
+Braccus ti guarda furioso. "Non dare retta alle parole di Maglius. È stato uno dei primi a perdere il senno qui dentro. Una personalità molto instabile: era paranoico già prima che restassimo chiusi qui." $LINE Detto questo, ti volta le spalle.
+
+== BRACCUSCRYPT>1
+"Ehi! Sto parlando con te!" Non ottieni risposta.
+
+== BRACCUSNOTSORRY#1
+Gli occhi dell'uomo quasi gli schizzano fuori dalle orbite. Le guance e la parte calva della testa diventano rosso fuoco, e trema di rabbia. "Pensi di farcela senza di me, Progenie del Vuoto?! Quando sarai pronto a mostrare il dovuto rispetto a chi è più vecchio di te, tornerai da me strisciando. Credimi, non lascerai mai questo posto senza il mio aiuto, e ti garantisco che dopo aver aspettato duecento anni posso aspettarne altri duecento le tue scuse." Ti volta di scatto le spalle e se ne va a grandi passi.
+
+== BRACCUSNOTSORRY>1
+Ti volti e te ne vai.
+
+== BRACCUSANGRY1#1
+La sua rabbia ardente sembra essersi calmata in un fuoco che cova sotto la cenere. "Allora?"
+
+== BRACCUSANGRY1>1
+"Ehm, signore? Mi dispiace per prima."
+
+== BRACCUSANGRY1>2
+"Sei un pazzo, trovatela da solo la tua dannata pietra!"
+
+== BRACCUSNOTSORRY2#1
+I suoi occhi si accendono di una follia nuova e spaventosa. "Forse la prossima volta l'Anima Perduta troverà un corpo ospite più educato."
+
+== BRACCUSNOTSORRY2>1
+Ti difendi.
+
+== BRACCUSZAP#1
+Comincia a mormorare in un'antica lingua mistica, con l'evidente intenzione di farti del male.
+
+== BRACCUSZAP>1
+Ti difendi.
+
+== BRACCUSSTONE#1
+Il suo sguardo si fa acuto e l'aria stessa sembra immobilizzarsi. "Bene, allora possiamo andarcene. Dammi la Pietra, così posso spezzare l'Incantesimo e tirarci fuori."
+
+== BRACCUSSTONE>1
+Mostri la pietra e dici: "Eccola. Fa' la tua magia e tiraci fuori di qui!"
+
+== BRACCUSSTONE>2
+"Cosa dovevi farci, di preciso?"
+
+== BRACCUSSTONE>3
+Ti metti la pietra in tasca. "Non credo proprio."
+
+== BRACCUSDOWHAT#1
+"Non ho TEMPO per queste sciocchezze. Mi serve la pietra per tirarci FUORI di qui, testa di legno! Ti rendi almeno conto del potere che ha?"
+
+== BRACCUSDOWHAT>1
+Gli porgi la pietra e dici: "Scusa, me n'ero dimenticato. Tieni, fa' pure."
+
+== BRACCUSDOWHAT>2
+Sogghigni e dici: "Faccio da me: posso fare meglio di un vecchio pazzo!"
+
+== BRACCUSGIVESTONE#1
+Quando gli consegni la Pietra, la luce che emana dal suo interno si spegne. Braccus comincia ad agitare la mano libera sopra la pietra, salmodiando parole mistiche. Senti strattoni di potere e cogli un movimento con la coda dell'occhio mentre viene lanciato un incantesimo. La Pietra ricomincia a brillare, ma stavolta di un'oscurità penetrante invece che di luce. Braccus smette di salmodiare mentre l'oscurità della Pietra cresce e comincia ad avvolgerlo. Alza lo sguardo verso di te, e il suo ghigno beffardo contraddice la rabbia nei suoi occhi. "Finalmente la Pietra è mia. Per ringraziarti non ti ucciderò, ma ti lascerò marcire in questa fossa per l'eternità, come ho fatto io." Detto questo, l'oscurità della pietra lo inghiotte, e con un lampo oscuro lui e la Pietra spariscono. $LINE $LINE Per qualche secondo senti il rumore di pietra che stride su pietra.
+
+== BRACCUSGIVESTONE>1
+...
+
+== DIANNAHELLO#1
+Il cadavere rinsecchito di una donna si trascina verso di te, con intenzioni in apparenza meno ostili degli altri. Anche se trovi ripugnante il suo cadavere ammuffito e allarmanti i suoi movimenti a scatti, sembra cercare di fare gesti rassicuranti. Mentre si avvicina, il fetore di putrefazione si fa insopportabile. Anche se le sue orbite sono vuote, ti scruta intensamente, e anche se denti e lingua non ci sono più, parla con una voce chiara e di una bellezza struggente.$LINE "Salve, $PLAYER." Il suo tentativo di sorridere ti rivolta lo stomaco.
+
+== DIANNAHELLO>1
+Sorpreso, dici: "Come fai a sapere il mio nome?"
+
+== DIANNAHELLO>2
+Arretrando di colpo, dici: "Co... ehm, chi sei?"
+
+== DIANNAHELLO>3
+"Muori, feccia non morta!"
+
+== DIANNAKNOW#1
+"Ti aspetto da molto tempo. Ero, e sono, Dianna, che talvolta chiamano la Profetessa Bambina. Da molti anni vedo il tuo volto, e sapevo che ci saremmo incontrati. Purtroppo, anche se non sono mai stata una bellezza, credo che negli ultimi anni il mio aspetto sia peggiorato parecchio. Ma mi accorgo che, invece dei soliti balbettii sbavati con cui profetizzavo, riesco a parlare con più chiarezza. Forse un qualche equilibrio cosmico esiste, dopotutto."
+
+== DIANNAMENU>1
+"Ti prego, dimmi quali profezie vedi."
+
+== DIANNAMENU>2
+"Che cosa è successo agli altri qui?"
+
+== DIANNAMENU>3
+"Come sei diventata... be', una non morta?"
+
+== DIANNAMENU>4
+"Posso fare qualcosa per aiutarti?"
+
+== DIANNAMENU>5
+Arricciando il labbro, dici: "Il tuo aspetto non è neanche lontanamente brutto come il tuo odore."
+
+== DIANNAMENU>6
+"Dimmi di nuovo chi sei."
+
+== DIANNAMENU>7
+"Ho il disegno!"
+
+== DIANNAMENU>8
+"Grazie del tuo aiuto."
+
+== DIANNAAID#1
+"Compi la profezia. Recupera la pietra e spezza l'incantesimo. Questo dovrebbe donarci a tutti il riposo che bramiamo. Però, prima di andarmene, c'è qualcuno che vorrei rivedere. È morto da tanto tempo, ma avevo con me un suo ritratto quando entrai nella biblioteca. Ahimè, l'ho perso nella confusione della mia morte, e da allora non sono più riuscita a trovarlo."$LINE "Su, nella biblioteca, puoi trovare un tomo magico che risponde quando gli parli. Potrebbe sapere dov'è. Digli che cerchi la sua saggezza."
+
+== DIANNADRAW#1
+"Ti ringrazio, $PLAYER." Prende il disegno e lo contempla con tenerezza. In qualche modo, mentre lo fa, sembra più giovane, nel ricordo di qualcuno di un passato ormai lontano. "Significa davvero molto per me. Ti prego, prendi il mio amuleto: ti proteggerà dal male." $LINE Si sfila dal collo un piccolo amuleto e te lo porge. Quando strofini via dalla catenella qualche brandello di carne, l'amuleto brilla nelle tue mani e vibra di una magia sconosciuta.
+
+== DIANNADRAW>1
+"Grazie del tuo dono!"
+
+== DIANNAMET#1
+Il cadavere di Dianna cerca di sorriderti. "Ah, sei tornato."
+
+== DIANNASMELL#1
+"L'Anima Perduta ha scelto male. Non ce la farai mai." Ti volta le spalle e se ne va.
+
+== DIANNASMELL>1
+La fissi senza espressione.
+
+== DIANNAFORGETIT#1
+"Meriteresti di morire. Invece dovresti provare a restare qui per un paio di decenni. E ci resterai, perché non c'è via d'uscita. Mi godrò lo spettacolo di te che perdi il senno, come gli altri."
+
+== DIANNAFORGETIT>1
+"Come l'hai perso anche tu."
+
+== DIANNAFORGETIT>2
+Furioso, rispondi: "Certo. E chi ha bisogno di te, comunque?"
+
+== DIANNAHELLO2#1
+Il cadavere della Profetessa Dianna ti ignora.
+
+== DIANNAHELLO2>1
+"Ehi, sto parlando con te!"
+
+== DIANNAHELLO2>2
+"Ehilà? Volevo dirti che mi dispiace."
+
+== DIANNAHELLO2>3
+"Ehilà? Volevo dirti che mi dispiace."
+
+== DIANNASORRY#1
+Il suo volto si raggrinzisce, e ne cadono brandelli di carne secca. "Be', dovrebbe dispiacerti. Soprattutto dopo tanti anni! Non è facile essere l'unica persona rimasta sana di mente qui dentro." Sospira. "Ma tanto vale parlare con te, visto che non ho niente di meglio da fare."
+
+== DIANNASORRY>1
+"Probabilmente non c'è molto altro che PUOI fare."
+
+== DIANNASORRY>2
+"Chi sei?"
+
+== DIANNAPROPHECY#1
+"Oh, perlopiù le solite cose. Battaglie, magia, amore, vita... e morte. Ma ci sono un paio di profezie che ti riguardano, e sento che sono importanti per il mondo intero. È per questo che mi ricordavo di te, anche se non ti ho mai incontrato in questa forma. Ascolta...$LINE Vedo che il tuo primo passo sarà falso, ma necessario. Che la tua vittoria porterà alla sconfitta. Che quella che ti sembrerà una sconfitta sarà l'unica speranza per il mondo. Il sentiero si farà molto stretto e scosceso, ma potrai mantenere l'equilibrio. Striscerai nelle viscere della terra e volerai su ali di drago. Ti perderai, ma ritroverai te stesso. Purtroppo, dirti troppo ti porterebbe alla rovina. Ma ci sono alcune cose che posso dirti per aiutarti." $LINE $LINE "Per compiere il tuo viaggio ti serviranno la tua promessa sposa e $DOG. Sono tuoi amici da tanto tempo, e sai di poterti fidare di loro. Resta con loro e ascolta i loro consigli. Ma ti servirà anche l'aiuto di altri. Quando ti verrà offerto, accettalo, e quando non ti verrà offerto, chiedilo." $LINE $LINE "Un'altra cosa. Quando incontrerai Maglius... be', temo che abbia perso il senno, ma non la sua magia. È più che probabile che cercherà di ucciderti. Faresti meglio a essere pronto."
+
+== DIANNAOTHERS#1
+"Li hai già incontrati. Temo di essere una dei pochi rimasti sani di mente. Capirai che aspettare per duecento anni è lungo. Ma andava fatto, e tutti sapevamo a cosa andavamo incontro quando cominciammo, secoli fa. Gli spettri che vagano qui dentro erano miei amici. Ora sono zombi senza cervello, che si avventano su tutto quello che riescono a prendere. A parte Maglius, hanno perso così tanto della loro mente che non sanno più parlare né capire le parole. E anche Maglius ormai è messo piuttosto male. Me mi lasciano in pace perché sono una di loro, ma Braccus non osa scendere quaggiù, per paura che lo facciano a pezzi. Credo che Braccus sia l'unico di noi ancora vivo: non chiedermi come ci sia riuscito. Credo che sia ancora più o meno sano di mente, ma non ne sono sicura, perché non scende mai quaggiù, e noi non morti non possiamo lasciare le cripte."
+
+== DIANNAUNDEAD#1
+"Non so di preciso cosa sia successo. Ha a che fare con l'incantesimo di conservazione lanciato sulla biblioteca. Mantiene intatti, o quasi intatti, tutti e tutto ciò che c'è dentro. Così siamo riusciti a sopravvivere a lungo dopo che le provviste erano finite. Non ci siamo accorti di cosa non andava finché alcuni di noi non sono morti per incidente. Li abbiamo seppelliti, ma non sono rimasti sepolti. Ci ha pensato l'Incantesimo.$LINE Alla fine ci ho fatto l'abitudine, ma anche allora speravo che saresti arrivato presto a liberarci dall'incantesimo. Credo che alla maggior parte degli altri faresti un favore uccidendoli."
+
+== ESTOHANHELLO#1
+Un corpo avanza barcollando verso di te. È poco più di uno scheletro: qualche brandello di carne resta ancora attaccato alle ossa, ma non molti. Ti chiedi come facciano le ossa a restare unite, perché in certi punti tra l'una e l'altra c'è solo aria. Rabbrividisci al pensiero di quanto tempo questa... persona... debba essere rimasta qui dentro. $LINE "Tu..." la voce è poco più di un gracidio. "tu aiuta... meeee"
+
+== ESTOHANOPTS>1
+"Chi sei?"
+
+== ESTOHANOPTS>2
+"Come posso aiutarti?"
+
+== ESTOHANOPTS>3
+"Conosci Braccus?"
+
+== ESTOHANOPTS>4
+"Che cosa ti è successo?"
+
+== ESTOHANOPTS>5
+"Bleah! Addio!"
+
+== ESTOHANBRACCUS#1
+"Braaaa... cus. Altro... pro... feeeta"
+
+== ESTOHANBROC#1
+I suoi occhi sembrano accendersi di un colore cremisi. "Esperi... menti. Peeessima ideeea. Esperimento uccide... meeee... Bro-bro... cilis colpa... sua i... dea di faaarlo."
+
+== ESTOHANWHO#1
+"Io... Esto... han. Profeta bambino.... morto qui... taaanto tempo fa"
+
+== ESTOHANHELP#1
+"Siiii.... aiuto"
+
+== ESTOHANLEAVE#1
+"Nooooo.... non andaaare!"
+
+== ESTOHANLEAVE>1
+Ti volti.
+
+== ESTOHANDEAD#1
+Lo spettro sembra sorridere, anche se è messo peggio di quanto tu l'abbia mai visto. Sembra sollevato da un fardello antico. "Graaazie," sussurra, con voce quasi impercettibile. "Questo muuuro... porta... nascoooosta." Indica il muro a sud. "Va' oraaa!" $LINE Il corpo tace e smette di contorcersi. Il sorriso resta sul suo volto, ormai quasi irriconoscibile. Mentre ti volti senti un rumore: probabilmente la sua mascella che si stacca e cade a terra.
+
+== ESTOHANDEAD>1
+Te ne vai in fretta.
+
+== MAGLIUSHELLO#1
+Vedi uno spettro davvero ridotto in condizioni spaventose. Hai visto cadaveri che sembravano più vivi di lui. Qualche lembo di carne gli resta ancora attaccato alle ossa, ma perlopiù ci vedi attraverso. Almeno la veste stracciata che indossa è messa meglio, e copre le parti più disgustose della sua figura. "Bene, bene..." dice lui (o la cosa) con una voce profonda e piena da baritono che ti fa rabbrividire, "...pensi di poter finalmente sconfiggere il povero vecchio Maglius, eh?" Ride, di una risata folle e profonda. "Te l'ho detto il secolo scorso. La Pietra non l'avrai mai, Braccus."
+
+== MAGLIUSHELLO>1
+"Consegnami la pietra, subito."
+
+== MAGLIUSHELLO>2
+Gridi: "Io sono $PLAYER, non Braccus!"
+
+== MAGLIUSHELLO>3
+"Non sono venuto per questo."
+
+== MAGLIUSHELLO>4
+"Ho letto il tuo diario. Qual è il segreto di Braccus?"
+
+== MAGLIUSHELLO>5
+"La pietra l'AVRÒ! Togliti di mezzo, MOSTRO putrido!"
+
+== MAGLIUSHELLO>6
+"Non la voglio, sono solo venuto a fare due chiacchiere."
+
+== MAGLIUSHELLO>7
+Ma di cosa stai parlando?
+
+== MAGLIUSPOWER#1
+"Ahahahahah! Te ne sei dimenticato? Ti ho smascherato! E per questo mi hai ucciso, ma non hai mai capito che qui non potevi uccidermi! Siamo tutti immortali! Invincibili! E ti ho aspettato tanto a lungo per potermi vendicare..." All'improvviso fa un sorriso dolce, o lo farebbe, se non gli colasse melma dalla faccia, tra le altre cose. "Ti dispiacerebbe sdraiarti su quella panca? Vorrei torturarti un pochino. Ci divertiremmo, vero?"
+
+== MAGLIUSPOWER>1
+"Ma io sono appena entrato! Mi stai scambiando per un altro!"
+
+== MAGLIUSPOWER>2
+"Vediamo quanto sei immortale!"
+
+== MAGLIUSPOWER>3
+"Dammi la pietra, o stavolta ti uccido."
+
+== MAGLIUSPOWER>4
+"Sei completamente fuori di quella tua testolina!"
+
+== MAGLIUSMAD#1
+"Pazzo? Matto? IO? Come osi! Io sono il saggio guardiano della Pietra! Nessuno può superare il mio intelletto e il mio sapere! Osi darmi dell'idiota? Vattene di qui prima che ti uccida!"
+
+== MAGLIUSMAD>1
+"D'accordo, me ne vado."
+
+== MAGLIUSMAD>2
+Arricciando il labbro, lo sfidi: "Provaci pure! Non mi fai paura!"
+
+== MAGLIUSSTONE#1
+Lo spettro trema davanti ai tuoi occhi: temi che possa andare in pezzi. Con voce tremante implora: "Oh ti prego, non farmi del male, Braccus! Puoi avere tutto quello che vuoi, e anche la pietra, naturalmente. Ho taaanta paura di te... eccola!" $LINE Ti lancia qualcosa. Lo afferri e lo guardi, ma non è altro che un vecchio sasso. Quando torni a guardare lo spettro, ti sta sorridendo malvagio. Con assoluta sicurezza dice: "È stato divertente. E ora morirai. Sarà ancora più divertente."
+
+== MAGLIUSSTONE>1
+"Bah! Sei tu che morirai, cadavere puzzolente!"
+
+== MAGLIUSWTF#1
+"Ma dai, non dirmi che hai finalmente perso TUTTO il senno! Conosco i tuoi inganni e le tue menzogne. Hai tre secondi per sparire dalla mia vista prima che ti frigga e ti riduca in tante belle frittelle di Braccus." $LINE Incrocia le braccia e ti guarda con le orbite vuote, ma in qualche modo il suo sguardo ti sembra più penetrante di qualunque altro tu abbia mai visto. "Allora? Sto aspettando..."
+
+== MAGLIUSWTF>1
+"Chi diavolo è questo Braccus di cui parli?"
+
+== MAGLIUSWTF>2
+"Dammi quella dannata pietra o ti uccido."
+
+== MAGLIUSWTF>3
+"Devi sbagliarti, io sono $PLAYER."
+
+== MAGLIUSWTF>4
+"Friggere me? Sono io che friggo TE! E NON sarà kosher!"
+
+== MAGLIUSCHAT#1
+"Ma certo, caro amico!" Sul volto dello spettro compare un sorriso spaventoso. "Sediamoci e prendiamo una tazza di tè, e parliamo dei vecchi tempi. Quanto ci siamo divertiti, quando siamo rimasti chiusi nella biblioteca! Ed è stato così gentile da parte tua passare ogni tanto a cercare di UCCIDERMI!" $LINE Lo spettro letteralmente esplode di rabbia: piccoli pezzetti umidi, a cui preferisci non pensare troppo, volano in varie direzioni, e alcuni ti schizzano addosso. "CERTO che ti perdono per tutto questo, Braccus! Adesso giochiamo ancora un po', d'accordo?!" $LINE Alza la mano, e all'improvviso una fiamma sfrigolante la avvolge.
+
+== MAGLIUSCHAT>1
+"Senti, io sono $PLAYER e mi sono perso qui dentro."
+
+== MAGLIUSCHAT>2
+"Sono venuto a trattare le condizioni della tua resa."
+
+== MAGLIUSCHAT>3
+Sguaini l'arma. "A cosa giochiamo? Scacchi? Dama? Ammazza il vecchio mago pazzo?"
+
+== MAGLIUSNOTBRACCUS#1
+"Oh, che furbo," dice beffardo. "Tu non sei Braccus." La figura spettrale comincia a saltellare qua e là ancheggiando, mentre pezzetti di carne cadono dalla veste. "E io sono la Profetessa Dianna," dice in falsetto. "Senza il Bambino Perduto il mondo è condannato, e dobbiamo prepararci al suo ritorno. La la la la la." $LINE Si rigira di scatto, con il fuoco che gli danza tra le dita. La sua voce si abbassa in un sussurro roco. "La Pietra non l'avrai, Braccus! Faresti meglio ad andartene prima che ti ci costringa io!"
+
+== MAGLIUSNOTBRACCUS>1
+"Ma sono io IL BAMBINO PERDUTO!"
+
+== MAGLIUSNOTBRACCUS>2
+"Stai facendo l'errore della tua... ehm... vita!"
+
+== MAGLIUSNOTBRACCUS>3
+"Sei forte come sempre. Me ne vado!"
+
+== MAGLIUSNOTBRACCUS>4
+Sospiri e sguaini l'arma. "Facciamola finita."
+
+== MAGLIUSGETOUT#1
+"Ah, così scappi di nuovo. Ma tornerai. Torni sempre. E io NON passerò altri duecento anni quaggiù ad aspettare che tu torni! Farò una cosa che desidero fare da secoli... grazie di essere venuto così volentieri incontro al tuo DESTINO!!!!" BYEFIGHT "Avevi detto che potevo andarmene!" BYEFIGHT "Traditore! Muori!"
+
+== MAGLIUSLIFE#1
+"No, quello l'ho fatto secoli fa, entrando qui e lasciandomi intrappolare. Sei TU che hai fatto l'errore della TUA vita a seguirmi qui!" All'improvviso lo spettro sembra allegro e gentile, mentre dice: "Ma tu non dovrai aspettare quanto me, perché sarò molto gentile con te e ti taglierò la gola."$LINE Con un sorriso sul teschio, avanza verso di te.
+
+== MAGLIUSLIFE>1
+"Sei pazzo!"
+
+== MAGLIUSNOTBRACCUS2#1
+"PERDUTO lo sei di sicuro. Hai svoltato a sinistra davanti al buon senso e hai tirato dritto. Ma non mi ingannerai! Io non sono pazzo! NON SONO PAZZO!" Detto questo, ti carica.
+
+== MAGLIUSNOTBRACCUS2>1
+"Preparati a morire, sciocco!"
+
+== MAGLIUSDEAD#1
+La veste scura si affloscia sul pavimento. Quello che resta dello spettro è troppo malridotto per combattere ancora. Pezzetti di carne e d'osso continuano a contorcersi sotto il tuo sguardo, ma non oppongono resistenza quando li schiacci sotto gli stivali. Il teschio però è ancora quasi intatto. In qualche modo volge le orbite verso di te e parla, mentre la lingua rinsecchita striscia via.$LINE
+
+== MAGLIUSDEAD#2
+"il... il tuo potere... mi stu... stupisce, B... Braccus... ma non ti go... go... godrai... la... pi... pietra." Dai suoi occhi scaturisce una fiammata che avvolge il teschio mentre balza in aria. "Il Bambino Perduto te la farà pagare! AHAHAHAHAhahahaHAhahahaha-hahaha...ha...a-"$LINE La risata si interrompe di colpo: il teschio cade a terra e va in frantumi.
+
+== MAGLIUSDEAD>1
+Raccogli il coraggio di frugare tra i suoi resti in cerca della Pietra.
+
+== MAGLIUSDEAD2#1
+"Se tu... non sei Bra... Braccus... devi c... custodire... la pietra... non... dargliela... portala... al B... Bambino Per... Perduto..." $LINE Il teschio tace. Smette di muoversi, e così il resto del cadavere.
+
+== MAGLIUSDEAD2>1
+Raccogli il coraggio di frugare tra i suoi resti in cerca della Pietra.
+
+== MAGLIUS_EXIT#1
+Se stai leggendo queste righe, gli ultimi di noi se ne sono andati e l'Incantesimo di Conservazione è stato spezzato. E, cosa più importante, significa che sei l'Anima Perduta ritornata. Se tutto è andato secondo i piani, ora dovresti avere la Pietra della Notte. Devi imparare a usarla per salvare il mondo dal Divoratore di Anime.$LINE - Maglius$LINE
+
+== MAGLIUS_EXIT>1
+Chiudi la lettera.
+
+== TREE1#1
+Quest'albero sembra strano e incantato. Mentre ti avvicini, senti una strana sensazione di attrazione.
+
+== TREE1>1
+Prosegui.
+
+== TREE1>2
+Ti avvicini.
+
+== TREE1_TRANSPORT#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== TREE1_TRANSPORT>1
+Prosegui.
+
+== TREE2#1
+Quest'albero sembra strano e incantato. Mentre ti avvicini, senti una strana sensazione di attrazione.
+
+== TREE2>1
+Prosegui.
+
+== TREE2>2
+Ti avvicini.
+
+== TREE2_TRANSPORT#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== TREE2_TRANSPORT>1
+Prosegui.
+
+== TREE3#1
+Quest'albero sembra strano e incantato. Mentre ti avvicini, senti una strana sensazione di attrazione.
+
+== TREE3>1
+Prosegui.
+
+== TREE3>2
+Ti avvicini.
+
+== TREE3_TRANSPORT#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== TREE3_TRANSPORT>1
+Prosegui.
+
