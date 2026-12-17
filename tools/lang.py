@@ -27,6 +27,9 @@ Tokens the game replaces ($PLAYER, $DOG, $LINE, $CALL NODE, RANDOM_MESSAGE) must
 stay as in the English block; $he and $his (he/she, his/her) may be left out, as
 Italian needs no pronoun there. Blocks left out stay English. FIXES mends the
 original scripts' mistakes in every language.
+lang/additions/<Script>.txt holds the remaster's own nodes, in English and script syntax:
+a node the script already has is replaced where it stands, a new one goes at the end. They
+are part of "the English" above, so they are translated like the rest.
 Texts are UTF-8 here and Windows-1252 in the scripts (the game's 8-bit text).
 """
 import re
@@ -120,6 +123,39 @@ def original(game, name):
     return decode((game / f'{name}.smb').read_bytes()).decode('cp1252').split('\n')
 
 
+def node_chunks(lines):
+    """[(node name, first line, end)] where end is the next NODE line (or the end)."""
+    starts = [i for i, l in enumerate(lines) if l.strip().startswith('NODE ')]
+    return [(lines[i].strip()[5:].strip(), i, (starts + [len(lines)])[k + 1])
+            for k, i in enumerate(starts)]
+
+
+def add_nodes(lines, name):
+    """The remaster's nodes (lang/additions/<Script>.txt, English, script syntax): a node
+    the script already has replaces its first definition where it stands, a new one goes at
+    the end."""
+    path = REPO / 'lang' / 'additions' / f'{name}.txt'
+    if not path.exists():
+        return lines
+    extra = path.read_text('utf-8').replace('\r', '').split('\n')
+    extra = [l for l in extra if not l.startswith('//')]  # notes for us, not for the game
+    out = list(lines)
+    for node, a, b in node_chunks(extra):
+        chunk = [l.rstrip() for l in extra[a:b]]
+        while chunk and not chunk[-1]:
+            chunk.pop()
+        chunk.append('')
+        for l in chunk:
+            assert len(l.encode('cp1252')) < 256, (name, l)
+        old = [(x, y) for n, x, y in node_chunks(out) if n == node]
+        if old:
+            x, y = old[0]
+            out[x:y] = chunk
+        else:
+            out += chunk
+    return out
+
+
 def english(game, name):
     lines = original(game, name)
     for script, old, new in FIXES:
@@ -127,6 +163,7 @@ def english(game, name):
             hits = [i for i, l in enumerate(lines) if l.strip() == old]
             assert len(hits) == 1, (name, old)
             lines[hits[0]] = new
+    lines = add_nodes(lines, name)
     texts = {}
     for kind, pid, a, b, pre in parse(lines):
         if kind == 'text':

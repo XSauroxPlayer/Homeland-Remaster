@@ -1543,3 +1543,144 @@ Prosegui.
 == KELLERY_OPTIONS>2
 "È stato un piacere conoscerti."
 
+
+== FARMER_CHAT2#1
+$CALL LAURISTON_MESSAGE "Anche quest'anno la pioggia tarda. Se non arriva entro una settimana, l'orzo non varrà la fatica di mieterlo."
+
+== FARMER_CHAT2>1
+Prosegui.
+
+== FARMER_CHAT3#1
+$CALL LAURISTON_MESSAGE "Dicono che le Legioni si stiano portando via di nuovo i giovani. Mio figlio si nasconde nel fienile ogni volta che un cavaliere sale per la strada."
+
+== FARMER_CHAT3>1
+Prosegui.
+
+== FARMER_CHAT3B#1
+$CALL LAURISTON_MESSAGE "Magia, dice la gente. La magia è tornata nel mondo. Mia nonna avrebbe appeso un ferro di cavallo sulla porta, e quasi quasi lo faccio anch'io."
+
+== FARMER_CHAT3B>1
+Prosegui.
+
+== FARMER_CHAT4#1
+$CALL LAURISTON_MESSAGE "Stanotte c'erano strane luci sulle colline. Mia moglie dice che sono gli Antichi Dei che si risvegliano. Io dico che sono fuochi fatui. In ogni caso, ho chiuso dentro i maiali."
+
+== FARMER_CHAT4>1
+Prosegui.
+
+== FARMER_CHAT5#1
+$CALL LAURISTON_MESSAGE "Se vai per le strade, viaggia di giorno. Quest'anno i lupi sono più audaci, e c'è chi dice che non tutti siano lupi."
+
+== FARMER_CHAT5>1
+Prosegui.
+
+== FISHERMAN_CHAT2#1
+$CALL LAURISTON_MESSAGE "Da primavera la pesca va male. I vecchi dicono che Phebroze è arrabbiato, e su una barca è meglio non riderci sopra."
+
+== FISHERMAN_CHAT2>1
+Prosegui.
+
+== FISHERMAN_CHAT3#1
+$CALL LAURISTON_MESSAGE "Di notte attento ai moli. Le assi sono marce e l'acqua è gelida."
+
+== FISHERMAN_CHAT3>1
+Prosegui.
+
+== FISHERMAN_CHAT3B#1
+$CALL LAURISTON_MESSAGE "La Dama in Azzurro è affondata in acque calme. Calme! Nessuna nave affonda così, a meno che qualcosa non la tiri giù."
+
+== FISHERMAN_CHAT3B>1
+Prosegui.
+
+== FISHERMAN_CHAT4#1
+$CALL LAURISTON_MESSAGE "Hroldis paga il giusto per una buona pesca, e non chiede dove l'hai presa. È più di quanto si possa dire della maggior parte della gente."
+
+== FISHERMAN_CHAT4>1
+Prosegui.
+
+== FISHERMAN_CHAT5#1
+$CALL LAURISTON_MESSAGE "Cerchi un passaggio? Le navi dei BuolkaFulk vanno e vengono, ma non prendono a bordo chi non conoscono."
+
+== FISHERMAN_CHAT5>1
+Prosegui.
+
+== FISHERMAN_CHAT5B#1
+$CALL LAURISTON_MESSAGE "Ogni mattina ci sono soldati sui moli, a chiedere di un giovane mago con un cane. Non che io ne abbia visti, sia chiaro." Ti strizza l'occhio.
+
+== FISHERMAN_CHAT5B>1
+Prosegui.
+
+== STUDENT_CHAT2#1
+$CALL LAURISTON_MESSAGE "Calidon dice che un mago che non sa nominare gli Antichi Dei non sa reggere i loro flussi. Io so nominarli. Reggerli è un'altra faccenda."
+
+== STUDENT_CHAT2>1
+"D'accordo. Ciao."
+
+== STUDENT_CHAT3#1
+$CALL LAURISTON_MESSAGE "Sei già sceso nelle catacombe? Dicono che le prove laggiù abbiano spezzato studenti migliori di me."
+
+== STUDENT_CHAT3>1
+"D'accordo. Ciao."
+
+== STUDENT_CHAT3B#1
+$CALL LAURISTON_MESSAGE "Hai superato tutte e quattro le prove? Allora sei un Iniziato! Potresti... no, lascia stare. Le supererò da solo."
+
+== STUDENT_CHAT3B>1
+"D'accordo. Ciao."
+
+== STUDENT_CHAT4#1
+$CALL LAURISTON_MESSAGE "Il fuoco è il flusso più facile da evocare e il più difficile da rimettere a posto. Chiedi a chiunque qui sia senza sopracciglia."
+
+== STUDENT_CHAT4>1
+"D'accordo. Ciao."
+
+== STUDENT_CHAT5#1
+$CALL LAURISTON_MESSAGE "Abbassa la voce. Se le Legioni sapessero quanti di noi studiano qui, darebbero fuoco alla città per trovarci."
+
+== STUDENT_CHAT5>1
+"D'accordo. Ciao."
+
+== SOLDIER_LOL_CHAT2#1
+$CALL LAURISTON_MESSAGE "Circolare, cittadino. La Legione non ha niente contro la gente onesta."
+
+== SOLDIER_LOL_CHAT2>1
+"Grazie."
+
+== SOLDIER_LOL_CHAT2>2
+"Come ti pare."
+
+== SOLDIER_LOL_CHAT3#1
+$CALL LAURISTON_MESSAGE "La magia è una malattia dell'anima. Denuncia chiunque la pratichi, e la Luce ti ricompenserà."
+
+== SOLDIER_LOL_CHAT3>1
+"Grazie."
+
+== SOLDIER_LOL_CHAT3>2
+"Come ti pare."
+
+== SOLDIER_LOL_CHAT4#1
+$CALL LAURISTON_MESSAGE "Sono dieci anni che marcio per la Luce. Certi giorni mi fanno più male i piedi di quanto mi sostenga la fede."
+
+== SOLDIER_LOL_CHAT4>1
+"Grazie."
+
+== SOLDIER_LOL_CHAT4>2
+"Come ti pare."
+
+== SOLDIER_LOL_CHAT4B#1
+$CALL LAURISTON_MESSAGE "Cerchiamo un giovane che guarisce con le mani. Dicono che viaggi con un cane. Non ne sapresti niente, vero?"
+
+== SOLDIER_LOL_CHAT4B>1
+"Grazie."
+
+== SOLDIER_LOL_CHAT4B>2
+"Come ti pare."
+
+== SOLDIER_LOL_CHAT5#1
+$CALL LAURISTON_MESSAGE "Di notte stai lontano dalle strade. La Luce protegge i fedeli, ma una buona lama non guasta."
+
+== SOLDIER_LOL_CHAT5>1
+"Grazie."
+
+== SOLDIER_LOL_CHAT5>2
+"Come ti pare."

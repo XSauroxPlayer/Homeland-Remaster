@@ -1,0 +1,122 @@
+// Remaster: townsfolk chatter (see lang/additions/Lauriston.txt). The hounds and SnowCats only
+// talk once Cas has taught $DOG the speech of animals (AnimalSpeak).
+
+NODE FISHERMAN_HELLO
+SET ChatFisherB+=1
+IF ChatFisherB>4 SET ChatFisherB=1
+IF ChatFisherB==2 GOTO FISHERMAN_CHAT2
+IF ChatFisherB==3 GOTO FISHERMAN_CHAT3
+IF ChatFisherB==4 GOTO FISHERMAN_CHAT4
+The fisherman waits a moment for you to say something important,
+but then moves on.
+OPTIONS
+BYE You continue on.
+
+NODE SOLDIER_HELLO
+SET ChatSoldierB+=1
+IF ChatSoldierB>4 SET ChatSoldierB=1
+IF ChatSoldierB==2 GOTO SOLDIER_CHAT2
+IF ChatSoldierB==3 GOTO SOLDIER_CHAT3
+IF ChatSoldierB==4 GOTO SOLDIER_CHAT4
+The soldier nods but then continues on $his patrol.
+OPTIONS
+BYE You continue on.
+
+NODE CHILD_HELLO
+SET ChatChild+=1
+IF ChatChild>3 SET ChatChild=1
+IF ChatChild==2 GOTO CHILD_CHAT2
+IF ChatChild==3 GOTO CHILD_CHAT3
+The children here all seem to live together in one big room, watched over by
+the community.  They are solemn, trying to emulate their parents, but in the
+younger ones you can see a touch of the same youthful playfulness of all
+children.
+OPTIONS
+BYE You move on.
+
+NODE DOG_HELLO
+IF AnimalSpeak>0 GOTO DOG_CHAT
+The hound looks at you quizzically, but has nothing to say.
+OPTIONS
+BYE You move on.
+
+NODE CAT_HELLO
+IF AnimalSpeak>0 GOTO CAT_CHAT
+The SnowCat looks at you quizzically, but has nothing to say.
+OPTIONS
+BYE You move on.
+
+NODE FISHERMAN_CHAT2
+"The ice came in early this year.  Half the nets are still frozen to
+the rocks."
+OPTIONS
+BYE You continue on.
+
+NODE FISHERMAN_CHAT3
+IF ThogrirMission3>2 GOTO FISHERMAN_CHAT3B
+"They say there's Shard under the Krystalls, more than anyone has ever
+dug out.  If that's true, every ship on the sea will come knocking."
+OPTIONS
+BYE You continue on.
+
+NODE FISHERMAN_CHAT3B
+"Sink the Shard in the ocean?  The whole sea would freeze over.  Vendel
+always did have cold eyes."
+OPTIONS
+BYE You continue on.
+
+NODE FISHERMAN_CHAT4
+"An outsider, among the BuolkaFulk?  Ryling must owe someone a great
+deal.  Well, mind the ice, outsider."
+OPTIONS
+BYE You continue on.
+
+NODE SOLDIER_CHAT2
+"General Thogrir trains us harder than any winter.  But we're alive,
+and the winters have killed plenty."
+OPTIONS
+BYE You continue on.
+
+NODE SOLDIER_CHAT3
+IF TM2B>0 GOTO SOLDIER_CHAT3B
+"The Blizzurds are only a tale to frighten children.  Nobody has seen
+one in a hundred years."
+OPTIONS
+BYE You continue on.
+
+NODE SOLDIER_CHAT3B
+"Blizzurds, alive in the deep ice.  I used to tell my little ones they
+were only a tale.  I don't anymore."
+OPTIONS
+BYE You continue on.
+
+NODE SOLDIER_CHAT4
+"Keep your weapon dry and your fire lit.  Up here, the cold kills
+quicker than any Ug."
+OPTIONS
+BYE You continue on.
+
+NODE CHILD_CHAT2
+A small girl tugs at your sleeve.  "Is it true you came from beyond the
+sea?  Is it warm there?  Do the trees really have leaves all year?"
+OPTIONS
+BYE You move on.
+
+NODE CHILD_CHAT3
+Two boys are fighting with wooden swords.  "I'm General Thogrir!" says
+one.  "No, I am!" says the other.  Neither of them looks up at you.
+OPTIONS
+BYE You move on.
+
+NODE DOG_CHAT
+$DOG and the hound sniff each other for a long moment.  Then $DOG
+turns to you.  "He says the Kennel Master keeps the best bones for the
+ClearHounds, and that it isn't fair."
+OPTIONS
+BYE You move on.
+
+NODE CAT_CHAT
+The SnowCat yawns and lets $DOG come closer.  "She says the ice in the
+north is singing again," $DOG reports, "and that only fools go there."
+OPTIONS
+BYE You move on.

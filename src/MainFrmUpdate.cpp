@@ -212,6 +212,8 @@ CMainFrame::Update( UINT &time )
 		s_iNextDiscovery = m_time + 3000;
 		DiscoverSpells( this );
 	}
+	extern void TalkTest( CMainFrame *pMainFrame );  // HOMELAND_TALKTEST
+	if (!m_bErase && traveller != NULL) TalkTest( this );
 	extern void SpellCastTest( CMainFrame *pMainFrame, unsigned long iTime );  // HOMELAND_CASTTEST
 	if (!m_bErase && traveller != NULL) SpellCastTest( this, m_time );
 	if (m_bAutoSavePending && !m_bErase && !m_bMajorSave && !m_bMajorLoad && CanSaveHere())

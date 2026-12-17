@@ -1027,3 +1027,75 @@ Lanci l'incantesimo, concentrandoti per stabilire un legame. Senti il primo tocc
 == FAMILIAR_GROUP>1
 Prosegui.
 
+
+== FISHERMAN_CHAT2#1
+"Quest'anno il ghiaccio è arrivato presto. Metà delle reti sono ancora congelate sugli scogli."
+
+== FISHERMAN_CHAT2>1
+Prosegui.
+
+== FISHERMAN_CHAT3#1
+"Dicono che sotto i Krystalls ci sia più Scheggia di quanta ne sia mai stata scavata. Se è vero, ogni nave del mare verrà a bussare."
+
+== FISHERMAN_CHAT3>1
+Prosegui.
+
+== FISHERMAN_CHAT3B#1
+"Affondare la Scheggia nell'oceano? Gelerebbe il mare intero. Vendel ha sempre avuto gli occhi freddi."
+
+== FISHERMAN_CHAT3B>1
+Prosegui.
+
+== FISHERMAN_CHAT4#1
+"Uno straniero, tra i BuolkaFulk? Ryling deve un gran debito a qualcuno. Be', attento al ghiaccio, straniero."
+
+== FISHERMAN_CHAT4>1
+Prosegui.
+
+== SOLDIER_CHAT2#1
+"Il generale Thogrir ci addestra più duramente di qualsiasi inverno. Ma noi siamo vivi, e gli inverni di gente ne hanno uccisa parecchia."
+
+== SOLDIER_CHAT2>1
+Prosegui.
+
+== SOLDIER_CHAT3#1
+"I Blizzurd sono solo una favola per spaventare i bambini. Nessuno ne vede uno da cent'anni."
+
+== SOLDIER_CHAT3>1
+Prosegui.
+
+== SOLDIER_CHAT3B#1
+"Blizzurd, vivi nel ghiaccio profondo. Ai miei piccoli dicevo che erano solo una favola. Ora non lo dico più."
+
+== SOLDIER_CHAT3B>1
+Prosegui.
+
+== SOLDIER_CHAT4#1
+"Tieni l'arma asciutta e il fuoco acceso. Quassù il freddo uccide prima di qualsiasi Ug."
+
+== SOLDIER_CHAT4>1
+Prosegui.
+
+== CHILD_CHAT2#1
+Una bambina ti tira la manica. "È vero che vieni da oltre il mare? Fa caldo laggiù? È vero che gli alberi hanno le foglie tutto l'anno?"
+
+== CHILD_CHAT2>1
+Prosegui.
+
+== CHILD_CHAT3#1
+Due bambini si battono con spade di legno. "Io sono il generale Thogrir!" dice uno. "No, sono io!" dice l'altro. Nessuno dei due alza lo sguardo su di te.
+
+== CHILD_CHAT3>1
+Prosegui.
+
+== DOG_CHAT#1
+$DOG e il segugio si annusano a lungo. Poi $DOG si volta verso di te. "Dice che il Maestro del Canile tiene gli ossi migliori per i Segugi trasparenti, e che non è giusto."
+
+== DOG_CHAT>1
+Prosegui.
+
+== CAT_CHAT#1
+Il Gatto delle nevi sbadiglia e lascia avvicinare $DOG. "Dice che il ghiaccio a nord ha ripreso a cantare," riferisce $DOG, "e che ci vanno solo gli sciocchi."
+
+== CAT_CHAT>1
+Prosegui.

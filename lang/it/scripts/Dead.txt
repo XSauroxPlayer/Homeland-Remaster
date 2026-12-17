@@ -529,3 +529,27 @@ In questo diario trovi scritto quanto segue: $LINE "Continuo la mia indagine sul
 == FIRESISTER_JOURNAL>1
 Chiudi il diario.
 
+
+== FARMER_CHAT2#1
+"La cenere della montagna rende fertile la terra. Il difficile è tenere le cose che salgono da sotto lontane dai campi fino al raccolto."
+
+== FARMER_CHAT2>1
+Prosegui.
+
+== FARMER_CHAT3#1
+"Senza l'Ultima Guardia, i morti camminerebbero tra i nostri filari di notte. Ogni stagione mandiamo loro del pane, e preghiamo che non smettano mai di vegliare."
+
+== FARMER_CHAT3>1
+Prosegui.
+
+== FARMER_CHAT4#1
+"Anni fa Nassar è sceso là sotto per fermare la follia. Da allora nessuno l'ha più visto."
+
+== FARMER_CHAT4>1
+Prosegui.
+
+== FARMER_CHAT4B#1
+"Allora Nassar è ancora là sotto, ed è ancora se stesso? Allora c'è ancora speranza per quest'isola."
+
+== FARMER_CHAT4B>1
+Prosegui.

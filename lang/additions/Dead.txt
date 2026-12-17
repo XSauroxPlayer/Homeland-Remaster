@@ -1,0 +1,36 @@
+// Remaster: townsfolk chatter on Necru (see lang/additions/Lauriston.txt).
+
+NODE FARMER_HELLO
+SET ChatFarmerD+=1
+IF ChatFarmerD>4 SET ChatFarmerD=1
+IF ChatFarmerD==2 GOTO FARMER_CHAT2
+IF ChatFarmerD==3 GOTO FARMER_CHAT3
+IF ChatFarmerD==4 GOTO FARMER_CHAT4
+The farmer greets you and then goes about $his business.
+OPTIONS
+BYE You continue on.
+
+NODE FARMER_CHAT2
+"The ash from the mountain makes the soil rich.  The trick is keeping
+the things from below off your fields long enough to harvest."
+OPTIONS
+BYE You continue on.
+
+NODE FARMER_CHAT3
+"Without the Last Watch, the dead would walk our rows by night.  We
+send them bread every season, and pray they never stop watching."
+OPTIONS
+BYE You continue on.
+
+NODE FARMER_CHAT4
+IF KnowNassar>0 GOTO FARMER_CHAT4B
+"Nassar went down below to stop the madness, years ago.  Nobody has
+seen him since."
+OPTIONS
+BYE You continue on.
+
+NODE FARMER_CHAT4B
+"So Nassar is still down there, and still himself?  Then there is hope
+for this island yet."
+OPTIONS
+BYE You continue on.

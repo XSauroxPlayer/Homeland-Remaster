@@ -1,0 +1,211 @@
+// Remaster: townsfolk chatter. tools/lang.py puts these nodes into Lauriston.smb: a node the
+// script has already replaces it in place, the others go at the end. Each generic greeting now
+// turns through a few lines (a counter in the game's script variables, kept in the saves), some
+// of them only once the story has got that far. The farmers of Harbordale and of the Isle of
+// Winds use these nodes too, so their lines name no town.
+
+NODE FARMER_HELLO
+SET ChatFarmer+=1
+IF ChatFarmer>5 SET ChatFarmer=1
+IF ChatFarmer==2 GOTO FARMER_CHAT2
+IF ChatFarmer==3 GOTO FARMER_CHAT3
+IF ChatFarmer==4 GOTO FARMER_CHAT4
+IF ChatFarmer==5 GOTO FARMER_CHAT5
+$CALL LAURISTON_MESSAGE
+The farmer greets you and then goes about $his business.
+OPTIONS
+BYE You continue on.
+
+NODE FISHERMAN_HELLO
+SET ChatFisher+=1
+IF ChatFisher>5 SET ChatFisher=1
+IF ChatFisher==2 GOTO FISHERMAN_CHAT2
+IF ChatFisher==3 GOTO FISHERMAN_CHAT3
+IF ChatFisher==4 GOTO FISHERMAN_CHAT4
+IF ChatFisher==5 GOTO FISHERMAN_CHAT5
+$CALL LAURISTON_MESSAGE
+The fisherman greets you gruffly and goes on $his way.
+OPTIONS
+BYE You continue on.
+
+NODE STUDENT_HELLO
+SET ChatStudent+=1
+IF ChatStudent>5 SET ChatStudent=1
+IF ChatStudent==2 GOTO STUDENT_CHAT2
+IF ChatStudent==3 GOTO STUDENT_CHAT3
+IF ChatStudent==4 GOTO STUDENT_CHAT4
+IF ChatStudent==5 GOTO STUDENT_CHAT5
+$CALL LAURISTON_MESSAGE
+The student greets you kindly, but tells you that $he must get back
+to $his studies.
+OPTIONS
+BYE "Ok.  Bye."
+
+NODE SOLDIER_LOL_HELLO
+SET ChatLegion+=1
+IF ChatLegion>5 SET ChatLegion=1
+IF ChatLegion==2 GOTO SOLDIER_LOL_CHAT2
+IF ChatLegion==3 GOTO SOLDIER_LOL_CHAT3
+IF ChatLegion==4 GOTO SOLDIER_LOL_CHAT4
+IF ChatLegion==5 GOTO SOLDIER_LOL_CHAT5
+$CALL LAURISTON_MESSAGE
+"Do not stray from the Path of the Light."
+OPTIONS
+BYE "Thanks."
+BYE "Whatever."
+
+NODE FARMER_CHAT2
+$CALL LAURISTON_MESSAGE
+"The rain's late again this year.  If it holds off another week, the
+barley won't be worth the cutting."
+OPTIONS
+BYE You continue on.
+
+NODE FARMER_CHAT3
+IF LostStone>1 GOTO FARMER_CHAT3B
+$CALL LAURISTON_MESSAGE
+"They say the Legions are taking the young men again.  My boy hides in
+the hayloft whenever a rider comes up the road."
+OPTIONS
+BYE You continue on.
+
+NODE FARMER_CHAT3B
+$CALL LAURISTON_MESSAGE
+"Magic, folk are saying.  Magic's come back into the world.  My
+grandmother would have hung a horseshoe over the door, and I've half a
+mind to do the same."
+OPTIONS
+BYE You continue on.
+
+NODE FARMER_CHAT4
+$CALL LAURISTON_MESSAGE
+"Strange lights over the hills last night.  My wife says it's the Old
+Gods stirring.  I say it's marsh gas.  Either way, I locked the pigs in."
+OPTIONS
+BYE You continue on.
+
+NODE FARMER_CHAT5
+$CALL LAURISTON_MESSAGE
+"If you're taking the roads, keep to the daylight.  The wolves are
+bolder this year, and some say not all of them are wolves."
+OPTIONS
+BYE You continue on.
+
+NODE FISHERMAN_CHAT2
+$CALL LAURISTON_MESSAGE
+"Fishing's been poor since spring.  The old men say Phebroze is angry,
+and you'd best not laugh at that on a boat."
+OPTIONS
+BYE You continue on.
+
+NODE FISHERMAN_CHAT3
+IF KnowSunkAndMurdered>0 GOTO FISHERMAN_CHAT3B
+$CALL LAURISTON_MESSAGE
+"Mind the docks at night.  The boards are rotten and the water's cold."
+OPTIONS
+BYE You continue on.
+
+NODE FISHERMAN_CHAT3B
+$CALL LAURISTON_MESSAGE
+"The Lady in Blue went down in calm water.  Calm water!  No ship sinks
+like that unless something pulls her down."
+OPTIONS
+BYE You continue on.
+
+NODE FISHERMAN_CHAT4
+$CALL LAURISTON_MESSAGE
+"Hroldis pays fair for a good catch and asks no questions about where
+you caught it.  That's more than you can say for most."
+OPTIONS
+BYE You continue on.
+
+NODE FISHERMAN_CHAT5
+IF CalidonFlee>0 GOTO FISHERMAN_CHAT5B
+$CALL LAURISTON_MESSAGE
+"Looking for passage?  The BuolkaFulk ships come and go, but they don't
+take on folk they don't know."
+OPTIONS
+BYE You continue on.
+
+NODE FISHERMAN_CHAT5B
+$CALL LAURISTON_MESSAGE
+"Soldiers on the docks every morning now, asking after a young mage
+with a dog.  Not that I've seen one, mind you."  He winks.
+OPTIONS
+BYE You continue on.
+
+NODE STUDENT_CHAT2
+$CALL LAURISTON_MESSAGE
+"Calidon says a mage who cannot name the Old Gods cannot hold their
+flows.  I can name them.  Holding them is another matter."
+OPTIONS
+BYE "Ok.  Bye."
+
+NODE STUDENT_CHAT3
+IF AirTestBegan>1 GOTO STUDENT_CHAT3B
+$CALL LAURISTON_MESSAGE
+"Have you been down to the catacombs?  They say the tests there have
+broken better students than me."
+OPTIONS
+BYE "Ok.  Bye."
+
+NODE STUDENT_CHAT3B
+$CALL LAURISTON_MESSAGE
+"You passed all four tests?  Then you're an Initiate!  Could you...
+no, never mind.  I'll pass them on my own."
+OPTIONS
+BYE "Ok.  Bye."
+
+NODE STUDENT_CHAT4
+$CALL LAURISTON_MESSAGE
+"Fire is the easiest flow to call and the hardest to put back.  Ask
+anyone here without eyebrows."
+OPTIONS
+BYE "Ok.  Bye."
+
+NODE STUDENT_CHAT5
+$CALL LAURISTON_MESSAGE
+"Keep your voice down.  If the Legions knew how many of us study here,
+they would burn the city to find us."
+OPTIONS
+BYE "Ok.  Bye."
+
+NODE SOLDIER_LOL_CHAT2
+$CALL LAURISTON_MESSAGE
+"Move along, citizen.  The Legion has no quarrel with honest folk."
+OPTIONS
+BYE "Thanks."
+BYE "Whatever."
+
+NODE SOLDIER_LOL_CHAT3
+$CALL LAURISTON_MESSAGE
+"Magic is a sickness of the soul.  Report anyone who practices it, and
+the Light will reward you."
+OPTIONS
+BYE "Thanks."
+BYE "Whatever."
+
+NODE SOLDIER_LOL_CHAT4
+IF outcast>0 GOTO SOLDIER_LOL_CHAT4B
+$CALL LAURISTON_MESSAGE
+"Ten years I've marched for the Light.  Some days my feet hurt more
+than my faith does."
+OPTIONS
+BYE "Thanks."
+BYE "Whatever."
+
+NODE SOLDIER_LOL_CHAT4B
+$CALL LAURISTON_MESSAGE
+"We're looking for a young man who heals with his hands.  Travels with
+a dog, they say.  You wouldn't know anything about that?"
+OPTIONS
+BYE "Thanks."
+BYE "Whatever."
+
+NODE SOLDIER_LOL_CHAT5
+$CALL LAURISTON_MESSAGE
+"Keep off the roads after dark.  The Light protects the faithful, but
+it doesn't hurt to carry a good blade."
+OPTIONS
+BYE "Thanks."
+BYE "Whatever."

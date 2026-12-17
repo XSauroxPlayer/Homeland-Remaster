@@ -1114,3 +1114,23 @@ void DiscoverSpells( CMainFrame *pMainFrame )
 		}
 	}
 }
+
+// Test aid: HOMELAND_TALKTEST="<script>.smb <NODE>" gives that node to the nearest other person
+// once the game runs, so T talks it (the remaster's townsfolk chatter). Not for play.
+void TalkTest( CMainFrame *pMainFrame )
+{
+	static bool s_bDone = false;
+	if (s_bDone || pMainFrame->traveller == NULL) return;
+	s_bDone = true;
+	char sz[256];
+	if (!GetEnvironmentVariableA( "HOMELAND_TALKTEST", sz, sizeof(sz) )) return;
+	CString szFile( sz ), szNode;
+	int iSpace = szFile.Find( ' ' );
+	if (iSpace < 0) return;
+	szNode = szFile.Mid( iSpace + 1 );
+	szFile = szFile.Left( iSpace );
+	Player *p = NearestOther( pMainFrame );
+	if (p == NULL) return;
+	p->MessageFileName = szFile;
+	p->MessageNodeName = szNode;
+}
