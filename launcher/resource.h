@@ -1,0 +1,6 @@
+#define IDI_GAME 1
+#define IDD_CHOICE 100
+#define IDC_LANG_GROUP 101
+#define IDC_ITALIAN 102
+#define IDC_ENGLISH 103
+#define IDC_DONT_ASK 104

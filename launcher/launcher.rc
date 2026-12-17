@@ -1,0 +1,18 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_GAME ICON "..\\src\\res\\idr_main.ico"
+
+/* The texts are set by launcher.c in the language chosen in the window. */
+IDD_CHOICE DIALOGEX 0, 0, 200, 99
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Homeland"
+FONT 9, "Segoe UI"
+BEGIN
+    GROUPBOX        "", IDC_LANG_GROUP, 7, 7, 186, 46
+    AUTORADIOBUTTON "Italiano", IDC_ITALIAN, 15, 20, 170, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "English", IDC_ENGLISH, 15, 35, 170, 10
+    AUTOCHECKBOX    "", IDC_DONT_ASK, 7, 59, 186, 20, BS_MULTILINE | BS_TOP | WS_GROUP | WS_TABSTOP
+    DEFPUSHBUTTON   "", IDOK, 89, 78, 50, 14, WS_GROUP | WS_TABSTOP
+    PUSHBUTTON      "", IDCANCEL, 143, 78, 50, 14, WS_TABSTOP
+END
