@@ -24,7 +24,7 @@ struct ScreenMode {
 };
 
 // Sets g_iScreenW and g_iScreenH at start-up, before the map or the display
-// are created, from the mode saved in the registry. Without one: the monitor's
+// are created, from the mode saved in Homeland.ini. Without one: the monitor's
 // resolution at the largest scale that leaves at least 640x480, so every
 // logical pixel covers the same number of real ones. HOMELAND_SCREEN=<w>x<h>
 // in the environment forces a logical size (the mode is then w x h at 1x);
@@ -44,14 +44,14 @@ bool ScreenModeSize( const ScreenMode &mode, int &w, int &h );
 // end leave the mode as it is.
 ScreenMode StepScreenMode( int iResStep, int iScaleStep );
 
-// Makes mode the one in use and saves it in the registry. It does not change
+// Makes mode the one in use and saves it in Homeland.ini. It does not change
 // g_iScreenW and g_iScreenH: CMainFrame::SetScreenSize does that.
 void SetScreenMode( const ScreenMode &mode );
 
 // HD characters (Options): drawn from the remaster's HD pictures (see
 // SoftDrawSetHD) when the scale is 2x or more, where each logical pixel has
-// 2x2 real ones to show them. On unless the player turned it off; saved in the
-// registry.
+// 2x2 real ones to show them. On unless the player turned it off; saved in
+// Homeland.ini.
 bool GetHDCharacters();
 void SetHDCharacters( bool bOn );
 

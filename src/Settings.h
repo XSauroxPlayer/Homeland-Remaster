@@ -1,18 +1,21 @@
 // Settings.h : where the game keeps its settings and finds its files
 //
-// The original opened HKLM\SOFTWARE\DragonLore\Homeland with KEY_ALL_ACCESS and
-// took the game folder from its "Path" value. On current Windows that only works
-// through UAC registry virtualization, which applies to executables without a
-// manifest. This port reads and writes a per-user copy of the key instead and
-// always runs from the folder that holds the executable.
+// The original kept its settings in HKLM\SOFTWARE\DragonLore\Homeland (written
+// by the installer) and took the game folder from its "Path" value. The remaster
+// runs from any folder without an installer and leaves the registry alone: the
+// settings are in Homeland.ini, section [Homeland], next to the executable, and
+// the game folder is the executable's folder.
+//
+// Keys: Sound, Midi (volumes), Windows (0 = full screen), Build, Demo, SrcDir
+// (where the CD files are looked for when missing), ScreenWidth, ScreenHeight,
+// ScreenScale (0 = automatic), HDCharacters. A missing key has the value the
+// original installer wrote, or 0. HOMELAND_INI=<path> (tests) names another file.
 
 #pragma once
 
-// Opens HKCU\Software\DragonLore\Homeland for reading and writing. On first use the
-// key is seeded with the installer's values from HKLM. Close it with RegCloseKey.
-// Returns NULL on failure; the registry functions then fail and the game keeps its
-// defaults, as it did before.
-HKEY OpenSettingsKey();
+int GetSetting( const char *name );
+void SetSetting( const char *name, int iValue );
+CString GetSettingString( const char *name );
 
 // Folder of Homeland.exe, with a trailing backslash.
 CString GetGameDir();

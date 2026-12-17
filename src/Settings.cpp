@@ -3,38 +3,44 @@
 #include "stdafx.h"
 #include "Settings.h"
 
-static const char SETTINGS_KEY[] = "SOFTWARE\\DragonLore\\Homeland";
+static const char SECTION[] = "Homeland";
 
-// Copies the values (the installer's key has no subkeys) of src into dest.
-// RegCopyTree is not used: it fails with ERROR_ACCESS_DENIED on the read-only HKLM key.
-static void CopyValues( HKEY src, HKEY dest )
+// The values the original installer wrote, and ours that are not 0.
+static const struct { const char *name; int iValue; } s_Defaults[] = {
+	{ "Windows", 0 },  // EXCLUSIVE: full screen
+	{ "Sound", 10 },
+	{ "Midi", 15 },
+	{ "HDCharacters", 1 },
+};
+
+static CString IniPath()
 {
-	char name[256];
-	BYTE data[4096];
-	for (DWORD i = 0; ; i++) {
-		DWORD nameLen = sizeof(name), dataLen = sizeof(data), type;
-		LONG rc = RegEnumValue( src, i, name, &nameLen, NULL, &type, data, &dataLen );
-		if (rc == ERROR_NO_MORE_ITEMS) break;
-		if (rc == ERROR_SUCCESS) RegSetValueEx( dest, name, 0, type, data, dataLen );
-	}
+	char path[MAX_PATH];
+	DWORD n = ::GetEnvironmentVariableA( "HOMELAND_INI", path, MAX_PATH );
+	if (n != 0 && n < MAX_PATH) return path;
+	return GetGameDir() + "Homeland.ini";
 }
 
-HKEY OpenSettingsKey()
+int GetSetting( const char *name )
 {
-	HKEY hkey = NULL;
-	DWORD disposition = 0;
-	if (RegCreateKeyEx( HKEY_CURRENT_USER, SETTINGS_KEY, 0, NULL, 0,
-			KEY_READ | KEY_WRITE, NULL, &hkey, &disposition ) != ERROR_SUCCESS)
-		return NULL;
+	int iDefault = 0;
+	for (const auto &d : s_Defaults)
+		if (_stricmp( d.name, name ) == 0) iDefault = d.iValue;
+	return (int) GetPrivateProfileInt( SECTION, name, iDefault, IniPath() );
+}
 
-	if (disposition == REG_CREATED_NEW_KEY) {
-		HKEY hkeyInstall;
-		if (RegOpenKeyEx( HKEY_LOCAL_MACHINE, SETTINGS_KEY, 0, KEY_READ, &hkeyInstall ) == ERROR_SUCCESS) {
-			CopyValues( hkeyInstall, hkey );
-			RegCloseKey( hkeyInstall );
-		}
-	}
-	return hkey;
+void SetSetting( const char *name, int iValue )
+{
+	char sz[16];
+	sprintf_s( sz, "%d", iValue );
+	WritePrivateProfileString( SECTION, name, sz, IniPath() );
+}
+
+CString GetSettingString( const char *name )
+{
+	char sz[MAX_PATH] = "";
+	GetPrivateProfileString( SECTION, name, "", sz, sizeof(sz), IniPath() );
+	return sz;
 }
 
 CString GetGameDir()

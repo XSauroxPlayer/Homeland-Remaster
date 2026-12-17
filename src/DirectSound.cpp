@@ -32,6 +32,12 @@ static char THIS_FILE[] = __FILE__;
 BOOL
 CMainFrame::InitDirectSound()
 {
+	// HOMELAND_MUTE=1 (tests): play as on a PC without a sound card
+	if (::GetEnvironmentVariableA( "HOMELAND_MUTE", NULL, 0 ) != 0) {
+		CDSound::m_bDirectSound = FALSE;
+		return FALSE;
+	}
+
 	// Create the DS object
 	CDSound::m_bDirectSound = TRUE;
 	HRESULT hResult;

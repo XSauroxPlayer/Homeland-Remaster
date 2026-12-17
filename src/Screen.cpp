@@ -73,17 +73,7 @@ static ScreenMode NativeMode() {
 }
 
 void InitScreenSize() {
-	DWORD dw[4] = { 0, 0, 0, 1 };
-	static const char *names[4] = { "ScreenWidth", "ScreenHeight", "ScreenScale", "HDCharacters" };
-	HKEY hkey = OpenSettingsKey();
-	for (int i = 0; i < 4; i++) {
-		DWORD dwType = 0, dwSize = sizeof(DWORD), dwValue = 0;
-		if (RegQueryValueEx( hkey, names[i], 0, &dwType, (BYTE *) &dwValue, &dwSize ) == ERROR_SUCCESS
-			&& dwType == REG_DWORD) dw[i] = dwValue;
-		else if (i < 3) dw[i] = 0;
-	}
-	RegCloseKey( hkey );
-	s_bHDCharacters = dw[3] != 0;
+	s_bHDCharacters = GetSetting( "HDCharacters" ) != 0;
 
 	int w = 0, h = 0, s = 1;
 	char sz[32];
@@ -96,7 +86,7 @@ void InitScreenSize() {
 		return;
 	}
 
-	ScreenMode mode = { (int) dw[0], (int) dw[1], (int) dw[2] };
+	ScreenMode mode = { GetSetting( "ScreenWidth" ), GetSetting( "ScreenHeight" ), GetSetting( "ScreenScale" ) };
 	if (!ScreenModeSize( mode, w, h )) {
 		mode.iScale = LargestScale( mode.iWidth, mode.iHeight );
 		if (mode.iScale == 0) mode = NativeMode();
@@ -143,11 +133,9 @@ ScreenMode StepScreenMode( int iResStep, int iScaleStep ) {
 void SetScreenMode( const ScreenMode &mode ) {
 	s_mode = mode;
 	ApplyHD();
-	DWORD dw[3] = { (DWORD) mode.iWidth, (DWORD) mode.iHeight, (DWORD) mode.iScale };
-	static const char *names[3] = { "ScreenWidth", "ScreenHeight", "ScreenScale" };
-	HKEY hkey = OpenSettingsKey();
-	for (int i = 0; i < 3; i++) RegSetValueEx( hkey, names[i], 0, REG_DWORD, (BYTE *) &dw[i], sizeof(DWORD) );
-	RegCloseKey( hkey );
+	SetSetting( "ScreenWidth", mode.iWidth );
+	SetSetting( "ScreenHeight", mode.iHeight );
+	SetSetting( "ScreenScale", mode.iScale );
 }
 
 bool GetHDCharacters() {
@@ -157,8 +145,5 @@ bool GetHDCharacters() {
 void SetHDCharacters( bool bOn ) {
 	s_bHDCharacters = bOn;
 	ApplyHD();
-	DWORD dw = bOn ? 1 : 0;
-	HKEY hkey = OpenSettingsKey();
-	RegSetValueEx( hkey, "HDCharacters", 0, REG_DWORD, (BYTE *) &dw, sizeof(DWORD) );
-	RegCloseKey( hkey );
+	SetSetting( "HDCharacters", bOn ? 1 : 0 );
 }

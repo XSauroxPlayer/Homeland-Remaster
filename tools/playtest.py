@@ -1,7 +1,15 @@
 """Launch the game, start a new game, close the opening talk, run actions, kill the game.
 
     python -I tools/playtest.py [--exe run/HomelandD.exe] [--screen 960x540]
-                                [--dump PREFIX] [--gap 5] [--quickload | --setup] [action ...]
+                                [--dump PREFIX] [--gap 5] [--quickload | --setup]
+                                [--ini FILE] [--visible] [action ...]
+
+The game runs on a desktop of its own that is never shown (CreateDesktop, as the
+ports' deskrun does): it does not cover the screen, take the keyboard or clip the
+mouse, so the user can keep working. It is silent (HOMELAND_MUTE=1: no sound card)
+and has its own settings (HOMELAND_INI): run/playtest.ini, made anew each run
+unless --ini names a file to keep. --visible runs it on the user's desktop instead.
+The game is in a job object: it ends with this script.
 
 --quickload starts from the setup screen's QuickLoad (run/quicksave) instead of a new game;
 --setup runs the actions on the setup screen itself (IDC_VIEWINTRO 157, IDC_EXIT 159).
@@ -23,17 +31,18 @@ Actions, `--gap` seconds apart (control ids from src/resource.h):
     x,y             mouse click posted to the smallest window under that screen point.
                     Clicks on the right HUD panel buttons do nothing: use keys.
     wait:<s>        extra pause.
-    shot:<file>     screenshot of the game window as shown on screen (PIL ImageGrab).
+    shot:<file>     PrintWindow capture of the main window (child windows included).
     windows         log every visible game window with id, class and rect.
 
 New game: BN_CLICKED to IDC_NEWGAME 155, IDC_PLUS_STR 163 x10, IDC_OK 160.
 Opening talk: WM_COMMAND IDC_TRADE (1121) gives "Not a Store", whose OK closes both.
 """
-import argparse, ctypes, os, subprocess, sys, time
+import argparse, ctypes, os, sys, time
 from ctypes import wintypes
 from pathlib import Path
 
 u = ctypes.windll.user32
+k32 = ctypes.WinDLL("kernel32", use_last_error=True)
 WNDENUM = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
 WM_COMMAND, WM_KEYDOWN, WM_KEYUP = 0x0111, 0x0100, 0x0101
 WM_MOUSEMOVE, WM_LBUTTONDOWN, WM_LBUTTONUP = 0x0200, 0x0201, 0x0202
@@ -74,6 +83,104 @@ def with_id(pid, cid):
 
 def click(h):
     u.PostMessageW(u.GetParent(h), WM_COMMAND, u.GetDlgCtrlID(h), h)  # BN_CLICKED = 0
+
+
+class STARTUPINFO(ctypes.Structure):
+    _fields_ = [("cb", wintypes.DWORD), ("lpReserved", wintypes.LPWSTR), ("lpDesktop", wintypes.LPWSTR),
+                ("lpTitle", wintypes.LPWSTR), ("dwX", wintypes.DWORD), ("dwY", wintypes.DWORD),
+                ("dwXSize", wintypes.DWORD), ("dwYSize", wintypes.DWORD), ("dwXCountChars", wintypes.DWORD),
+                ("dwYCountChars", wintypes.DWORD), ("dwFillAttribute", wintypes.DWORD),
+                ("dwFlags", wintypes.DWORD), ("wShowWindow", wintypes.WORD), ("cbReserved2", wintypes.WORD),
+                ("lpReserved2", ctypes.c_void_p), ("hStdInput", wintypes.HANDLE),
+                ("hStdOutput", wintypes.HANDLE), ("hStdError", wintypes.HANDLE)]
+
+
+class PROCESS_INFORMATION(ctypes.Structure):
+    _fields_ = [("hProcess", wintypes.HANDLE), ("hThread", wintypes.HANDLE),
+                ("dwProcessId", wintypes.DWORD), ("dwThreadId", wintypes.DWORD)]
+
+
+class JOBOBJECT_EXTENDED_LIMIT_INFORMATION(ctypes.Structure):
+    _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64),
+                ("LimitFlags", wintypes.DWORD), ("MinimumWorkingSetSize", ctypes.c_size_t),
+                ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", wintypes.DWORD),
+                ("Affinity", ctypes.c_size_t), ("PriorityClass", wintypes.DWORD),
+                ("SchedulingClass", wintypes.DWORD), ("IoInfo", ctypes.c_uint64 * 6),
+                ("ProcessMemoryLimit", ctypes.c_size_t), ("JobMemoryLimit", ctypes.c_size_t),
+                ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+
+
+k32.CreateJobObjectW.restype = k32.OpenProcess.restype = wintypes.HANDLE
+u.CreateDesktopW.restype = wintypes.HANDLE
+u.CreateDesktopW.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR, ctypes.c_void_p, wintypes.DWORD,
+                             wintypes.DWORD, ctypes.c_void_p]
+u.SetThreadDesktop.argtypes = [wintypes.HANDLE]
+k32.WaitForSingleObject.argtypes = k32.TerminateProcess.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+k32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+k32.ResumeThread.argtypes = [wintypes.HANDLE]
+k32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+
+
+class Game:
+    """The game started with CreateProcess, on a hidden desktop unless visible, in a
+    job that ends it when this script ends."""
+
+    def __init__(self, exe, visible):
+        si = STARTUPINFO(cb=ctypes.sizeof(STARTUPINFO))
+        if not visible:
+            name = f"homeland_test_{os.getpid()}"
+            self.desk = u.CreateDesktopW(name, None, None, 0, 0x10000000, None)  # GENERIC_ALL
+            if not self.desk:
+                raise OSError(f"CreateDesktop failed: {ctypes.get_last_error()}")
+            # this thread has no windows: it moves to the test desktop, where
+            # EnumWindows, FindWindow and PrintWindow then see the game
+            if not u.SetThreadDesktop(self.desk):
+                raise OSError("SetThreadDesktop failed")
+            si.lpDesktop = "WinSta0\\" + name
+        self.job = k32.CreateJobObjectW(None, None)
+        lim = JOBOBJECT_EXTENDED_LIMIT_INFORMATION(LimitFlags=0x2000)  # KILL_ON_JOB_CLOSE
+        k32.SetInformationJobObject(self.job, 9, ctypes.byref(lim), ctypes.sizeof(lim))
+        pi = PROCESS_INFORMATION()
+        cmd = ctypes.create_unicode_buffer(f'"{exe}"')
+        if not k32.CreateProcessW(None, cmd, None, None, False, 4, None, str(exe.parent),  # CREATE_SUSPENDED
+                                  ctypes.byref(si), ctypes.byref(pi)):
+            raise OSError(f"CreateProcess failed: {ctypes.get_last_error()}")
+        k32.AssignProcessToJobObject(self.job, pi.hProcess)
+        k32.ResumeThread(pi.hThread)
+        self.proc, self.pid, self.returncode = pi.hProcess, pi.dwProcessId, None
+
+    def poll(self):
+        if k32.WaitForSingleObject(self.proc, 0) == 0:
+            code = wintypes.DWORD()
+            k32.GetExitCodeProcess(self.proc, ctypes.byref(code))
+            self.returncode = code.value
+        return self.returncode
+
+    def kill(self):
+        k32.TerminateProcess(self.proc, 1)
+        k32.WaitForSingleObject(self.proc, 5000)
+
+
+def print_window(h, path):
+    from PIL import Image
+    r = rect(h); w, ht = r.right - r.left, r.bottom - r.top
+    g = ctypes.windll.gdi32
+    g.CreateCompatibleDC.restype = g.CreateDIBSection.restype = g.SelectObject.restype = wintypes.HANDLE
+    g.SelectObject.argtypes = [wintypes.HANDLE] * 2
+    g.CreateDIBSection.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.UINT,
+                                   ctypes.POINTER(ctypes.c_void_p), wintypes.HANDLE, wintypes.DWORD]
+    g.DeleteObject.argtypes = g.DeleteDC.argtypes = [wintypes.HANDLE]
+    u.PrintWindow.argtypes = [wintypes.HWND, wintypes.HANDLE, wintypes.UINT]
+    dc = g.CreateCompatibleDC(None)
+    bi = (ctypes.c_int32 * 10)(40, w, -ht, 1 | (32 << 16), 0, 0, 0, 0, 0, 0)
+    bits = ctypes.c_void_p()
+    bmp = g.CreateDIBSection(dc, bi, 0, ctypes.byref(bits), None, 0)
+    old = g.SelectObject(dc, bmp)
+    ok = u.PrintWindow(h, dc, 2)  # PW_RENDERFULLCONTENT
+    if ok:
+        Image.frombuffer("RGB", (w, ht), ctypes.string_at(bits, w * ht * 4), "raw", "BGRX", 0, 1).save(path)
+    g.SelectObject(dc, old); g.DeleteObject(bmp); g.DeleteDC(dc)
+    return ok
 
 
 def wait_for(what, timeout):
@@ -163,9 +270,8 @@ def act(pid, frame, a):
     elif a.startswith("wait:"):
         time.sleep(float(a[5:]))
     elif a.startswith("shot:"):
-        from PIL import ImageGrab
-        r = rect(frame)
-        ImageGrab.grab((r.left, r.top, r.right, r.bottom), all_screens=True).save(a[5:])
+        if not print_window(frame, a[5:]):
+            a += " FAILED"
     elif a == "windows":
         for h in windows(pid):
             r = rect(h)
@@ -196,15 +302,22 @@ def main():
     ap.add_argument("--gap", type=float, default=5)
     ap.add_argument("--quickload", action="store_true")
     ap.add_argument("--setup", action="store_true")
+    ap.add_argument("--ini", help="settings file to use and keep (default: a new run/playtest.ini)")
+    ap.add_argument("--visible", action="store_true", help="run on the user's desktop")
     ap.add_argument("actions", nargs="*")
     args = ap.parse_args()
-    env = dict(os.environ)
+    env = os.environ  # CreateProcess passes ours on
     if args.screen:
         env["HOMELAND_SCREEN"] = args.screen
     if args.dump:
         env["HOMELAND_FRAMEDUMP"] = args.dump
     exe = Path(args.exe).resolve()
-    p = subprocess.Popen([str(exe)], cwd=exe.parent, env=env)
+    ini = Path(args.ini).resolve() if args.ini else exe.parent / "playtest.ini"
+    if not args.ini:
+        ini.unlink(missing_ok=True)
+    env["HOMELAND_INI"] = str(ini)
+    env["HOMELAND_MUTE"] = "1"
+    p = Game(exe, args.visible)
     log(f"pid {p.pid}")
     try:
         if args.setup:

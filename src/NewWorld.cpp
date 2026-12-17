@@ -108,17 +108,7 @@ int CNewWorld::CheckPath()
 		return 0;
 	}
 
-	CString strSection       = "SOFTWARE\\DragonLore\\Homeland";
-	CString strStringItem    = "Path";
- 
-	HKEY hkey;
-	hkey = OpenSettingsKey();
-
-	unsigned long vnum = m_Path.GetLength()+1;
-	unsigned char *path = (unsigned char *) LPCTSTR( m_Path );
-	RegSetValueEx( hkey, strStringItem, 0, REG_SZ, path, vnum );
-	RegCloseKey( hkey );
-
+	// the original also saved it as the registry "Path"; see Settings.h
 	pMainFrame->base_dir = m_Path; // + CString( "\\" );;
 	return 1;
 }

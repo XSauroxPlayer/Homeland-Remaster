@@ -35,19 +35,10 @@ static int iCDCheck;
 int CheckForFile( CString &szFile ) {
 	CString szAvi = GetMainFrame()->base_dir + CString("\\") + szFile;
 	CFileFind FindFile;
-	unsigned char sSrcDir[4096];
 	int iFoundFile = FindFile.FindFile( LPCTSTR( szAvi ), 0 );
 	if (!iFoundFile) {
 		// lets try to find the installation CD
-		HKEY hkey;
-		DWORD iType;
-		CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-		hkey = OpenSettingsKey();
-
-		unsigned long vnum = 4096;
-		RegQueryValueEx( hkey, "SrcDir", NULL, &iType, sSrcDir, &vnum );
-		RegCloseKey( hkey );
-		CString szPath( sSrcDir );
+		CString szPath = GetSettingString( "SrcDir" );
 		CString szDir = CString("\\");
 		if (szPath.GetLength() > 0 && szPath[ szPath.GetLength()-1 ] == '\\') szDir = CString("");
 		szAvi = szPath + szDir + szFile;
@@ -288,21 +279,10 @@ CSetupWnd::CSetupWnd( const int &iFullScreen, const int &iSaveOn, const int &iOK
 	*/
 	//m_pFlipWnd = NULL;
 
-	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-	HKEY hkey;
-	hkey = OpenSettingsKey();
-	DWORD iType = REG_DWORD;
-	unsigned long vnum = 4;
-	RegQueryValueEx( hkey, "Sound", 0, &iType, (BYTE *) &CDSound::m_iVolume, &vnum );
-	RegCloseKey( hkey );
+	CDSound::m_iVolume = GetSetting( "Sound" );
 	SetSoundLevel( CDSound::m_iVolume );
 
-	strSection = CString("SOFTWARE\\DragonLore\\Homeland");
-	hkey = OpenSettingsKey();
-	iType = REG_DWORD;
-	vnum = 4;
-	RegQueryValueEx( hkey, "Midi", 0, &iType, (BYTE *) &(CMIDIStream::m_iVolume), &vnum );
-	RegCloseKey( hkey );
+	CMIDIStream::m_iVolume = GetSetting( "Midi" );
 	SetMusicLevel( CMIDIStream::m_iVolume );
 
 }
@@ -483,23 +463,12 @@ void CSetupWnd::OnPaint()
 		if (iFilesThere) iFilesThere = CheckForFile( CString("Final.avi") );
 		if (!iFilesThere) {
 			// lets try to find the installation CD
-			HKEY hkey;
-			DWORD iType;
-			CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-			hkey = OpenSettingsKey();
-
-			unsigned long vnum = 4096;
-			unsigned char sSrcDir[4096];
-			RegQueryValueEx( hkey, "SrcDir", NULL, &iType, sSrcDir, &vnum );
-
-			vnum = 4;
-			int Demo = 0;
-			RegQueryValueEx( hkey, "Demo", NULL, &iType, (unsigned char *) &Demo, &vnum );
-			RegCloseKey( hkey );
+			CString sSrcDir = GetSettingString( "SrcDir" );
+			int Demo = GetSetting( "Demo" );
 
 			if (!Demo) {
 				CString szMsg;
-				szMsg.Format("Not all files were found locally.  Please insert the Homeland CD in %s and restart Homeland.", sSrcDir );
+				szMsg.Format("Not all files were found locally.  Please insert the Homeland CD in %s and restart Homeland.", (LPCTSTR) sSrcDir );
 				DDMessageBox( szMsg ); 
 				EndModalLoop( IDCANCEL );
 				return;
@@ -662,19 +631,7 @@ void CSetupWnd::OnSound()
 	else m_Sound.LoadBitmaps( IDB_SOUNDOFF_NORM, IDB_SOUNDOFF_MOUSE );
 	m_Sound.DrawItem( NULL );
 
-	// Update Registry Values
-	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-
-	HKEY hkey;
-	hkey = OpenSettingsKey();
-
-	unsigned long vnum = 4;
-	DWORD iType = REG_DWORD;
-
-	RegSetValueEx( hkey, "Sound", 0, iType, (CONST BYTE *) &CDSound::m_bSoundOn, 4 );
-
-	RegCloseKey( hkey );
-
+	SetSetting( "Sound", CDSound::m_bSoundOn );
 }
 
 int CSetupWnd::SetSoundLevel( const int &iLevel ) {
@@ -689,14 +646,7 @@ int CSetupWnd::SetSoundLevel( const int &iLevel ) {
 	//else m_Sound.LoadBitmaps( IDB_SOUNDOFF_NORM, IDB_SOUNDOFF_MOUSE );
 	//m_Sound.DrawItem( NULL );
 
-	// Update Registry Values
-	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-	HKEY hkey;
-	hkey = OpenSettingsKey();
-	unsigned long vnum = 4;
-	DWORD iType = REG_DWORD;
-	RegSetValueEx( hkey, "Sound", 0, iType, (CONST BYTE *) &CDSound::m_iVolume, 4 );
-	RegCloseKey( hkey );
+	SetSetting( "Sound", CDSound::m_iVolume );
 
 	if (!m_iFullScreen)
 		if (m_SoundBar.m_hWnd != NULL) m_SoundBar.SetVal( iLevel );
@@ -714,18 +664,7 @@ void CSetupWnd::OnMusic()
 	else m_Music.LoadBitmaps( IDB_MUSICOFF_NORM, IDB_MUSICOFF_MOUSE );
 	m_Music.DrawItem( NULL );
 
-	// Update Registry Values
-	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-
-	HKEY hkey;
-	hkey = OpenSettingsKey();
-
-	unsigned long vnum = 4;
-	DWORD iType = REG_DWORD;
-
-	RegSetValueEx( hkey, "Midi", 0, iType, (CONST BYTE *) &(pMainFrame->midi_on), 4 );
-
-	RegCloseKey( hkey );
+	SetSetting( "Midi", pMainFrame->midi_on );
 }
 
 int CSetupWnd::SetMusicLevel( const int &iLevel ) {
@@ -738,14 +677,7 @@ int CSetupWnd::SetMusicLevel( const int &iLevel ) {
 	//else m_Music.LoadBitmaps( IDB_MUSICOFF_NORM, IDB_MUSICOFF_MOUSE );
 	//m_Music.DrawItem( NULL );
 
-	// Update Registry Values
-	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-	HKEY hkey;
-	hkey = OpenSettingsKey();
-	unsigned long vnum = 4;
-	DWORD iType = REG_DWORD;
-	RegSetValueEx( hkey, "Midi", 0, iType, (CONST BYTE *) &(CMIDIStream::m_iVolume), 4 );
-	RegCloseKey( hkey );
+	SetSetting( "Midi", CMIDIStream::m_iVolume );
 
 	if (!m_iFullScreen)
 		if (m_MusicBar.m_hWnd != NULL) m_MusicBar.SetVal( iLevel );

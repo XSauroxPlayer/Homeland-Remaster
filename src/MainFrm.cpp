@@ -466,20 +466,10 @@ CMainFrame::~CMainFrame()
 	if (m_pDialog != NULL) delete m_pDialog;
 
 	/*
-	// Update Registry Values
-	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-
-	HKEY hkey;
-	hkey = OpenSettingsKey();
-
-	unsigned long vnum = 4;
-	DWORD iType = REG_DWORD;
-
-	RegSetValueEx( hkey, "Sound", 0, iType, (CONST BYTE *) &CDSound::m_bSoundOn, 4 );
-	RegSetValueEx( hkey, "Midi", 0, iType, (CONST BYTE *) &midi_on, 4 );
-	RegSetValueEx( hkey, "Windows", 0, iType, (CONST BYTE *) &screen_mode, 4 );
-
-	RegCloseKey( hkey );
+	// Update the settings
+	SetSetting( "Sound", CDSound::m_bSoundOn );
+	SetSetting( "Midi", midi_on );
+	SetSetting( "Windows", screen_mode );
 	*/
 
 }
@@ -526,37 +516,18 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	which_saved = 0;
 	last_loaded = 0;
 
-	CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-
-	HKEY hkey;
-	DWORD iType;
-	hkey = OpenSettingsKey();
-
-	unsigned long vnum;
-	BYTE BBuild[4];
-	vnum = 4;
-	if ( RegQueryValueEx( hkey, "Sound", NULL, &iType, BBuild, &vnum ) == ERROR_SUCCESS) {
-		CDSound::m_iVolume = (int) BBuild[0];
-		CDSound::m_bSoundOn = (CDSound::m_iVolume > 0);
-	}
+	// settings: Homeland.ini, see Settings.h
+	CDSound::m_iVolume = GetSetting( "Sound" ) & 0xFF;
+	CDSound::m_bSoundOn = (CDSound::m_iVolume > 0);
 	for (i=0; i<11; i++) {
 		CDSound::m_VolMult[i] = -pow( 10.0, (14-i) * 0.3 );
 	}
-	if ( RegQueryValueEx( hkey, "Midi", NULL, &iType, BBuild, &vnum ) == ERROR_SUCCESS) {
-		CMIDIStream::m_iVolume = (int) BBuild[0];
-		midi_on = (CMIDIStream::m_iVolume > 0);
-	}
-	if ( RegQueryValueEx( hkey, "Windows", NULL, &iType, BBuild, &vnum ) == ERROR_SUCCESS) {
-		screen_mode = (int) BBuild[0];
-	}
+	CMIDIStream::m_iVolume = GetSetting( "Midi" ) & 0xFF;
+	midi_on = (CMIDIStream::m_iVolume > 0);
+	screen_mode = GetSetting( "Windows" ) & 0xFF;
 
-	if ( RegQueryValueEx( hkey, "Build", NULL, &iType, BBuild, &vnum ) == ERROR_SUCCESS) {
-		m_iBuildEver = (int) BBuild[0];
-        if (m_iBuildEver) screen_mode = m_iBuildEver;
-	}
-
-	RegCloseKey( hkey );
-
+	m_iBuildEver = GetSetting( "Build" ) & 0xFF;
+	if (m_iBuildEver) screen_mode = m_iBuildEver;
 
 	base_dir = GetGameDir();  // was the registry "Path" value, see Settings.h
 /*
@@ -2107,31 +2078,22 @@ int CMainFrame::PlayMovie( CString szFile, int iSound, int iIgnoreMissing ) {
 		iDone = 1;
 		CString szAvi = base_dir + CString("\\") + szFile;
 		CFileFind FindFile;
-		unsigned char sSrcDir[4096];
+		CString sSrcDir;
 		int iFoundFile = FindFile.FindFile( LPCTSTR( szAvi ), 0 );
 		if (!iFoundFile && !iIgnoreMissing) {
 			// lets try to find the installation CD
-			HKEY hkey;
-			DWORD iType;
-			CString strSection = "SOFTWARE\\DragonLore\\Homeland";
-			hkey = OpenSettingsKey();
-
-			unsigned long vnum = 4096;
-			RegQueryValueEx( hkey, "SrcDir", NULL, &iType, sSrcDir, &vnum );
-			RegCloseKey( hkey );
+			sSrcDir = GetSettingString( "SrcDir" );
 			CString szPath( sSrcDir );
 			CString szDir = CString("\\");
 			if (szPath.GetLength() > 0 && szPath[ szPath.GetLength()-1 ] == '\\') szDir = CString("");
 			szAvi = szPath + szDir + szFile;
 			iFoundFile = FindFile.FindFile( LPCTSTR( szAvi ), 0 );
-		} else {
-			sSrcDir[0] = '\0';
 		}
-		szMovieLoc = CString( sSrcDir );
+		szMovieLoc = sSrcDir;
 		if (iFoundFile) {
 			if (m_lpasMovie != NULL) return 0;
 
-			if (iSound) {
+			if (iSound && m_pDirectSound != NULL) {
 				m_lpasMovie = new CAviSurfaceWithSound( LPCTSTR( szAvi ), 
 					m_pDirectDraw, 
 					m_pDirectSound,
