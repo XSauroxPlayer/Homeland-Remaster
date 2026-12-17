@@ -881,8 +881,8 @@ void CInventory::OnLButtonDown(UINT nFlags, CPoint point)
 			}
 
 			if (pToBag == pFromBag) {
-				m_pMoveItem->m_iInventoryNum = iWhich;
-				pInv->m_pItem[ iWhich ] = m_pMoveItem;
+				m_pMoveItem->m_iInventoryNum = iWhich;  // -1 (no slot under the mouse): SetItems finds one
+				if (iWhich >= 0) pInv->m_pItem[ iWhich ] = m_pMoveItem;  // was written at [-1] too
 			} else if (pToBag != NULL && pFromBag != NULL) {
 				int iAmount;
 				if ((iAmount = CanAddItem( m_pMoveItem, pToBag )) > 0 ) {
