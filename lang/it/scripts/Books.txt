@@ -1,0 +1,627 @@
+== CHILD_PROPHET#1
+Dagli scritti della Profetessa Bambina, Dianna, viene quanto segue:$LINE $LINE Dove un esercito di dita gelate si protende invano verso il sole che rinnova, $LINE nel monumento sfarzoso di una terra un tempo grande, $LINE la Pietra dal Cielo sarà.$LINE $LINE Lungo il sentiero sigillato dalla magia e per la magia,$LINE la Pietra della Follia sarà.$LINE $LINE Oltre una porta segnata dalla Fame,$LINE la Pietra della Carestia sarà.$LINE $LINE Custodita dagli eserciti di una terra morta da tempo,$LINE la Pietra della Notte sarà.$LINE $LINE
+
+== CHILD_PROPHET>1
+Chiudi il libro.
+
+== STONE_OF_NIGHT#1
+La Pietra della Notte$LINE -- Vol. IV del Libro di Ghiraldes sui Misteriosi Manufatti del Nostro Regno$LINE
+
+== STONE_OF_NIGHT#2
+Il libro sembra diviso in varie sezioni, ciascuna dedicata a un diverso aspetto della Pietra della Notte. Comincia dall'origine della Pietra, poi ne segue il percorso dalle mani di re Feston fino ai Profeti Bambini, e si chiude con le proprietà della Pietra.
+
+== STONE_OF_NIGHT_OPTIONS>1
+Chiudi il libro.
+
+== STONE_OF_NIGHT_OPTIONS>2
+Proprietà della Pietra della Notte.
+
+== STONE_OF_NIGHT_OPTIONS>3
+I Profeti Bambini.
+
+== STONE_OF_NIGHT_OPTIONS>4
+Re Feston.
+
+== STONE_OF_NIGHT_OPTIONS>5
+Origine della Pietra della Notte.
+
+== STONE_OF_NIGHT_ORIGIN#1
+La Pietra della Notte apparve per la prima volta in questo mondo nel Regno di Surcross, nella notte della Vigilia della Resa. Il suo arrivo fu quanto mai provvidenziale per i Surcross, perché venne dal cielo avvolta dalle fiamme, sibilando nella notte, e si schiantò nei campi occupati dall'esercito dei soldati Klaxon che assediava la città, aprendo nella terra una buca così grande da contenere due cavalli uno sopra l'altro. I Klaxon lo presero come un segno e fuggirono nella notte, benché i Surcross fossero vicini alla sconfitta. Da vero re, re Feston proclamò che quello era l'intervento divino che aveva invocato, e fece costruire un nuovo trono con la pietra come base. $LINE
+
+== STONE_OF_NIGHT_FESTON#1
+Forse come punizione per la pretesa di re Feston di un intervento divino, o forse come prezzo della vittoria, il re cominciò a deperire. Sembrò colpito da un male che lo consumava, nel corpo e nella mente. Benché fosse stato, nel migliore dei casi, un sovrano inetto, i crimini commessi contro il suo stesso popolo negli anni del declino hanno fatto cadere in disuso il nome Feston in tutto il paese. Alcuni accusarono la strana oscurità della Pietra della Notte di aver rubato la salute a Feston, ma, non volendo consegnare ad altri un potere sconosciuto, il figlio di Feston, Festval, fece rinchiudere la Pietra. Per anni il suo nascondiglio fu la Rocca di StoneYard, e in quegli anni il paese patì prima la siccità, poi la peste. A quel punto Festval fece consegnare la Pietra alla Rocca dei Maghi, sperando almeno di passare il problema a qualcun altro. Lì ne furono scoperte le strane proprietà, di cui si parlerà in un'altra sezione. Infine la pietra fu rubata da un gruppo di Maghi che si facevano chiamare i Profeti Bambini. Non risulta che sia stato fatto alcun uso della Pietra della Notte, e la sua storia da quel momento in poi è sconosciuta. $LINE
+
+== STONE_OF_NIGHT_CHILD#1
+Dagli scritti della Profetessa Dianna, una dei rapitori della Pietra, si possono ricavare alcune informazioni su dove si trovi la Pietra. Sembra che la pietra sia in certe rovine, custodita da tre serie di porte o di trappole. Sembra che le rovine debbano trovarsi in una foresta morta. Molte foreste furono perlustrate, ma ora si pensa che il passo si riferisca a un tempo futuro, in cui una città oggi fiorente sarà ridotta in rovina.$LINE
+
+== STONE_OF_NIGHT_PROPERTIES#1
+Queste proprietà furono raccolte dai Maghi della Rocca dei Maghi nel tempo prima che cominciassero le Guerre. La Pietra della Notte deve il suo nome al semplice fatto che il suo colore è un nero così profondo da sembrare un vuoto. La sua superficie non riflette alcuna luce, anzi sembra assorbirla. Nessuno riuscì a staccarne frammenti, né il fuoco sembrava scaldarla o il freddo gelarla. Quando si usava la magia in sua presenza, chi la usava sembrava percepire una vaga sensazione proveniente dalla pietra, ma niente di più.
+
+== PRESERVATION#1
+Sull'Incantesimo di Conservazione$LINE $LINE La chiave dell'incantesimo di conservazione è la stabilità. Ecco perché non è mai stato usato con successo... l'incantesimo NON si può usare su un oggetto specifico. La Conservazione si può usare solo su una zona. Scoperta questa chiave, fu semplice allestire questa biblioteca nelle rovine sotterranee e custodirvi le informazioni necessarie perché il Bambino Perduto ritorni ancora una volta. L'incantesimo di Conservazione è stato lanciato sull'intera biblioteca da un'intera decamara di maghi. Ora possiamo riposare in pace, sapendo che il Bambino Perduto avrà il sapere che gli serve.
+
+== PRESERVATION>1
+Parla al libro
+
+== PRESERVATION>2
+Chiudi il libro.
+
+== DIARY_OF_MAGLIUS#1
+Giorno della Clausura - Ora che ci siamo sigillati qui dentro, mi sembra giusto cominciare un registro della mia nuova vita. In fondo non c'è molto altro da fare, se non sperimentare e tenere registri. Anche se sappiamo di dover conservare questa biblioteca per il ritorno del Bambino Perduto, spero che non impazziremo per la spaventosa monotonia di tutto questo. Come medico capo, cercherò di prendere appunti su quanto bene sopravvivono gli umani intrappolati sottoterra. $LINE $LINE
+
+== DIARY_OF_MAGLIUS#2
+Giorno 7 - Tutto procede bene. È emerso un interessante effetto collaterale dell'incantesimo di conservazione. A quanto pare non abbiamo più bisogno di cibo né di bevande (o forse ne abbiamo un bisogno molto ridotto). Mi chiedo se questo significhi anche che non invecchieremo. Sarebbe sperare troppo di poter essere ancora vivo quando tornerà il Bambino Perduto! $LINE $LINE
+
+== DIARY_OF_MAGLIUS#3
+Giorno 14 - Già ogni tanto gli animi si accendono. Senza dover nemmeno svolgere la banale funzione di mangiare, non abbiamo neanche una routine che ci impedisca di impazzire dalla clausura. Brocillius fa del suo meglio per mantenere l'ordine. Sta stabilendo un programma di esperimenti... cerca di tenere occupata la mente di tutti. $LINE $LINE
+
+== DIARY_OF_MAGLIUS#4
+Giorno 30 - Tragedia! Non è chiaro cosa sia andato storto, ma Maglius e diversi suoi collaboratori sono morti in un esperimento finito male! Seppelliremo Maglius e gli altri di sotto, vicino alla Pietra, la cui sicurezza era il loro unico desiderio in vita. $LINE $LINE
+
+== DIARY_OF_MAGLIUS#5
+Giorno 33 - Altre follie. Qualcuno comincia a credere di sentire rumori nella cripta di sotto. Un'altra stranezza... Braccus, proprio lui, sembra l'unico a non diventare irrequieto. Ma del resto ho sempre pensato che Braccus fosse un po' matto già di suo. Quel suo carattere si infiamma così in fretta e così spesso. $LINE $LINE
+
+== DIARY_OF_MAGLIUS#6
+Giorno 35 - Altre morti. Convinto che nella cripta stesse succedendo qualcosa, un gruppo... anzi, una folla, è scesa a indagare. Con la mente annebbiata, hanno fatto scattare le loro stesse protezioni, e la magia scatenata li ha uccisi. Quelli di noi rimasti hanno fatto il possibile per conservare la cripta con mezzi meno magici, e hanno seppellito i corpi come hanno potuto. $LINE $LINE
+
+== DIARY_OF_MAGLIUS#7
+Giorno 40 - Ora so di essere pazzo. Di notte potrei giurare di sentire rumori dalla cripta di sotto! $LINE $LINE
+
+== DIARY_OF_MAGLIUS#8
+Giorno 45 - A quanto pare non ero pazzo... anche se vorrei esserlo. Pur capendone la necessità, sembra che questo incantesimo di Conservazione ci abbia MALEDETTI. Quelli che sono morti camminano ancora: i loro corpi sono in qualche modo ancora animati dalla vita, anche se la loro mente è distrutta, e alcuni sono stati scarnificati fino all'osso dagli incantesimi letali in cui si sono imbattuti. Possiamo solo compatirli e tenerli rinchiusi lontano da noi. Eppure Braccus sembra l'unico a non sobbalzare alla propria ombra. Ha una straordinaria forza di volontà... o una follia tutta sua. $LINE $LINE
+
+== DIARY_OF_MAGLIUS#9
+Giorno 60 - Temo che non resisterò ancora a lungo. Difficile credere che due lune fa speravo di vivere abbastanza da vedere il ritorno del Bambino Perduto. Ora penso solo a morire, e lo desidero ardentemente! Ma temo che il riposo eterno non sarà mai mio. $LINE $LINE
+
+== DIARY_OF_MAGLIUS#10
+Giorno 61 - Ho scoperto il segreto di Braccus! Lui [macchia] forza [macchia] e [macchia] dalla cripta!
+
+== DIARY_OF_MAGLIUS>1
+Parla al libro
+
+== DIARY_OF_MAGLIUS>2
+Chiudi il libro.
+
+== SONG_MY_EYES#1
+Attraverso i miei occhi $LINE (del Poeta Alderand) $LINE $LINE In te stesso non vedi $LINE niente che valga, $LINE e mi spieghi perché $LINE nessuno potrebbe amarti; $LINE $LINE Col cuore malato, e smarrito, $LINE la tua vita ti sembra vuota, $LINE tutt'intorno la Notte, $LINE perché nessun altro veda; $LINE $LINE Ma se potessi vedere $LINE te stesso con i miei occhi, $LINE allora sapresti, $LINE e ti ameresti anche tu. $LINE $LINE
+
+== SONG_MY_EYES>1
+Parla al libro
+
+== SONG_MY_EYES>2
+Chiudi il libro.
+
+== SONG_WOL#1
+Copia del testo di "Maghi della Luce" $LINE Si crede che questo brano sia stato scritto da un abitante del regno perduto di Alderheim, mentre la sua città moriva. Segna la fine di questo grande regno e la sua storia tragica. $LINE $LINE
+
+== SONG_WOL#2
+Il Sole è calato, la Notte è iniziata, $LINE il Debole cadrà, il Forte fuggirà, $LINE e le Ombre in se stesse si nasconderanno; $LINE i Fuochi ardono, tengono lontana la notte, $LINE un riparo di luce che si va spegnendo, $LINE oh, gli Oscuri sono forti, stanotte cacciano per uccidere. $LINE $LINE Oh, gli Oscuri sono venuti, tornano ancora una volta. $LINE Ma il Re del Popolo è morto $LINE e i suoi Maghi sono tutti fuggiti. $LINE E ogni uomo sa che stanotte è giunta la sua notte. $LINE Ma con la spada in pugno $LINE combatte per l'Uomo, $LINE mentre tutto l'Inferno attacca come uno solo. $LINE $LINE La scena è pronta, il sipario si alza; $LINE ti riempiono le orecchie di menzogne senza voce. $LINE La loro risata silenziosa, un grido di scherno, $LINE ti ruberanno l'anima e divoreranno la mente. $LINE Oh, la luce, la Verità, la certezza, Nemica dell'Oscurità; $LINE e il nostro nemico sa quando attaccare, presto tornerà. $LINE $LINE Maghi della Luce, dove siete ora? $LINE Maghi della Luce, venite a mostrarci come $LINE tenere lontana l'oscurità, come superare la Notte. $LINE Dio vi ha dato il potere di combatterli, il potere della Luce! $LINE $LINE $LINE
+
+== SONG_WOL#3
+Note sul testo: in realtà questo brano racconta come i maghi furono scacciati dagli abitanti, che avevano paura del loro potere. Così rimasero senza protezione contro le Legioni dell'Oscurità e furono uccisi. I Figli della Luce (come si fanno chiamare) vorrebbero far credere a tutti che questa canzone racconti come i Maghi se ne andarono, fuggendo, quando la città aveva bisogno di loro. Vorrebbero che i loro seguaci credessero che questa canzone testimoni la viltà dei Maghi e non quella di chi teme la magia. -- Maglius
+
+== SONG_WOL>1
+Parla al libro
+
+== SONG_WOL>2
+Chiudi il libro.
+
+== SEWERDESCRIPTION#1
+Le fogne di Mandelin sono giustamente considerate uno dei miracoli della scienza moderna. Sono un meccanismo ben oliato che continuerà a funzionare, e a essere bello, anche se la nostra bella città venisse cancellata dalla faccia della terra (come se POTESSE succedere). Questo manuale vi guiderà passo passo nel funzionamento delle fogne sotto la grande città di Mandelin!
+
+== SEWEROPTIONS>1
+Chiudi il libro.
+
+== SEWEROPTIONS>2
+Il Sentiero delle Luci.
+
+== SEWEROPTIONS>3
+Comando manuale.
+
+== SEWEROPTIONS>4
+Il corso del fiume.
+
+== SEWERRIVER#1
+Com'è evidente, le fogne di Mandelin sono costruite sulle correnti delle sorgenti sotterranee del fiume WhiteWater. La corrente scorre da nord-ovest a sud-est. La bellezza del nostro sistema è che il fiume può seguire due percorsi, che si dividono intorno al centro di controllo principale. Il sistema passa automaticamente da un percorso all'altro, e il percorso inattivo viene pulito automaticamente dagli agenti di pulizia automatici (agenti della scienza indotti magicamente... un miracolo moderno a sé stante). In caso di emergenza, nella sezione nord delle fogne c'è un comando manuale che permette di azionare a mano i controlli della sala di controllo.
+
+== SEWERMANUAL#1
+Il comando manuale è una misura prevista per i casi di emergenza, e siamo orgogliosi di dire che non è mai stato usato. La leva si trova a nord e poi a est della sala di controllo. Per azionare il comando servono due persone. Una deve attraversare il ponte e azionare il comando, facendo alzare il ponte. L'altra non deve attraversare, e poi deve azionare la leva sulla riva, che abbasserà di nuovo il ponte e permetterà alla prima persona di tornare.
+
+== SEWERPATH#1
+Il Sentiero delle Luci, come tutti ben sappiamo, è il percorso seguito durante i cortei funebri dei nostri grandi capi. Le loro bare vengono portate attraverso il bagliore elegante (eppure mesto) delle candele che fiancheggiano il sentiero del ponte, nel sud-est delle fogne. Il corteo scende oltre i magazzini fino alle cripte nascoste. Qui i nostri grandi e nobili capi riposeranno in pace fino alla fine dei tempi.
+
+== NODRAGONS#1
+I Draghi non esistono...$LINE del Mago Sousse$LINE $LINE Non troverai draghi, se ci tieni.$LINE Non li troverai nei cieli sereni.$LINE Non li troverai in una caverna.$LINE Non li troverai nemmeno con la lanterna.$LINE $LINE Non calpesteranno il suolo, neanche per un secondo.$LINE Non li vedrai volare in tondo.$LINE Non sentirai un suono, né forte né profondo.$LINE Non potrai, non saprai, cacciarli in capo al mondo.$LINE $LINE Non cercarli per monte e per prato.$LINE In groppa a un drago nessuno è mai andato.$LINE Hanno trovato il posto più riparato.$LINE Stanno tutti acquattati in un antro celato.$LINE $LINE Ma un giorno, presto, saranno liberi, vedrai.$LINE D'ali i nostri cieli si riempiranno, forse, ormai.$LINE Cuori, anime e occhi vedranno, e lo saprai,$LINE che i Draghi ESISTONO eccome.$LINE
+
+== NODRAGONS>1
+Parla al libro
+
+== NODRAGONS>2
+Chiudi il libro.
+
+== DIARY_OF_BALDUR#1
+Be', è passato più o meno un mese e ho deciso di cominciare un diario. Ho appena inventato un giochino carinissimo per i bambini, per insegnare loro la magia con un piccolo rompicapo fatto di porte e del Cogo'Septem. Un nome curioso, di cui non ho mai trovato l'origine. Cogo'Septem, ossia 'il Settimo Vincolato'... ma ha solo sei facce. Comunque, questo gioco dovrebbe tenerli occupati per un po'. Devono solo mettere il cubo sul supporto giusto, che caricherà il cubo. Poi si può toccare una porta con il cubo per aprirla (un piccolo incantesimo 'Toc-toc'). Ci sono quattro supporti e quattro porte, e ogni supporto corrisponde a una porta diversa. Sarà una specie di corso per principianti su come usare il vero Cogo'Septem e caricarlo con veri incantesimi. $LINE Sono deciso a tenere questo diario.
+
+== DIARY_OF_BALDUR>1
+Parla al libro
+
+== DIARY_OF_BALDUR>2
+Chiudi il libro.
+
+== WIZBOOK#1
+Taumaturgia Teorica $LINE di Kirath OrtLem Bonanle$LINE$LINE
+
+== WIZBOOK1#1
+Sia N il numero di vortici concavi nel semispazio vettorializzato transdimensionalmente. Sia Q un'astrazione elementare di tipo chi della gerarchia vincolata ipergeometricamente. Sia F il declino ambientale della coesione di ordine superiore nella fase logaritmica. Allora, combinando le teorie elementari del polimorfismo con la terza legge della termoreplicazione di Sothara, ne consegue che $LINE N # Q ` \F\ 0 [ Q' @ I ]  =  1 $LINE dove I è la costante d'identità taumoselettiva, come definita nel mio ultimo libro, Formule di Ipertrasformazione, 0 è il fattore theta della conseguenza sub-reale, e @ indica il metodo di metariduzione a stabilizzazione polimodulare di Quathor.
+
+== WIZBOOK1>1
+Wow, che roba forte!
+
+== WIZBOOK1>2
+Parla al libro
+
+== WIZBOOK1>3
+Oh, lascia perdere.
+
+== WIZBOOK2#1
+A dire il vero il resto del libro è pieno di simboli magici così oscuri che non possiamo nemmeno stamparli qui, perché il libro sarà anche scritto in quattro dimensioni, ma molti utenti non hanno ancora la scheda grafica adatta! Comunque, non ne capisci un'acca.
+
+== WIZBOOK2>1
+Ne voglio ancora!
+
+== WIZBOOK2>2
+Oh, lascia perdere.
+
+== DOPBOOK#1
+Il libro si intitola 'Il meglio dei due mondi - memorie di un mutaforma'. Lo apri a una pagina a caso e leggi... $LINE "Ma che..."$LINE "Ehi! Cane! Dove sei finito?"$LINE Nessuna risposta.$LINE "Cane! CANE!! Torna qui!!"$LINE Niente.$LINE Sospiro. Pare che sia di nuovo solo.$LINE Mi guardo di nuovo intorno. Vedo solo i campi con gli alberi, e il muro al centro. Questo posto ha qualcosa di... strano. Ma non sembra esserci niente di interessante o di vivo qui intorno. Il muro, forse. Mi avvicino e lo esamino. Mmm. No. A me sembrano mattoni normali. Ma almeno è qualcosa: questi campi sembrano infiniti. $LINE La cosa migliore sarebbe seguire quel muro. Dovrebbe portare da qualche parte. Probabilmente sarà un lungo viaggio, però, perché in lontananza non vedo niente. $LINE $LINE
+
+== DOPBOOK#2
+Mi guardo. Mmm. Gli umanoidi non sono proprio fatti per questo genere di lavoro. Proviamo qualcosa di diverso... mmm... che ne dite di uno di quei felini? Al cane probabilmente piacerebbe un sacco. Sorrido tra me. Ma no, i predatori hanno un'aria troppo aggressiva. Potrebbe attirare il genere sbagliato di attenzioni. Qualcos'altro... tipo un equino... ah, che ne dite di un cervo? Mi sembra una buona idea. Soprattutto per questo terreno. $LINE Mi concentro per un secondo e prendo la forma di un cervo. Spero solo che in questo mondo esista qualcosa del genere. $LINE $LINE
+
+== DOPBOOK#3
+Nella mia nuova forma a quattro zampe mi allontano un po' dal muro, giro a sinistra e comincio a camminare. Mi ci vogliono alcuni minuti per abituarmi ad avere quattro arti per camminare, poi accelero un po', fino a un'andatura che credo di poter tenere comodamente per qualche ora. $LINE
+
+== DOPBOOK>1
+Parla al libro
+
+== DOPBOOK>2
+Chiudi il libro
+
+== DARKNESS#1
+'Oblio'$LINE $LINE Oscurità intorno a te... silenzio... un sonno senza sogni...$LINE Dopo quella che sembra un'eternità, qualcosa ti disturba. Un dolore acuto al collo squarcia il buio. Lentamente riprendi conoscenza...$LINE Ti accorgi del terreno sotto di te... di qualcosa di pesante sulla schiena... del canto di un uccello nelle orecchie...$LINE Lentamente apri un occhio.$LINE Poi l'altro.$LINE Vedi la foresta intorno a te... sembra tutto a posto. Cerchi di alzarti, ma non ci riesci. Il peso sulla schiena... troppo pesante. Girando la testa a fatica, vedi che è un grosso albero. Con tutte le tue forze cerchi di spostarlo... invano.$LINE Ma come sei arrivato qui...? Non riesci a ricordarlo.$LINE E poi, DOVE sei? Non lo sai.$LINE In preda al panico, cerchi di ricordare qualcosa del tuo passato...$LINE $LINE Non ci riesci.$LINE
+
+== DARKNESS>1
+Parla al libro.
+
+== DARKNESS>2
+Metti via il libro.
+
+== STRANGEBOOK#1
+Sulla copertina il libro ha una serie di rune strane. Non riesci proprio a leggerle: sembrano vorticare sotto il tuo sguardo, e formano parole sensate solo con la coda dell'occhio. Poi, quando cerchi di mettere a fuoco la parola, non c'è più. Ti fa girare la testa. Stordito, apri il libro a una pagina a caso verso il centro.$LINE $LINE La pagina è bianca. Non c'è nemmeno il numero di pagina. Che strano.
+
+== STRANGEPAGE>1
+Volta pagina
+
+== STRANGEPAGE>2
+Torna alla pagina precedente
+
+== STRANGEPAGE>3
+Parla al libro
+
+== STRANGEPAGE>4
+Parla al libro
+
+== STRANGEPAGE>5
+Chiudi il libro
+
+== STRANGELEAVE#1
+Ancora una volta senti una fitta di vertigine mentre guardi la copertina. Distogli in fretta lo sguardo.
+
+== STRANGELEAVE>1
+...
+
+== STRANGETURN#1
+Volti pagina. Anche questa nuova pagina è completamente bianca.
+
+== STRANGESPEAK#1
+Ti senti piuttosto sciocco a parlare a un libro, anche se te l'ha detto Dianna. Cosa dirai?
+
+== STRANGESPEAK>1
+Salve, o Libro.
+
+== STRANGESPEAK>2
+Ti prego, aiutami.
+
+== STRANGESPEAK>3
+Ne uccide più la penna che la spada.
+
+== STRANGESPEAK>4
+Ehilà? Puoi parlarmi?
+
+== STRANGESPEAK>5
+Cerco la tua saggezza.
+
+== STRANGESPEAK>6
+Cerco la tua saggezza.
+
+== STRANGESPEAK>7
+Cerco informazioni.
+
+== STRANGESPEAK>8
+Sapere è potere.
+
+== STRANGESPEAK>9
+Omnia vincit veritas.
+
+== STRANGESPEAK>10
+Lascia stare.
+
+== STRANGENORESULT#1
+Speri che nessuno ti stia guardando mentre parli al libro. E, come ti aspettavi, non succede niente. Del resto, chi ha mai sentito parlare di un libro parlante?
+
+== STRANGENORESULT>1
+Lascia stare.
+
+== STRANGEGREET#1
+All'improvviso la pagina che stavi guardando tremola, e delle parole cominciano a formarsi davanti ai tuoi occhi! Leggi: "Che cosa mi chiedi?"
+
+== STRANGEGREET>1
+Sto cercando la Pietra della Notte!
+
+== STRANGEGREET>2
+Dianna mi ha detto di cercare un ritratto.
+
+== STRANGEGREET>3
+Niente, grazie.
+
+== STRANGEPICTURE#1
+La pagina tremola, poi vi compare il disegno di una porta. Sopra la porta si leggono le parole: "Nelle tombe..."
+
+== STRANGEPICTURE#2
+Sotto, sulla pagina, è disegnata una piccola chiave. In qualche modo la chiave sembra più di un semplice disegno; quando allunghi la mano per toccarla, ti accorgi che è una chiave vera posata sul libro. La prendi.
+
+== STRANGEEXIT#1
+L'inchiostro svanisce davanti ai tuoi occhi, e la pagina torna bianca. Chiudi il libro.
+
+== STRANGESTONE#1
+All'improvviso la pagina si offusca, e vi compaiono macchie e linee che si muovono più in fretta di quanto i tuoi occhi riescano a seguire, poi spariscono di nuovo. Non sembra formarsi nessuna frase sensata. È come se una magia più forte bloccasse i poteri del libro.
+
+== STRANGEAGAIN>1
+Chiudi il libro
+
+== STRANGEAGAIN>2
+Cerco ancora la tua saggezza.
+
+== STRANGEMAGIC#1
+L'inchiostro si contorce e si muove sotto i tuoi occhi! Ora le parole dicono: "quale disciplina cerchi?"
+
+== STRANGEMAGIC>1
+Fuoco.
+
+== STRANGEMAGIC>2
+Acqua.
+
+== STRANGEMAGIC>3
+Aria.
+
+== STRANGEMAGIC>4
+Terra.
+
+== STRANGEMAGIC>5
+Cosmo.
+
+== STRANGEMAGIC>6
+Lascia stare.
+
+== STRANGEFOOL#1
+L'inchiostro svanisce, lasciandoti davanti una pagina bianca.
+
+== STRANGEWATER#1
+L'inchiostro sulla pagina tremola ancora una volta, formando una strana serie di simboli e disegni. Non sai se significhi qualcosa, ma guardando attentamente il testo ti accorgi che è un incantesimo.$LINE Dice: "Questa magia toglie te, o il tuo nemico, dallo scorrere del tempo per un breve periodo, impedendogli così sia di nuocere sia di subire danni."
+
+== STRANGEAIR#1
+L'inchiostro sulla pagina tremola ancora una volta, formando una strana serie di simboli e disegni. Non sai se significhi qualcosa, ma guardando attentamente il testo ti accorgi che è un incantesimo.$LINE Dice: "Questo incantesimo crea alleati illusori dalla trama della magia. Poiché esistono solo nei pensieri del tuo nemico, non possono nuocere a nulla, ma saranno un ottimo diversivo."
+
+== STRANGEEARTH#1
+L'inchiostro sulla pagina tremola ancora una volta, formando una strana serie di simboli e disegni. Non sai se significhi qualcosa, ma guardando attentamente il testo ti accorgi che è un incantesimo.$LINE Dice: "Per tua protezione, questa magia indurirà la tua pelle così da respingere i colpi delle armi."
+
+== STRANGEFIRE#1
+Il libro esplode!!!
+
+== STRANGEFIRE>1
+Aiuto!
+
+== STRANGEFIRE2#1
+Ti butti a terra mentre una pioggia di frammenti di carta infuocati ti cade addosso. Sembra un'eternità, ma in pochi istanti è tutto finito. Tremante, ti rialzi: sei scosso, ma illeso.$LINE Poi il tuo sguardo cade sul libro. Anche lui è illeso. La pagina dice: "Non aiuterò chi cerca di distruggere." Sotto i tuoi occhi l'inchiostro svanisce di nuovo.
+
+== STRANGEFIRE2>1
+...
+
+== BROCILLIUSNOTES#1
+Caro Creatore, che cosa ho fatto? Povero Estohan, distrutto dai miei esperimenti... ora non posso far altro che porre fine alle sue sofferenze. Ho una sola Pergamena di luce solare. Lo troverò e porrò fine almeno al suo dolore...
+
+== BROCILLIUSNOTES>1
+...
+
+== PICTURE#1
+Sembra un quadro qualunque.
+
+== PICTURE>1
+Prosegui.
+
+== STATUE#1
+Sembra una statua qualunque.
+
+== STATUE>1
+Prosegui.
+
+== PLAYERS_MANUAL#1
+Questo strano libro te l'ha dato tuo padre. Non hai mai capito bene a cosa serva, ma l'hai tenuto lo stesso. Sembra descrivere una specie di gioco. $LINE $LINE
+
+== PM_OPTIONS>1
+Informazioni per gli ordini
+
+== PM_OPTIONS>2
+Il mondo
+
+== PM_OPTIONS>3
+Combattimento
+
+== PM_OPTIONS>4
+Armi e armature
+
+== PM_OPTIONS>5
+Conversazioni
+
+== PM_OPTIONS>6
+Commercio
+
+== PM_OPTIONS>7
+Caratteristiche
+
+== PM_OPTIONS>8
+Abilità/Statistiche
+
+== PM_OPTIONS>9
+Comandi
+
+== PM_OPTIONS>10
+Chiudi il libro...
+
+== PM_ORDERING#1
+INFORMAZIONI PER GLI ORDINI DI SPIDERWEB SOFTWARE $LINE $LINE Per i prezzi e maggiori dettagli, vedi il "Modulo d'ordine" installato con questo gioco. $LINE $LINE Intestate l'assegno o il vaglia a Spiderweb Software (in valuta USA, per favore) e spedite il modulo (scritto in modo leggibile, per favore) a: $LINE $LINE Spiderweb Software. $LINE PO Box 85659 $LINE Seattle, WA 98145-1659 $LINE $LINE Per la registrazione con carta di credito (VISA, MasterCard, AMEX): $LINE Telefono: (206) 789-4438 (aperto lun-ven, 10-18 ora del Pacifico) $LINE FAX: (206) 789-6016 $LINE E-mail: spidweb@spiderwebsoftware.com $LINE Sul nostro sito c'è anche la registrazione online sicura: $LINE http://www.spiderwebsoftware.com $LINE $LINE Gli ordini dall'estero sono benvenuti. Pagate con un vaglia postale in dollari USA o con un vaglia in dollari USA tratto su una banca statunitense (niente Eurocheque, per favore). $LINE $LINE Per i prezzi e maggiori dettagli, vedi il "Modulo d'ordine" installato con questo gioco. $LINE
+
+== PM_CONTROLS#1
+Tasto sinistro del mouse: il tasto sinistro serve a muoversi. Basta tenerlo premuto per muoversi nella direzione voluta. Con un doppio clic sinistro corri invece di camminare. Anche tenendo premuto il tasto MAIUSC mentre usi il tasto sinistro corri invece di camminare. $LINE Il tasto sinistro serve anche a trascinare gli oggetti dell'inventario sullo schermo di gioco o sui ritratti degli altri personaggi: fai clic una volta per selezionare l'oggetto, poi spostati sul bersaglio e fai clic una seconda volta per lasciare o spostare l'oggetto. $LINE
+
+== PM_CONTROLS#2
+Tasto destro del mouse: il tasto destro è il tasto dell'"azione intelligente". Quando il mouse è sopra qualcosa con cui puoi interagire, quella cosa si evidenzia. Poi, con un clic destro, puoi raccogliere oggetti, aprire porte, parlare con gli altri... be', quasi qualunque azione. Se hai fatto clic destro su un oggetto per usarlo, puoi annullare l'uso con un altro clic destro. $LINE $LINE
+
+== PM_CONTROLS#3
+Inventario $LINE Spostare gli oggetti: per trascinare un oggetto dall'inventario, fai clic sinistro (e rilascia) una volta, e il cursore diventerà quell'oggetto. Poi fai di nuovo clic sinistro (e rilascia) per spostare o lasciare l'oggetto, oppure clic destro per annullare lo spostamento. All'estrema destra dello schermo, sopra il pulsante dell'inventario, è mostrata la sacca di cui stai guardando il contenuto. Ogni personaggio ha uno zaino principale, e dentro ogni zaino si possono tenere altre sacche. Mettiamo, per esempio, che ti piaccia tenere tutte le bende in una sacca. Basta fare clic sulla sacca che contiene le bende per aprirla. Per tornare allo zaino, fai clic destro sulla grande immagine della sacca in alto. $LINE $LINE Usare gli oggetti: per usare un oggetto basta farci clic destro. Se è un oggetto che richiede un bersaglio, come una chiave o una pozione, il clic destro trasformerà il cursore nell'oggetto che stai cercando di usare. Muovi l'oggetto sullo schermo, e i bersagli su cui puoi usarlo si evidenzieranno. Basta fare clic sinistro sul bersaglio per usarvi l'oggetto. Clic destro per annullare, ma perché l'annullamento funzioni il mouse dev'essere sopra l'area di gioco. $LINE $LINE
+
+== PM_CONTROLS#4
+Quando uccidi un nemico, puoi vedere il suo inventario facendo clic destro sulla carcassa. Poi puoi spostare gli oggetti come se fosse il tuo inventario. Quando hai finito, fai clic destro sulla lapide o sul segno di spunta per chiudere l'inventario. A destra della lapide c'è un pulsante che permette di passare agli inventari di altre carcasse e forzieri vicini. $LINE $LINE $LINE Pulsanti e tasti rapidi $LINE
+
+== PM_CONTROLS#5
+Tastierino numerico per il movimento -- Puoi muoverti sullo schermo con i tasti freccia del tastierino numerico, usando MAIUSC per correre. Nota che, dato che il nord è in alto a destra e l'ovest è a sinistra, le direzioni del tastierino sono un po' strane. Scoprirai che i tasti '7' e '8' fanno andare il personaggio nella stessa direzione, così come i tasti '2' e '3'. $LINE
+
+== PM_CONTROLS#6
+ESC -- apre il menu delle opzioni... salva, carica, suono sì/no, musica sì/no, esci. $LINE
+
+== PM_CONTROLS#7
+INVIO -- Mantieni/Rompi la formazione. In combattimento, rompere la formazione permette ai personaggi di lanciarsi all'attacco. $LINE
+
+== PM_CONTROLS#8
+TAB -- pausa e scelta del bersaglio... puoi premere TAB più volte per scorrere i bersagli sullo schermo. In combattimento i bersagli possibili sono solo i nemici, ma fuori dal combattimento TAB passa per tutti gli oggetti con cui puoi interagire. $LINE
+
+== PM_CONTROLS#9
+SPAZIO -- attiva o toglie la pausa. Nell'angolo in basso a destra del campo di gioco c'è una barra della pausa che, accorciandosi, misura quanto tempo resta prima che il gioco riprenda da solo. Si ricarica appena il gioco riprende, da solo o premendo di nuovo la barra SPAZIO. $LINE F5 - Salvataggio rapido - salva la partita senza passare dal menu delle opzioni. $LINE q -- eQuipaggiamento. $LINE c -- lanCia incantesimo. $LINE s -- Stato. $LINE k -- abilità (sKills). $LINE w -- incantesimi d'acqua (Water). $LINE e -- incantesimi di terra (Earth). $LINE a -- incantesimi d'Aria. $LINE f -- incantesimi di Fuoco. $LINE 1 -- Personaggio 1 $LINE 2 -- Personaggio 2 $LINE 3 -- Personaggio 3 $LINE 4 -- Personaggio 4 $LINE 5, 6, 7, 8, 9, 0 -- Tasti rapidi per gli incantesimi $LINE I tasti numerici da 1 a 4 evidenziano il ritratto di quel personaggio e mostrano il suo inventario o i suoi incantesimi nella schermata dell'inventario. Questi tasti servono anche a scegliere il bersaglio di incantesimi, pozioni, pergamene o qualunque cosa possa avere effetto su un personaggio. I tasti 5, 6, 7, 8, 9 e 0 si possono usare come tasti rapidi per memorizzare incantesimi. Si usano portando prima il cursore su un incantesimo nell'inventario (dopo aver imparato qualche incantesimo) e premendo il tasto in cui vuoi memorizzarlo. Per esempio, se conosci l'incantesimo Cura, puoi portare il cursore sull'incantesimo Cura, come faresti normalmente per lanciarlo. Poi, invece di fare clic destro per usarlo, premi '5', e l'incantesimo verrà memorizzato nel tasto '5'. In modalità incantesimi, i tasti rapidi e gli incantesimi memorizzati sono mostrati in cima allo schermo di gioco. Ora puoi lanciare l'incantesimo premendo '5'. Se vuoi curare il personaggio 1, puoi premere '5' per lanciare Cura e poi '1' per scegliere come bersaglio il primo personaggio. Oppure, se preferisci, puoi scegliere il primo personaggio con il mouse. $LINE $LINE Il menu delle azioni $LINE Opzioni - Apre la schermata delle opzioni. Da lì puoi salvare, caricare, cominciare una nuova partita, regolare il volume di suoni e musica, e uscire dal gioco. $LINE Equipaggiamento - Mostra l'elenco degli oggetti in uso. Dall'elenco si possono anche trascinare sullo schermo di gioco. Un clic destro su un oggetto lo sposta dall'Equipaggiamento all'Inventario. $LINE Stato - Questo pulsante elenca le statistiche del personaggio, come forza, intelligenza, destrezza, potenziamenti magici, carichi e velocità. $LINE Abilità - Questo pulsante elenca le abilità del personaggio: esperienza e livelli nelle armi da mischia e a distanza, oltre che nella magia. Sotto le abilità trovi anche tutte le formazioni del gruppo. $LINE Lancia incantesimo - Questo pulsante dà al personaggio l'elenco degli incantesimi che può lanciare. Un clic destro su un incantesimo fa sì che il personaggio cerchi di lanciarlo. In modalità incantesimi, i quattro quadranti in alto a destra scelgono il tipo di incantesimo da lanciare. Facendo di nuovo clic su "Lancia incantesimo" si torna all'inventario del personaggio. $LINE
+
+== PM_SKILLS#1
+Le abilità di combattimento si dividono in tre categorie principali: $LINE Armi a distanza $LINE Armi da mischia $LINE Magia $LINE $LINE I tuoi punti ferita aumentano con i livelli delle abilità. $LINE $LINE
+
+== PM_SKILLS#2
+Inoltre, le abilità magiche si dividono in queste aree: $LINE Fuoco $LINE Acqua $LINE Terra $LINE Aria $LINE
+
+== PM_CHAR#1
+Le abilità non dicono tutto. Oltre alle abilità, sono della massima importanza la forza, la destrezza e l'intelligenza di una persona. $LINE La forza influisce su quanto puoi trasportare, modifica i punti ferita e modifica i danni inflitti con le armi. $LINE La destrezza influisce sulla velocità in combattimento e sulla capacità di colpire l'avversario. $LINE L'intelligenza influisce sulla capacità di imparare, particolarmente importante per la magia, e sulla capacità di lanciare con successo gli incantesimi. $LINE
+
+== PM_TRADE#1
+Durante una conversazione, soprattutto con un bottegaio, potresti avere la possibilità di commerciare. I bottegai sono disposti sia a venderti oggetti sia a comprare da te gli oggetti di cui hanno bisogno. Un buon modo per fare soldi è vendere alle botteghe gli oggetti richiesti.
+
+== PM_CONV#1
+L'unico modo per imparare è chiedere... Parlare è la chiave per orientarsi.
+
+== PM_WEAP#1
+Esistono armature fatte per diversi livelli di protezione. I tipi principali di armatura sono: stivali, guanti, elmi, gambali, scudi, corpetti, e ci sono perfino armature fatte per gli animali. Il materiale è evidentemente importante: di solito quelli che proteggono di più sono più pesanti e possono intralciare i movimenti. Quando si acquista una nuova armatura bisogna assicurarsi che il carico non sia eccessivo, perché alla fine la velocità persa con un'armatura più pesante potrebbe costarti la vita. I materiali più usati sono: stoffa, cuoio, maglia e piastre. Si parla di armature magiche che offrono la protezione di un'armatura pesante senza pesare nemmeno lontanamente altrettanto. Chi indossasse una simile armatura avrebbe chiaramente un grande vantaggio in combattimento.
+
+== PM_COMBAT#1
+L'interfaccia di combattimento è fatta in modo che, di base, il combattimento si svolga in modo naturale. Il risultato è che, nei combattimenti contro creature più semplici, il giocatore non deve prendere il controllo di ogni mossa degli eroi, ma può lasciare che il combattimento proceda in tempo reale. $LINE $LINE
+
+== PM_COMBAT#2
+Se però il giocatore si trova in un combattimento difficile, può prendere il controllo manuale con il mouse e la tastiera. Al momento ci sono due comandi da tastiera: $LINE <spazio> - controlla il timer della pausa. C'è una pausa di circa 4 o 5 secondi per permetterti di dirigere i tuoi eroi. Si ricarica quando non è in uso. Il timer è la barra rossa nell'angolo in basso a destra dello schermo di gioco. $LINE <invio> - stabilisce se il gruppo è "in formazione". Nella schermata informazioni c'è un'icona che mostra se al momento sei "in formazione" o no. Facendo clic su questa icona si ottiene lo stesso effetto del tasto <invio>. Mettere il gruppo "in formazione" lo raduna tutto intorno a te in un ordine scelto dal giocatore. Lasciare il gruppo "fuori formazione" permette ai suoi membri di inseguire i cattivi. $LINE $LINE Ci sono altri comandi che danno più controllo al giocatore esperto. Sono mostrati sopra il ritratto dell'eroe e si attivano e disattivano con il mouse. $LINE Se hai un arco, la fila di icone in alto è composta da una spada, una freccia o entrambe. Se non hai un arco, c'è solo l'icona della spada. Questa fila in alto permette di scegliere se usare solo l'arma da mischia, solo l'arma a distanza, oppure l'impostazione predefinita, in cui usi l'arma a distanza quando il nemico è lontano e l'arma da mischia quando si avvicina. Una di queste tre icone dev'essere sempre selezionata. $LINE $LINE
+
+== PM_COMBAT#3
+Il livello successivo di icone è una mano con il palmo in avanti. Quando è selezionata, l'eroe resterà fermo al suo posto. Questa icona NON deve per forza essere selezionata. Sulla regola del FERMO ci sono alcune cose da notare. Primo, l'eroe che resta FERMO seguirà comunque l'eroe principale se questo si allontana troppo. Secondo, se sei "in formazione", l'eroe che resta FERMO non attaccherà i nemici. Questo perché ha ordini in conflitto... restare FERMO dov'è e restare in formazione... e non può fare tutte e due le cose, così resta lì impalato e si lascia massacrare. Ricorda che, se dici a un membro del gruppo di restare FERMO, faresti meglio a mettere il gruppo "fuori formazione". $LINE $LINE
+
+== PM_COMBAT#4
+L'ultima fila ha tre impostazioni per diversi livelli di aggressività in combattimento: $LINE `D'ifensivo - Combatte in difesa, abbassando i valori d'attacco e alzando quelli di difesa. $LINE `N'ormale - Combatte normalmente. $LINE `B'erserk - Combatte con furia, alzando i valori d'attacco e abbassando quelli di difesa. $LINE
+
+== PM_WORLD#1
+Un tempo la magia regnava sovrana. Il potere di un solo individuo poteva decidere il destino di migliaia di persone. I maghi si facevano guerra tra loro, e chi non aveva il dono era carne da macello per le loro battaglie. Uno di questi maghi cercò di evocare forze da altri mondi e portò in questo mondo un demone al di là del suo potere di controllo... il Divoratore di Anime. Questo demone banchettò con l'umanità, con un gusto particolare per i maghi. $LINE $LINE
+
+== PM_WORLD#2
+Per la prima volta i maghi si unirono, pur con esitazione, contro un nemico comune. La caccia fu lunga e costò molte vite, sia di maghi che dei loro fratelli senza il dono. Furono fondati i Maghi della Luce per dare la caccia alle forze oscure del Divoratore. Furono fondate le Legioni della Luce come esercito di guerrieri, il braccio armato dei maghi. Le Legioni, protette e vincolate dai Maghi della Luce, respinsero i servi del Divoratore. Infine giunse il giorno in cui i Maghi imprigionarono il Divoratore di Anime nel Vuoto, ma a caro prezzo... un prezzo personale per il più grande Mago e la più grande Maga di tutti i tempi, che persero il loro bambino nella trappola, e la perdita della vita di molti degli stessi maghi. $LINE $LINE
+
+== PM_WORLD#3
+Con il Divoratore imprigionato e i Maghi della Luce indeboliti fino all'impotenza, gruppi scissionisti di maghi cominciarono a sfidare il potere della Luce. Nella loro avidità cercavano il potere di un tempo, il controllo sulla vita di chi non era mago. Le Legioni furono usate per dare la caccia a questi rinnegati, perché quell'abuso di potere non poteva più essere tollerato... avrebbe potuto portare alla liberazione del Divoratore, o peggio. $LINE $LINE
+
+== PM_WORLD#4
+Quando morì l'ultimo dei Maghi della Luce, il vincolo tra Maghi e Legioni si corruppe. Le Legioni divennero un potere a sé, dando la caccia ai maghi e distruggendo la magia di ogni genere. Ora sono più che altro una setta religiosa, cacciatori di streghe se vogliamo, anche se di enorme potere e influenza. $LINE $LINE
+
+== PM_WORLD#5
+Nel frattempo il mondo ha cominciato a riprendersi, crescendo senza il potere distruttivo, né la bellezza, della magia. Intorno all'abbandonata Fortezza della Luce, dimora dei Maghi, è cresciuta una possente foresta, e una nuova Fortezza della Luce, controllata soltanto dalle Legioni, è sorta nella città di Aldar. Dove un tempo fiorivano grandi città restano villaggi sperduti, come Whitewater vicino alle rovine di Mandolin. Dai tempi del regno dei Maghi il volto del mondo è molto cambiato. La maggior parte della gente preferisce il pugno di ferro delle Legioni alla paura che incutevano i maghi del passato. $LINE $LINE
+
+== PM_WORLD#6
+Eppure, di recente si sono viste cose strane... i racconti dei bambini su creature avvolte nell'oscurità... quel villaggio trovato abbandonato... la paura innaturale di uscire di notte. Le Legioni hanno ricominciato la loro caccia, perché temono che sia nato un nuovo mago che è sfuggito loro e che ora abusa del suo potere. Sono passate generazioni da quando il Divoratore dava la caccia a questo mondo... e se qualcuno di quei tempi fosse ancora vivo, avrebbe riconosciuto questi segni per quello che erano davvero...
+
+== ALTAR#1
+Questo è un altare delle Legioni della Luce.
+
+== ALTAR>1
+Prosegui.
+
+== ALTAR2>1
+Viaggia fino a Lauriston.
+
+== ALTAR2>2
+Viaggia fino alla Cittadella.
+
+== ALTAR2>3
+Viaggia fino a Buolkaloch.
+
+== ALTAR2>4
+Viaggia fino a Necru.
+
+== ALTAR2>5
+Prosegui.
+
+== ALTAR_LOL_B#1
+Questo è un altare delle Legioni della Luce. Senti che è possibile usarlo per teletrasportarsi, come quello di Lauriston e quello della Cittadella della Luce.
+
+== ALTAR_LOL_B>1
+Prosegui.
+
+== ALTAR_LAURISTON#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== ALTAR_LAURISTON>1
+Prosegui.
+
+== ALTAR_BUOLKALOCH#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== ALTAR_BUOLKALOCH>1
+Prosegui.
+
+== ALTAR_CITADEL#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== ALTAR_CITADEL>1
+Prosegui.
+
+== ALTAR_NECRU#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== ALTAR_NECRU>1
+Prosegui.
+
+== FOUNTAIN#1
+La fontana sembra proprio graziosa.
+
+== FOUNTAIN>1
+Prosegui.
+
+== FORGE#1
+La forgia sembra del tutto normale.
+
+== FORGE>1
+Prosegui.
+
+== ALTAR_DRUID#1
+Sembra una specie di antico altare. Mentre ti avvicini senti una forza che ti invita ad avvicinarti ancora.
+
+== ALTAR_DRUID>1
+Prosegui.
+
+== ALTAR_DRUID>2
+Ti avvicini.
+
+== ALTAR_DRUID_ISLE#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== ALTAR_DRUID_ISLE>1
+Prosegui.
+
+== ALTAR_DRUID2#1
+Sembra una specie di antico altare. Mentre ti avvicini senti una forza che ti invita ad avvicinarti ancora.
+
+== ALTAR_DRUID2>1
+Prosegui.
+
+== ALTAR_DRUID2>2
+Ti avvicini.
+
+== ALTAR_DRUID_RETURN#1
+Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra stranamente sfocato.
+
+== ALTAR_DRUID_RETURN>1
+Prosegui.
+
+== CHANGELING_JOURNAL#1
+"I nostri preparativi sono quasi completi. Abbiamo messo in gabbia i Ragni e i Mordaci. Usando il loro sangue possiamo trasformarci nelle loro forme e convincere gli umani di essere tormentati da quelle bestie. Finalmente ci libereremo di questi umani pestilenziali!"
+
+== CHANGELING_JOURNAL>1
+Prosegui.
+
+== STATUE_CHANGELING#1
+Questa statua sembra raffigurare il corpo di un ragno con il busto di un Mutaforma. Sembra di pietra dipinta, lavorata con colori vivacissimi. Sotto sono incise le parole: "Achtress, definita da nessuna forma, legata a nessuna figura."
+
+== STATUE_CHANGELING>1
+Prosegui.
+
+== ENCHANTED#1
+Oggetti incantati - appunti raccolti dal Mago Priqueg$LINE
+
+== ENCHANTED_OPTIONS#1
+$LINE
+
+== ENCHANTED_OPTIONS>1
+Incantamenti del fuoco
+
+== ENCHANTED_OPTIONS>2
+Incantamenti dell'aria
+
+== ENCHANTED_OPTIONS>3
+Incantamenti del ghiaccio
+
+== ENCHANTED_OPTIONS>4
+Asciesorcista
+
+== ENCHANTED_OPTIONS>5
+Chiudi il libro
+
+== AXEZORCIST#1
+L'Asciesorcista è una speciale ascia da battaglia forgiata tanto tempo fa da un veterano, guerriero e mago, che, ritiratosi dalle avventure, decise di "liberare il mondo dai mostri malvagi che entrano nella mente e spingono a fare cose malvagie". In seguito si scoprì che questo guerriero-mago aveva ricevuto troppi colpi in testa durante la sua carriera di avventuriero. Prima che le autorità riuscissero a rinchiuderlo in un posto sicuro, lontano dagli altri, creò un'ascia speciale il cui unico scopo era purificare chi la impugnava e aiutarlo a liberarsi dei 'mostri malvagi'. Quest'ascia incantata dà a chi la impugna più forza, ma in combattimento si agita un po' all'impazzata, come il suo creatore, e anzi riduce le probabilità di colpire il nemico.
+
+== ICE_ENCHANTMENT#1
+Un gruppo di maghi abbastanza forti nell'uso dell'Acqua può incantare un oggetto perché ne trattenga il potere sotto forma di freddo. Sono state create molte armi e armature del genere: un taglio dell'ascia Rompighiaccio gela fino alle ossa, e una ferita della spada Morso del Gelo o della sua cugina più piccola, il pugnale Piccozza, fa lo stesso.
+
+== AIR_ENCHANTMENT#1
+Sugli oggetti incantati dall'Aria si sa poco, perché gli abitanti dell'Isola dei Venti, padroni della magia dell'Aria, sono un gruppo schivo. Si pensa che esistano sia armi sia armature incantate con la magia dell'Aria.
+
+== FIRE_ENCHANTMENT#1
+A Necru, dove i vivi abitano con i morti, c'è un vulcano attivo. I maghi di Necru hanno trovato sia il bisogno sia l'occasione di creare oggetti incantati con il fuoco. Ci sono spade e archi fiammeggianti, e anche armature che proteggono dal calore bruciante.
+
+== SPELLBOOK_MAJORHEAL#1
+Sembra un vecchio libro degli incantesimi, quasi tutto strappato e con la rilegatura di cuoio screpolata. C'è una sola sezione leggibile, che descrive come lanciare un incantesimo chiamato 'Cura superiore'. Più potente del semplice incantesimo Cura, è anche più difficile da lanciare, e richiede più abilità e più mana. Se riesce, cura quasi completamente il bersaglio. $LINE [Impari l'incantesimo Cura superiore.]
+
+== SPELLBOOK_MAJORHEAL>1
+Chiudi il libro.
+
+== SPELLBOOK_TOUGHSKIN#1
+Sembra un vecchio libro degli incantesimi, quasi tutto strappato e con la rilegatura di cuoio screpolata. C'è una sola sezione leggibile, che descrive come lanciare un incantesimo chiamato 'Pelle dura'. Una volta lanciato, la tua pelle acquista la consistenza della corteccia d'albero, senza impedire i normali movimenti. Questo migliora l'assorbimento dei danni in combattimento. $LINE [Impari l'incantesimo Pelle dura.]
+
+== SPELLBOOK_TOUGHSKIN>1
+Chiudi il libro.
+
+== SPELLBOOK_STONESKIN#1
+Sembra un testo antico, scolpito nella pietra stessa, che descrive come lanciare un incantesimo chiamato 'Pelle di pietra'. Una volta lanciato, la tua pelle acquista la consistenza di un sottile strato di granito, senza impedire i normali movimenti. Questo migliora molto l'assorbimento dei danni in combattimento. $LINE [Impari l'incantesimo Pelle di pietra.]
+
+== SPELLBOOK_STONESKIN>1
+Chiudi il libro.
+
+== DONE#1
+Zanna di Ghiaccio. Zanna di Ghiaccio è uno speciale pugnale incantato che somiglia a un dente (una zanna) di drago bianco. Il pugnale fu forgiato durante un rito di una tribù dimenticata di barbari dei ghiacci che adorava un drago bianco di nome Kyraggzad. Il pugnale fu poi dato al guerriero più forte di tutta la tribù e da allora è stato tramandato di generazione in generazione tra i barbari dei ghiacci, e usato in innumerevoli battaglie. Dopo la misteriosa scomparsa della tribù, il pugnale fu trovato da un noto avventuriero di nome Vaniar Al'Ethelion nel tesoro del drago bianco Kyraggzad, che poi lo chiamò Zanna di Ghiaccio. Danni: come il Pugnale + 25% di danni da freddo (acqua) + speciale. Speciale: chi usa questo pugnale ha il 40% di probabilità di resistere a qualunque incantesimo di fuoco.
+
