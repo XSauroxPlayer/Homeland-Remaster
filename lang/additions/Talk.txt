@@ -1,0 +1,284 @@
+// Remaster: companions say more. tools/lang.py puts these nodes into Talk.smb: a node the
+// script already has replaces it in place, the others go at the end. The new questions come
+// after the old options in the file: the game lists options bottom up, so they show first, and
+// the translations keep their keys.
+// Keegan, once you have left WhiteWater: "What do you make of all this?" answers with where the
+// story is (the latest step reached wins); "How are you holding up?" turns through a few lines.
+// Sandra, on the road to Lauriston and in the city: the same, with her own past.
+// Claraille, Keegan's mother: after her first welcome back, a few new lines in turn.
+
+NODE KEEGAN_OPTIONS3
+OPTIONS
+IF outcast==1 KEEGANMISS "Don't you miss Whitewater?"
+IF ThogrirMission==1 KEEGANJOINNO1 "Can you join me for this mission?"
+IF ThogrirMission==2 KEEGANJOINNO2 "Can you join me for this mission?"
+IF ThogrirMission==3 KEEGANJOIN "Can you join me for this mission?"
+BYE You move on.
+KEEGAN_CHAT "How are you holding up?"
+KEEGAN_REMARK "What do you make of all this, Keegan?"
+
+NODE KEEGAN_REMARK
+IF KnowMaskim>0 GOTO KEEGAN_R_MASKIM
+IF KnowBeliryn>0 GOTO KEEGAN_R_DEAD
+IF KnowAltar3>0 GOTO KEEGAN_R_ALTAR
+IF RetrievedDragon>0 GOTO KEEGAN_R_DRAGON
+IF KaerolMet>0 GOTO KEEGAN_R_WINDS
+IF BraccusBond>0 GOTO KEEGAN_R_MELCOR
+IF PhylundDone>0 GOTO KEEGAN_R_WOLVES
+IF ThogrirMission3>2 GOTO KEEGAN_R_VENDEL
+IF KnowRyling>0 GOTO KEEGAN_R_BUOLKA
+IF CalidonFlee>0 GOTO KEEGAN_R_FLEE
+IF AirTestBegan>1 GOTO KEEGAN_R_INITIATE
+IF FarthimDead>0 GOTO KEEGAN_R_FARTHIM
+IF KnowSunkAndMurdered>0 GOTO KEEGAN_R_LAURISTON
+IF SandraStory>0 GOTO KEEGAN_R_SANDRA
+"A week ago the worst thing in my life was your sheep. Now you're a
+mage, the whole village wants you gone, and I'm following a woman
+nobody knows into the woods. I wouldn't change a thing." She grins.
+"Well. Maybe the part with the woods."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_SANDRA
+"Tobe's wife! All those years he tended her grave, and she was out
+here throwing balls of light at shadows. I don't know whether to hug
+her or shake her." She looks at you sideways. "Don't you go staging
+your death on me, $PLAYER. I'd find you, and then you'd really be dead."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_LAURISTON
+"A ship sinks, and then the sailors' wives die one by one? That's no
+accident. Somebody in this city hates those families, or wants
+something from them." She shivers. "And the children... have you seen
+how quiet they are? Children are never that quiet."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_FARTHIM
+"Using children to call up their own fathers' ghosts..." She is quiet
+for a moment. "Whatever spoke through Farthim at the end, it knew your
+name, $PLAYER. I didn't like that. I didn't like it at all."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_INITIATE
+"An Initiate! In the very fortress of the people who'd burn you for
+it." She laughs. "Back home you couldn't light a fire without
+singeing your eyebrows. I'll admit it: I'm a little proud of you."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_FLEE
+"Running again. We seem to be good at that." She squeezes your hand.
+"At least this time we get a ship. I've never been on a ship. If I'm
+sick over the side, you will kindly look the other way."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_BUOLKA
+"Snow, ice, and soldiers who think a joke is something you do with an
+axe. Still, the BuolkaFulk took us in when nobody else would." She
+rubs her arms. "I'm learning a lot here. And I'm cold all the time."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_VENDEL
+Her face goes hard. "I trained with Vendel for weeks. He taught me,
+he joked with me, he trusted me with his back. And all the while he
+meant to freeze the whole world." She looks away. "I should have seen
+it. Next time I'll see it."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_WOLVES
+"A lord who turns into a wolf, and a baby born the same night. Lythis
+will never sleep easy again." She smiles a little. "But the child
+has a father, and the father has his soul back. That's a good night's
+work, $PLAYER."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_MELCOR
+"So the old wizard is awake again, and the Legions have their bond
+back. I keep thinking of him standing in that portrait all those
+years, waiting." She grins. "I'd have gone mad. Then again, he may
+have."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_WINDS
+"We crossed the Sea of Storms. Us! A shepherd and a girl from
+Whitewater." She spreads her arms into the wind. "When this is over,
+nobody back home is ever going to believe a word we say."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_DRAGON
+"A dragon, $PLAYER. A real one, and Kaerol was one all along." She
+shakes her head. "I used to think the strangest thing in the world was
+the two-headed calf at the fair. I was wrong about a lot of things."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_ALTAR
+"Braccus, of all people, keeping his word." She snorts. "I'll believe
+it when I see the Stone back in your hands. Until then I'm keeping my
+eyes on him, and my blade close."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_DEAD
+"I don't like this island. The ground is cold even in the sun, and
+the people look at you as if they were already counting your days."
+She takes your arm. "Stay close to me here. Closer than that."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_R_MASKIM
+"Demons almost immune to magic, and a sword only three Guardiennes can
+give." She tries to smile and almost manages it. "Whatever happens
+down there, $PLAYER, I'm glad it's you I'm with."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_CHAT
+SET KeeganChat+=1
+IF KeeganChat>5 SET KeeganChat=1
+IF KeeganChat==2 GOTO KEEGAN_CHAT2
+IF KeeganChat==3 GOTO KEEGAN_CHAT3
+IF KeeganChat==4 GOTO KEEGAN_CHAT4
+IF KeeganChat==5 GOTO KEEGAN_CHAT5
+"Me? I'm fine. My feet hurt, my pack weighs as much as a sheep, and I
+haven't had a proper bath in days. Never better." She grins.
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_CHAT2
+"I wonder what Mother is doing right now. Telling the neighbours I ran
+off with you, probably." She rolls her eyes. "She'll have us married
+before we get home."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_CHAT3
+She scratches $DOG behind the ears. "At least one of you has sense.
+Who warns you when something nasty is coming? Not $PLAYER, that's for
+sure."
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_CHAT4
+"Do you ever miss the sheep? I don't. But I miss the evenings. The
+smoke over the roofs, everyone shouting across the square." She is
+quiet for a while. "We'll see it again. Won't we?"
+GOTO KEEGAN_OPTIONS3
+
+NODE KEEGAN_CHAT5
+"You've changed, you know. You stand straighter. You think before you
+open your mouth, sometimes." She pokes your chest. "Don't let it go to
+your head."
+GOTO KEEGAN_OPTIONS3
+
+NODE SANDRA_LAURISTON
+IF CalidonFlee==1 GOTO SANDRA_TOBE
+IF TrainingDay==5 GOTO SANDRA_FINISHED_TESTS
+IF MetCalidon==1 GOTO SANDRA_MET_CALIDON
+NEWNODE SANDRA_LAURISTON
+"We should get to the headquarters for the Legions of Light in Lauriston,
+and look for Calidon."
+OPTIONS
+BYE "OK."
+SANDRA_REMARK "Tell me more, Sandra."
+
+NODE SANDRA_MET_CALIDON
+"I believe you're supposed to be taking the Magic Tests."
+OPTIONS
+BYE You move on.
+SANDRA_REMARK "Tell me more, Sandra."
+
+NODE SANDRA_FINISHED_TESTS
+"Now that you've finished the Magic Tests, I believe you're supposed to
+be retrieving the Stone of Night from Braccus."
+OPTIONS
+BYE You move on.
+SANDRA_REMARK "Tell me more, Sandra."
+
+NODE SANDRA_REMARK
+IF KnowGhosts>1 GOTO SANDRA_R_FARTHIM
+IF AirTestBegan>1 GOTO SANDRA_R_INITIATE
+IF TrainingDay>0 GOTO SANDRA_R_TRAINING
+IF MetCalidon>0 GOTO SANDRA_R_CALIDON
+SET SandraChat+=1
+IF SandraChat>3 SET SandraChat=1
+IF SandraChat==2 GOTO SANDRA_CHAT2
+IF SandraChat==3 GOTO SANDRA_CHAT3
+"Tobe used to sing while he worked the hides. Terribly, mind you. I
+used to tell him the cows died twice." She smiles, then the smile
+fades. "I wonder if he still sings."
+OPTIONS
+BYE You move on.
+
+NODE SANDRA_CHAT2
+"You must learn to hide what you are, $PLAYER, and you must learn it
+fast. Not forever. Just until the world is ready to look at us
+without reaching for a sword."
+OPTIONS
+BYE You move on.
+
+NODE SANDRA_CHAT3
+"I left a good man and a good life because I was afraid. I have had
+many years to wonder whether I chose right." She looks at you. "You
+did not get to choose. I am sorry for that."
+OPTIONS
+BYE You move on.
+
+NODE SANDRA_R_CALIDON
+"Calidon has been preparing for this day longer than you have been
+alive. Listen to him, even when he speaks in riddles. Especially
+then."
+OPTIONS
+BYE You move on.
+
+NODE SANDRA_R_TRAINING
+"Earth, water, fire, air. Each flow is gentle until you fight it.
+Don't fight it, $PLAYER. Let it carry you, and then steer."
+OPTIONS
+BYE You move on.
+
+NODE SANDRA_R_INITIATE
+She takes your face in her hands for a moment. "An Initiate. When I
+was your age I was hiding in the forest, afraid of my own hands. You
+are braver than I ever was."
+OPTIONS
+BYE You move on.
+
+NODE SANDRA_R_FARTHIM
+"Farthim served the new Lord of the Dead." She is pale. "The thing that
+walked through my fire all those years ago... I think it has found a
+master. Or it has become one. Be careful, $PLAYER."
+OPTIONS
+BYE You move on.
+
+NODE CLARAILLE_RETURNED
+IF ClarailleBack>0 GOTO CLARAILLE_CHAT
+"Well, I see you brought my daughter back safe and sound... if she has
+ever been sound, that is."  She hugs her daughter close to her, noticing
+all the new scars, and the muscles of a warrior.  "I can't say you kept
+her out of danger though.  Have you come to your senses, honey, and come
+home to settle down with some nice farmer?" $LINE
+Keegan smiles.  You're sure that when she left Whitewater, Keegan would
+have been embarrassed, but now she seems confident in herself and her
+decisions.  "No, mother.  I'll be traveling on.  Maybe $PLAYER and I
+will make a go of it, after we've finished this business with the Stone
+of Night."
+SET ClarailleBack=1
+OPTIONS
+BYE Intrigued, you move on.
+
+NODE CLARAILLE_CHAT
+SET ClarailleChat+=1
+IF ClarailleChat>3 SET ClarailleChat=1
+IF ClarailleChat==2 GOTO CLARAILLE_CHAT2
+IF ClarailleChat==3 GOTO CLARAILLE_CHAT3
+"Back again? Is she eating? Of course she isn't, she never did." She
+looks you over. "Neither are you. Make her sit down to a hot meal now
+and then, and don't tell her it was my idea. She'll say I fuss."
+OPTIONS
+BYE You thank her and move on.
+
+NODE CLARAILLE_CHAT2
+"The village talks, $PLAYER. About you, about magic, about my girl
+running off with a mage." She lifts her chin. "Let them. I know who
+you are. I've known since you were knee-high and stealing my apples."
+OPTIONS
+BYE You smile and move on.
+
+NODE CLARAILLE_CHAT3
+"She was always the restless one. As a baby she'd crawl out of the door
+the moment I turned my back." She sighs. "Bring her back to me in one piece. That's
+all I ask."
+OPTIONS
+BYE "I promise." You move on.

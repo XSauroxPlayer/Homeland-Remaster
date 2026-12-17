@@ -2236,3 +2236,138 @@ Senti un leggero strattone dentro lo stomaco.$LINE Il mondo intorno a te sembra 
 == TREE3_TRANSPORT>1
 Prosegui.
 
+== SANDRA_LAURISTON>2
+"Raccontami di più, Sandra."
+
+== SANDRA_MET_CALIDON>2
+"Raccontami di più, Sandra."
+
+== SANDRA_FINISHED_TESTS>2
+"Raccontami di più, Sandra."
+
+== KEEGAN_OPTIONS3>6
+"Come stai?"
+
+== KEEGAN_OPTIONS3>7
+"Che ne pensi di tutto questo, Keegan?"
+
+== KEEGAN_REMARK#1
+"Una settimana fa la cosa peggiore della mia vita erano le tue pecore. Adesso tu sei un mago, tutto il villaggio ti vuole cacciare e io seguo nel bosco una donna che nessuno conosce. Non cambierei niente." Sorride. "Be', forse la parte del bosco."
+
+== KEEGAN_R_SANDRA#1
+"La moglie di Tobe! Tutti quegli anni a curarle la tomba, e lei era qui fuori a tirare palle di luce contro le ombre. Non so se abbracciarla o scuoterla." Ti guarda di sbieco. "Non provare a inscenare la tua morte con me, $PLAYER. Ti troverei, e allora saresti morto davvero."
+
+== KEEGAN_R_LAURISTON#1
+"Una nave affonda, e poi le mogli dei marinai muoiono una dopo l'altra? Non è un caso. Qualcuno in questa città odia quelle famiglie, o vuole qualcosa da loro." Rabbrividisce. "E i bambini... hai visto come sono silenziosi? I bambini non sono mai così silenziosi."
+
+== KEEGAN_R_FARTHIM#1
+"Usare i bambini per evocare i fantasmi dei loro stessi padri..." Resta in silenzio per un momento. "Qualunque cosa abbia parlato attraverso Farthim alla fine, conosceva il tuo nome, $PLAYER. Non mi è piaciuto. Non mi è piaciuto per niente."
+
+== KEEGAN_R_INITIATE#1
+"Un Iniziato! Proprio nella fortezza di quelli che ti brucerebbero per questo." Ride. "A casa non riuscivi ad accendere un fuoco senza bruciarti le sopracciglia. Lo ammetto: sono un po' fiera di te."
+
+== KEEGAN_R_FLEE#1
+"Di nuovo in fuga. Pare che ci riesca bene." Ti stringe la mano. "Almeno stavolta abbiamo una nave. Non sono mai stata su una nave. Se vomito fuori bordo, avrai la gentilezza di guardare da un'altra parte."
+
+== KEEGAN_R_BUOLKA#1
+"Neve, ghiaccio e soldati convinti che una battuta sia una cosa che si fa con l'ascia. Però i BuolkaFulk ci hanno accolti quando nessun altro lo avrebbe fatto." Si sfrega le braccia. "Qui sto imparando tanto. E ho sempre freddo."
+
+== KEEGAN_R_VENDEL#1
+Il suo viso si indurisce. "Mi sono allenata con Vendel per settimane. Mi insegnava, scherzava con me, mi affidava le spalle. E intanto voleva congelare il mondo intero." Distoglie lo sguardo. "Avrei dovuto accorgermene. La prossima volta me ne accorgerò."
+
+== KEEGAN_R_WOLVES#1
+"Un signore che diventa lupo, e un bambino nato la stessa notte. Lythis non dormirà mai più tranquilla." Sorride appena. "Ma il bambino ha un padre, e il padre ha di nuovo la sua anima. È un buon lavoro per una notte, $PLAYER."
+
+== KEEGAN_R_MELCOR#1
+"Così il vecchio mago è di nuovo sveglio, e le Legioni hanno di nuovo il loro legame. Continuo a pensare a lui in quel ritratto per tutti quegli anni, ad aspettare." Sorride. "Io sarei impazzita. D'altra parte, magari lui lo è."
+
+== KEEGAN_R_WINDS#1
+"Abbiamo attraversato il Mare delle Tempeste. Noi! Un pastore e una ragazza di Whitewater." Apre le braccia al vento. "Quando sarà finita, a casa nessuno crederà a una sola parola di quello che diremo."
+
+== KEEGAN_R_DRAGON#1
+"Un drago, $PLAYER. Uno vero, e Kaerol lo era fin dall'inizio." Scuote la testa. "Pensavo che la cosa più strana al mondo fosse il vitello a due teste della fiera. Mi sbagliavo su tante cose."
+
+== KEEGAN_R_ALTAR#1
+"Proprio Braccus che mantiene la parola." Sbuffa. "Ci crederò quando vedrò la Pietra di nuovo nelle tue mani. Fino ad allora lo tengo d'occhio, e tengo la lama a portata di mano."
+
+== KEEGAN_R_DEAD#1
+"Quest'isola non mi piace. La terra è fredda anche al sole, e la gente ti guarda come se stesse già contando i tuoi giorni." Ti prende il braccio. "Stammi vicino qui. Più vicino di così."
+
+== KEEGAN_R_MASKIM#1
+"Demoni quasi immuni alla magia, e una spada che solo tre Guardiane possono dare." Prova a sorridere e quasi ci riesce. "Qualunque cosa succeda laggiù, $PLAYER, sono contenta di essere con te."
+
+== KEEGAN_CHAT#1
+"Io? Sto bene. Mi fanno male i piedi, lo zaino pesa quanto una pecora e non faccio un bagno come si deve da giorni. Mai stata meglio." Sorride.
+
+== KEEGAN_CHAT2#1
+"Chissà cosa sta facendo la mamma adesso. Racconta ai vicini che sono scappata con te, probabilmente." Alza gli occhi al cielo. "Ci avrà già sposati prima che torniamo a casa."
+
+== KEEGAN_CHAT3#1
+Gratta $DOG dietro le orecchie. "Almeno uno di voi due ha un po' di giudizio. Chi ti avverte quando arriva qualcosa di brutto? Non certo $PLAYER."
+
+== KEEGAN_CHAT4#1
+"Ti mancano mai le pecore? A me no. Ma mi mancano le sere. Il fumo sopra i tetti, tutti che si chiamano da un capo all'altro della piazza." Resta zitta per un po'. "Le rivedremo. Vero?"
+
+== KEEGAN_CHAT5#1
+"Sei cambiato, sai. Stai più dritto. Pensi prima di aprire bocca, a volte." Ti punzecchia il petto con un dito. "Non montarti la testa."
+
+== SANDRA_REMARK#1
+"Tobe cantava mentre lavorava le pelli. Malissimo, bada. Gli dicevo che le vacche morivano due volte." Sorride, poi il sorriso si spegne. "Chissà se canta ancora."
+
+== SANDRA_REMARK>1
+Prosegui.
+
+== SANDRA_CHAT2#1
+"Devi imparare a nascondere ciò che sei, $PLAYER, e devi impararlo in fretta. Non per sempre. Solo finché il mondo non sarà pronto a guardarci senza mettere mano alla spada."
+
+== SANDRA_CHAT2>1
+Prosegui.
+
+== SANDRA_CHAT3#1
+"Ho lasciato un brav'uomo e una bella vita perché avevo paura. Ho avuto molti anni per chiedermi se ho scelto bene." Ti guarda. "Tu non hai potuto scegliere. Mi dispiace."
+
+== SANDRA_CHAT3>1
+Prosegui.
+
+== SANDRA_R_CALIDON#1
+"Calidon si prepara a questo giorno da prima che tu nascessi. Ascoltalo, anche quando parla per enigmi. Soprattutto allora."
+
+== SANDRA_R_CALIDON>1
+Prosegui.
+
+== SANDRA_R_TRAINING#1
+"Terra, acqua, fuoco, aria. Ogni flusso è docile finché non lo combatti. Non combatterlo, $PLAYER. Lasciati portare, e poi guida."
+
+== SANDRA_R_TRAINING>1
+Prosegui.
+
+== SANDRA_R_INITIATE#1
+Per un momento ti prende il viso tra le mani. "Un Iniziato. Alla tua età io mi nascondevo nella foresta, con la paura delle mie stesse mani. Sei più coraggioso di quanto io sia mai stata."
+
+== SANDRA_R_INITIATE>1
+Prosegui.
+
+== SANDRA_R_FARTHIM#1
+"Farthim serviva il nuovo Signore dei Morti." È pallida. "La cosa che tanti anni fa attraversò il mio fuoco... credo che abbia trovato un padrone. O che lo sia diventata. Sta' attento, $PLAYER."
+
+== SANDRA_R_FARTHIM>1
+Prosegui.
+
+== CLARAILLE_CHAT#1
+"Di nuovo qui? Mangia? Certo che no, non l'ha mai fatto." Ti squadra. "E nemmeno tu. Falla sedere davanti a un pasto caldo ogni tanto, e non dirle che è stata un'idea mia. Dirà che mi preoccupo troppo."
+
+== CLARAILLE_CHAT>1
+La ringrazi e prosegui.
+
+== CLARAILLE_CHAT2#1
+"Il villaggio chiacchiera, $PLAYER. Di te, della magia, della mia ragazza scappata con un mago." Alza il mento. "Che chiacchierino. Io so chi sei. Lo so da quando eri alto così e mi rubavi le mele."
+
+== CLARAILLE_CHAT2>1
+Sorridi e prosegui.
+
+== CLARAILLE_CHAT3#1
+"È sempre stata lei quella irrequieta. Da piccola gattonava fuori dalla porta appena mi giravo." Sospira. "Riportamela tutta intera. È tutto quello che chiedo."
+
+== CLARAILLE_CHAT3>1
+"Te lo prometto." Prosegui.
+
