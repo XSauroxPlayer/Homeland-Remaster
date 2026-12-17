@@ -1,9 +1,15 @@
-"""Translations of the game's scripts (*.smb): extract, check, build.
+r"""Translations of the game's scripts (*.smb): extract, check, build.
 
-    python -I tools/lang.py extract <game dir> <out dir>   English texts -> <out dir>\\<Script>.txt
-    python -I tools/lang.py check <game dir> <lang>        lang\\<lang>\\scripts\\*.txt against the English
-    python -I tools/lang.py build <game dir> <lang>        -> <game dir>\\Lang\\<lang>\\<Script>.smb
+    python -I tools/lang.py extract <game dir> <out dir>   English texts -> <out dir>\<Script>.txt
+    python -I tools/lang.py check <game dir> <lang>        lang\<lang>\scripts\*.txt against the English
+    python -I tools/lang.py build <game dir> <lang>        -> <game dir>\Lang\<lang>\<Script>.smb
     python -I tools/lang.py build <game dir> en            the English scripts with FIXES only
+
+Check and build also do the interface texts (src/Translate.h): the lines
+`English = translation` of lang\<lang>\glossary.txt and then lang\<lang>\strings.txt
+(which wins), `#` comments, become <game dir>\Lang\<lang>\Strings.txt. A line with
+printf fields (%s, %d...) is a pattern: the translation must have the same fields
+in the same order.
 
 A script is lines of commands (NODE, IF, SET, OPTIONS, TAKEITEM $Item$ ...) and
 text. Only the text is translated, so the commands, flags, node and item names
@@ -138,6 +144,39 @@ def read_blocks(path):
     return {k: ' '.join(x for x in v if x) for k, v in blocks.items()}
 
 
+FONT = set('àáèéìíòóùúÀÈÉÌÒÙ')  # the accented letters the game's font has (tools/font.py)
+FIELD = re.compile(r'%%|%[-+ #0-9.lh]*[sdiuxXfgecp]')
+
+
+def fields(s):
+    return [f[-1] for f in FIELD.findall(s) if f != '%%']
+
+
+def read_pairs(path):
+    pairs = {}
+    if path.exists():
+        for line in path.read_text('utf-8').split('\n'):
+            if ' = ' in line and not line.lstrip().startswith('#'):
+                k, v = line.split(' = ', 1)
+                pairs[k.strip()] = v.strip()
+    return pairs
+
+
+def check_strings(lang):
+    blocks = read_pairs(REPO / 'lang' / lang / 'glossary.txt')
+    blocks.update(read_pairs(REPO / 'lang' / lang / 'strings.txt'))
+    errors = []
+    for k, v in blocks.items():
+        if not v:
+            errors.append(f'strings: {k}: no translation')
+        if fields(k) != fields(v):
+            errors.append(f'strings: {k}: fields {fields(k)} but {fields(v)}')
+        bad = {c for c in v if ord(c) > 126 and c not in FONT}
+        if bad:
+            errors.append(f'strings: {k}: letters the font lacks: {"".join(sorted(bad))}')
+    return blocks, errors
+
+
 def tokens(s):
     return sorted(re.sub(r'\s+', ' ', t) for t in TOKENS.findall(s) if t not in OPTIONAL)
 
@@ -210,6 +249,10 @@ def main():
             print(name, len(en), 'blocks', sum(len(v.split()) for v in en.values()), 'words')
     elif cmd == 'check':
         errors = [e for name in SCRIPTS for e in check_one(game, sys.argv[3], name)]
+        strings, more = check_strings(sys.argv[3])
+        errors += more
+        if strings:
+            print('strings:', len(strings), 'lines')
         print('\n'.join(errors) or 'ok')
         sys.exit(1 if errors else 0)
     elif cmd == 'build':
@@ -217,8 +260,15 @@ def main():
         errors = [e for name in SCRIPTS for e in check_one(game, lang, name, True)]
         if errors:
             sys.exit('\n'.join(errors))
+        strings, more = check_strings(lang)
+        if more:
+            sys.exit('\n'.join(more))
         for name in SCRIPTS:
             print(build_one(game, lang, name))
+        if strings:
+            dst = game / 'Lang' / lang / 'Strings.txt'
+            dst.write_bytes(''.join(f'== {k}\r\n{v}\r\n\r\n' for k, v in strings.items()).encode('cp1252'))
+            print(dst)
 
 
 if __name__ == '__main__':

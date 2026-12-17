@@ -9,6 +9,7 @@
 #include "Globals.h"
 #include "MagicProperties.h"
 #include "Obj_Hold.h"
+#include "Translate.h"
 #include "ObjProp.h"
 #include "MagicProp.h"
 #include "MagicProperties.h"
@@ -56,7 +57,7 @@ CString Object::GetSpecialName() {
 }
 
 CString Object::GetPriceName(const int &iLen, const double &dMarkUp) {
-	CString szPriceName = GetSpecialName();
+	CString szPriceName = Tr( GetSpecialName() );  // translated before the price is lined up
 
 	// full up to length with spaces
 	for (int i=szPriceName.GetLength(); i<iLen; i++)

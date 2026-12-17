@@ -5,6 +5,7 @@
 #include "stdafx.h"
 #include "Homeland.h"
 #include "DDString.h"
+#include "Translate.h"
 #include "Globals.h"
 #include "DIBitmap.h"
 
@@ -29,7 +30,7 @@ CDDString::CDDString() : CString(),
 	m_iWidth( 0 ), m_iHeight( 0 ), m_iWhichEntry( -1 ) {};
 
 CDDString::CDDString( const CString &sz, int iColor, int iOutlineColor, int iCreateLater ) : 
-	CString( sz ), m_iWidth( 0 ), m_iHeight( 0 ), m_iWhichEntry( -1 ) { 
+	CString( Tr( sz ) ), m_iWidth( 0 ), m_iHeight( 0 ), m_iWhichEntry( -1 ) { 
 	if (sz == CString("")) CString::operator=( " " );
 	m_iLetterColor=iColor;
 	m_iOutlineColor = iOutlineColor;
@@ -37,7 +38,7 @@ CDDString::CDDString( const CString &sz, int iColor, int iOutlineColor, int iCre
 	if (!iCreateLater) CreateBitmap();
 };
 
-CDDString::CDDString( char *c ) : CString( c ), m_iWidth( 0 ),
+CDDString::CDDString( char *c ) : CString( Tr( c ) ), m_iWidth( 0 ),
 		  m_iHeight( 0 ), m_iWhichEntry( -1 ), m_iCreateLater( 0 )
 { 
 	CreateBitmap(); 
@@ -49,7 +50,7 @@ CDDString::CDDString( const CDDString &sz ) : CString( sz ), m_iWidth( 0 ),
 };
 
 CDDString &CDDString::operator=(const CString &sz) {
-	CString::operator=( sz );
+	CString::operator=( Tr( sz ) );
 	CreateBitmap();
 	return *this;
 }

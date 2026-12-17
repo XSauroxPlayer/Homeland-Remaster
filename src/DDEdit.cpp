@@ -6,6 +6,7 @@
 #include "Globals.h"
 #include "DDEdit.h"
 #include "DDString.h"
+#include "Translate.h"
 #include "Bitmap.h"
 #include "DDScrollBar.h"
 
@@ -138,6 +139,7 @@ BOOL CDDEdit::Create( CWnd *pParent, CRect rcThis, UINT id, int iBorder ) {
 
 int CDDEdit::AddLines( CString szLines, int iColor, int iOutline ) {
 	m_szWholeString = m_szWholeString + szLines; // keeps original around
+	szLines = Tr( szLines );
 	m_iLastColor = iColor;
 	m_iLastOutline = iOutline;
 

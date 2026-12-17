@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "Homeland.h"
 #include "DDListBox.h"
+#include "Translate.h"
 #include "Globals.h"
 #include "Object.h"
 #include "Colors.h"
@@ -360,7 +361,7 @@ void CDDListBox::MeasureItem(LPMEASUREITEMSTRUCT lpMeasureItemStruct) {
     // get item height
     LPCTSTR szItem = (LPCTSTR) lpMeasureItemStruct->itemData;
 
-    CString szSplit( szItem );
+    CString szSplit( Tr( szItem ) );
     int iNumLines = 0;
     // parse the lines and add them in
     while (szSplit.GetLength() > 0) {
@@ -536,7 +537,7 @@ int CDDListBox::Insert( const CString &szItem, int iWhere, int iColor, int iOutl
 
     // split string onto several lines
     // need this height before the string can be inserted
-    CString szSplit( szItem );
+    CString szSplit( Tr( szItem ) );
     CDDLBItem *pDDLBItem = new CDDLBItem();
     pDDLBItem->m_iNumLines = 0;
 

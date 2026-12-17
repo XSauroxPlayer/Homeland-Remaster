@@ -269,6 +269,7 @@
     <ClCompile Include="src\Scroll.cpp" />
     <ClCompile Include="src\SelectObject.cpp" />
     <ClCompile Include="src\Settings.cpp" />
+    <ClCompile Include="src\Translate.cpp" />
     <ClCompile Include="src\SetupWnd.cpp" />
     <ClCompile Include="src\Sign.cpp" />
     <ClCompile Include="src\Skill.cpp" />
@@ -471,6 +472,7 @@
     <ClInclude Include="src\Scroll.h" />
     <ClInclude Include="src\SelectObject.h" />
     <ClInclude Include="src\Settings.h" />
+    <ClInclude Include="src\Translate.h" />
     <ClInclude Include="src\SetupWnd.h" />
     <ClInclude Include="src\Sign.h" />
     <ClInclude Include="src\Skill.h" />
