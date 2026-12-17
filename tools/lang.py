@@ -10,7 +10,7 @@ Check and build also do the interface texts (src/Translate.h): the lines
 (which wins), `#` comments, become <game dir>\Lang\<lang>\Strings.txt. A line with
 printf fields (%s, %d...) is a pattern: the translation must have the same fields
 in the same order. Build also makes the pictures of lang\<lang>\images.txt
-(tools/langimg.py).
+(tools/langimg.py) and copies lang\<lang>\*.html (the manual) next to the game.
 
 A script is lines of commands (NODE, IF, SET, OPTIONS, TAKEITEM $Item$ ...) and
 text. Only the text is translated, so the commands, flags, node and item names
@@ -271,6 +271,9 @@ def main():
             dst = game / 'Lang' / lang / 'Strings.txt'
             dst.write_bytes(''.join(f'== {k}\r\n{v}\r\n\r\n' for k, v in strings.items()).encode('cp1252'))
             print(dst)
+        for page in (REPO / 'lang' / lang).glob('*.html'):  # the manual, next to the game
+            (game / page.name).write_bytes(page.read_bytes())
+            print(game / page.name)
         if (REPO / 'lang' / lang / 'images.txt').exists():  # the words drawn in pictures
             subprocess.run([sys.executable, '-I', str(REPO / 'tools' / 'langimg.py'), str(game), lang], check=True)
 

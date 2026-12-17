@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Homeland - Manuale del giocatore</title>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; max-width: 52em; margin: 2em auto; padding: 0 1em;
+       line-height: 1.5; color: #222; background: #faf8f2; }
+h1, h2, h3 { font-family: "Copperplate Gothic Light", Georgia, serif; color: #4a3b1c; }
+h2 { border-bottom: 1px solid #c9b98f; padding-top: .5em; }
+dt { font-weight: bold; margin-top: .6em; }
+dd { margin-left: 1.5em; }
+kbd { font-family: Consolas, monospace; background: #eee8d8; border: 1px solid #c9b98f; border-radius: 3px;
+      padding: 0 .3em; }
+.nota { background: #efe7cf; border-left: 4px solid #a8904f; padding: .6em 1em; }
+.titoli dt { font-weight: normal; font-style: italic; }
+.titoli dd { margin-left: 1.5em; }
+a { color: #6b4f12; }
+</style>
+</head>
+<body>
+
+<h1>Homeland: La Pietra della Notte<br>Manuale del giocatore</h1>
+
+<ul>
+<li><a href="#comandi">Comandi</a></li>
+<li><a href="#abilita">Abilità e statistiche</a></li>
+<li><a href="#caratteristiche">Caratteristiche</a></li>
+<li><a href="#abitanti">Abitanti</a></li>
+<li><a href="#incantesimi">Incantesimi</a></li>
+<li><a href="#commercio">Commercio</a></li>
+<li><a href="#conversazioni">Conversazioni</a></li>
+<li><a href="#armi">Armi e armature</a></li>
+<li><a href="#combattimento">Combattimento</a></li>
+<li><a href="#mondo">Il mondo</a></li>
+<li><a href="#riconoscimenti">Riconoscimenti</a></li>
+<li><a href="#ordini">Informazioni per gli ordini</a></li>
+</ul>
+
+<p class="nota"><b>Ai nuovi giocatori:</b> se è la prima volta che giocate a un gioco di ruolo per computer,
+il curatore vi lascia un consiglio. Appena iniziata la partita, dopo aver creato i personaggi e fatto
+qualche passo, create più salvataggi, diciamo quattro. Poi, seguendo le istruzioni qui sotto, provate a
+parlare con tutte le persone che incontrate in paese: è il modo migliore per capire il vostro ruolo nella
+storia. Le conversazioni sono molto importanti, come lo è accettare le sfide che vi propongono gli
+abitanti.</p>
+
+<h2 id="comandi">Comandi</h2>
+
+<h3>Mouse</h3>
+<p><b>Tasto sinistro:</b> serve per muoversi. Fate clic e tenete premuto per andare nella direzione
+voluta. Con un doppio clic sinistro il personaggio corre invece di camminare; corre anche tenendo premuto
+<kbd>Maiusc</kbd> mentre usate il tasto sinistro.</p>
+<p>Il tasto sinistro serve anche a trascinare gli oggetti dell'inventario sulla schermata di gioco o sui
+ritratti degli altri personaggi: un clic per prendere l'oggetto, poi portatevi sul bersaglio e fate un
+secondo clic per lasciarlo o spostarlo.</p>
+<p><b>Tasto destro:</b> è il tasto delle "azioni intelligenti". Quando il puntatore è su qualcosa con cui
+si può interagire, quella cosa si illumina; con un clic destro potete raccogliere oggetti, aprire porte,
+parlare con gli altri... insomma, quasi ogni azione. Se avete fatto clic destro su un oggetto per usarlo,
+potete annullare l'uso con un altro clic destro.</p>
+
+<h3>Inventario</h3>
+<p><b>Spostare gli oggetti:</b> per prendere un oggetto dall'inventario fate un clic sinistro (e
+rilasciate): il puntatore diventa quell'oggetto. Poi un altro clic sinistro per spostarlo o lasciarlo,
+oppure un clic destro per annullare lo spostamento. All'estrema destra dello schermo, sopra il pulsante
+dell'inventario, si vede la borsa di cui state guardando il contenuto. Ogni personaggio ha uno zaino
+principale, e dentro lo zaino possono esserci altre borse. Se per esempio vi piace tenere tutte le bende in
+una borsa, basta fare clic su quella borsa per guardarci dentro. Per tornare allo zaino, fate clic destro
+sulla grande immagine della borsa in alto.</p>
+<p><b>Usare gli oggetti:</b> per usare un oggetto basta un clic destro. Se l'oggetto va usato su un
+bersaglio, come una chiave o una pozione, il clic destro trasforma il puntatore nell'oggetto. Muovetelo
+sullo schermo: i bersagli su cui si può usare si illuminano. Un clic sinistro sul bersaglio usa l'oggetto
+su di esso. Un clic destro annulla, ma il puntatore deve trovarsi sulla zona di gioco perché l'annullamento
+funzioni.</p>
+<p>Quando uccidete un nemico potete vederne l'inventario con un clic destro sul suo cadavere, e spostare gli
+oggetti come se fosse il vostro inventario. Quando avete finito, fate clic destro sulla lapide o sul segno
+di spunta per chiuderlo. Il pulsante a destra della lapide passa agli inventari degli altri cadaveri e dei
+forzieri vicini.</p>
+
+<h3>Pulsanti e tasti rapidi</h3>
+<dl>
+<dt>Tastierino numerico</dt>
+<dd>Potete muovervi con le frecce del tastierino numerico, con <kbd>Maiusc</kbd> per correre. Siccome il
+nord è in alto a destra e l'ovest a sinistra, le direzioni del tastierino sono un po' strane: i tasti
+<kbd>7</kbd> e <kbd>8</kbd> mandano il personaggio nella stessa direzione, e così <kbd>2</kbd> e
+<kbd>3</kbd>.</dd>
+<dt><kbd>Esc</kbd></dt>
+<dd>Apre il menu delle opzioni: salvare, caricare, suoni e musica, uscire.</dd>
+<dt><kbd>Invio</kbd></dt>
+<dd>Mantiene o rompe la formazione. In combattimento, rompere la formazione permette ai personaggi di
+correre ad attaccare.</dd>
+<dt><kbd>Tab</kbd></dt>
+<dd>Pausa e scelta del bersaglio: premendo <kbd>Tab</kbd> più volte si passa da un bersaglio all'altro.
+In combattimento i bersagli sono solo i nemici; fuori dal combattimento <kbd>Tab</kbd> passa per tutte le
+cose con cui si può interagire.</dd>
+<dt><kbd>Spazio</kbd></dt>
+<dd>Mette o toglie la pausa. Nell'angolo in basso a destra della zona di gioco c'è una barra della pausa
+che si accorcia man mano che si avvicina la ripresa automatica del gioco. Si ricarica appena il gioco
+riprende, da solo o premendo di nuovo <kbd>Spazio</kbd>.</dd>
+<dt><kbd>F5</kbd></dt>
+<dd>Salvataggio rapido, senza passare dal menu delle opzioni.</dd>
+<dt><kbd>Q</kbd></dt><dd>Inventario (equipaggiamento in uso).</dd>
+<dt><kbd>C</kbd></dt><dd>Lancia un incantesimo.</dd>
+<dt><kbd>S</kbd></dt><dd>Stato.</dd>
+<dt><kbd>K</kbd></dt><dd>Abilità.</dd>
+<dt><kbd>W</kbd> / <kbd>E</kbd> / <kbd>A</kbd> / <kbd>F</kbd></dt>
+<dd>Incantesimi dell'Acqua / della Terra / dell'Aria / del Fuoco.</dd>
+<dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></dt><dd>Personaggio 1, 2, 3, 4.</dd>
+<dt><kbd>5</kbd> <kbd>6</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd> <kbd>0</kbd></dt>
+<dd>Tasti rapidi per gli incantesimi.</dd>
+</dl>
+<p>I tasti da <kbd>1</kbd> a <kbd>4</kbd> evidenziano il ritratto di quel personaggio e ne mostrano
+inventario e incantesimi nel riquadro dell'inventario. Servono anche a scegliere il bersaglio di
+incantesimi, pozioni, pergamene o qualunque cosa agisca su un personaggio. I tasti <kbd>5</kbd>,
+<kbd>6</kbd>, <kbd>7</kbd>, <kbd>8</kbd>, <kbd>9</kbd> e <kbd>0</kbd> possono memorizzare incantesimi:
+quando ne conoscete qualcuno, portate il puntatore su un incantesimo dell'elenco e premete il tasto in cui
+volete memorizzarlo. Per esempio, se conoscete l'incantesimo Cura, portate il puntatore su Cura come per
+lanciarlo; invece del clic destro premete <kbd>5</kbd>, e l'incantesimo resta memorizzato sotto il
+<kbd>5</kbd>. Durante il lancio degli incantesimi, i tasti rapidi e i loro incantesimi sono mostrati in
+cima alla zona di gioco. Da quel momento potete lanciare Cura premendo <kbd>5</kbd>: per curare il
+personaggio 1, premete <kbd>5</kbd> e poi <kbd>1</kbd>, oppure scegliete il personaggio col mouse.</p>
+
+<h3>Il menu delle azioni</h3>
+<dl>
+<dt>Opzioni</dt>
+<dd>Apre la schermata delle opzioni: salvare, caricare, iniziare una nuova partita, regolare suoni e
+musica, la risoluzione e la grafica, uscire dal gioco.</dd>
+<dt>Inventario</dt>
+<dd>L'elenco degli oggetti in uso. Si possono anche trascinare dall'elenco alla zona di gioco; un clic
+destro su un oggetto lo sposta dall'equipaggiamento all'inventario.</dd>
+<dt>Stato</dt>
+<dd>Le statistiche del personaggio: forza, intelligenza, destrezza, potenziamenti magici, carico e
+velocità.</dd>
+<dt>Abilità</dt>
+<dd>Le abilità del personaggio: esperienza e livelli in mischia, con le armi a distanza e nella magia.
+Qui si trova anche la formazione del gruppo.</dd>
+<dt>Incantesimi</dt>
+<dd>L'elenco degli incantesimi che il personaggio può lanciare; un clic destro su un incantesimo prova a
+lanciarlo. In questa modalità i quattro riquadri in alto a destra scelgono il tipo di incantesimo.
+Premendo di nuovo il pulsante si torna all'inventario.</dd>
+</dl>
+
+<h2 id="abilita">Abilità e statistiche</h2>
+<p>Le abilità di combattimento sono di tre tipi principali:</p>
+<ul><li>armi a distanza</li><li>armi da mischia</li><li>magia</li></ul>
+<p>I punti ferita crescono con i livelli delle abilità.</p>
+<p>Le abilità magiche, inoltre, si dividono in queste scuole:</p>
+<ul><li>Fuoco</li><li>Acqua</li><li>Terra</li><li>Aria</li></ul>
+
+<h2 id="caratteristiche">Caratteristiche</h2>
+<p>Le abilità non dicono tutto. Oltre a quelle contano moltissimo la forza, la destrezza e l'intelligenza
+di una persona.</p>
+<dl>
+<dt>Forza</dt>
+<dd>Determina quanto potete portare, e modifica i punti ferita e i danni degli attacchi con le armi.</dd>
+<dt>Destrezza</dt>
+<dd>Determina la velocità in combattimento e la capacità di colpire l'avversario.</dd>
+<dt>Intelligenza</dt>
+<dd>Determina la capacità di imparare, importante soprattutto per la magia, e quella di lanciare gli
+incantesimi con successo.</dd>
+</dl>
+
+<h2 id="abitanti">Abitanti</h2>
+<dl>
+<dt>Cane</dt>
+<dd>Queste nobili bestie combattono fino alla morte per difendere i loro compagni umani.</dd>
+<dt>Umani</dt>
+<dd>A quanto pare le creature più numerose... di certo le più rumorose.</dd>
+<dt>Mordace</dt>
+<dd>Un "mineraliano": questa creatura non mangia né piante né animali, ma rocce. La sua enorme massa, le
+fauci che frantumano la pietra e la pelle quasi impenetrabile ne fanno un avversario temibile. Molto
+territoriale.</dd>
+<dt>Non morti</dt>
+<dd>Sicuramente sono solo creature uscite dagli incubi dei bambini. Nonostante il popolo di Necru, che
+venera i Morti, è assai dubbio che i morti possano davvero camminare sulla terra.</dd>
+<dt>Mutaforma</dt>
+<dd>A volte chiamati gli Imbroglioni. Quando spariscono piccoli oggetti si dà spesso la colpa a loro,
+mentre chiaramente il proprietario li ha soltanto messi da qualche parte.</dd>
+<dt>Ragno gigante</dt>
+<dd>Se ne vede qualcuno ogni tanto, soprattutto nella Foresta di Gilgamesh. Come i loro fratelli più
+piccoli, a volte sono velenosi. In ogni caso, la loro mole li rende avversari pericolosi.</dd>
+<dt>Ratto gigante</dt>
+<dd>Questi roditori giganti sono più aggressivi dei loro parenti più piccoli. Forse la loro taglia gli fa
+credere di poter fare qualunque cosa.</dd>
+<dt>Ug</dt>
+<dd>Queste enormi creature umanoidi vivono nelle regioni fredde del nord. Sono incredibilmente stupide,
+attaccano quasi tutto e sembrano dire una sola sillaba... "Ug".</dd>
+<dt>Gatto delle nevi</dt>
+<dd>Abita le Grotte di Ghiaccio di Buolkaloch. Ce ne sono di più da quando i Dothraki sono stati
+sterminati.</dd>
+</dl>
+<p>Si sa che nei reami vivono anche altre creature.</p>
+
+<h2 id="incantesimi">Incantesimi</h2>
+<p>Ecco alcuni degli incantesimi più comuni, ancora conosciuti dai pochi maghi rimasti.</p>
+<h3>Fuoco</h3>
+<ul>
+<li><b>Luce</b>: come una torcia, ma senza occupare una mano.</li>
+<li><b>Dardo di fiamma</b>: attacco a distanza su un solo bersaglio.</li>
+<li><b>Protezione dal fuoco</b>: il fuoco normale non vi ferisce quando ci passate in mezzo, e le cose
+magiche come le palle di fuoco fanno circa metà del danno.</li>
+<li><b>Luce solare</b>: alcuni mostri, in particolare i non morti, sono feriti dalla luce del sole.</li>
+</ul>
+<h3>Acqua</h3>
+<ul>
+<li><b>Esitazione</b>: rallenta i pensieri degli avversari, e quindi le loro azioni.</li>
+<li><b>Percezione mentale</b>: rivela le creature, anche quelle invisibili o nascoste dietro i muri.</li>
+<li><b>Raggio gelido</b>: attacco a distanza su un solo bersaglio.</li>
+<li><b>Congela mostro</b>: paralizza.</li>
+</ul>
+<h3>Aria</h3>
+<ul>
+<li><b>Scossa</b>: attacco a contatto.</li>
+<li><b>Balzo</b>: teletrasporto a breve distanza, utile in combattimento.</li>
+<li><b>Fulmine</b>: attacco a distanza su un solo bersaglio.</li>
+</ul>
+<h3>Terra</h3>
+<ul>
+<li><b>Cura</b></li>
+<li><b>Indebolimento</b>: su un solo mostro.</li>
+<li><b>Pelle dura</b>: una piccola protezione.</li>
+<li><b>Cura veleno</b></li>
+<li><b>Rapidità</b>: rende più veloce il bersaglio.</li>
+<li><b>Messa a terra</b>: protegge dagli attacchi elettrici (anche Scossa e Fulmine).</li>
+<li><b>Forza</b></li>
+</ul>
+<p>Si crede che esistano ancora altri incantesimi più potenti, ma quasi tutto il sapere per impararli è
+andato perduto.</p>
+
+<h2 id="commercio">Commercio</h2>
+<p>Durante una conversazione, soprattutto con un bottegaio, potreste avere la possibilità di commerciare.
+I bottegai vi vendono oggetti e comprano da voi quelli che servono loro. Un buon modo per fare soldi è
+vendere alle botteghe gli oggetti di cui hanno bisogno.</p>
+
+<h2 id="conversazioni">Conversazioni</h2>
+<p>L'unico modo di imparare è chiedere... Parlare con la gente è la chiave per orientarsi.</p>
+
+<h2 id="armi">Armi e armature</h2>
+<p>Esistono armature per diversi livelli di protezione. I tipi principali sono stivali, guanti, elmi,
+gambali, scudi e corpetti; ci sono perfino armature per gli animali. Il materiale conta: di solito quelle
+che proteggono di più pesano di più e possono ostacolare i movimenti. Quando si prende una nuova armatura
+bisogna badare che il carico non sia eccessivo, perché alla fine la velocità persa con un'armatura pesante
+potrebbe costarvi la vita. I materiali più comuni sono stoffa, cuoio, maglia e piastre. Si parla di
+armature magiche che proteggono come quelle pesanti senza pesare altrettanto: chi le indossa avrebbe un
+grande vantaggio in combattimento. Altre armature magiche proteggono da tipi di attacco particolari, come
+quelli del fuoco o del gelo.</p>
+
+<h2 id="combattimento">Combattimento</h2>
+<p>Il combattimento è pensato perché, da solo, faccia la cosa più naturale: contro le creature più
+semplici non dovete guidare ogni mossa dei vostri eroi, ma potete lasciare che lo scontro prosegua in
+tempo reale.</p>
+<p>Se però vi trovate in una situazione difficile, potete prendere il controllo con mouse e tastiera. I
+comandi da tastiera sono due:</p>
+<dl>
+<dt><kbd>Spazio</kbd></dt>
+<dd>Gestisce il timer della pausa: circa 4 o 5 secondi per dare ordini ai vostri eroi. Si ricarica quando
+non lo usate. Il timer è la barra rossa nell'angolo in basso a destra della zona di gioco.</dd>
+<dt><kbd>Invio</kbd></dt>
+<dd>Decide se il gruppo è "in formazione". Un'icona nel riquadro informazioni mostra se lo siete; facendo
+clic sull'icona si ottiene lo stesso effetto del tasto <kbd>Invio</kbd>. In formazione, il gruppo si
+dispone intorno a voi nell'ordine che avete scelto; fuori formazione, i compagni possono inseguire i
+nemici.</dd>
+</dl>
+<p>I giocatori più esperti hanno altri comandi, mostrati sopra il ritratto di ogni eroe e attivabili col
+mouse.</p>
+<p>Se avete solo un'arma da mischia, nella riga in alto c'è soltanto l'icona della spada. Se avete un arco,
+la riga in alto mostra una spada, una freccia o entrambe: potete scegliere di usare solo l'arma da mischia,
+solo quella a distanza, oppure il comportamento normale, cioè l'arma a distanza quando il nemico è lontano e
+quella da mischia quando si avvicina. Una delle tre icone è sempre selezionata.</p>
+<p>La riga successiva è una mano con il palmo in avanti: se è selezionata, l'eroe resta fermo dove si
+trova. Non è obbligatoria. Sull'ordine di restare fermi ci sono un paio di cose da sapere. Primo, l'eroe
+fermo segue comunque l'eroe principale se questo si allontana troppo. Secondo, se siete "in formazione",
+l'eroe fermo non attacca i nemici: ha ordini contrastanti, restare dov'è e restare in formazione, e non
+potendo fare entrambe le cose rimane lì e si lascia picchiare a morte. Quindi, se dite a un compagno di
+restare fermo, conviene mettere il gruppo fuori formazione.</p>
+<p>L'ultima riga ha tre livelli di aggressività in combattimento:</p>
+<dl>
+<dt>D, Difensivo</dt><dd>Combatte in difesa: attacco più basso, difesa più alta.</dd>
+<dt>N, Normale</dt><dd>Combatte normalmente.</dd>
+<dt>B, Berserk</dt><dd>Combatte con furia: attacco più alto, difesa più bassa.</dd>
+</dl>
+
+<h2 id="mondo">Il mondo</h2>
+<p>Un tempo la magia regnava sovrana. Il potere di un solo individuo poteva decidere la sorte di migliaia di
+persone. I maghi si facevano guerra tra loro, e chi non aveva il dono era carne da macello per le loro
+battaglie. Uno di questi maghi tentò di evocare forze da altri mondi e portò in questo un demone che non
+era in grado di controllare... il Divoratore di Anime. Il demone si nutriva di esseri umani, e aveva una
+predilezione per i maghi.</p>
+<p>Per la prima volta i maghi si unirono, sia pure con esitazione, contro un nemico comune. La caccia fu
+lunga e costò molte vite, tra i maghi e tra i loro fratelli senza dono. Nacquero i Maghi della Luce, per
+dare la caccia alle forze oscure del Divoratore, e le Legioni della Luce, l'esercito di guerrieri, il
+braccio armato dei maghi. Le Legioni, protette e vincolate dai Maghi della Luce, respinsero i servitori del
+Divoratore. Venne infine il giorno in cui i Maghi intrappolarono il Divoratore di Anime nel Vuoto, ma a
+caro prezzo... un prezzo personale per il più grande Mago e la più grande Maga di ogni tempo, che nella
+trappola persero il loro figlio, e la vita di molti degli stessi maghi.</p>
+<p>Con il Divoratore prigioniero e i Maghi della Luce ormai troppo deboli per contare qualcosa, gruppi
+dissidenti di maghi cominciarono a sfidare il potere della Luce. Nella loro avidità cercavano l'antico
+potere, il dominio sulla vita di chi non è mago. Le Legioni furono usate per dare la caccia a questi
+rinnegati, perché un simile abuso di potere non poteva essere tollerato di nuovo... avrebbe potuto portare
+alla liberazione del Divoratore, o a qualcosa di peggio.</p>
+<p>Quando morì l'ultimo dei Maghi della Luce, il vincolo tra Maghi e Legioni si corruppe. Le Legioni
+divennero un potere a sé, che dà la caccia ai maghi e distrugge ogni genere di magia. Oggi sono più che
+altro una setta religiosa, cacciatori di streghe se volete, ma di enorme potere e portata.</p>
+<p>Intanto il mondo ha cominciato a riprendersi, crescendo senza il potere distruttivo, né la bellezza,
+della magia. Intorno all'abbandonata Fortezza della Luce, la dimora dei Maghi, è cresciuta una grande
+foresta, e una nuova Fortezza della Luce, controllata soltanto dalle Legioni, è sorta nella città di Aldar.
+Dove un tempo fiorivano grandi città restano villaggi isolati, come WhiteWater vicino alle rovine di
+Mandolin. Il volto del mondo è molto cambiato dai tempi del regno dei Maghi. Quasi tutti preferiscono la
+mano pesante delle Legioni alla paura che incutevano i maghi del passato.</p>
+<p>Eppure ultimamente si sono viste cose strane... le storie, raccontate dai bambini, di creature avvolte
+nell'ombra... quel villaggio trovato abbandonato... l'innaturale paura di uscire di notte. Le Legioni hanno
+ripreso la caccia, perché temono che sia nato un nuovo mago che è sfuggito loro e che ora abusa del suo
+potere. Sono passate generazioni da quando il Divoratore dava la caccia a questo mondo... se qualcuno di
+quel tempo fosse ancora vivo, riconoscerebbe questi segni per ciò che sono davvero...</p>
+
+<h2 id="riconoscimenti">Riconoscimenti</h2>
+<dl class="titoli">
+<dt>Creato da</dt><dd>DragonLore (www.dragonlore.com)</dd>
+<dt>Prodotto da</dt><dd>Spiderweb Software (www.spidweb.com)</dd>
+<dt>Alcuni effetti sonori di</dt><dd>Sound Dogs, Inc. (www.sounddogs.com)</dd>
+<dt>Progetto del gioco</dt><dd>Steven J. Morris, Nate Sewell, Pendragon</dd>
+<dt>Programmazione</dt><dd>Steven J. Morris, Nate Sewell</dd>
+<dt>Codice delle esplosioni</dt><dd>Lennart Steinke</dd>
+<dt>Grafica: filmato finale</dt><dd>A. A. Roberts</dd>
+<dt>Grafica</dt><dd>Steven J. Morris, Pendragon</dd>
+<dt>Modelli 3D: fontana, forgia, nave</dt><dd>Christopher McDonald</dd>
+<dt>Modelli 3D: ragno, coda e ali del demone</dt><dd>Bushi</dd>
+<dt>Modelli 3D: Mordace</dt><dd>Bill Fleming e Roy B. (Mazirian)</dd>
+<dt>Modelli 3D: ali d'angelo</dt><dd>Phil Hokusai</dd>
+<dt>Modelli 3D: bastone del mago e pozioni</dt><dd>-3-</dd>
+<dt>Modelli 3D: Signore dei Morti</dt><dd>Eric "Shost" Ruffo</dd>
+<dt>Modelli 3D: serpente e scorpione</dt><dd>Barbara Del Duco</dd>
+<dt>Texture</dt><dd>Paul Hafeli e Helen Duggan</dd>
+<dt>Animazioni</dt><dd>Steven J. Morris</dd>
+<dt>Storia principale e dialoghi</dt><dd>Steven J. Morris</dd>
+<dt>La Fortezza della Luce abbandonata (Torre di Melcor)</dt><dd>Falerian Andredor</dd>
+<dt>Segreti di famiglia (Harbordale)</dt><dd>Bill Sweeney</dd>
+<dt>Dialoghi e missioni</dt><dd>Pieter Simoons</dd>
+<dt>Revisione e dialoghi</dt><dd>Jeff Shedden, Janice Loughner</dd>
+<dt>Musica: "A Day in Town", "In the Muck", "Discovery", "Seige of the Undead", "Lauriston",
+"Magic Tests", "The Tower", "Lands of Frost", "Desert Winds", "Dragons Reunited", "The Volcano",
+"The Void", "Credits"</dt><dd>Larry McCormick</dd>
+<dt>Tema d'apertura</dt><dd>Justin S. Ohlander</dd>
+<dt>"Wizards of Light"</dt><dd>Steven J. Morris</dd>
+<dt>Capo dei collaudatori</dt><dd>Nate Sewell</dd>
+<dt>Collaudatori alpha e beta</dt><dd>Michelle Casoli, Jason Dawe, Oreagon, Janice Loughner, John E. Temple,
+Aaron "Bloodwars" Elliot, Nathanael "Summersam", Sharon "Granny" Singer, Dov Shmuel Freedman, Valeria Grant,
+Christopher E. McDonald, Sandra Linkletter, Joshua Cantrell, Christian Romane</dd>
+<dt>Illustrazione di copertina</dt><dd>David Deen</dd>
+<dt>Pagine web</dt><dd>Matt Rooney</dd>
+</dl>
+
+<h2 id="ordini">Informazioni per gli ordini</h2>
+<p>Il manuale originale riportava il modulo d'ordine di Spiderweb Software del 2000 (in inglese, nel file
+<code>OrderForm.txt</code> e in fondo a <code>PlayersManual.html</code>). Prezzi e indirizzi sono quelli
+dell'epoca e sono conservati solo come documento storico.</p>
+
+<p><i>Traduzione italiana del manuale per Homeland Remaster. Homeland e i suoi dati appartengono ai rispettivi
+titolari dei diritti.</i></p>
+
+</body>
+</html>
