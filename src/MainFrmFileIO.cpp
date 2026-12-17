@@ -6,6 +6,7 @@
 #include <direct.h>
 #include "Homeland.h"
 #include "FileErrors.h"
+#include "Settings.h"
 
 #include "MainFrm.h"
 #include "afxwin.h"
@@ -554,12 +555,14 @@ void CMainFrame::Serialize(CArchive& ar)
 
 CString CMainFrame::GetDirectory( const int &which ) {
 	CString dir;
-	if (which == 0 || which > 11) {
+	if (which == 0 || which > NUM_SLOTS) {
 		dir = CString( "original\\" );
 	} else if (which < 11) {
 		char msg[20];
 		sprintf( msg, "save%d\\", which );
 		dir = CString( msg );
+	} else if (which == SLOT_AUTO + 1) {
+		dir = CString( "autosave\\" );
 	} else { 
 		dir = CString( "quicksave\\" );
 	}
@@ -762,7 +765,7 @@ void CMainFrame::SaveAll( const int &which ) {
 		try {
 			CFile desc_file( filename, CFile::modeCreate | CFile::modeWrite );
 			CArchive ar( &desc_file, CArchive::store );
-			for (int i=0; i<11; i++) {
+			for (int i=0; i<NUM_SLOTS; i++) {
 				ar << saved_games[ i ].description;
 				ar << saved_games[ i ].saved;
 			}
@@ -1144,6 +1147,29 @@ int CMainFrame::ChangeWorld( CString pWorldName, CPoint ptCell ) {
 	Load();
 	RemoveDuplicatePlayers();
 
+	m_bAutoSavePending = TRUE;  // remaster: Update saves once nothing is going on
 	return 1;
+}
+
+// No saving in a window, a fight or on a horse: the F5 QuickSave rules
+int CMainFrame::CanSaveHere() {
+	if (m_bTalking || m_bTrading || m_bStatusing
+		|| m_bOpenContainer || m_bEquiping || m_bSkillsing ||
+		traveller == NULL || !traveller->m_Defenders.IsEmpty()) return 0;
+	if (traveller->m_pDriving != NULL && traveller->m_pDriving->Type() == PLAYER) return 0;
+	return 1;
+}
+
+// remaster: after a change of map (stairs, doors, travel) the game goes into the
+// AutoSave slot, beside QuickSave in the load window. Homeland.ini AutoSave=0 turns it off.
+void CMainFrame::AutoSave() {
+	m_bAutoSavePending = FALSE;
+	if (!GetSetting( "AutoSave" )) return;
+	int iFullScreenSetup = m_iFullScreenSetup;
+	saved_games[ SLOT_AUTO ].description = CString("AutoSave");
+	saved_games[ SLOT_AUTO ].saved = 1;
+	OnFileSaveGame( SLOT_AUTO );
+	m_iFullScreenSetup = iFullScreenSetup;
+	DisplayInfoText( "AutoSave completed." );
 }
 

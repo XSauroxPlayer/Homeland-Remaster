@@ -11,6 +11,7 @@ static const struct { const char *name; int iValue; } s_Defaults[] = {
 	{ "Sound", 10 },
 	{ "Midi", 15 },
 	{ "HDCharacters", 1 },
+	{ "AutoSave", 1 },  // save after each change of map
 };
 
 static CString IniPath()

@@ -560,18 +560,10 @@ void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		} else m_pInventory->RedrawWindow(); // erase it
 		*/
 	} else if (nChar == 116) { // F5... quicksave
-		int iSave = 1;
-
-		if (m_bTalking || m_bTrading || m_bStatusing
-			|| m_bOpenContainer || m_bEquiping || m_bSkillsing ||
-			traveller == NULL || !traveller->m_Defenders.IsEmpty()) iSave = 0;
-
-		if (traveller && traveller->m_pDriving != NULL && traveller->m_pDriving->Type() == PLAYER) iSave = 0; 
-
-		if (iSave) {
+		if (CanSaveHere()) {
 			m_iFullScreenSetup = 0;
-			saved_games[ 10 ].description = CString("QuickSave");
-			saved_games[ 10 ].saved = 1;
+			saved_games[ SLOT_QUICK ].description = CString("QuickSave");
+			saved_games[ SLOT_QUICK ].saved = 1;
 			m_bFirstCombat = FALSE;
 			OnFileSaveGame( 10 );
 			DDMessageBox("QuickSave completed.");

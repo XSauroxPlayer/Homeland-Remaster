@@ -244,7 +244,13 @@ public:
 	BOOL				m_bLoadOverride, m_bNoLoadPlayers, m_bLoadGame, m_bSaveGame;
 
 	BOOL				m_bMajorLoad, m_bMajorSave;
-	saved_struct		saved_games[11]; // record of which games have been saved
+	// record of which games have been saved: 0-9 the player's, 10 QuickSave, 11 AutoSave
+	// (remaster: made after each change of map, see AutoSave)
+	enum { SLOT_QUICK = 10, SLOT_AUTO = 11, NUM_SLOTS = 12 };
+	saved_struct		saved_games[NUM_SLOTS];
+	BOOL				m_bAutoSavePending;
+	int					CanSaveHere();
+	void				AutoSave();
 	int					which_saved;
 	void				OnFileLoadGame( const int &iWhich );
 	void				OnFileSaveGame( const int &iWhich );

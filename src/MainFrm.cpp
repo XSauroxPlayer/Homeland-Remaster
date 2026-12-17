@@ -255,9 +255,10 @@ CMainFrame::CMainFrame()
 	m_iBitsPerPixel = 0;
 
 	combat_mode = 0;
-	for (i=0; i<11; i++) {
+	for (i=0; i<NUM_SLOTS; i++) {
 		saved_games[i].saved = 0;
 	}
+	m_bAutoSavePending = FALSE;
 	which_saved = 0;
 	last_loaded = 0;
 
@@ -562,6 +563,14 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 			for (int i=0; i<11; i++) {
 				ar >> saved_games[ i ].description;
 				ar >> saved_games[ i ].saved;
+			}
+			// the AutoSave slot follows; files of the original game end here
+			try {
+				ar >> saved_games[ SLOT_AUTO ].description;
+				ar >> saved_games[ SLOT_AUTO ].saved;
+			} catch (CArchiveException *e) {
+				e->Delete();
+				saved_games[ SLOT_AUTO ].saved = 0;
 			}
 			ar.Close();
 			desc_file.Close();

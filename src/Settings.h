@@ -9,7 +9,8 @@
 // Keys: Sound, Midi (volumes), Windows (0 = full screen), Build, Demo, SrcDir
 // (where the CD files are looked for when missing), ScreenWidth, ScreenHeight,
 // ScreenScale (0 = automatic), HDCharacters, Language (en, it; auto or missing =
-// Italian on an Italian Windows, else English; the launcher writes it). A missing
+// Italian on an Italian Windows, else English; the launcher writes it), AutoSave
+// (1: save into the AutoSave slot after each change of map). A missing
 // key has the value the original installer wrote, or 0. HOMELAND_INI=<path>
 // (tests) names another file.
 

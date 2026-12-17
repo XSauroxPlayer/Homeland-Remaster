@@ -25,7 +25,7 @@ public:
 	Image *m_pBox;
 	Image *m_pDescOff;
 	CWnd *m_pWnd;
-	CDirectDrawButton m_Game[11];
+	CDirectDrawButton m_Game[12];  // 10 games, QuickSave, AutoSave
 	CDirectDrawButton m_Game2;
 	CDirectDrawButton m_Game3;
 	CDirectDrawButton m_Game4;
@@ -79,6 +79,7 @@ protected:
 	afx_msg void OnGame9();
 	afx_msg void OnGame10();
 	afx_msg void OnGame11();
+	afx_msg void OnGame12();
 	afx_msg BOOL OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message);
 	afx_msg void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
 	//}}AFX_MSG

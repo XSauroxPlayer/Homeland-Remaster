@@ -69,6 +69,41 @@ def resources():
     return ids, files
 
 
+def parse_label(line, where):
+    """'pictures box options = English = translation' -> ([picture, ...], label)."""
+    try:
+        left, english, words = (s.strip() for s in line.split(' = '))
+    except ValueError:
+        sys.exit(f'{where}: not "pictures box options = English = translation"')
+    parts = left.split()
+    label = {'line': where, 'english': english, 'words': words, 'font': 'medieval', 'align': 'center',
+             'w': None, 'dx': 0, 'dy': 0, 'key': False, 'shadow': True, 'bold': 0.012, 'size': 0.85, 'h': None, 'ink': None, 'boxcentre': False}
+    if len(parts) < 2 or not re.fullmatch(r'\d+,\d+,\d+,\d+', parts[1]):
+        sys.exit(f'{where}: no box')
+    label['box'] = tuple(int(v) for v in parts[1].split(','))
+    for p in parts[2:]:
+        k, _, v = p.partition('=')
+        if p in FONTS:
+            label['font'] = p
+        elif p in ('left', 'center', 'right'):
+            label['align'] = p
+        elif k == 'ink' and v in ('light', 'dark', 'colour'):
+            label[k] = v
+        elif k in ('w', 'dx', 'dy', 'h') and re.fullmatch(r'-?\d+', v):
+            label[k] = int(v)
+        elif k in ('bold', 'size') and re.fullmatch(r'\d*\.?\d+', v):
+            label[k] = float(v)
+        elif p == 'key':
+            label['key'] = True
+        elif p == 'boxcentre':
+            label['boxcentre'] = True
+        elif p == 'noshadow':
+            label['shadow'] = False
+        else:
+            sys.exit(f'{where}: what is {p!r}?')
+    return parts[0].split(','), label
+
+
 def read_spec(lang):
     """{picture: [label, ...]} in the order of the file."""
     spec = {}
@@ -76,37 +111,8 @@ def read_spec(lang):
     for n, line in enumerate(path.read_text('utf-8').split('\n'), 1):
         if not line.strip() or line.lstrip().startswith('#'):
             continue
-        try:
-            left, english, words = (s.strip() for s in line.split(' = '))
-        except ValueError:
-            sys.exit(f'{path}:{n}: not "pictures box options = English = translation"')
-        parts = left.split()
-        label = {'line': n, 'english': english, 'words': words, 'font': 'medieval', 'align': 'center',
-                 'w': None, 'dx': 0, 'dy': 0, 'key': False, 'shadow': True, 'bold': 0.012, 'size': 0.85, 'h': None, 'ink': None, 'boxcentre': False}
-        if len(parts) < 2 or not re.fullmatch(r'\d+,\d+,\d+,\d+', parts[1]):
-            sys.exit(f'{path}:{n}: no box')
-        label['box'] = tuple(int(v) for v in parts[1].split(','))
-        for p in parts[2:]:
-            k, _, v = p.partition('=')
-            if p in FONTS:
-                label['font'] = p
-            elif p in ('left', 'center', 'right'):
-                label['align'] = p
-            elif k == 'ink' and v in ('light', 'dark', 'colour'):
-                label[k] = v
-            elif k in ('w', 'dx', 'dy', 'h') and re.fullmatch(r'-?\d+', v):
-                label[k] = int(v)
-            elif k in ('bold', 'size') and re.fullmatch(r'\d*\.?\d+', v):
-                label[k] = float(v)
-            elif p == 'key':
-                label['key'] = True
-            elif p == 'boxcentre':
-                label['boxcentre'] = True
-            elif p == 'noshadow':
-                label['shadow'] = False
-            else:
-                sys.exit(f'{path}:{n}: what is {p!r}?')
-        for name in parts[0].split(','):
+        names, label = parse_label(line, f'{path}:{n}')
+        for name in names:
             spec.setdefault(name, []).append(label)
     return spec
 
@@ -280,6 +286,8 @@ def make(picture, labels, scale, ids_seed):
         a = erase(a, box, ink.cover, keyc if label['key'] else None)
     alpha = None
     for label, box, ink in plans:
+        if not label['words']:  # only erased
+            continue
         x0, y0, x1, y1 = box
         room = (label['w'] or (x1 - x0) // scale - 2) * scale
         mask = words_mask(label, ink, scale, (w, h), room)
@@ -324,7 +332,7 @@ def main():
         if args.only and name not in args.only:
             continue
         if name not in ids or name not in files:
-            sys.exit(f'images.txt:{labels[0]["line"]}: no picture {name}')
+            sys.exit(f'{labels[0]["line"]}: no picture {name}')
         rid = ids[name]
         original = Image.open(files[name])
         made, _ = make(original, labels, 1, rid)

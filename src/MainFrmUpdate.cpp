@@ -170,6 +170,13 @@ CMainFrame::Update( UINT &time )
 		m_bStatusing = 0; // so that the timer won't mess things up
 	}
 
+	// remaster: the save after a change of map, once no window or fight is open
+	// (HOMELAND_AUTOSAVETEST: once at the start, for tests)
+	static bool bAutoSaveTest = GetEnvironmentVariableA( "HOMELAND_AUTOSAVETEST", NULL, 0 ) > 0;
+	if (bAutoSaveTest && !m_bErase && traveller != NULL) bAutoSaveTest = false, m_bAutoSavePending = TRUE;
+	if (m_bAutoSavePending && !m_bErase && !m_bMajorSave && !m_bMajorLoad && CanSaveHere())
+		AutoSave();
+
 	if (m_bMajorSave && !m_bErase) {
 		Load();
 		m_bMajorSave = FALSE;

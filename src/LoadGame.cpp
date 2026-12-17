@@ -38,7 +38,7 @@ CLoadGame::CLoadGame( CWnd *pWnd ) : m_iWhichGame( -1 ), m_pBackgroundImage( NUL
 	m_pBox = new Image();
 	m_pBox->UseSystemMemory();
 	m_pBox->m_iNoColorKey = 1;
-	m_pBox->Set( 259, 188, 0, 0, IDB_LOAD_GAME_SELECT, 1, 1 );
+	m_pBox->Set( 259, 188, 0, 0, IDB_LOAD_GAME_SELECT2, 1, 1 );  // remaster: without its QuickSave
 	m_pBox->DirectDrawInit();
 
 	m_pDescOff = new Image();
@@ -113,12 +113,21 @@ CLoadGame::CLoadGame( CWnd *pWnd ) : m_iWhichGame( -1 ), m_pBackgroundImage( NUL
 		iResCnt += 4;
 	}
 
-	CPoint ptGame( 304, 241 );
+	// remaster: QuickSave under the first column (was centred at 304), AutoSave under the second
+	CPoint ptGame( 240, 241 );
 	m_Game[i].m_bHighlightOnMouseMovement = TRUE;
 	m_Game[i].m_iNoColorKey = 1;
 	m_Game[i].Create("", WS_CHILD | WS_VISIBLE | WS_GROUP | BS_OWNERDRAW | BS_PUSHBUTTON, 
 		CRect( ptGame.x, ptGame.y, ptGame.x+100, ptGame.y+20), this, IDC_GAME1 + i) ;
 	m_Game[i].LoadBitmaps( IDB_GQU, IDB_GQS, IDB_GQO, IDB_GQE );
+
+	CDirectDrawButton &auto_ = m_Game[ CMainFrame::SLOT_AUTO ];
+	ptGame = CPoint( 368, 241 );
+	auto_.m_bHighlightOnMouseMovement = TRUE;
+	auto_.m_iNoColorKey = 1;
+	auto_.Create("", WS_CHILD | WS_VISIBLE | WS_GROUP | BS_OWNERDRAW | BS_PUSHBUTTON, 
+		CRect( ptGame.x, ptGame.y, ptGame.x+100, ptGame.y+20), this, IDC_GAME12 ) ;
+	auto_.LoadBitmaps( IDB_GAU, IDB_GAS, IDB_GAO, IDB_GAE );
 
 	/*
 	// game buttons
@@ -149,7 +158,7 @@ int CLoadGame::DoModal() {
 	m_pBackgroundImage->UseSystemMemory();
 	m_pBackgroundImage->Set( 520, 346, 0, 0, IDB_OPTIONS, 1, 1 );
 	m_pBackgroundImage->DirectDrawInit();
-	for (int i=0; i<11; i++) 
+	for (int i=0; i<CMainFrame::NUM_SLOTS; i++) 
 		if ( !m_SavedGames[ i ].saved ) m_Game[i].Set( 3 ); // disable it
 
 	PostMessage( WM_ACTIVATE, WA_ACTIVE, 0 );
@@ -186,6 +195,7 @@ BEGIN_MESSAGE_MAP(CLoadGame, CDDialog)
 	ON_BN_CLICKED(IDC_GAME9, OnGame9)
 	ON_BN_CLICKED(IDC_GAME10, OnGame10)
 	ON_BN_CLICKED(IDC_GAME11, OnGame11)
+	ON_BN_CLICKED(IDC_GAME12, OnGame12)
 	ON_WM_SETCURSOR()
 	ON_BN_CLICKED(IDC_CANCEL, OnCancel)
 	ON_BN_CLICKED(IDC_OK, OnOK)
@@ -289,7 +299,7 @@ void CLoadGame::SetDesc( const int &iWhich ) {
 	m_Desc.ClearAll();
 	m_Desc.AddLines( m_SavedGames[ iWhich ].description, CWHITE, CBLACK );
 
-	for (int i=0; i<11; i++) {
+	for (int i=0; i<CMainFrame::NUM_SLOTS; i++) {
 		if (i != iWhich) {
 			if ( !m_SavedGames[ i ].saved ) m_Game[i].Set( 3 ); // disable it
 			else m_Game[i].Set( 0 );
@@ -311,6 +321,7 @@ void CLoadGame::OnGame8() {	SetDesc( 7 ); }
 void CLoadGame::OnGame9() {	SetDesc( 8 ); }
 void CLoadGame::OnGame10() { SetDesc( 9 ); }
 void CLoadGame::OnGame11() { SetDesc( 10 ); }
+void CLoadGame::OnGame12() { SetDesc( CMainFrame::SLOT_AUTO ); }
 
 void CLoadGame::OnMouseMove(UINT nFlags, CPoint point) 
 {

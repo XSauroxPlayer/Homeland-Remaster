@@ -1462,6 +1462,13 @@
 #define IDC_STATIC_ALPHA                1398
 #define IDC_NODENAME                    1399
 #define IDB_GQU                         1399
+// remaster: the AutoSave slot button (tools/newimg.py) and its control
+#define IDB_GAU                         1532
+#define IDB_GAS                         1533
+#define IDB_GAO                         1534
+#define IDB_GAE                         1535
+#define IDC_GAME12                      1519
+#define IDB_LOAD_GAME_SELECT2           1536
 #define IDB_G1U                         1400
 #define IDC_FILENAME                    1400
 #define IDB_G1S                         1401
@@ -1787,9 +1794,9 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
-#define _APS_NEXT_RESOURCE_VALUE        1532
+#define _APS_NEXT_RESOURCE_VALUE        1537
 #define _APS_NEXT_COMMAND_VALUE         32796
-#define _APS_NEXT_CONTROL_VALUE         1519
+#define _APS_NEXT_CONTROL_VALUE         1520
 #define _APS_NEXT_SYMED_VALUE           175
 #endif
 #endif
