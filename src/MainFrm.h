@@ -249,6 +249,7 @@ public:
 	enum { SLOT_QUICK = 10, SLOT_AUTO = 11, NUM_SLOTS = 12 };
 	saved_struct		saved_games[NUM_SLOTS];
 	BOOL				m_bAutoSavePending;
+	int					m_iSpeedMult;  // remaster: game clock multiplier, V key
 	int					CanSaveHere();
 	void				AutoSave();
 	int					which_saved;

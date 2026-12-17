@@ -35,6 +35,7 @@
 #include "Spells.h"
 #include "DSound.h"
 #include "Globals.h"
+#include "Settings.h"
 #include "DMouse.h"
 #include "Potions.h"
 #include "Scroll.h"
@@ -86,6 +87,10 @@ void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		m_lpasMovie->Stop();
 		return;
 	}
+
+	// remaster: keys moved in Homeland.ini [Keys] (Settings.h)
+	nChar = RemapKey( nChar );
+	if (nChar == 0) return;
 
 	int lobyte = LOBYTE( nFlags );
 	if (lobyte == 71 || lobyte == 72 || lobyte == 73 ||
@@ -559,6 +564,10 @@ void CMainFrame::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 			} 
 		} else m_pInventory->RedrawWindow(); // erase it
 		*/
+	} else if (nChar == 'V') { // remaster: fast game speed on or off (Homeland.ini FastSpeed)
+		if (m_iSpeedMult > 1) m_iSpeedMult = 1;
+		else m_iSpeedMult = max( 2, min( 4, GetSetting( "FastSpeed" ) ) );
+		DisplayInfoText( m_iSpeedMult > 1 ? "Fast speed" : "Normal speed" );
 	} else if (nChar == 116) { // F5... quicksave
 		if (CanSaveHere()) {
 			m_iFullScreenSetup = 0;

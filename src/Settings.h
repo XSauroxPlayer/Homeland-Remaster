@@ -10,7 +10,8 @@
 // (where the CD files are looked for when missing), ScreenWidth, ScreenHeight,
 // ScreenScale (0 = automatic), HDCharacters, Language (en, it; auto or missing =
 // Italian on an Italian Windows, else English; the launcher writes it), AutoSave
-// (1: save into the AutoSave slot after each change of map). A missing
+// (1: save into the AutoSave slot after each change of map), FastSpeed (2-4: the
+// speed of the V key's fast game). A missing
 // key has the value the original installer wrote, or 0. HOMELAND_INI=<path>
 // (tests) names another file.
 
@@ -29,3 +30,12 @@ const CString &GetLanguage();
 // the game dir, or the file name> if that exists, else the path itself. Lang\en
 // holds original files with their mistakes mended (tools/lang.py FIXES).
 CString LangFile( const CString &szPath );
+
+// Keys: section [Keys] of the ini, "<action>=<key>" (a letter or digit, Space, Enter,
+// Tab, F1..F12), moves an action of the game to another key; the old key then does
+// nothing, unless another action takes it. Actions and their keys: Equipment Q,
+// Items I, Spells C, Water W, Earth E, Air A, Fire F, Status S, Skills K, Target X,
+// Pause Space, Formation Enter, NextTarget Tab, QuickSave F5, Speed V.
+// The key OnKeyDown should handle for a pressed one (vk): its action's original key,
+// or 0 for none.
+UINT RemapKey( UINT vk );

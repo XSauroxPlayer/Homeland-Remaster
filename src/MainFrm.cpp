@@ -260,6 +260,7 @@ CMainFrame::CMainFrame()
 		saved_games[i].saved = 0;
 	}
 	m_bAutoSavePending = FALSE;
+	m_iSpeedMult = 1;
 	which_saved = 0;
 	last_loaded = 0;
 

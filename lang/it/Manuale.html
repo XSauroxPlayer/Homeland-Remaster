@@ -24,6 +24,7 @@ a { color: #6b4f12; }
 
 <ul>
 <li><a href="#comandi">Comandi</a></li>
+<li><a href="#remaster">Novità della Remaster</a></li>
 <li><a href="#abilita">Abilità e statistiche</a></li>
 <li><a href="#caratteristiche">Caratteristiche</a></li>
 <li><a href="#abitanti">Abitanti</a></li>
@@ -96,6 +97,8 @@ cose con cui si può interagire.</dd>
 <dd>Mette o toglie la pausa. Nell'angolo in basso a destra della zona di gioco c'è una barra della pausa
 che si accorcia man mano che si avvicina la ripresa automatica del gioco. Si ricarica appena il gioco
 riprende, da solo o premendo di nuovo <kbd>Spazio</kbd>.</dd>
+<dt><kbd>V</kbd></dt>
+<dd>Velocità rapida o normale (novità della Remaster, vedi sotto).</dd>
 <dt><kbd>F5</kbd></dt>
 <dd>Salvataggio rapido, senza passare dal menu delle opzioni.</dd>
 <dt><kbd>Q</kbd></dt><dd>Inventario (equipaggiamento in uso).</dd>
@@ -137,6 +140,35 @@ Qui si trova anche la formazione del gruppo.</dd>
 <dd>L'elenco degli incantesimi che il personaggio può lanciare; un clic destro su un incantesimo prova a
 lanciarlo. In questa modalità i quattro riquadri in alto a destra scelgono il tipo di incantesimo.
 Premendo di nuovo il pulsante si torna all'inventario.</dd>
+</dl>
+
+<h2 id="remaster">Novità della Remaster</h2>
+<dl>
+<dt>Salvataggio automatico</dt>
+<dd>Ogni volta che cambiate mappa (scale, porte, viaggi) il gioco si salva da solo, appena non ci sono
+finestre aperte né combattimenti in corso. Il salvataggio automatico ha un posto suo nella finestra di
+caricamento, il pulsante <em>Automatico</em> accanto a <em>Salv. rapido</em>, e non tocca le vostre dieci
+partite. Per disattivarlo, scrivete <code>AutoSave=0</code> nella sezione <code>[Homeland]</code> di
+<code>Homeland.ini</code>.</dd>
+<dt>Rotella del mouse</dt>
+<dd>Scorre i dialoghi, le liste del commercio e le descrizioni degli oggetti e delle proprietà
+magiche: il testo sotto il puntatore, oppure l'unico testo scorrevole della finestra.</dd>
+<dt>Velocità rapida</dt>
+<dd>Il tasto <kbd>V</kbd> fa scorrere il tempo più in fretta, comodo per i lunghi spostamenti. In
+combattimento il gioco torna da solo alla velocità normale. Quanto è rapida lo decide
+<code>FastSpeed</code> in <code>Homeland.ini</code>, da 2 (il doppio, normale) a 4.</dd>
+<dt>Tasti configurabili</dt>
+<dd>Nella sezione <code>[Keys]</code> di <code>Homeland.ini</code> potete spostare un'azione su un altro
+tasto: una lettera o una cifra, <code>Space</code>, <code>Enter</code>, <code>Tab</code>, da
+<code>F1</code> a <code>F12</code>. Il vecchio tasto non fa più nulla, a meno che un'altra azione non lo
+prenda: così due azioni si possono anche scambiare. Per esempio:
+<pre>[Keys]
+Status=Z
+QuickSave=F6</pre>
+Le azioni e i loro tasti: <code>Equipment</code> Q, <code>Items</code> I, <code>Spells</code> C,
+<code>Water</code> W, <code>Earth</code> E, <code>Air</code> A, <code>Fire</code> F, <code>Status</code> S,
+<code>Skills</code> K, <code>Target</code> X, <code>Pause</code> Spazio, <code>Formation</code> Invio,
+<code>NextTarget</code> Tab, <code>QuickSave</code> F5, <code>Speed</code> V.</dd>
 </dl>
 
 <h2 id="abilita">Abilità e statistiche</h2>

@@ -602,6 +602,10 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 	CDMouse *pMouse = GetMouse();
 	int iDelTime = m_iDelTime;
 	if (m_iDoubleTime) iDelTime *= 10;
+	// remaster: the V key's fast speed, out of fights (the clock runs faster, as the
+	// original's m_iDoubleTime on long walks does)
+	else if (m_iSpeedMult > 1 && traveller != NULL && traveller->m_Defenders.IsEmpty())
+		iDelTime *= m_iSpeedMult;
 
 	int iOK = IsPlaying();
 
