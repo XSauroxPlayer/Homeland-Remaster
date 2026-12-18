@@ -117,7 +117,13 @@ CInventory::CInventory( int iExternal ) : m_pPlayer( NULL ), m_pBackgroundImage(
 	}
 	// this will probably be off the edge for now 
 	m_rcBag = CRect( 553+dx, 8, 625+dx, 74 );
-	if (m_iExternal) m_rcBag = CRect( 110, 80, 72+110, 66+80 );
+	if (m_iExternal) {
+		m_rcBag = CRect( 110, 80, 72+110, 66+80 );
+		// the window is centred over the map: its slots and bag go with it (they are drawn and hit in
+		// screen coordinates; a chest's contents showed on the map, at the top left of a wide screen)
+		for (int i=0; i<m_iTotItems; i++) m_rcItem[i].OffsetRect( OverlayDX(), OverlayDY() );
+		m_rcBag.OffsetRect( OverlayDX(), OverlayDY() );
+	}
 
 	if (m_iExternal) {
 		m_Desc.m_iDrawWhileFlipping = 1; // draw quickly
