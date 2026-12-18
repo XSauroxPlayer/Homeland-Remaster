@@ -209,3 +209,87 @@ it doesn't hurt to carry a good blade."
 OPTIONS
 BYE "Thanks."
 BYE "Whatever."
+
+// Remaster: a side quest. Maela, apprentice of the magic school, waits by the stairs to the
+// Catacombs for her teacher Odran, who went down into the Depths (RemasterDepths.cpp) and never
+// came back. RemasterNpcs.cpp places her and gives her the ring she rewards the party with;
+// RemasterDepths.cpp puts Odran's Journal (Books.smb ODRAN_JOURNAL) in the first chest of a level
+// from the third down while RemasterOdran is 1 or 2 and the party does not carry it.
+// RemasterOdran: 1 asked, 2 journal read, 3 journal brought back.
+
+NODE MAELA_HELLO
+IF RemasterOdran==3 GOTO MAELA_AFTER
+IF RemasterOdran>=1 GOTO MAELA_WAITING
+A young woman in the grey robe of the magic school paces beside the
+stairs to the Catacombs.  She holds a lantern, but she has not lit it. $LINE
+"Oh!  Forgive me.  For a moment I thought you were... no.  Of course
+not."
+OPTIONS
+MAELA_WHO "Who did you think I was?"
+BYE You leave her to her pacing.
+
+NODE MAELA_WHO
+"My teacher, Master Odran.  I am Maela, his apprentice at the school.
+Some weeks ago a hole opened in the floor of the Catacombs, in the
+passage to the old prison.  Stairs, going down, where there were never
+any stairs before." $LINE
+"The Master went down to study them.  He said he would be back by
+nightfall.  That was twelve days ago."
+OPTIONS
+MAELA_DEPTHS "What is down there?"
+BYE "I am sorry."
+
+NODE MAELA_DEPTHS
+"The gravediggers call it the Depths.  They say the passages are never
+the same twice, as if the stone moved when no one is looking.  Two of
+them went down after him.  They came back with bites and burns, and they
+will not go again." $LINE
+"I cannot ask a stranger to go.  But if you do go down, go deep.  The
+Master always said the third level would tell him what the place is.
+Look for him there, or for his journal.  He never went anywhere without
+it."
+OPTIONS
+MAELA_ACCEPT "I will look for him."
+BYE "That is too dangerous for me."
+
+NODE MAELA_ACCEPT
+SET RemasterOdran=1
+"Thank you.  Thank you!  The stairs are at the far end of the
+Catacombs, in the corridor to the prison.  Bring a light: it is dark
+below, darker than any night up here."
+OPTIONS
+BYE "I will be back."
+
+NODE MAELA_WAITING
+IF HAVEITEM $Odran's Journal$ GOTO MAELA_JOURNAL
+"Any word of the Master?  The third level, he said.  Please, if you go
+down, go deep enough."
+OPTIONS
+MAELA_ACCEPT "Tell me again where the stairs are."
+BYE "Not yet."
+
+NODE MAELA_JOURNAL
+You hold out the battered journal.  Maela knows it at once: she takes
+it with both hands and turns the pages, faster and faster, until she
+reaches the last one.  For a long moment she says nothing. $LINE
+"He is not dead.  He writes that he is not dead.  'Deeper.'  That is
+just like him." $LINE
+She wipes her eyes with her sleeve and laughs, a little. $LINE
+"The school will want to read every word of this.  And you should have
+something for bringing it back.  He gave me this ring when I became his
+apprentice, to keep me safe.  I think you need it more than I do, if
+you mean to go down there again."
+GIVEITEM $Odran's Journal$
+TAKEITEM $Odran's Ring$
+RECEIVEPAY 400
+SET RemasterOdran=3
+OPTIONS
+BYE "Thank you, Maela."
+
+NODE MAELA_AFTER
+"I copy a page of the Master's journal every night.  The school has
+started to argue about it, which means they believe it." $LINE
+"If you meet him down there, $PLAYER, tell him his apprentice is
+keeping his books in order."
+OPTIONS
+BYE "I will."

@@ -27,6 +27,8 @@
 #include "Container.h"
 #include "Spells.h"
 
+Object *MakeOdranRing();  // RemasterDepths.cpp
+
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
@@ -176,9 +178,33 @@ void WorldDumpTest( CMainFrame *pMainFrame )
 	}
 	char szCell[32];
 	int x, y;
+	// with HOMELAND_TALKTO and no other world, the move waits for the opening talk to be over (the
+	// driver closes it; 60 s at most): Sandra, coming to talk, would hold the party where it lands
+	static DWORD s_dwStart = GetTickCount();
+	static bool s_bOpeningTalk = false;
+	if (s_iStep == 0 && GetEnvironmentVariableA( "HOMELAND_TALKTO", NULL, 0 )
+		&& !GetEnvironmentVariableA( "HOMELAND_LOADWORLD", NULL, 0 ) && GetTickCount() - s_dwStart < 60000) {
+		const bool bTalk = pMainFrame->m_iNPCTalk || pMainFrame->IsControlLocked() || pMainFrame->m_pTalkWnd != NULL;
+		static DWORD s_dwTalkOver = 0;
+		if (bTalk) s_bOpeningTalk = true, s_dwTalkOver = 0;
+		if (bTalk || !s_bOpeningTalk) return;
+		if (s_dwTalkOver == 0) s_dwTalkOver = GetTickCount();
+		if (GetTickCount() - s_dwTalkOver < 5000) return;
+	}
 	if (s_iStep == 0) {
 		s_iStep = 1;
 		s_dwTeleported = GetTickCount();  // the dump waits HOMELAND_DUMPDELAY from the start too
+		// HOMELAND_SETVARS=<Var>=<n>,<Var>=<n>...: script variables set first (a quest's state)
+		char szVars[512];
+		if (GetEnvironmentVariableA( "HOMELAND_SETVARS", szVars, sizeof(szVars) )) {
+			char *pNext = NULL;
+			for (char *p = strtok_s( szVars, ",", &pNext ); p != NULL; p = strtok_s( NULL, ",", &pNext )) {
+				char *pEq = strchr( p, '=' );
+				if (pEq == NULL) continue;
+				*pEq = 0;
+				pMainFrame->SetScriptVar( p, atoi( pEq + 1 ) );
+			}
+		}
 		// HOMELAND_LOADWORLD=<file.hld>,<cell x>,<cell y>: the same into another world (test games
 		// only: AutoSave=0 in their ini, the change of world would save over run\autosave)
 		char szWorld[MAX_PATH];
@@ -210,9 +236,10 @@ void WorldDumpTest( CMainFrame *pMainFrame )
 	if (GetEnvironmentVariableA( "HOMELAND_TALKTO", szCell, sizeof(szCell) )) {
 		const int iNum = atoi( szCell );
 		Player *p = iNum >= 0 && iNum < pMainFrame->PlayerArray.GetSize() ? (Player *) pMainFrame->PlayerArray[iNum] : NULL;
-		Player *pActive = pMainFrame->m_pPlayer != NULL ? pMainFrame->m_pPlayer : pMainFrame->traveller;
+		Player *pActive = pMainFrame->traveller;  // m_pPlayer is Sandra while she comes to talk at the start
 		if (p != NULL && p->m_pHolder != NULL) {
 			pMainFrame->m_iNPCTalk = 0;  // whoever was coming to talk at the start was left behind
+			pMainFrame->m_iImmobile = 0;  // and the talk they were to open held the party
 			pMainFrame->m_pTargetHolder = p->m_pHolder;
 			pActive->SetAsTarget( p->m_pHolder );
 		}
@@ -297,6 +324,8 @@ struct OrphanNpc {
 // Elvenara: the potion seller of the Isle of the Dead, with Vierna and the other merchants.
 // Helga: the second keeper of Buolkaloch's Kennel, beside Thaena and the hounds.
 // Aranthael: an old DragonSworn by the village on the Isle of the Winds.
+// Maela: new in the remaster, an apprentice of the magic school by the stairs to the Catacombs; she
+// gives the Depths quest (lang/additions/Lauriston.txt) and carries its reward, Odran's Ring.
 // (Harbild's only line is a note to the playtesters that he was to be removed: left out.)
 const OrphanNpc s_Npcs[] = {
 	{ 4001, "RemasterNpcKellery", "World.hld", 54113, 13113, 8, Player::FEMALE, "Kellery",
@@ -307,6 +336,8 @@ const OrphanNpc s_Npcs[] = {
 	  "buolkaloch.smb", "HELGA_HELLO", "BuolkaFisherFemale.bmp", -1 },
 	{ 4004, "RemasterNpcAranthael", "World.hld", 120080, 66136, 40, Player::MALE, "Aranthael",
 	  "winds.smb", "ARANTHAEL_HELLO", "DragonSwornMale.bmp", -1 },
+	{ 4005, "RemasterNpcMaela", "World.hld", 53850, 13394, 8, Player::FEMALE, "Maela",
+	  "lauriston.smb", "MAELA_HELLO", "StudentFemale.bmp", -1 },
 };
 
 // What the other shops of the world ask for a potion of that kind (the value is set per item in
@@ -379,6 +410,7 @@ bool PlaceNpc( CMainFrame *pMainFrame, const OrphanNpc &npc )
 	}
 	((Group *) pMainFrame->GroupArray[npc.iGroup])->AddMember( pNpc );
 	if (npc.iStore >= 0) MakeStore( pMainFrame, npc.iStore );
+	if (npc.iPlayerNum == 4005) pNpc->AddItem( MakeOdranRing() );  // Maela's reward, taken from her pack by her script
 	return true;
 }
 

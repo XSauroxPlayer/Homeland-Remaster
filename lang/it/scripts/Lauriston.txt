@@ -1684,3 +1684,57 @@ $CALL LAURISTON_MESSAGE "Di notte stai lontano dalle strade. La Luce protegge i 
 
 == SOLDIER_LOL_CHAT5>2
 "Come ti pare."
+
+== MAELA_HELLO#1
+Una giovane donna con la tunica grigia della scuola di magia cammina avanti e indietro accanto alle scale delle Catacombe. Ha in mano una lanterna, ma non l'ha accesa. $LINE "Oh! Perdonami. Per un attimo ho pensato che fossi... no. Certo che no."
+
+== MAELA_HELLO>1
+"Chi pensavi che fossi?"
+
+== MAELA_HELLO>2
+La lasci al suo andirivieni.
+
+== MAELA_WHO#1
+"Il mio maestro, mastro Odran. Io sono Maela, la sua apprendista alla scuola. Qualche settimana fa si è aperto un buco nel pavimento delle Catacombe, nel passaggio che porta alla vecchia prigione. Scale che scendono, dove scale non ce n'erano mai state." $LINE "Il maestro è sceso a studiarle. Ha detto che sarebbe tornato prima di sera. Dodici giorni fa."
+
+== MAELA_WHO>1
+"Che cosa c'è laggiù?"
+
+== MAELA_WHO>2
+"Mi dispiace."
+
+== MAELA_DEPTHS#1
+"I becchini le chiamano le Profondità. Dicono che i passaggi non siano mai uguali due volte, come se la pietra si muovesse quando nessuno guarda. Due di loro sono scesi a cercarlo. Sono tornati pieni di morsi e di bruciature, e non ci torneranno più." $LINE "Non posso chiederlo a uno sconosciuto. Ma se scendi, scendi in fondo. Il maestro diceva sempre che il terzo livello gli avrebbe detto che cos'è quel luogo. Cercalo lì, o cerca il suo diario. Non andava mai da nessuna parte senza."
+
+== MAELA_DEPTHS>1
+"Lo cercherò."
+
+== MAELA_DEPTHS>2
+"È troppo pericoloso per me."
+
+== MAELA_ACCEPT#1
+"Grazie. Grazie! Le scale sono in fondo alle Catacombe, nel corridoio della prigione. Porta una luce: laggiù è buio, più buio di qualsiasi notte quassù."
+
+== MAELA_ACCEPT>1
+"Tornerò."
+
+== MAELA_WAITING#1
+"Notizie del maestro? Il terzo livello, aveva detto. Ti prego, se scendi, scendi abbastanza in fondo."
+
+== MAELA_WAITING>1
+"Ripetimi dove sono le scale."
+
+== MAELA_WAITING>2
+"Non ancora."
+
+== MAELA_JOURNAL#1
+Le porgi il diario malconcio. Maela lo riconosce subito: lo prende con tutte e due le mani e ne sfoglia le pagine, sempre più in fretta, fino all'ultima. Per un lungo momento non dice nulla. $LINE "Non è morto. Scrive che non è morto. 'Più in fondo.' È proprio da lui." $LINE Si asciuga gli occhi con la manica e ride, appena. $LINE "La scuola vorrà leggerne ogni parola. E tu meriti qualcosa per avermelo riportato. Il maestro mi diede questo anello quando diventai sua apprendista, per proteggermi. Credo che ti serva più che a me, se hai intenzione di tornare laggiù."
+
+== MAELA_JOURNAL>1
+"Grazie, Maela."
+
+== MAELA_AFTER#1
+"Ogni sera ricopio una pagina del diario del maestro. Alla scuola hanno cominciato a discuterne, il che vuol dire che ci credono." $LINE "Se lo incontri laggiù, $PLAYER, digli che la sua apprendista tiene in ordine i suoi libri."
+
+== MAELA_AFTER>1
+"Lo farò."

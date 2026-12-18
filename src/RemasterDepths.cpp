@@ -30,6 +30,7 @@
 #include "Walls.h"
 #include "Dungeon.h"
 #include "Armour.h"
+#include "Sign.h"
 #include "Weapon.h"
 #include "MagicProperties.h"
 #include "Inventory.h"
@@ -335,7 +336,56 @@ void GuardianTreasure( CObList &items, int iDepth, bool bFirst )
 	}
 }
 
+// Maela's quest (lang/additions/Lauriston.txt, MAELA_HELLO): Master Odran's journal lies in a chest
+// of every level from the third down, while she waits for it (RemasterOdran 1 asked, 2 read) and the
+// party does not carry it already.
+const char ODRAN_JOURNAL[] = "Odran's Journal";
+
+bool PartyCarries( CMainFrame *pMainFrame, const char *szName )
+{
+	Player *pHero = pMainFrame->traveller;
+	if (pHero == NULL || pHero->Parent == NULL) return false;
+	for (POSITION pos = pHero->Parent->GetHeadPosition(); pos != NULL; ) {
+		Member *pMem = (Member *) pHero->Parent->GetNext( pos );
+		if (pMem->Type() != PLAYER) continue;
+		CObList items;
+		((Player *) pMem)->GetAllItems( items );
+		for (POSITION p2 = items.GetHeadPosition(); p2 != NULL; )
+			if (((Object *) items.GetNext( p2 ))->GetSpecialName() == szName) return true;
+	}
+	return false;
+}
+
+bool OdranJournalWanted( CMainFrame *pMainFrame, int iDepth )
+{
+	const int iState = pMainFrame->GetScriptVar( "RemasterOdran" );
+	return iDepth >= 3 && (iState == 1 || iState == 2) && !PartyCarries( pMainFrame, ODRAN_JOURNAL );
+}
+
+Object *MakeOdranJournal()
+{
+	Book *pBook = new Book();
+	pBook->special_name = CString( ODRAN_JOURNAL );
+	pBook->MessageNodeName = CString( "ODRAN_JOURNAL" );
+	pBook->m_szMessageFileName = CString( "Books.smb" );
+	return pBook;
+}
+
 }  // namespace
+
+// The ring Maela gives for the journal (RemasterNpcs.cpp puts it in her pack).
+Object *MakeOdranRing()
+{
+	Ring *pRing = new Ring( Ring::RING );
+	pRing->m_iModified = 1;
+	pRing->special_name = CString( "Odran's Ring" );
+	pRing->m_iDamageAbsorption = 3;
+	pRing->m_iValue = 900;
+	MagicProperties *m = NewMagic( pRing );
+	m->m_iRegeneration = 5;
+	m->m_iMagicProt = 15;
+	return pRing;
+}
 
 // Called by CMainFrame::ChangeWorld between saving the world left and opening the new one: going
 // to the Depths writes a new level and puts the party on its stair up.
@@ -444,6 +494,7 @@ void RemasterDepthsPrepare( CMainFrame *pMainFrame, const CString &szFrom, const
 			const int iItems = 1 + ::rand() % 3;
 			for (int n = 0; n <= iItems; n++) pChest->m_pBag->AddItem( MakeLoot( iDepth, n ) );
 			if (k == 0) pChest->m_pBag->AddItem( new Torch() );  // the Depths are dark
+			if (k == 1 && OdranJournalWanted( pMainFrame, iDepth )) pChest->m_pBag->AddItem( MakeOdranJournal() );
 			pLand->part.AddHead( new ObjectHolder( ptAt, pChest ) );
 			continue;
 		}
@@ -541,6 +592,181 @@ void KillGuardian( CMainFrame *pMainFrame )
 	}
 }
 
+// test aid: HOMELAND_DEPTHSPLAY=<log file> plays a level of the Depths through the game's own code,
+// as a player would: the party goes for the nearest monster in memory until none is left or 20 s
+// have passed, then walks to each chest in memory (three at most) and opens it. The test makes the
+// party invulnerable (a death box would stop the game). Each step, every 2 s, is logged.
+void DepthsPlayTest( CMainFrame *pMainFrame )
+{
+	static char s_szLog[MAX_PATH] = "";
+	static int s_iState = -1;  // -1 not read yet, 0 off, 1 fighting, 2 chests, 3 done
+	static DWORD s_dwStart = 0, s_dwPhase = 0;
+	static bool s_bChest = false;  // walking to the chest at s_ptChest
+	static CPoint s_ptChest;
+	static CArray<CPoint> s_Done;  // the chests opened or given up
+	if (s_iState == -1) s_iState = GetEnvironmentVariableA( "HOMELAND_DEPTHSPLAY", s_szLog, MAX_PATH ) ? 1 : 0;
+	if (s_iState == 0 || s_iState == 3 || pMainFrame->open_file.CompareNoCase( DEPTHS_WORLD ) != 0) return;
+	FILE *f = NULL;
+	if (fopen_s( &f, s_szLog, "a" ) != 0 || f == NULL) { s_iState = 0; return; }
+	const DWORD dwNow = GetTickCount();
+	if (s_dwStart == 0) s_dwStart = s_dwPhase = dwNow;
+	fprintf( f, "%3lu s", (dwNow - s_dwStart) / 1000 );
+	Player *pHero = pMainFrame->traveller;
+	for (POSITION pos = pHero->Parent->GetHeadPosition(); pos != NULL; ) {
+		Member *pMem = (Member *) pHero->Parent->GetNext( pos );
+		if (pMem->Type() != PLAYER) continue;
+		Player *p = (Player *) pMem;
+		fprintf( f, " | %s %d/%d xp %.0f", (LPCSTR) p->GetSpecialName(), p->m_iHPRem, p->m_iHPTot, p->m_dExpTot );
+		p->m_iInvulnerable = 1;  // a blow between two checks could kill (the death box stops the game)
+		if (p->living > 0 && p->m_iHPRem < p->m_iHPTot / 2) {
+			p->m_iHPRem = p->m_iHPTot;
+			fprintf( f, " (healed)" );
+		}
+	}
+	auto dist = [pHero]( const CPoint3D &pt ) {
+		const double dx = pt.x - pHero->pos.x, dy = pt.y - pHero->pos.y;
+		return sqrt( dx * dx + dy * dy );
+	};
+
+	// the monsters: all of them, alive, alive in memory, and the nearest of those
+	int iAll = 0, iAlive = 0, iInMap = 0;
+	Player *pNearest = NULL;
+	for (POSITION pos = pMainFrame->RandomEncounters->member.GetHeadPosition(); pos != NULL; ) {
+		Member *pMem = (Member *) pMainFrame->RandomEncounters->member.GetNext( pos );
+		if (pMem->Type() != GROUP) continue;
+		for (POSITION p2 = ((Group *) pMem)->member.GetHeadPosition(); p2 != NULL; ) {
+			Member *pM = (Member *) ((Group *) pMem)->member.GetNext( p2 );
+			if (pM->Type() != PLAYER) continue;
+			Player *p = (Player *) pM;
+			iAll++;
+			if (p->living <= 0) continue;
+			iAlive++;
+			if (p->m_pHolder == NULL) continue;
+			iInMap++;
+			if (pNearest == NULL || dist( p->pos ) < dist( pNearest->pos )) pNearest = p;
+		}
+	}
+	fprintf( f, " | monsters %d, alive %d, in memory %d, combat %d paused %d locked %d", iAll, iAlive, iInMap,
+		pMainFrame->combat_mode, pMainFrame->paused, pMainFrame->IsControlLocked() );
+
+	// the monsters in memory struck down as a blow would (Player::Hit: deaths, drops), or the party,
+	// set upon, would never walk to the chests (the undead rise again: they are struck down anew)
+	auto strikeDown = [pMainFrame]() {
+		int iKilled = 0;
+		for (POSITION pos = pMainFrame->RandomEncounters->member.GetHeadPosition(); pos != NULL; ) {
+			Member *pMem = (Member *) pMainFrame->RandomEncounters->member.GetNext( pos );
+			if (pMem->Type() != GROUP) continue;
+			CObList members;  // a death may change the group
+			for (POSITION p2 = ((Group *) pMem)->member.GetHeadPosition(); p2 != NULL; )
+				members.AddTail( ((Group *) pMem)->member.GetNext( p2 ) );
+			for (POSITION p2 = members.GetHeadPosition(); p2 != NULL; ) {
+				Member *pM = (Member *) members.GetNext( p2 );
+				if (pM->Type() != PLAYER || ((Player *) pM)->living <= 0 || ((Player *) pM)->m_pHolder == NULL) continue;
+				((Player *) pM)->Hit( ((Player *) pM)->m_iHPRem + 5 );
+				iKilled++;
+			}
+		}
+		return iKilled;
+	};
+	if (s_iState == 1) {
+		if (pNearest == NULL || dwNow - s_dwPhase > 20000) {
+			const int iKilled = strikeDown();
+			fprintf( f, " | fights over, %d struck down\n", iKilled );
+			s_iState = 2;
+			s_dwPhase = dwNow;
+		} else {
+			fprintf( f, " | nearest %s #%d %d/%d at %.0f", (LPCSTR) pNearest->GetSpecialName(), pNearest->m_iPlayerNum,
+				pNearest->m_iHPRem, pNearest->m_iHPTot, dist( pNearest->pos ) );
+			static DWORD s_dwMoved = 0;  // far away: the party is put by it (walking there is not tested)
+			if (dist( pNearest->pos ) > 300 && dwNow - s_dwMoved > 10000) {
+				const CPoint ptCell = pMainFrame->map_master->SetCell( pNearest->pos );
+				fprintf( f, " | party moved to %d,%d", ptCell.x, ptCell.y );
+				pMainFrame->Teleport( ptCell );
+				s_dwMoved = dwNow;
+			} else if (pHero->m_pTargetHolder != pNearest->m_pHolder) {  // as a click on it does
+				pMainFrame->m_pTargetHolder = pNearest->m_pHolder;
+				pHero->SetAsTarget( pNearest->m_pHolder );
+				pMainFrame->paused = 0;  // and on, as the space bar does
+			}
+			fprintf( f, "\n" );
+		}
+		fclose( f );
+		return;
+	}
+
+	if (const int iRisen = strikeDown()) fprintf( f, " | %d risen again, struck down", iRisen );
+	// chests, known by where they stand (a move of the party loads the map anew, holders and all):
+	// what an open one holds, then on to the next
+	auto findChest = [&]( bool bNearest, const CPoint3D &ptAt ) -> ObjectHolder * {
+		ObjectHolder *pBest = NULL;
+		MapMaster *mm = pMainFrame->map_master;
+		for (int a = 0; a < mm->wide; a++)
+			for (int b = 0; b < mm->high; b++)
+				for (POSITION pos = mm->cellarray[a][b].celllist.GetHeadPosition(); pos != NULL; ) {
+					ObjectHolder *pOH = mm->cellarray[a][b].celllist.GetNext( pos );
+					if (pOH == NULL || pOH->ob == NULL || !pOH->ob->IsKindOf( RUNTIME_CLASS( Chest ) )) continue;
+					bool bDone = false;
+					for (int i = 0; i < s_Done.GetSize(); i++) bDone |= s_Done[i].x == pOH->pos.x && s_Done[i].y == pOH->pos.y;
+					if (bNearest ? bDone : (pOH->pos.x != ptAt.x || pOH->pos.y != ptAt.y)) continue;
+					if (pBest == NULL || dist( pOH->pos ) < dist( pBest->pos )) pBest = pOH;
+				}
+		return pBest;
+	};
+	if (pMainFrame->m_bOpenContainer && pMainFrame->m_pTempInventory != NULL) {
+		fprintf( f, " | chest open:" );
+		CObList &items = pMainFrame->m_pTempInventory->m_pCurrentBag->Items();
+		for (POSITION pos = items.GetHeadPosition(); pos != NULL; ) {
+			Object *pItem = (Object *) items.GetNext( pos );
+			fprintf( f, " %s;", (LPCSTR) pItem->GetSpecialName() );
+		}
+		pMainFrame->m_pTempInventory->PostMessage( WM_KEYDOWN, VK_ESCAPE, 0 );  // closed as Esc does
+		s_Done.Add( s_ptChest );
+		s_bChest = false;
+	} else if (s_bChest && dwNow - s_dwPhase > 30000) {
+		fprintf( f, " | chest given up after 30 s (an open chest stops the game: the driver closes it, key:27)" );
+		s_Done.Add( s_ptChest );
+		s_bChest = false;
+	}
+	if (!s_bChest) {
+		ObjectHolder *pChest = findChest( true, CPoint3D() );
+		if (pChest == NULL || s_Done.GetSize() >= 3) {
+			fprintf( f, " | chests done: %d\n", (int) s_Done.GetSize() );
+			s_iState = 3;
+			fclose( f );
+			return;
+		}
+		s_bChest = true;
+		s_ptChest = CPoint( pChest->pos.x, pChest->pos.y );
+		s_dwPhase = dwNow;
+		if (dist( pChest->pos ) > 300) {  // on screen first, where a player would click it
+			CPoint ptCell = pMainFrame->map_master->SetCell( pChest->pos );
+			ptCell.y += 1;
+			fprintf( f, " | party moved to %d,%d\n", ptCell.x, ptCell.y );
+			pMainFrame->Teleport( ptCell );
+			fclose( f );
+			return;  // the click comes next time, on the chest as the new map holds it
+		}
+	}
+	ObjectHolder *pChest = findChest( false, CPoint3D( s_ptChest.x, s_ptChest.y, 0 ) );
+	if (pChest == NULL) {
+		fprintf( f, " | chest gone from memory\n" );
+		s_Done.Add( s_ptChest );
+		s_bChest = false;
+		fclose( f );
+		return;
+	}
+	pMainFrame->m_iNPCTalk = 0;  // Sandra, coming to talk at the new game, was left on the surface
+	if (pHero->m_pTargetHolder != pChest) {  // as a click on it does
+		pMainFrame->m_pTargetHolder = pChest;
+		pHero->SetAsTarget( pChest );
+		pMainFrame->paused = 0;
+	}
+	fprintf( f, " | to chest at %.0f (hero %d,%d, chest %d,%d, target %d, locked %d)\n", dist( pChest->pos ),
+		(int) pHero->pos.x, (int) pHero->pos.y, (int) pChest->pos.x, (int) pChest->pos.y, pHero->m_pTargetHolder == pChest,
+		((Chest *) pChest->ob)->m_iLocked );
+	fclose( f );
+}
+
 // Called from CMainFrame::Update: the stair down, made in the Catacombs the first time they are in
 // memory.
 void PlaceDepthsGate( CMainFrame *pMainFrame )
@@ -551,6 +777,7 @@ void PlaceDepthsGate( CMainFrame *pMainFrame )
 	s_dwNext = dwNow + 2000;
 	if (pMainFrame->traveller == NULL || pMainFrame->m_bMajorLoad || pMainFrame->m_bMajorSave) return;
 	KillGuardian( pMainFrame );
+	DepthsPlayTest( pMainFrame );
 	static bool s_bGiven = false;  // test aid: HOMELAND_GIVEREWARDS=1, the four guardians' things in the pack
 	static DWORD s_dwFirst = dwNow;  // (once the new game has settled)
 	if (!s_bGiven && dwNow - s_dwFirst > 20000 && GetEnvironmentVariableA( "HOMELAND_GIVEREWARDS", NULL, 0 )) {
@@ -565,6 +792,11 @@ void PlaceDepthsGate( CMainFrame *pMainFrame )
 			}
 		}
 		if (pMainFrame->m_pInventory != NULL) pMainFrame->m_pInventory->SetPlayer( pMainFrame->traveller, 1 );
+	}
+	static bool s_bJournal = false;  // test aid: HOMELAND_ODRANJOURNAL=1, Odran's Journal in the pack
+	if (!s_bJournal && dwNow - s_dwFirst > 4000 && GetEnvironmentVariableA( "HOMELAND_ODRANJOURNAL", NULL, 0 )) {
+		s_bJournal = true;
+		pMainFrame->traveller->AddItem( MakeOdranJournal() );
 	}
 	if (pMainFrame->GetScriptVar( GATE_VAR ) != 0 || pMainFrame->open_file.CompareNoCase( GATE_WORLD ) != 0) return;
 	MapMaster *pMap = pMainFrame->map_master;

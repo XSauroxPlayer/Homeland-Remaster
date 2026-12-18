@@ -1,0 +1,29 @@
+// Remaster: Master Odran's journal, found in the Depths (see Lauriston.txt, MAELA_HELLO).
+// Reading it sets RemasterOdran to 2 (the quest journal says so).
+
+NODE ODRAN_JOURNAL
+IF RemasterOdran==1 SET RemasterOdran=2
+A small journal bound in green leather, swollen with damp.  The hand is
+neat at first and less so towards the end. $LINE
+$LINE
+First day.  The stairs are older than the Catacombs, older than
+Lauriston.  The stone of the walls is not cut but grown, like a shell.
+I have marked the turns of the first level in chalk. $LINE
+$LINE
+Second day.  The chalk marks are gone.  The passages are not where I
+drew them.  Nothing was moved: the level is simply another level.  Each
+time one comes down, the Depths make themselves anew around him. $LINE
+$LINE
+Fourth day.  Rats, slimes, and worse.  They do not hunt like beasts.
+They wait, as if they had been set here to wait. $LINE
+$LINE
+Seventh day.  The third level.  I understand now what I came to learn:
+this is not a cave.  It is a lock, made long ago to keep something
+below, and every fifth level a warden stands at its door.  Whoever made
+it meant it to be opened one day, or why make stairs at all? $LINE
+$LINE
+Ninth day.  My lamp oil is nearly gone and I will not climb back with
+the answer half found.  If someone reads this: tell Maela I am not dead.
+I am going deeper.
+OPTIONS
+BYE You close the journal.

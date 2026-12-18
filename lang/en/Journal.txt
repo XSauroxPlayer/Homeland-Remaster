@@ -94,6 +94,9 @@ RemasterGuard5>=1 | You defeated the guardian of the fifth level. Its chest held
 RemasterGuard10>=1 | You defeated the guardian of the tenth level. Its chest held the Spear of the Depths, cold as the deep rock.
 RemasterGuard15>=1 | You defeated the guardian of the fifteenth level. Its chest held the Reaper of the Depths, a burning scythe that lends strength to its wielder.
 RemasterGuard20>=1 | You defeated the guardian of the twentieth level. Its chest held the Ring of the Depths, which closes wounds and wards off magic.
+RemasterOdran>=1 | Maela, an apprentice of the magic school, waits by the stairs to the Catacombs for her teacher, Master Odran, who went down into the Depths twelve days ago. He meant to study the third level. She asked you to look for him, or for his journal.
+RemasterOdran>=2 | You found Master Odran's journal in the Depths. He was alive when he wrote its last page, and going deeper. Maela should read it.
+RemasterOdran>=3 | You brought the journal back to Maela. She gave you Odran's Ring, which he once gave her to keep her safe.
 RemasterGuard25>=1 | Further down, the guardians keep only gold and elixirs.
 
 == Buolkaloch

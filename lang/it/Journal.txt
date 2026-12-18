@@ -91,6 +91,9 @@ RemasterGuard5>=1 | Avete sconfitto il guardiano del quinto livello. Nel suo for
 RemasterGuard10>=1 | Avete sconfitto il guardiano del decimo livello. Nel suo forziere c'era la Lancia delle Profondità, fredda come la roccia del sottosuolo.
 RemasterGuard15>=1 | Avete sconfitto il guardiano del quindicesimo livello. Nel suo forziere c'era la Mietitrice delle Profondità, una falce ardente che dà forza a chi la impugna.
 RemasterGuard20>=1 | Avete sconfitto il guardiano del ventesimo livello. Nel suo forziere c'era l'Anello delle Profondità, che chiude le ferite e protegge dalla magia.
+RemasterOdran>=1 | Maela, apprendista della scuola di magia, aspetta accanto alle scale delle Catacombe il suo maestro, mastro Odran, sceso nelle Profondità dodici giorni fa. Voleva studiare il terzo livello. Vi ha chiesto di cercarlo, o di cercare il suo diario.
+RemasterOdran>=2 | Avete trovato il diario di mastro Odran nelle Profondità. Era vivo quando ne scrisse l'ultima pagina, e scendeva ancora più in fondo. Maela dovrebbe leggerlo.
+RemasterOdran>=3 | Avete riportato il diario a Maela. Vi ha dato l'Anello di Odran, che il maestro le aveva regalato per proteggerla.
 RemasterGuard25>=1 | Più in basso, i guardiani custodiscono solo oro ed elisir.
 
 == Buolkaloch

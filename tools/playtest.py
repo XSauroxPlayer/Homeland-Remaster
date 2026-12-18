@@ -233,8 +233,9 @@ def quick_load(pid):
 def close_talk(pid):
     talk = lambda: [u.GetParent(h) for h in windows(pid) if cls(h) == "ListBox"]
     t = wait_for(talk, 60)
-    if not t:
-        return log("no talk window")
+    if not t:  # none after HOMELAND_LOADWORLD: the game goes on all the same
+        log("no talk window")
+        return True
     time.sleep(4)
     for h in t:
         u.PostMessageW(h, WM_COMMAND, IDC_TRADE, 0)
