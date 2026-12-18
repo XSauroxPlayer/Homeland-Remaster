@@ -50,6 +50,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves it out
 from esrgan import upscale_array
 from font import ACCENTS
+from langimg import HUD, HUD_BUTTONS, with_buttons
 
 SRC = Path(__file__).resolve().parent.parent / 'src'
 UI_SOURCES = ['MainFrm.cpp', 'DirectDraw.cpp', 'MenuFlipWnd.cpp', 'EquipWnd.cpp', 'NewGame.cpp', 'SetupWnd.cpp',
@@ -265,6 +266,11 @@ def main():
         Image.fromarray(hd).save(dst, optimize=True)
         made += 1
         print(n, dst.name, flush=True)
+    if HUD in names or any(n in names for n, _, _ in HUD_BUTTONS):  # tools/langimg.py: with_buttons
+        hud = out / f'{res[HUD][0]}.png'
+        rgb = lambda n: np.asarray(Image.open(out / f'{res[n][0]}.png').convert('RGB'))
+        Image.fromarray(with_buttons(rgb(HUD), rgb, 2)).save(hud, optimize=True)
+        print(HUD, hud.name, 'with the buttons', flush=True)
     for n in [] if args[1:] else file_names(game):
         src, dst = game / 'Images' / n, out.parent / (Path(n).stem + '.png')
         if new and dst.exists():

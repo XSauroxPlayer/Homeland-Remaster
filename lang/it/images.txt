@@ -1,17 +1,13 @@
 # Homeland: the words drawn inside pictures, in Italian (tools/langimg.py).
 # pictures  box (x0,y0,x1,y1 at 1x)  options = English = Italiano
 
-# right panel buttons: normal, selected, off; the title screen's copy; the in-game menu
+# right panel buttons: normal, selected, off (the HUD background takes the normal ones:
+# langimg.py with_buttons); the in-game menu
 IDB_BUT_OPTIONS_NORM,IDB_BUT_OPTIONS_SEL,IDB_BUT_OPTIONS_OFF 8,3,83,18 = Options = Opzioni
 IDB_BUT_EQUIP_NORM,IDB_BUT_EQUIP_SEL,IDB_BUT_EQUIP_OFF 8,3,83,18 = Equipment = Inventario
 IDB_BUT_STAT_NORM,IDB_BUT_STAT_SEL,IDB_BUT_STAT_OFF 8,3,83,18 = Status = Stato
 IDB_BUT_SKILLS_NORM,IDB_BUT_SKILLS_SEL,IDB_BUT_SKILLS_OFF 8,3,83,18 = Skills = Abilità
 IDB_BUT_SPELLS_NORM,IDB_BUT_SPELLS_SEL,IDB_BUT_SPELLS_OFF 8,3,83,18 = Cast Spells = Incantesimi
-IDB_BACKGROUND 551,262,629,280 = Options = Opzioni
-IDB_BACKGROUND 551,283,629,301 = Equipment = Inventario
-IDB_BACKGROUND 551,304,629,322 = Status = Stato
-IDB_BACKGROUND 551,325,629,343 = Skills = Abilità
-IDB_BACKGROUND 551,346,629,364 = Cast Spells = Incantesimi
 IDB_MENU_ACTION 10,2,86,20 = Options = Opzioni
 IDB_MENU_ACTION 10,23,86,41 = Equipment = Inventario
 IDB_MENU_ACTION 10,44,86,62 = Status = Stato

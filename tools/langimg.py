@@ -297,6 +297,30 @@ def make(picture, labels, scale, ids_seed):
     return np.clip(np.rint(a), 0, 255).astype(np.uint8), alpha
 
 
+# The HUD background has the right panel's buttons drawn in it, where
+# CControlPanel draws them, with the same pixels as their normal look. The game
+# shows the background's copy until a button is drawn again (the mouse over it),
+# so the HD and translated backgrounds take the buttons' own pictures instead of
+# an upscale or translation of their own (tools/hdui.py does the HD one).
+HUD = 'IDB_BACKGROUND'
+HUD_BUTTONS = [('IDB_BUT_OPTIONS_NORM', 546, 260), ('IDB_BUT_EQUIP_NORM', 546, 281),
+               ('IDB_BUT_STAT_NORM', 546, 302), ('IDB_BUT_SKILLS_NORM', 546, 323),
+               ('IDB_BUT_SPELLS_NORM', 546, 344)]
+
+
+def with_buttons(background, button, scale):
+    """The HUD background (RGB array) with button(name), an RGB array, pasted for each button."""
+    a = background.copy()
+    for name, x, y in HUD_BUTTONS:
+        b = button(name)
+        a[y * scale:y * scale + b.shape[0], x * scale:x * scale + b.shape[1]] = b
+    return a
+
+
+def rgb(path):
+    return np.asarray(Image.open(path).convert('RGB'))
+
+
 def save_1x(made, original, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     img = Image.fromarray(made)
@@ -353,6 +377,17 @@ def main():
             after = Image.fromarray(made).resize(before.size, Image.NEAREST)
         print(f'{name} {rid}: {len(labels)} label(s){"" if hd_path.exists() else ", no HD twin"}')
         sheet.append((before, after))
+    # the HUD background with the translated buttons
+    out = game / 'Lang' / args.lang
+    if all((out / 'res' / f'{ids[n]}.bmp').exists() for n, _, _ in HUD_BUTTONS):
+        original = Image.open(files[HUD])
+        made = with_buttons(np.asarray(original.convert('RGB')), lambda n: rgb(out / 'res' / f'{ids[n]}.bmp'), 1)
+        save_1x(made, original, out / 'res' / f'{ids[HUD]}.bmp')
+        hd_path = game / 'Images' / 'HD' / 'res' / f'{ids[HUD]}.png'
+        if hd_path.exists():
+            Image.fromarray(with_buttons(rgb(hd_path), lambda n: rgb(out / 'Images' / 'HD' / 'res' / f'{ids[n]}.png'), 2)
+                            ).save(out / 'Images' / 'HD' / 'res' / f'{ids[HUD]}.png')
+        print(f'{HUD} {ids[HUD]}: the translated buttons')
     if args.sheet and sheet:
         W = max(b.width for b, _ in sheet)
         H = sum(b.height * 2 + 10 for b, _ in sheet)
