@@ -627,21 +627,25 @@ private:
 	// The twin from the HD picture: its part at (m_iHiX, m_iHiY), lit as the
 	// game lit the surface's own pixels (DirectDrawInit). With a colour key it
 	// is transparent where the picture is; an opaque picture leaves that to the
-	// surface's own pixels.
+	// surface's own pixels. A surface larger than its picture (the HUD
+	// background, made bigger for large screens: ComposeHudBackground) has its
+	// own pixels doubled outside the picture.
 	bool LoadHi() {
 		const Picture *pPic = LoadPicture( m_HiFile );
 		const LONG w = 2 * (LONG) m_dwWidth, h = 2 * (LONG) m_dwHeight;
-		if (pPic == NULL || m_iHiX < 0 || m_iHiY < 0
-			|| m_iHiX + w > (LONG) pPic->w || m_iHiY + h > (LONG) pPic->h) return false;
+		if (pPic == NULL || m_iHiX < 0 || m_iHiY < 0) return false;
+		const LONG wPic = min( w, (LONG) pPic->w - m_iHiX ) & ~1, hPic = min( h, (LONG) pPic->h - m_iHiY ) & ~1;
+		if (wPic <= 0 || hPic <= 0) return false;
 		Surface *pHi = new Surface( w, h, m_dwBpp, 0 );
 		m_pHi = pHi;
 		if (!pHi->IsValid()) return false;
+		if (wPic < w || hPic < h) pHi->Double( pHi->Bounds(), this, Bounds(), NULL );
 		const LONG l = m_iHiLight;
-		for (LONG y = 0; y < h; y++) {
+		for (LONG y = 0; y < hPic; y++) {
 			const BYTE *pSrc = &pPic->rgba[((size_t) (m_iHiY + y) * pPic->w + m_iHiX) * 4];
 			BYTE *pDst = pHi->m_pBits + y * pHi->m_lPitch;
 			const BYTE *pLo = Row<BYTE>( y / 2 );
-			for (LONG x = 0; x < w; x++, pSrc += 4) {
+			for (LONG x = 0; x < wPic; x++, pSrc += 4) {
 				DWORD p;
 				if (m_bSrcKey && (pPic->bAlpha ? pSrc[3] < 128 : Keyed( Get( pLo, x / 2 ), m_dwBpp, &m_SrcKey )))
 					p = m_SrcKey.dwColorSpaceLowValue;
