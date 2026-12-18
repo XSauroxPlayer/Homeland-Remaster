@@ -2077,10 +2077,29 @@ void CMainFrame::Teleport( const CPoint &ptNewCell ) {
 		map_master->Remove( pShip->m_pHolder->pos, pShip->m_pHolder );
 	}
 
+	// remaster: the party off the map first. Load() hands what stands in a cell to its land, and a
+	// land left behind is saved and deleted with it: the party went with its land when the new place
+	// was far away (a crash next). The loop below puts it back, at the new place.
+	CObList Party;
+	traveller->Parent->GetPlayers( Party );
+	for (POSITION POS = Party.GetHeadPosition(); POS != NULL; ) {
+		Player *pPlayer = (Player *) Party.GetNext( POS );
+		pPlayer->m_pLand = NULL;
+		if (pPlayer->m_pHolder != NULL) {
+			map_master->Remove( pPlayer->m_pHolder->pos, pPlayer->m_pHolder );
+			if (m_pTargetHolder == pPlayer->m_pHolder) m_pTargetHolder = NULL;
+			delete pPlayer->m_pHolder, pPlayer->m_pHolder = NULL;
+		}
+	}
+
 	// first move the game position
 	CPoint3D ptNew( ptNewCell.x*CELLX+CELLXHALF, ptNewCell.y*CELLY+CELLYHALF, 0 );
 	m_ptMap = ptNew;
 	Load();
+	for (POSITION POS = Party.GetHeadPosition(); POS != NULL; ) {  // Load() lists only what the lands hold
+		Player *pPlayer = (Player *) Party.GetNext( POS );
+		if (!pPlayer->m_bRandomEncounter) pPlayer->AddToPlayerArray( pPlayer->m_iPlayerNum );
+	}
 	map_master->UpdateOHList( m_ptMap );
 
 	if (traveller->m_pDriving) {
