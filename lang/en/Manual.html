@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Homeland - Player's Manual</title>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; max-width: 52em; margin: 2em auto; padding: 0 1em;
+       line-height: 1.5; color: #222; background: #faf8f2; }
+h1, h2, h3 { font-family: "Copperplate Gothic Light", Georgia, serif; color: #4a3b1c; }
+h2 { border-bottom: 1px solid #c9b98f; padding-top: .5em; }
+dt { font-weight: bold; margin-top: .6em; }
+dd { margin-left: 1.5em; }
+kbd { font-family: Consolas, monospace; background: #eee8d8; border: 1px solid #c9b98f; border-radius: 3px;
+      padding: 0 .3em; }
+.note { background: #efe7cf; border-left: 4px solid #a8904f; padding: .6em 1em; }
+.credits dt { font-weight: normal; font-style: italic; }
+.credits dd { margin-left: 1.5em; }
+a { color: #6b4f12; }
+</style>
+</head>
+<body>
+
+<h1>Homeland: The Stone of Night<br>Player's Manual</h1>
+
+<ul>
+<li><a href="#start">Starting and settings</a></li>
+<li><a href="#controls">Controls</a></li>
+<li><a href="#remaster">What's new in the Remaster</a></li>
+<li><a href="#skills">Skills and stats</a></li>
+<li><a href="#characteristics">Characteristics</a></li>
+<li><a href="#natives">Natives</a></li>
+<li><a href="#creatures">Dangerous creatures</a></li>
+<li><a href="#spells">Spells</a></li>
+<li><a href="#trade">Trade</a></li>
+<li><a href="#conversations">Conversations</a></li>
+<li><a href="#weapons">Weapons and armour</a></li>
+<li><a href="#items">Useful items</a></li>
+<li><a href="#combat">Combat</a></li>
+<li><a href="#world">The world</a></li>
+<li><a href="#credits">Credits</a></li>
+<li><a href="#ordering">Ordering information</a></li>
+</ul>
+
+<p class="note"><b>Note to new players:</b> for those who are new to computer role-playing games, the
+editor wishes to leave this suggestion. When beginning to play this game, after you set up your characters
+and move a few times, create multiple save files, say four. Then, following the instructions below, try to
+talk with everyone you meet in town. This is the best way to begin learning your role in the story.
+Conversation is very important, as is accepting the challenges presented by the townsfolk.</p>
+
+<h2 id="start">Starting and settings</h2>
+<p>Homeland Remaster runs on Windows 10 and 11 straight from its folder: there is nothing to install, no
+CD to insert, and nothing is written to the Windows registry. Everything the game makes stays in its
+folder: the settings in <code>Homeland.ini</code>, the saved games in the folders <code>save1</code> to
+<code>save10</code>, the quick save in <code>quicksave</code> and the automatic save in
+<code>autosave</code>. To move the game to another computer, or to back it up with your games, copy the
+folder.</p>
+<p>Start the game with <code>Homeland.exe</code>. A small window opens with three choices:</p>
+<dl>
+<dt>Language</dt>
+<dd>English or Italian: dialogues, books, journal, interface and the words inside the pictures.</dd>
+<dt>Difficulty</dt>
+<dd>Easy, Normal (the original game) or Hard; see <a href="#remaster">what's new</a>.</dd>
+<dt>Screen</dt>
+<dd>Resolution, scale and HD graphics. Each scale shows the size at which the game draws the map: the
+lower the scale, the more map you see and the smaller the figures. HD graphics work from scale 2x up. The
+same choices are in the game's options, where they apply at once.</dd>
+</dl>
+<p><em>Play</em> starts the game. If you tick <em>Don't ask again</em>, the game starts at once the next
+time; hold <kbd>Shift</kbd> while starting it to see the window again.</p>
+<p>The settings can also be written by hand in <code>Homeland.ini</code>, section <code>[Homeland]</code>,
+while the game is closed:</p>
+<dl>
+<dt><code>Language</code></dt><dd><code>en</code> or <code>it</code>.</dd>
+<dt><code>ScreenWidth</code>, <code>ScreenHeight</code>, <code>ScreenScale</code></dt>
+<dd>Resolution and scale; without them the game uses the screen's own resolution.</dd>
+<dt><code>HDCharacters</code></dt><dd><code>1</code> HD graphics (the default), <code>0</code> the
+original graphics.</dd>
+<dt><code>Difficulty</code></dt><dd><code>0</code> easy, <code>1</code> normal, <code>2</code>
+hard.</dd>
+<dt><code>AutoSave</code></dt><dd><code>1</code> save at every change of map (the default),
+<code>0</code> off.</dd>
+<dt><code>FastSpeed</code></dt><dd>How fast the <kbd>V</kbd> key's speed is, from <code>2</code> (the
+default) to <code>4</code>.</dd>
+<dt><code>Sound</code>, <code>Midi</code></dt><dd>Sound effects and music volume; they can also be set in
+the game's options.</dd>
+<dt><code>Editor</code>, <code>World</code></dt><dd>The world editor, and the world new games start from
+(see what's new).</dd>
+</dl>
+<p>The <code>[Keys]</code> section moves actions to other keys (see what's new, <em>Configurable
+keys</em>).</p>
+
+<h2 id="controls">Controls</h2>
+
+<h3>Mouse</h3>
+<p><b>Left mouse button:</b> the left mouse button is used for moving. Simply click and hold to move in
+the desired direction. Double-left-clicking will cause you to run rather than walk. Holding down
+<kbd>Shift</kbd> and using the left mouse button will also run rather than walk.</p>
+<p>The left mouse button is also used to drag inventory onto the playscreen or other players' images:
+click once to select the item, then move over the target and click a second time to drop or move the
+item.</p>
+<p><b>Right mouse button:</b> the right mouse button is the "smart action" button. When the mouse is over
+something with which you can interact, it will become highlighted. Then, by right-clicking, you can pick up
+objects, open doors, talk to others... well, most any action. If you have right-clicked on an item to use
+it, you can cancel the use by right-clicking again.</p>
+
+<h3>Inventory</h3>
+<p><b>Moving items:</b> to drag an item from your inventory, left-click (and release) once and the cursor
+will become that item. Then left-click (and release) again to move or drop the item, or right-click to
+cancel the transfer. On the far right of the screen, above the inventory button, is shown the bag whose
+items you are currently viewing. Each player has a main backpack, and inside each backpack it is possible
+to have additional bags. Say, for example, you like to store all of your bandages in one bag. Then you
+simply click on the bag that contains the bandages to get into it. To get back to your backpack,
+right-click on the large bag image at the top.</p>
+<p><b>Using items:</b> in order to use an item, simply right-click on it. If it is an item that takes a
+target, like a key or a potion, then right-clicking will convert the mouse to look like the item you are
+attempting to use. Move the item around the screen and any targets on which this item may be used will
+become highlighted. Simply left-click over the target to use the item on that target. Right-click to
+cancel, but the mouse must be over the playscreen area for the cancel to work.</p>
+<p>When you kill an enemy, you can view its inventory by right-clicking on its carcass. Then you can move
+items around as though it were your own inventory. When you are through, right-click on the gravestone or
+the check mark to close the inventory. The button to the right of the gravestone toggles through the
+inventories of other nearby carcasses and chests.</p>
+
+<h3>Buttons and quick keys</h3>
+<dl>
+<dt>Numeric keypad</dt>
+<dd>You can move around the screen using the arrow keys on the numeric keypad, with <kbd>Shift</kbd> to
+run. Because north is to the upper right and west is to the left, the keypad's directions are a little
+strange: the <kbd>7</kbd> and <kbd>8</kbd> keys make your player go in the same direction, as do the
+<kbd>2</kbd> and <kbd>3</kbd> keys.</dd>
+<dt><kbd>Esc</kbd></dt>
+<dd>Brings up the options menu: save, load, sound and music, quit.</dd>
+<dt><kbd>Enter</kbd></dt>
+<dd>Hold or break formation. In combat, breaking formation allows the players to run off and attack.</dd>
+<dt><kbd>Tab</kbd></dt>
+<dd>Pause and select a target: hit <kbd>Tab</kbd> several times to go through the targets on the screen.
+During combat the targets are only enemies; out of combat, <kbd>Tab</kbd> goes through everything you can
+interact with.</dd>
+<dt><kbd>Space</kbd></dt>
+<dd>Pauses or resumes. In the lower right corner of the playing field a pause bar shows how much time is
+left before the game resumes on its own, shortening as the time runs out. It recharges as soon as the game
+resumes, either on its own or by hitting <kbd>Space</kbd> again.</dd>
+<dt><kbd>J</kbd></dt>
+<dd>Opens the journal (new in the Remaster, see below).</dd>
+<dt><kbd>M</kbd></dt>
+<dd>Opens the map of the places already seen (new in the Remaster, see below).</dd>
+<dt><kbd>T</kbd></dt>
+<dd>Talks to the nearest person on the screen who has something to say (new in the Remaster). Trading with
+merchants starts, as always, from the conversation.</dd>
+<dt><kbd>V</kbd></dt>
+<dd>Fast or normal speed (new in the Remaster, see below).</dd>
+<dt><kbd>F5</kbd></dt>
+<dd>Quick save, without going through the options menu.</dd>
+<dt><kbd>Q</kbd></dt><dd>Equipment.</dd>
+<dt><kbd>C</kbd></dt><dd>Cast a spell.</dd>
+<dt><kbd>S</kbd></dt><dd>Status.</dd>
+<dt><kbd>K</kbd></dt><dd>Skills.</dd>
+<dt><kbd>W</kbd> / <kbd>E</kbd> / <kbd>A</kbd> / <kbd>F</kbd></dt>
+<dd>Water / Earth / Air / Fire spells.</dd>
+<dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></dt><dd>Player 1, 2, 3, 4.</dd>
+<dt><kbd>5</kbd> <kbd>6</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd> <kbd>0</kbd></dt>
+<dd>Hotkeys for spells.</dd>
+</dl>
+<p>The number keys <kbd>1</kbd> to <kbd>4</kbd> highlight that player's portrait and show his or her
+inventory and spells on the inventory screen. They can also be used for targeting spells, potions,
+scrolls, or anything that can affect a player. Keys <kbd>5</kbd>, <kbd>6</kbd>, <kbd>7</kbd>,
+<kbd>8</kbd>, <kbd>9</kbd> and <kbd>0</kbd> can store spells: once you know some, move the cursor over a
+spell in the list and hit the key where you want to store it. For instance, if you know the Heal spell,
+move the cursor over Heal, as you normally would to cast it. Then, instead of right-clicking, hit
+<kbd>5</kbd> and the spell will be stored under <kbd>5</kbd>. While in spellcasting mode, the hotkeys and
+the spells they store are shown at the top of the playscreen. Now you can cast Heal by hitting
+<kbd>5</kbd>: to heal player 1, hit <kbd>5</kbd> and then <kbd>1</kbd>, or target the first player with
+the mouse.</p>
+
+<h3>The action menu</h3>
+<dl>
+<dt>Options</dt>
+<dd>Brings up the options screen: save, load, start a new game, set the sound and music levels, the
+resolution and the graphics, and exit the game.</dd>
+<dt>Equipment</dt>
+<dd>The list of items in use. They can also be dragged onto the play screen from the list; right-clicking
+an item moves it from the equipment to the inventory.</dd>
+<dt>Status</dt>
+<dd>The player's stats: strength, intelligence, dexterity, magical enhancements, burden and speed.</dd>
+<dt>Skills</dt>
+<dd>The player's skills: experience and levels in melee and ranged weapons and in magic. The group
+formation is here too.</dd>
+<dt>Spells</dt>
+<dd>The list of spells the player can cast; right-clicking a spell tries to cast it. In this mode the four
+quadrants at the top right select the type of spell. Clicking the button again brings back the
+inventory.</dd>
+</dl>
+
+<h2 id="remaster">What's new in the Remaster</h2>
+<dl>
+<dt>Screen</dt>
+<dd>The original game ran only at 640x480, full screen. The Remaster uses your screen's native resolution,
+widescreen too, and scales the picture sharply; the scale decides how much of the map you see. The start
+window picks resolution, scale and HD graphics before the game begins (see <a href="#start">Starting and
+settings</a>); the same choices are in the game's options, where they apply at once. The game's windows
+(talk, inventories, trade) open in the middle of the map.</dd>
+<dt>HD graphics</dt>
+<dd>Characters, monsters, items, floors, walls, portraits, icons, windows and lettering were redrawn at
+twice the original resolution, keeping the same colours and shapes. They work from scale 2x up. If you
+prefer the original figures, choose <em>Graphics Original</em> in the game's options, untick HD in the
+start window, or write <code>HDCharacters=0</code>.</dd>
+<dt>Italian</dt>
+<dd>The whole game is translated into Italian: dialogues, books, quests, journal, interface and the words
+inside the pictures, with accented letters. The language is chosen at the start; the English game is the
+original.</dd>
+<dt>Companions</dt>
+<dd>Keegan has two new questions: <em>"What do you think of all this?"</em> answers according to where
+you are in the story, <em>"How are you?"</em> gives a different line each time. Sandra too has more to say
+on the road to Lauriston and in town, and Keegan's mother greets you with new words when you come back to
+Whitewater.</dd>
+<dt>Saves with place and date</dt>
+<dd>Under the description of every save the game writes where you were and when you saved (for example
+<em>Lauriston, 17/12/2026 18:36</em>, day before month); the quick save and the automatic
+save show it too. In the save window you write only your own description, which may also stay empty:
+place and date update on their own.</dd>
+<dt>Difficulty</dt>
+<dd>The start window also chooses the difficulty. <em>Normal</em> is the original game. On <em>Easy</em>
+the blows, spells and poisons that reach your party do 60% of their damage, and yours hit a quarter
+harder. On <em>Hard</em> your party takes 140% of the damage and the enemies take 90%. The choice applies
+from the next game you start or load, saved games included; you can also write
+<code>Difficulty=0</code>, <code>1</code> or <code>2</code> in <code>Homeland.ini</code>.</dd>
+<dt>Automatic save</dt>
+<dd>Each time you change map (stairs, doors, journeys) the game saves itself, as soon as no window is open
+and no fight is going on. The automatic save has its own place in the load window, the
+<em>AutoSave</em> button next to <em>QuickSave</em>, and never touches your ten games. To turn it off,
+write <code>AutoSave=0</code> in <code>Homeland.ini</code>.</dd>
+<dt>Journal</dt>
+<dd>The <kbd>J</kbd> key opens the journal: for each region you have visited, what you found out and the
+quests you were given, in the order they happened. The journal fills in by itself as the story goes on,
+also with games saved before the Remaster.</dd>
+<dt>Answers with the keys</dt>
+<dd>In conversations and books the keys <kbd>1</kbd> to <kbd>9</kbd> (the keypad's too) choose the
+answer with that number.</dd>
+<dt>Mouse wheel</dt>
+<dd>Scrolls conversations, trade lists and the descriptions of items and magic properties: the text under
+the cursor, or the only scrolling text of the window.</dd>
+<dt>Fast speed</dt>
+<dd>The <kbd>V</kbd> key makes time run faster, handy for long journeys. In combat the game goes back to
+normal speed by itself. How fast is set by <code>FastSpeed</code> in <code>Homeland.ini</code>, from 2
+(twice as fast, the default) to 4.</dd>
+<dt>Chattier townsfolk</dt>
+<dd>The farmers, fishermen, students and soldiers of Lauriston, the fishermen, soldiers and children of
+Buolkaloch and the farmers of Necru no longer repeat the same line: talk to them several times and each
+will tell you something different, sometimes about what you have just done. And once your dog has learned
+the animals' tongue, the hounds and snow cats of Buolkaloch will have something to say too.</dd>
+<dt>Twenty-seven new spells</dt>
+<dd>The original game had the names of many spells but never wrote them: now they all work (the list is
+in the <a href="#spells">Spells</a> chapter). Nobody teaches them: they are found by practice. Someone who
+already knows a spell of an element finds the new ones of that element on his or her own, as the skill in
+that element reaches the level each one needs. A message tells you of every discovery.</dd>
+<dt>Spell pages</dt>
+<dd>When an element has more than ten spells, the panel splits them into pages: go from one to the other
+with the mouse wheel over the panel, or by clicking the element already chosen again.</dd>
+<dt>Spell fixes</dt>
+<dd>Petrify now really holds the target; Telekinesis can be aimed at levers; the regeneration of magic
+armour works; protection from magic no longer turns away friends' healing and help; Mind Sense has its
+icon again and no longer goes out when another spell that gave it ends.</dd>
+<dt>World editor</dt>
+<dd>The game contained the editor the developers built the maps with, but there was no way to open it.
+Now, with <code>Editor=1</code> in <code>Homeland.ini</code>, the <kbd>F12</kbd> key opens and closes it
+during play. With the editor open the map is shown at its true resolution (scale 1, so smaller and wider)
+and the developers' <em>Controls</em> window appears on the right: drag objects, walls, traps, weapons and
+furniture from the list onto the map; with <em>Build Mode</em> on, a click selects an object, dragging
+moves it, <kbd>Del</kbd> deletes it and a right-click on the list opens its properties; the other buttons
+handle lands, shops, events, teleporters, keys and the time of day. The changes are part of the game and
+are kept by the normal saves. The world button (<em>World</em>, then <em>Save World</em>) saves instead
+the whole game as it is, maps and party included, in a folder under <code>worlds</code>; with
+<code>World=worlds\FolderName</code> in <code>Homeland.ini</code> new games start from there instead of the
+original world, which the editor never changes. It is a developers' tool with no safety net: save before
+using it.</dd>
+<dt>Four people found again</dt>
+<dd>The game's dialogues had people nobody ever put on the map. Now they are there: Kellery, Tjerry's
+sister and Lady Lythis' mother, outside the merchant Erulfydd's shop in Lauriston; Elvenara, who sells
+elixirs next to Vierna on the Isle of the Dead; Helga, who works at the Kennel of Buolkaloch with Thaena;
+and Aranthael, the eldest of the DragonSworn, in Suess' hall on the Isle of the Winds, who now has
+something to tell too. They appear the first time you pass by, also in a game already started. (A fifth,
+Harbild, was only a developers' note: they meant to remove him, and he stays out.) Working on them also
+brought out a fault of the original game: a person pushed aside, because the spot was taken, stayed listed
+at the old spot and vanished at the next save. Now they stay where they are.</dd>
+<dt>The Depths</dt>
+<dd>The developers left in the code a dungeon generator the game never used. Now it leads to a new place:
+in the Catacombs under Lauriston, along the corridor down to the prison, there is an opening in the floor.
+From there you go down into the Depths, a maze of rooms and corridors that changes every time you enter.
+Each level has chests with gold and potions (deeper down, also the elixirs that raise characteristics) and
+monsters suited to the party's strength, more and tougher at every level: rats, spiders, snakes and
+skeletons near the surface, then scorpions, mummies and hounds, and further down stone golems, huge
+snakes and fire hounds. The openings in the floor lead to the next level; the spiral stair goes back to the
+Catacombs. Like the Catacombs, the Depths are dark: bring a light (at least one chest on every level has
+one).<br>Every fifth level is held by a guardian, stronger and much tougher than the other monsters, in
+the room farthest from the stair, with its chest beside it. The first four guardians (levels 5, 10, 15 and
+20) each keep an item found nowhere else: the Amulet, the Lance, the Reaper and the Ring of the Depths. The
+lance and the scythe were already in the game's code, but nobody had ever put them in the world. Deeper
+down the guardians keep gold and elixirs. The journal has a chapter on the Depths, with the deepest level
+reached and the guardians defeated.</dd>
+<dt>Master Odran's journal</dt>
+<dd>A new quest. By the entrance of the Catacombs of Lauriston a young apprentice of the magic school,
+Maela, waits for her teacher, who went down into the Depths twelve days earlier and never came back. If
+you agree to look for him, from the third level down one of the chests holds his journal (until you have
+found it); read it and bring it back to Maela for a reward. The quest journal follows every step in the
+chapter on the Depths.</dd>
+<dt>The map</dt>
+<dd>The small map at the bottom shows only the party's surroundings. The <kbd>M</kbd> key opens a large,
+full-screen map of the world you are in: it shows every place the party has seen, in the small map's
+colours, and the rest stays black. The party is the small white square with a red border. While the map is
+open the game is paused; <kbd>M</kbd>, <kbd>Esc</kbd> or a click close it. It works with games already
+started too: the game always kept track of the places seen, it just never showed them.</dd>
+<dt>Fixed faults</dt>
+<dd>Besides those mentioned above, the Remaster fixes several faults of the original game. Loading a game
+no longer ends the spells that were running when it was saved. The volcano worlds and the Guardian's land
+on the Isle of the Dead, at the end of the game, no longer close the game: loading a demon wrote instead of
+reading. Pressing <kbd>Esc</kbd> during a movie no longer closes the game. Other errors found by
+examining the code, which could spoil a save or close the game, are fixed too (for example dropping an item
+on a spot of the inventory with no slot). The movies are decoded by the game itself, so no codec needs to
+be installed.</dd>
+<dt>Configurable keys</dt>
+<dd>In the <code>[Keys]</code> section of <code>Homeland.ini</code> you can move an action to another key:
+a letter or a digit, <code>Space</code>, <code>Enter</code>, <code>Tab</code>, <code>F1</code> to
+<code>F12</code>. The old key then does nothing, unless another action takes it: so two actions can also be
+swapped. For example:
+<pre>[Keys]
+Status=Z
+QuickSave=F6</pre>
+The actions and their keys: <code>Equipment</code> Q, <code>Items</code> I, <code>Spells</code> C,
+<code>Water</code> W, <code>Earth</code> E, <code>Air</code> A, <code>Fire</code> F, <code>Status</code> S,
+<code>Skills</code> K, <code>Target</code> X, <code>Pause</code> Space, <code>Formation</code> Enter,
+<code>NextTarget</code> Tab, <code>QuickSave</code> F5, <code>Speed</code> V, <code>Talk</code> T,
+<code>Journal</code> J, <code>Map</code> M.</dd>
+</dl>
+
+<h2 id="skills">Skills and stats</h2>
+<p>Combat skills can be broken down into three main categories:</p>
+<ul><li>long-range weapons</li><li>short-range weapons</li><li>magic</li></ul>
+<p>Your hit points will increase with your skill levels.</p>
+<p>In addition, skills for magic are broken down into these areas:</p>
+<ul><li>Fire</li><li>Water</li><li>Earth</li><li>Air</li></ul>
+
+<h2 id="characteristics">Characteristics</h2>
+<p>Skills do not tell the whole story. In addition to skills, of utmost importance are a person's strength,
+dexterity and intelligence.</p>
+<dl>
+<dt>Strength</dt>
+<dd>Affects how much you can carry. It modifies your hit points and the damage inflicted by weapon
+attacks.</dd>
+<dt>Dexterity</dt>
+<dd>Affects your speed in combat and your ability to successfully strike an opponent.</dd>
+<dt>Intelligence</dt>
+<dd>Affects your ability to learn, which is especially important with magic. It also affects your ability
+to successfully cast spells.</dd>
+</dl>
+
+<h2 id="natives">Natives</h2>
+<dl>
+<dt>Dog</dt>
+<dd>These noble beasts will fight to the death to defend their human companions.</dd>
+<dt>Humans</dt>
+<dd>Seemingly the most populous of creatures... definitely the most noisy.</dd>
+<dt>Chomper</dt>
+<dd>A "minertarian": this creature consumes not plants nor animals, but rocks. Its extreme mass and
+rock-crunching jaws, along with nearly impenetrable skin, make it a most daunting foe. Highly
+territorial.</dd>
+<dt>Undead</dt>
+<dd>These are most assuredly just creatures out of the nightmares of children. Despite the people of Necru,
+who worship the Dead, it is most doubtful that the dead can actually walk the earth.</dd>
+<dt>Changelings</dt>
+<dd>Sometimes referred to as the Tricksters. Small items that disappear often get blamed on these
+creatures, when clearly the owner of said items probably just misplaced them.</dd>
+<dt>Giant Spider</dt>
+<dd>These creatures are spotted from time to time, especially in the Gilgamesh Forest. Akin to their
+smaller brethren, they can sometimes be poisonous. Regardless, their huge size makes them dangerous
+foes.</dd>
+<dt>Giant Rat</dt>
+<dd>These giant rodents are more aggressive than their smaller kin. Perhaps their size makes them think they
+can get away with anything.</dd>
+<dt>Ugs</dt>
+<dd>These massive, humanoid creatures live in the cold regions to the north. They are incredibly stupid,
+attacking most anything, and only seem to utter one syllable... "Ug."</dd>
+<dt>SnowCat</dt>
+<dd>Inhabitants of the Ice Caves in Buolkaloch. They are more plentiful now that the Dothraki have been
+exterminated.</dd>
+</dl>
+<p>Other creatures are known to inhabit the realms.</p>
+
+<h2 id="creatures">Dangerous creatures</h2>
+<p>Some creatures have uncommon powers. Knowing them before the fight may save your life.</p>
+<dl>
+<dt>Changelings</dt>
+<dd>They bite their victim for its blood, close themselves in a cocoon and come out in its shape. They gain
+some advantages from the new form, but not its magic.</dd>
+<dt>Giant Spiders</dt>
+<dd>Their bite is poisonous; the dark spiders' far more so.</dd>
+<dt>Ugs</dt>
+<dd>They shrug off cold.</dd>
+<dt>Green Slime</dt>
+<dd>Only fire really hurts it. Any other blow turns into energy: the slime heals and sometimes splits in
+two.</dd>
+<dt>Yellow Mold</dt>
+<dd>As the slime gives way only to fire, the mold gives way only to electric shock.</dd>
+<dt>SnowPuffs</dt>
+<dd>They have neither limbs nor mouths: they fight from a distance with the magic of fire and ice, and
+neither of the two harms them.</dd>
+<dt>SnowCats</dt>
+<dd>Somewhat resistant to cold.</dd>
+<dt>Drakes</dt>
+<dd>Electricity does not harm them, and they often attack with lightning. They can also vanish and appear
+again a little farther away, and do the same to their enemies.</dd>
+<dt>Chompers</dt>
+<dd>No special powers, but a very hard hide: living tanks.</dd>
+<dt>FireSisters</dt>
+<dd>They attack with fire, and fire does not harm them.</dd>
+<dt>Undead</dt>
+<dd>Some skeletons do not fear fire. Mummies are slow, but their touch drains experience.</dd>
+<dt>Maskim</dt>
+<dd>Deadly. They drain life from a distance: protect your companions with the Familiar spell. They summon
+undead to help them and magic barely scratches them; only the DemonSlayer can kill them.</dd>
+<dt>Guardiennes</dt>
+<dd>Peaceful demons, until someone touches what they are sworn to protect. Then they attack with fire,
+water, earth and air and summon creatures of the earth. They are very hard to bring down.</dd>
+</dl>
+
+<h2 id="spells">Spells</h2>
+<p>These are a few of the more common spells still known by the dwindling number of mages.</p>
+<h3>Fire</h3>
+<ul>
+<li><b>Light</b>: similar to a torch, but doesn't require a free hand to hold it.</li>
+<li><b>Flame Dart</b>: single-target ranged attack.</li>
+<li><b>Protection from Fire</b>: you take no damage from walking through normal fire, and only about half
+from magical things like fireballs.</li>
+<li><b>Sunlight</b>: certain monsters, particularly undead, are harmed by sunlight.</li>
+</ul>
+<h3>Water</h3>
+<ul>
+<li><b>Hesitation</b>: slows opponents' thoughts and thus their actions.</li>
+<li><b>Mind Sense</b>: detects creatures, even invisible ones or things hidden behind walls.</li>
+<li><b>Cold Ray</b>: single-target ranged attack.</li>
+<li><b>Freeze Monster</b>: paralyzes.</li>
+</ul>
+<h3>Air</h3>
+<ul>
+<li><b>Shock</b>: touch attack.</li>
+<li><b>Blink</b>: short-range teleportation, useful in combat.</li>
+<li><b>Lightning Bolt</b>: single-target ranged attack.</li>
+</ul>
+<h3>Earth</h3>
+<ul>
+<li><b>Heal</b></li>
+<li><b>Weaken</b>: single monster.</li>
+<li><b>Toughskin</b>: minor protection.</li>
+<li><b>Cure Poison</b></li>
+<li><b>Haste</b>: speeds up the target.</li>
+<li><b>Grounding</b>: protects from electrical attacks (including Shock and Lightning Bolt).</li>
+<li><b>Strength</b></li>
+</ul>
+<p>Other spells of greater power are still believed to exist, but most knowledge of learning such spells
+has been lost.</p>
+<h3>The spells found again (Remaster)</h3>
+<p>They are found by practice, as told in <a href="#remaster">what's new</a>. In brackets, the skill they
+need and the mana they cost.</p>
+<ul>
+<li><b>Fire</b>: <b>Dazzle</b> (10, 5), confuses an enemy for a few seconds; <b>Flame Weapon</b> (15,
+10), the target's blows burn; <b>Aurasight</b> (15, 10), like Mind Sense; <b>Incinerate</b> (30, 20), a
+very strong fire dart; <b>Fire Aura</b> (35, 25), protects from fire and burns whoever stands next to you;
+<b>Major Dazzle</b> (35, 20), confuses every enemy in sight; <b>Immolation</b> (50, 40), flames on every
+enemy in sight; <b>Invoke Daemon</b> (60, 50), a fire demon strikes the enemies for about twenty
+seconds.</li>
+<li><b>Water</b>: <b>Alertness</b> (5, 5), drives away tiredness; <b>Dispel Thirst</b> (15, 15), does so
+for the whole party; <b>Clarity</b> (15, 10), frees from confusion and mind magic; <b>Protect from
+Cold</b> (10, 10); <b>Mind Shield</b> (20, 15), often turns away mind magic; <b>Quench Fire</b> (20, 15),
+puts out fire magic and hurts fire creatures; <b>Regeneration</b> (25, 20), wounds heal much faster.</li>
+<li><b>Air</b>: <b>Shelter</b> (15, 15), a protection for the whole party; <b>Dispel</b> (25, 15),
+removes all magic from the target; <b>Force Barrier</b> (30, 20), protects from magic; <b>Summon
+Animals</b> (30, 30), the beasts of the area bite the enemies; <b>Force Blast</b> (35, 25), strikes the
+enemies nearby; <b>Recall</b> (40, 30), takes the party back to where it entered the region;
+<b>Storm</b> (45, 35), lightning on the enemies in sight for a few seconds.</li>
+<li><b>Earth</b>: <b>Depetrification</b> (15, 10), frees whoever is petrified or frozen;
+<b>Materialize</b> (20, 15), makes invisible enemies visible; <b>Etherealize</b> (30, 20), the target
+becomes hard to hit; <b>Revive</b> (50, 40), for two minutes, if the target falls it gets up again with
+half its health; <b>Earthquake</b> (50, 40), hurts every enemy in sight that does not fly.</li>
+</ul>
+
+<h2 id="trade">Trade</h2>
+<p>During a conversation, especially with a shopkeeper, you may be given the option to trade. Store owners
+are willing both to sell you items and to buy needed items from you. A good way to make money is to sell
+needed items to the stores.</p>
+
+<h2 id="conversations">Conversations</h2>
+<p>The only way to learn is to ask... Communication is the key to learning your way around.</p>
+
+<h2 id="weapons">Weapons and armour</h2>
+<p>There is armour made for different levels of protection. The general types of armour are boots, gloves,
+helms, leggings, shields and shirts, and there is even armour made for animals. The material is clearly
+important: typically, those that provide greater protection are heavier and can encumber movement. When
+acquiring a new set of armour, one should be sure the burden is not too great, for in the end the loss of
+speed with heavier armour could lead to your death. The general materials used are cloth, leather, chain
+and plate. There are reports of magical armour providing the protection of heavy armour while not weighing
+nearly so much. The user of this armour would clearly have a great advantage in combat. Other magical
+armour protects the wearer from specific types of attacks, say attacks by fire or cold.</p>
+
+<h2 id="items">Useful items</h2>
+<p>Potions and scrolls give temporary bonuses or cast a spell. Elixirs, instead, raise characteristics for
+good:</p>
+<dl>
+<dt>Elixir of Enlightenment</dt><dd>+1 intelligence.</dd>
+<dt>Elixir of Strength</dt><dd>+1 strength. Stone golems often carry one too.</dd>
+<dt>Elixir of Dexterity</dt><dd>+1 dexterity.</dd>
+<dt>Elixir of Power</dt><dd>+1 intelligence, strength and dexterity.</dd>
+</dl>
+<p>Every region has its merchants of magic weapons and armour. Among others:</p>
+<dl>
+<dt>Cold weapons</dt><dd>FrostBite (axe), IcePick (dagger) and ColdBow do extra damage by cold; the
+HeartOfIce breastplate protects from cold.</dd>
+<dt>Shock weapons</dt><dd>Jolt (sword), Zapper (whip) and ShockBow do extra damage by shock; Grounders
+boots protect from it.</dd>
+<dt>Fire weapons</dt><dd>HeatStroke (sword), ForgeFire (hammer) and FireBow do extra damage by fire;
+HotPants protect from it.</dd>
+<dt>Dancing Shoes, Helms of Insight, Gloves of Power</dt><dd>More dexterity; more intelligence; more
+strength, faster healing and defence from poison.</dd>
+<dt>Amulets and Rings of Protection</dt><dd>Not sold anywhere: they are found. Some act as armour, others
+protect from magic, cold, shock or fire, in varying amounts. Two rings and an amulet can be worn at
+once.</dd>
+<dt>Unique items</dt><dd>Fionna's Flame, a necklace stronger than the amulets of protection; the dragon
+scale armour for your dog; the DemonSlayer, a sword needed against the Maskim but fearsome against anyone.
+The Depths hold more unique items, among them the Amulet, the Lance, the Reaper and the Ring of the Depths
+and Odran's Ring.</dd>
+</dl>
+
+<h2 id="combat">Combat</h2>
+<p>The combat interface has been set up so that by default the combat will do something natural. The
+result is that during combat with simpler creatures you will not have to take over control of every hero's
+move, but can just let the combat progress in real time.</p>
+<p>If, however, you are in a difficult combat situation, you can take over manual control using the mouse
+and keyboard. There are two keyboard controls:</p>
+<dl>
+<dt><kbd>Space</kbd></dt>
+<dd>Controls the pause timer: about 4 or 5 seconds of pause to let you control your heroes. It recharges
+when not in use. The timer is the red bar in the bottom-right corner of the playscreen.</dd>
+<dt><kbd>Enter</kbd></dt>
+<dd>Controls whether your group is "in formation". An icon on the info screen shows whether you are
+presently in formation or not; clicking it does the same as the <kbd>Enter</kbd> key. In formation, your
+group gathers about you in the order you chose; out of formation, they can chase after the bad guys.</dd>
+</dl>
+<p>There are controls which allow more control for the advanced player. They are shown over each hero's
+portrait and can be toggled with the mouse.</p>
+<p>If you have only a melee weapon, there will only be a sword icon on the top row of icons. If you have a
+bow, the top row shows a sword, an arrow, or both: it sets whether you use your melee weapon exclusively,
+your ranged weapon exclusively, or the default, where you use the ranged weapon when the enemy is far away
+and the melee weapon when the enemy closes. One of these three icons is always selected.</p>
+<p>The next row is a hand, palm forward. When it is selected, that hero stays in place. It does not have to
+be selected. There are some things worth noting about the STAY rule. First, the staying hero still follows
+the main hero if the main hero gets too far away. Second, if you are in formation, the staying hero will
+not attack enemies: he has conflicting orders, to stay where he is and to stay in formation, and since he
+cannot do both, he just stands there and lets himself get beaten to death. So if you tell a party member to
+stay, you had better put your party out of formation.</p>
+<p>The final row has three settings for different levels of combat aggressiveness:</p>
+<dl>
+<dt>D, Defensive</dt><dd>Fights defensively: lower attack scores, higher defence scores.</dd>
+<dt>N, Normal</dt><dd>Fights normally.</dd>
+<dt>B, Berserk</dt><dd>Fights aggressively: higher attack scores, lower defence scores.</dd>
+</dl>
+
+<h2 id="world">The world</h2>
+<p>At one time, magic reigned supreme. The power of one individual could determine the fate of thousands.
+Mages warred amongst themselves and the untalented were the fodder for their battles. One such wizard
+attempted to raise forces from other worlds and brought into this world a demon beyond his power to
+control... the Devourer of Souls. This demon feasted on mankind, with a particular taste for mages.</p>
+<p>For the first time, the mages united, if hesitantly, against a common foe. The hunt was long and cost
+many lives, both mages and their untalented brethren. The Wizards of Light were formed to hunt the dark
+forces of the Devourer. The Legions of Light were formed to be the warrior army, the sword-arm of the mages.
+The Legions, protected and bound by the Wizards of Light, fought off the minions of the Devourer. The day
+finally arrived when the Wizards trapped the Devourer of Souls in the Void, but at great cost... a personal
+cost to the greatest Wizard and Sorceress of all time, who lost their child in the trap, and the loss of the
+lives of many of the mages themselves.</p>
+<p>With the Devourer captured and the Wizards of Light weakened to ineffectuality, splinter groups of mages
+began to challenge the power of the Light. In their greed they sought the power of old, the control over
+the lives of non-mages. The Legions were used to hunt down these renegades, for that abuse of power could
+not again be tolerated... it could lead to the freeing of the Devourer, or worse.</p>
+<p>As the last of the Wizards of Light perished, the bond between the Wizards and Legions became corrupted.
+The Legions became a power unto themselves, hunting mages and destroying magic of all kinds. They are now
+more of a religious sect, witchfinders if you will, though of enormous power and reach.</p>
+<p>Meanwhile, the world has begun its recovery, growing without the destructive power, or the beauty, of
+magic. The abandoned Fortress of Light, home of the Wizards, has had a mighty forest grow around it, and a
+new Fortress of Light, controlled solely by the Legions, has appeared in the city of Aldar. Remote villages
+remain where once great cities flourished, such as Whitewater near the ruins of Mandolin. The face of the
+world has changed greatly since the reign of the Wizards. Most people prefer the heavy-handedness of the
+Legions to the fear instilled by the mages of the past.</p>
+<p>Still, strange things have been seen lately... the stories, told by children, of creatures shadowed in
+darkness... that village found abandoned... the unnatural fear of going out at night. The Legions have begun
+their hunt once again, for they fear a new mage has been born who has eluded them, and who now abuses his
+power. Generations have passed since the Devourer hunted this world... if any were still alive from that
+time, they would have recognized these signs for what they truly were...</p>
+
+<h2 id="credits">Credits</h2>
+<dl class="credits">
+<dt>Created by</dt><dd>DragonLore (www.dragonlore.com)</dd>
+<dt>Produced by</dt><dd>Spiderweb Software (www.spidweb.com)</dd>
+<dt>Some sound effects by</dt><dd>Sound Dogs, Inc. (www.sounddogs.com)</dd>
+<dt>Game design</dt><dd>Steven J. Morris, Nate Sewell, Pendragon</dd>
+<dt>Programming</dt><dd>Steven J. Morris, Nate Sewell</dd>
+<dt>Explosion code</dt><dd>Lennart Steinke</dd>
+<dt>Graphics: closing movie</dt><dd>A. A. Roberts</dd>
+<dt>Graphics artists</dt><dd>Steven J. Morris, Pendragon</dd>
+<dt>3D models: fountain, forge, ship</dt><dd>Christopher McDonald</dd>
+<dt>3D models: spider, demon tail and wings</dt><dd>Bushi</dd>
+<dt>3D models: Chomper</dt><dd>Bill Fleming and Roy B. (Mazirian)</dd>
+<dt>3D models: angel wings</dt><dd>Phil Hokusai</dd>
+<dt>3D models: wizard's staff and potions</dt><dd>-3-</dd>
+<dt>3D models: DeadLord</dt><dd>Eric "Shost" Ruffo</dd>
+<dt>3D models: snake and scorpion</dt><dd>Barbara Del Duco</dd>
+<dt>Textures</dt><dd>Paul Hafeli and Helen Duggan</dd>
+<dt>Animations</dt><dd>Steven J. Morris</dd>
+<dt>Main story and dialogue</dt><dd>Steven J. Morris</dd>
+<dt>Abandoned Fortress of Light (Melcor's Tower)</dt><dd>Falerian Andredor</dd>
+<dt>Family Secrets (Harbordale)</dt><dd>Bill Sweeney</dd>
+<dt>Dialogue and quests</dt><dd>Pieter Simoons</dd>
+<dt>Editing and dialogue</dt><dd>Jeff Shedden, Janice Loughner</dd>
+<dt>Music: "A Day in Town", "In the Muck", "Discovery", "Seige of the Undead", "Lauriston",
+"Magic Tests", "The Tower", "Lands of Frost", "Desert Winds", "Dragons Reunited", "The Volcano",
+"The Void", "Credits"</dt><dd>Larry McCormick</dd>
+<dt>Opening theme</dt><dd>Justin S. Ohlander</dd>
+<dt>"Wizards of Light"</dt><dd>Steven J. Morris</dd>
+<dt>Bug Master General</dt><dd>Nate Sewell</dd>
+<dt>Alpha and beta testers</dt><dd>Michelle Casoli, Jason Dawe, Oreagon, Janice Loughner, John E. Temple,
+Aaron "Bloodwars" Elliot, Nathanael "Summersam", Sharon "Granny" Singer, Dov Shmuel Freedman, Valeria Grant,
+Christopher E. McDonald, Sandra Linkletter, Joshua Cantrell, Christian Romane</dd>
+<dt>Front page art</dt><dd>David Deen</dd>
+<dt>Web page design</dt><dd>Matt Rooney</dd>
+</dl>
+
+<h2 id="ordering">Ordering information</h2>
+<p>The original manual carried Spiderweb Software's order form of 2000 (in the file
+<code>OrderForm.txt</code> and at the end of <code>PlayersManual.html</code>). Its prices and addresses
+are those of the time and are kept only as a historical document.</p>
+
+<p><i>Player's manual for Homeland Remaster. Homeland and its data belong to their rights holders.</i></p>
+
+</body>
+</html>

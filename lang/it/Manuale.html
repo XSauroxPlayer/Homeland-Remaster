@@ -23,15 +23,18 @@ a { color: #6b4f12; }
 <h1>Homeland: La Pietra della Notte<br>Manuale del giocatore</h1>
 
 <ul>
+<li><a href="#avvio">Avvio e impostazioni</a></li>
 <li><a href="#comandi">Comandi</a></li>
 <li><a href="#remaster">Novità della Remaster</a></li>
 <li><a href="#abilita">Abilità e statistiche</a></li>
 <li><a href="#caratteristiche">Caratteristiche</a></li>
 <li><a href="#abitanti">Abitanti</a></li>
+<li><a href="#creature">Creature pericolose</a></li>
 <li><a href="#incantesimi">Incantesimi</a></li>
 <li><a href="#commercio">Commercio</a></li>
 <li><a href="#conversazioni">Conversazioni</a></li>
 <li><a href="#armi">Armi e armature</a></li>
+<li><a href="#oggetti">Oggetti utili</a></li>
 <li><a href="#combattimento">Combattimento</a></li>
 <li><a href="#mondo">Il mondo</a></li>
 <li><a href="#riconoscimenti">Riconoscimenti</a></li>
@@ -44,6 +47,48 @@ qualche passo, create più salvataggi, diciamo quattro. Poi, seguendo le istruzi
 parlare con tutte le persone che incontrate in paese: è il modo migliore per capire il vostro ruolo nella
 storia. Le conversazioni sono molto importanti, come lo è accettare le sfide che vi propongono gli
 abitanti.</p>
+
+<h2 id="avvio">Avvio e impostazioni</h2>
+<p>Homeland Remaster gira su Windows 10 e 11 direttamente dalla sua cartella: non va installato, non
+chiede il CD e non scrive nulla nel registro di Windows. Tutto quello che crea resta nella sua cartella:
+le impostazioni nel file <code>Homeland.ini</code>, le partite salvate nelle cartelle da <code>save1</code>
+a <code>save10</code>, il salvataggio rapido in <code>quicksave</code> e quello automatico in
+<code>autosave</code>. Per spostare il gioco su un altro computer, o per farne una copia di sicurezza con le
+partite, basta copiare la cartella.</p>
+<p>Il gioco si avvia con <code>Homeland.exe</code>, che apre una piccola finestra con tre scelte:</p>
+<dl>
+<dt>Lingua</dt>
+<dd>Italiano o inglese: dialoghi, libri, diario, interfaccia e scritte nelle immagini.</dd>
+<dt>Difficoltà</dt>
+<dd>Facile, Normale (il gioco originale) o Difficile; vedi le <a href="#remaster">novità</a>.</dd>
+<dt>Schermo</dt>
+<dd>La risoluzione, la scala e la grafica HD. Accanto a ogni scala c'è la grandezza a cui il gioco disegna
+la mappa: con la scala più bassa si vede più mappa, con figure più piccole. La grafica HD vale dalla scala
+2x in su. Le stesse scelte sono nelle opzioni del gioco, dove si applicano subito.</dd>
+</dl>
+<p><em>Gioca</em> avvia il gioco. Se spuntate <em>Non chiedere più</em>, la volta dopo il gioco parte
+subito; per riavere la finestra tenete premuto <kbd>Maiusc</kbd> mentre lo avviate.</p>
+<p>Le impostazioni si possono anche scrivere a mano in <code>Homeland.ini</code>, nella sezione
+<code>[Homeland]</code>, a gioco chiuso:</p>
+<dl>
+<dt><code>Language</code></dt><dd><code>it</code> o <code>en</code>.</dd>
+<dt><code>ScreenWidth</code>, <code>ScreenHeight</code>, <code>ScreenScale</code></dt>
+<dd>La risoluzione e la scala; senza questi valori il gioco usa la risoluzione dello schermo.</dd>
+<dt><code>HDCharacters</code></dt><dd><code>1</code> grafica HD (normale), <code>0</code> la grafica
+originale.</dd>
+<dt><code>Difficulty</code></dt><dd><code>0</code> facile, <code>1</code> normale, <code>2</code>
+difficile.</dd>
+<dt><code>AutoSave</code></dt><dd><code>1</code> salvataggio automatico a ogni cambio di mappa (normale),
+<code>0</code> spento.</dd>
+<dt><code>FastSpeed</code></dt><dd>Quanto è rapida la velocità del tasto <kbd>V</kbd>, da <code>2</code>
+(normale) a <code>4</code>.</dd>
+<dt><code>Sound</code>, <code>Midi</code></dt><dd>Il volume degli effetti e della musica; si regolano
+anche dalle opzioni del gioco.</dd>
+<dt><code>Editor</code>, <code>World</code></dt><dd>L'editor del mondo e il mondo da cui partono le nuove
+partite (vedi le novità).</dd>
+</dl>
+<p>La sezione <code>[Keys]</code> sposta le azioni su altri tasti (vedi le novità, <em>Tasti
+configurabili</em>).</p>
 
 <h2 id="comandi">Comandi</h2>
 
@@ -171,10 +216,22 @@ dalla partita successiva, anche per i salvataggi già fatti; si può anche scriv
 <code>Homeland.ini</code>. Se la finestra non compare più, tenete premuto <kbd>Maiusc</kbd> mentre
 avviate il gioco.</dd>
 <dt>Schermo</dt>
-<dd>La stessa finestra d'avvio sceglie anche la risoluzione, la scala e la grafica HD, prima di entrare
-nel gioco. Accanto a ogni scala c'è la grandezza a cui il gioco disegna la mappa: più piccola è la scala,
-più mappa si vede e più piccole sono le figure. La grafica HD vale dalla scala 2x in su. Le stesse
-scelte sono nelle opzioni del gioco, dove si applicano subito.</dd>
+<dd>Il gioco originale girava solo a 640x480 e a schermo intero. La Remaster usa la risoluzione nativa
+del vostro schermo, anche panoramico, e ingrandisce l'immagine in modo nitido; la scala decide quanta mappa
+si vede. La stessa finestra d'avvio sceglie risoluzione, scala e grafica HD prima di entrare nel gioco
+(vedi <a href="#avvio">Avvio e impostazioni</a>); le stesse scelte sono nelle opzioni del gioco, dove si
+applicano subito. Le finestre del gioco (dialoghi, inventari, commercio) si aprono al centro della
+mappa.</dd>
+<dt>Grafica HD</dt>
+<dd>Personaggi, mostri, oggetti, pavimenti, muri, ritratti, icone, finestre e caratteri sono stati
+ridisegnati al doppio della risoluzione originale, con gli stessi colori e le stesse forme. Valgono dalla
+scala 2x in su. Chi preferisce le figure originali le ritrova con la scelta
+<em>Grafica originale</em> nelle opzioni del gioco, togliendo la spunta nella finestra d'avvio o scrivendo
+<code>HDCharacters=0</code>.</dd>
+<dt>Italiano</dt>
+<dd>Tutto il gioco è tradotto in italiano: dialoghi, libri, missioni, diario, interfaccia e le scritte
+dentro le immagini, con le lettere accentate. La lingua si sceglie all'avvio; il gioco in inglese è
+quello originale.</dd>
 <dt>Salvataggio automatico</dt>
 <dd>Ogni volta che cambiate mappa (scale, porte, viaggi) il gioco si salva da solo, appena non ci sono
 finestre aperte né combattimenti in corso. Il salvataggio automatico ha un posto suo nella finestra di
@@ -268,6 +325,14 @@ con gli stessi colori della mappa piccola, e il resto rimane nero. Il gruppo è 
 bordato di rosso. Mentre la mappa è aperta il gioco resta in pausa; <kbd>M</kbd>, <kbd>Esc</kbd> o un
 clic la chiudono. Vale anche per le partite già iniziate: il gioco ha sempre tenuto conto dei posti
 visti, solo che non li mostrava.</dd>
+<dt>Difetti corretti</dt>
+<dd>Oltre a quelli già detti sopra, la Remaster corregge diversi difetti del gioco originale. Caricare una
+partita non toglie più gli incantesimi attivi al momento del salvataggio. I mondi del vulcano e la terra
+del Guardiano sull'Isola dei Morti, nel finale, non fanno più chiudere il gioco: il caricamento di un
+demone scriveva invece di leggere. Premere <kbd>Esc</kbd> durante un filmato non fa più chiudere il
+gioco. Sono corretti anche altri errori trovati analizzando il codice, che potevano rovinare un
+salvataggio o far chiudere il gioco (per esempio lasciando un oggetto in un punto dell'inventario senza
+caselle). I filmati sono decodificati dal gioco stesso, quindi non servono codec installati.</dd>
 <dt>Tasti configurabili</dt>
 <dd>Nella sezione <code>[Keys]</code> di <code>Homeland.ini</code> potete spostare un'azione su un altro
 tasto: una lettera o una cifra, <code>Space</code>, <code>Enter</code>, <code>Tab</code>, da
@@ -333,6 +398,43 @@ attaccano quasi tutto e sembrano dire una sola sillaba... "Ug".</dd>
 sterminati.</dd>
 </dl>
 <p>Si sa che nei reami vivono anche altre creature.</p>
+
+<h2 id="creature">Creature pericolose</h2>
+<p>Alcune creature hanno poteri fuori dal comune. Conoscerli prima dello scontro può salvarvi la vita.</p>
+<dl>
+<dt>Mutaforma</dt>
+<dd>Mordono la vittima per averne il sangue, si chiudono in un bozzolo e ne escono con la sua forma.
+Prendono qualche vantaggio dalla nuova forma, ma non la sua magia.</dd>
+<dt>Ragni giganti</dt>
+<dd>Il loro morso è velenoso; quello dei ragni scuri molto di più.</dd>
+<dt>Ug</dt>
+<dd>Resistono benissimo al freddo.</dd>
+<dt>Melma verde</dt>
+<dd>Solo il fuoco la ferisce davvero. Ogni altro colpo diventa energia: la melma guarisce e, a volte, si
+divide in due.</dd>
+<dt>Muffa gialla</dt>
+<dd>Come la melma con il fuoco, la muffa cede solo alle scariche elettriche.</dd>
+<dt>Piumini di neve</dt>
+<dd>Non hanno né zampe né bocca: combattono da lontano, con la magia del fuoco e del ghiaccio, e nessuno dei
+due li ferisce.</dd>
+<dt>Gatti delle nevi</dt>
+<dd>Resistono un po' al freddo.</dd>
+<dt>Dragonetti</dt>
+<dd>Non temono l'elettricità e attaccano spesso con i fulmini. Sanno anche sparire e ricomparire poco più in
+là, e fare lo stesso con i loro nemici.</dd>
+<dt>Mordaci</dt>
+<dd>Niente poteri speciali, ma una pelle durissima: sono carri armati viventi.</dd>
+<dt>Sorelle del Fuoco</dt>
+<dd>Attaccano col fuoco e il fuoco non le ferisce.</dd>
+<dt>Non morti</dt>
+<dd>Alcuni scheletri non temono il fuoco. Le mummie sono lente, ma il loro tocco ruba l'esperienza.</dd>
+<dt>Maskim</dt>
+<dd>Mortali. Succhiano la vita da lontano: proteggete i compagni con l'incantesimo Famiglio. Evocano non
+morti in loro aiuto e la magia li scalfisce appena; solo l'Ammazzademoni può ucciderli.</dd>
+<dt>Guardiane</dt>
+<dd>Demoni pacifici, finché qualcuno non tocca ciò che hanno giurato di proteggere. Allora attaccano con
+fuoco, acqua, terra e aria ed evocano creature della terra. Sono durissime da abbattere.</dd>
+</dl>
 
 <h2 id="incantesimi">Incantesimi</h2>
 <p>Ecco alcuni degli incantesimi più comuni, ancora conosciuti dai pochi maghi rimasti.</p>
@@ -413,6 +515,34 @@ potrebbe costarvi la vita. I materiali più comuni sono stoffa, cuoio, maglia e 
 armature magiche che proteggono come quelle pesanti senza pesare altrettanto: chi le indossa avrebbe un
 grande vantaggio in combattimento. Altre armature magiche proteggono da tipi di attacco particolari, come
 quelli del fuoco o del gelo.</p>
+
+<h2 id="oggetti">Oggetti utili</h2>
+<p>Pozioni e pergamene danno vantaggi temporanei o lanciano un incantesimo. Gli elisir, invece, alzano le
+caratteristiche per sempre:</p>
+<dl>
+<dt>Elisir di illuminazione</dt><dd>+1 all'intelligenza.</dd>
+<dt>Elisir di forza</dt><dd>+1 alla forza. Lo portano spesso anche i golem di pietra.</dd>
+<dt>Elisir di destrezza</dt><dd>+1 alla destrezza.</dd>
+<dt>Elisir di potere</dt><dd>+1 a intelligenza, forza e destrezza.</dd>
+</dl>
+<p>Ogni regione ha i suoi mercanti di armi e armature magiche. Tra le altre:</p>
+<dl>
+<dt>Armi del gelo</dt><dd>Morso del Gelo (ascia), Piccozza (pugnale) e Arco del gelo fanno danni in più
+col freddo; il pettorale Cuore di Ghiaccio protegge dal freddo.</dd>
+<dt>Armi della scossa</dt><dd>Scarica (spada), Folgoratore (frusta) e Arco della scossa fanno danni in più
+con l'elettricità; gli stivali Piediterra ne proteggono.</dd>
+<dt>Armi del fuoco</dt><dd>Colpo di calore (spada), Fuoco della Forgia (martello) e Arco di fuoco fanno
+danni in più col fuoco; le Braghe Ardenti ne proteggono.</dd>
+<dt>Scarpe da ballo, Elmi dell'intuizione, Guanti del potere</dt><dd>Più destrezza; più intelligenza; più
+forza, ferite che guariscono prima e difesa dal veleno.</dd>
+<dt>Amuleti e anelli di protezione</dt><dd>Non si comprano: si trovano. Alcuni fanno da armatura, altri
+proteggono dalla magia, dal freddo, dall'elettricità o dal fuoco, in misura diversa. Si possono portare due
+anelli e un amuleto insieme.</dd>
+<dt>Oggetti unici</dt><dd>La Fiamma di Fionna, una collana più potente degli amuleti di protezione;
+l'armatura di scaglie di drago per il vostro cane; l'Ammazzademoni, una spada che serve contro i Maskim ma
+è temibile contro chiunque. Nelle Profondità ci sono altri oggetti unici, tra cui l'Amuleto, la Lancia,
+la Mietitrice e l'Anello delle Profondità e l'Anello di Odran.</dd>
+</dl>
 
 <h2 id="combattimento">Combattimento</h2>
 <p>Il combattimento è pensato perché, da solo, faccia la cosa più naturale: contro le creature più
