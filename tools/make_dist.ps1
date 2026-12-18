@@ -37,8 +37,8 @@ $files = @($scripts | ForEach-Object { "$_.smb" }) + 'Intro.avi', 'Credits.avi',
 $folders = 'Images', 'Images\HD', 'Images\HD\res', 'Sounds', 'original', 'Lang\en', 'Lang\it',
     'Lang\it\res', 'Lang\it\Images\HD\res'
 $exes = @{
-    'HomelandGame.exe' = 'build\x64\Release\Homeland.exe'
-    'Homeland.exe'     = 'build\launcher\x64\Release\Homeland.exe'
+    'HomelandRemasterGame.exe' = 'build\x64\Release\Homeland.exe'
+    'Homeland Remaster.exe'    = 'build\launcher\x64\Release\Homeland Remaster.exe'
 }
 $missing = @()
 foreach ($f in $files) { if (-not (Test-Path (Join-Path $game $f))) { $missing += "$Game\$f" } }

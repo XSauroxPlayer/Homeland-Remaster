@@ -36,7 +36,7 @@ The original game was released in 2000 for Windows 95/98 and has been hard to ru
 
 1. Download `Homeland-Remaster.zip` from the [latest release](../../releases/latest).
 2. Unzip it anywhere (no installation, nothing is written outside the folder).
-3. Run `Homeland.exe`. The start window chooses language, screen, scale, HD graphics and difficulty;
+3. Run `Homeland Remaster.exe`. The start window chooses language, screen, scale, HD graphics and difficulty;
    tick "don't ask again" to skip it next time (hold Shift while starting to see it again).
 
 The complete player's manual is in the folder: `Manual.html` (English) and `Manuale.html` (Italian).
@@ -103,9 +103,9 @@ Requirements: Visual Studio 2022 with the C++ desktop workload (MFC included), P
 numpy for the tools, 7-Zip for the release zip.
 
 - `build.bat` builds the game (`build\x64\Release\Homeland.exe`) and the start window
-  (`build\launcher\x64\Release\Homeland.exe`).
+  (`build\launcher\x64\Release\Homeland Remaster.exe`).
 - The game data (maps, pictures, sounds, movies) is not in the repository: take the folder of the release
-  zip, put it in `run\` and copy the new `Homeland.exe` there as `HomelandGame.exe`.
+  zip, put it in `run\` and copy the new `Homeland.exe` there as `HomelandRemasterGame.exe`.
 - `python -I tools\lang.py build run en` and `... run it` make the scripts, interface texts, translated
   pictures and manuals of each language.
 - `tools\make_dist.ps1` builds `dist\Homeland-Remaster.zip` from `run\` and the build output, and fails

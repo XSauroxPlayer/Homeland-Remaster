@@ -1,4 +1,4 @@
-HOMELAND REMASTER 1.1.0
+HOMELAND REMASTER 1.1.1
 =======================
 
 English
@@ -8,7 +8,7 @@ Spiderweb Software), the role-playing game by Steven J. Morris, for Windows 10
 and 11. It is built from the game's original source code, which Steven J. Morris
 kindly gave us, allowing us to do whatever we want with it. Thank you, Steve!
 
-Play: run Homeland.exe. The start window chooses language (English or Italian),
+Play: run "Homeland Remaster.exe". The start window chooses language (English or Italian),
 screen, scale, HD graphics and difficulty. Nothing is installed and nothing is
 written outside this folder: settings go to Homeland.ini, saves next to the game.
 
@@ -32,7 +32,7 @@ Spiderweb Software), il gioco di ruolo di Steven J. Morris, per Windows 10 e 11.
 E' costruito dal codice sorgente originale del gioco, che Steven J. Morris ci ha
 gentilmente dato permettendoci di farne quello che vogliamo. Grazie, Steve!
 
-Per giocare: avvia Homeland.exe. La finestra iniziale sceglie lingua (italiano
+Per giocare: avvia "Homeland Remaster.exe". La finestra iniziale sceglie lingua (italiano
 o inglese), schermo, scala, grafica HD e difficolta'. Non si installa niente e
 niente viene scritto fuori da questa cartella: le impostazioni vanno in
 Homeland.ini, i salvataggi accanto al gioco.

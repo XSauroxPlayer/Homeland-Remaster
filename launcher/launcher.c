@@ -1,6 +1,6 @@
-/* Homeland.exe: asks the language, then starts HomelandGame.exe, the game, from the same folder.
+/* Homeland Remaster.exe: asks the language, then starts HomelandRemasterGame.exe, the game, from the same folder.
 
-   Homeland.exe [arguments...]   (the arguments go to the game; with arguments nothing is asked)
+   "Homeland Remaster.exe" [arguments...]   (the arguments go to the game; with arguments nothing is asked)
 
    The choice is written to Homeland.ini next to this program ([Homeland] Language = it or en, Difficulty =
    0 easy, 1 normal, 2 hard; ScreenWidth, ScreenHeight, ScreenScale and HDCharacters, as the game's Options write
@@ -241,7 +241,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, LPWSTR cmd, int show)
     if (argc <= 1 && ask && DialogBoxW(inst, MAKEINTRESOURCEW(IDD_CHOICE), NULL, choice_proc) != IDOK) return 0;
 
     WCHAR exe[MAX_PATH];
-    wsprintfW(exe, L"%s\\HomelandGame.exe", g_dir);
+    wsprintfW(exe, L"%s\\HomelandRemasterGame.exe", g_dir);
     static WCHAR line[8192];
     int len = wsprintfW(line, L"\"%s\"", exe);
     for (int i = 1; argv && i < argc; i++)

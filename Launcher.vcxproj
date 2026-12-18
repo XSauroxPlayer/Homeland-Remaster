@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Homeland.exe, the launcher: asks the language, then starts HomelandGame.exe (launcher\launcher.c). -->
+<!-- Homeland Remaster.exe, the launcher: asks the language, then starts HomelandRemasterGame.exe (launcher\launcher.c). -->
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -56,22 +56,22 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <OutDir>$(SolutionDir)build\launcher\Win32\Debug\</OutDir>
     <IntDir>$(SolutionDir)build\obj\launcher\Win32\Debug\</IntDir>
-    <TargetName>Homeland</TargetName>
+    <TargetName>Homeland Remaster</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <OutDir>$(SolutionDir)build\launcher\Win32\Release\</OutDir>
     <IntDir>$(SolutionDir)build\obj\launcher\Win32\Release\</IntDir>
-    <TargetName>Homeland</TargetName>
+    <TargetName>Homeland Remaster</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>$(SolutionDir)build\launcher\x64\Debug\</OutDir>
     <IntDir>$(SolutionDir)build\obj\launcher\x64\Debug\</IntDir>
-    <TargetName>Homeland</TargetName>
+    <TargetName>Homeland Remaster</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(SolutionDir)build\launcher\x64\Release\</OutDir>
     <IntDir>$(SolutionDir)build\obj\launcher\x64\Release\</IntDir>
-    <TargetName>Homeland</TargetName>
+    <TargetName>Homeland Remaster</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>

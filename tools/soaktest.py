@@ -73,7 +73,7 @@ def run_one(args, world, x, y, name):
                HOMELAND_WORLDDUMP_OBJECTS="1", HOMELAND_SAVELOAD="1",
                HOMELAND_WORLDDUMP_LANDS="-", HOMELAND_DUMPDELAY="3000")  # the map in memory only: loading every land takes minutes
     cmd = [sys.executable, "-I", str(REPO / "tools" / "playtest.py"), "--setup", "--exe",
-           str(RUN / "HomelandGame.exe"), "--ini", args.ini, "--gap", "1", *INTRO, f"wait:{args.wait}"]
+           str(RUN / "HomelandRemasterGame.exe"), "--ini", args.ini, "--gap", "1", *INTRO, f"wait:{args.wait}"]
     saved = (RUN / "saved").read_bytes()
     try:
         out = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=600).stdout

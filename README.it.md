@@ -37,7 +37,7 @@ schermo intero, DirectDraw a 16 bit, un installatore dell'epoca dei CD e il regi
 
 1. Scarica `Homeland-Remaster.zip` dall'[ultima versione](../../releases/latest).
 2. Estrailo dove vuoi (nessuna installazione, niente viene scritto fuori dalla cartella).
-3. Avvia `Homeland.exe`. La finestra iniziale sceglie lingua, schermo, scala, grafica HD e difficoltà;
+3. Avvia `Homeland Remaster.exe`. La finestra iniziale sceglie lingua, schermo, scala, grafica HD e difficoltà;
    spunta "Non chiedere più" per saltarla le volte successive (tieni premuto Maiusc all'avvio per
    rivederla).
 
@@ -109,9 +109,9 @@ Serve Visual Studio 2022 con il carico di lavoro per C++ desktop (MFC compreso),
 numpy per gli strumenti, 7-Zip per lo zip della versione.
 
 - `build.bat` compila il gioco (`build\x64\Release\Homeland.exe`) e la finestra iniziale
-  (`build\launcher\x64\Release\Homeland.exe`).
+  (`build\launcher\x64\Release\Homeland Remaster.exe`).
 - I dati del gioco (mappe, immagini, suoni, filmati) non sono nel repository: prendi la cartella dello
-  zip della versione, mettila in `run\` e copiaci il nuovo `Homeland.exe` come `HomelandGame.exe`.
+  zip della versione, mettila in `run\` e copiaci il nuovo `Homeland.exe` come `HomelandRemasterGame.exe`.
 - `python -I tools\lang.py build run en` e `... run it` creano script, testi dell'interfaccia, immagini
   tradotte e manuali di ogni lingua.
 - `tools\make_dist.ps1` crea `dist\Homeland-Remaster.zip` da `run\` e dai file compilati, e si ferma se

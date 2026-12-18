@@ -26,7 +26,7 @@ static const int SCREEN_ROWS = 3;
 static char THIS_FILE[] = __FILE__;
 #endif
 
-const char *szVersion = "Remaster 1.1.0";
+const char *szVersion = "Remaster 1.1.1";
 /////////////////////////////////////////////////////////////////////////////
 // CSetupWnd
 Image *CSetupWnd::m_pBackgroundImage[9];
