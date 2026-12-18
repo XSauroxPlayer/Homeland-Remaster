@@ -67,7 +67,13 @@ void CMainFrame::Load() {
 			Group *pGroup = (Group *) GroupArray[ 1 ];
 			if (pGroup != NULL) {
 				PullFromMap( pGroup );
+				// remaster: the party is read anew just below, with the same player numbers, so the
+				// spells cast by and on it stay (~Player ended them: loading a game lost the spells
+				// it had saved)
+				extern bool g_bPartyReloading;
+				g_bPartyReloading = !m_bNoLoadPlayers;
 				delete pGroup;
+				g_bPartyReloading = false;
 			}
 		}
 

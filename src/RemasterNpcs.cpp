@@ -25,6 +25,7 @@
 #include "Traps.h"
 #include "Bag.h"
 #include "Container.h"
+#include "Spells.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -177,6 +178,7 @@ void WorldDumpTest( CMainFrame *pMainFrame )
 	int x, y;
 	if (s_iStep == 0) {
 		s_iStep = 1;
+		s_dwTeleported = GetTickCount();  // the dump waits HOMELAND_DUMPDELAY from the start too
 		// HOMELAND_LOADWORLD=<file.hld>,<cell x>,<cell y>: the same into another world (test games
 		// only: AutoSave=0 in their ini, the change of world would save over run\autosave)
 		char szWorld[MAX_PATH];
@@ -253,8 +255,21 @@ void WorldDumpTest( CMainFrame *pMainFrame )
 		extern CString RemasterSaveDescription( CMainFrame *, const CString & );
 		pMainFrame->saved_games[ 9 ].description = RemasterSaveDescription( pMainFrame, "Test" );
 		pMainFrame->saved_games[ 9 ].saved = 1;
+		const unsigned long iTimeSaved = pMainFrame->m_time;
+		const int iSpellsSaved = (int) pMainFrame->m_SpellsInUse.GetCount();
 		pMainFrame->OnFileSaveGame( 9 );
 		pMainFrame->OnFileLoadGame( 9 );
+		FILE *f = NULL;  // for HOMELAND_CASTTEST's log: when, and the spells kept
+		if (fopen_s( &f, pMainFrame->base_dir + "casttest.txt", "a" ) == 0 && f != NULL) {
+			fprintf( f, "saveload at %lu (now %lu): spells in use %d, after loading %d\n", iTimeSaved,
+				pMainFrame->m_time, iSpellsSaved, (int) pMainFrame->m_SpellsInUse.GetCount() );
+			for (POSITION POS = pMainFrame->m_SpellsInUse.GetHeadPosition(); POS != NULL; ) {
+				Spell *pSpell = (Spell *) pMainFrame->m_SpellsInUse.GetNext( POS );
+				fprintf( f, "  %s cast %lu for %d, %d recipients\n", (LPCSTR) pSpell->GetSpecialName(),
+					pSpell->m_iTimeWhenCast, pSpell->m_iDuration, (int) pSpell->m_RecipientNums.GetSize() );
+			}
+			fclose( f );
+		}
 		s_iStep = 3;
 		s_dwTeleported = GetTickCount();
 	}

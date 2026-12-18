@@ -494,9 +494,12 @@ int Player::SetLevelFromEnemy() {
 	return 1;
 }
 
+// Set while CMainFrame::Load deletes the party it then reads again from the save.
+bool g_bPartyReloading = false;
+
 Player::~Player() {
-	// kill spells cast by and on this player
-	if ( !control_player ) {
+	// kill spells cast by and on this player (not when the same player comes back at once)
+	if ( !control_player && !g_bPartyReloading ) {
 		KillSpellCastBy( Spell::ALL );
 		KillSpellCastOn( Spell::ALL );
 	}

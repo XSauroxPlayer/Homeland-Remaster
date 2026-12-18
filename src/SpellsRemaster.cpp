@@ -985,6 +985,13 @@ void SpellCastTest( CMainFrame *pMainFrame, unsigned long iTime )
 		LogState( f, "end, hero", pHero );
 		LogState( f, "end, nearest", NearestOther( pMainFrame ) );
 		fprintf( f, "mindsense %d\n", pMainFrame->m_iMindSense );
+		for (POSITION POS = pMainFrame->m_SpellsInUse.GetHeadPosition(); POS != NULL; ) {
+			Spell *pSpell = (Spell *) pMainFrame->m_SpellsInUse.GetNext( POS );
+			fprintf( f, "in use: %s cast %lu for %d on", (LPCSTR) pSpell->GetSpecialName(), pSpell->m_iTimeWhenCast, pSpell->m_iDuration );
+			for (int i = 0; i < pSpell->m_RecipientNums.GetSize(); i++) fprintf( f, " %lu", (unsigned long) pSpell->m_RecipientNums[i] );
+			fprintf( f, "\n" );
+		}
+		fprintf( f, "time %lu\n", pMainFrame->m_time );
 		fclose( f );
 		s_iState = 2;
 		return;
@@ -1010,7 +1017,12 @@ void SpellCastTest( CMainFrame *pMainFrame, unsigned long iTime )
 		}
 	}
 	if (szName == "hold") { s_iHold = s_iLast = pTarget ? pTarget->m_iPlayerNum : -1; fclose( f ); return; }
-	if (szName == "wait") { s_iLast = pTarget ? pTarget->m_iPlayerNum : -1; fclose( f ); return; }
+	if (szName == "wait") {
+		fprintf( f, "%lu wait, spells in use %d\n", iTime, (int) pMainFrame->m_SpellsInUse.GetCount() );
+		s_iLast = pTarget ? pTarget->m_iPlayerNum : -1;
+		fclose( f );
+		return;
+	}
 	if (szName == "markrecall") {  // Recall leads to the target's cell, or 3 cells from the hero
 		CPoint ptCell = pMainFrame->map_master->SetCell( (pTarget ? pTarget : pHero)->pos );
 		if (pTarget == NULL) ptCell.x += 3;
