@@ -12,3 +12,7 @@ build*.log
 re/
 run/
 scratch/
+# release output (tools/make_dist.ps1)
+dist/
+# session notes
+HANDOFF.md
