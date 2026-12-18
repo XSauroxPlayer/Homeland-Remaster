@@ -141,6 +141,7 @@
     <ClCompile Include="src\DirectDraw.cpp" />
     <ClCompile Include="src\Cinepak.cpp" />
     <ClCompile Include="src\D3DPresent.cpp" />
+    <ClCompile Include="src\FrameClock.cpp" />
     <ClCompile Include="src\SoftDraw.cpp" />
     <ClCompile Include="src\DirectDrawButton.cpp" />
     <ClCompile Include="src\DirectSound.cpp" />
@@ -363,6 +364,8 @@
     <ClInclude Include="src\DirectDrawButton.h" />
     <ClInclude Include="src\Cinepak.h" />
     <ClInclude Include="src\D3DPresent.h" />
+    <ClInclude Include="src\FrameClock.h" />
+    <ClInclude Include="src\PixelRows.h" />
     <ClInclude Include="src\SoftDraw.h" />
     <ClInclude Include="src\DMouse.h" />
     <ClInclude Include="src\Dragon.h" />

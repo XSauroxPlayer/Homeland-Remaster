@@ -14,6 +14,7 @@ static const struct { const char *name; int iValue; } s_Defaults[] = {
 	{ "AutoSave", 1 },  // save after each change of map
 	{ "FastSpeed", 2 },  // the V key's game speed, 2 to 4
 	{ "Difficulty", 1 },  // 0 easy, 1 normal, 2 hard (Combat.cpp)
+	{ "FrameRate", 60 },  // ticks of the game's clock a second, at most (FrameClock.h)
 };
 
 static CString IniPath()
@@ -44,6 +45,11 @@ CString GetSettingString( const char *name )
 	char sz[MAX_PATH] = "";
 	GetPrivateProfileString( SECTION, name, "", sz, sizeof(sz), IniPath() );
 	return sz;
+}
+
+int GetFrameRate()
+{
+	return max( 16, min( 240, GetSetting( "FrameRate" ) ) );
 }
 
 const CString &GetLanguage()

@@ -46,3 +46,7 @@ void SoftDrawSetHiSource( LPDIRECTDRAWSURFACE2 pSurf, const char *szFile, int x,
 // and its back buffer become w x h and black. False when out of memory (the
 // mode is then unchanged).
 bool SoftDrawSetMode( int w, int h );
+
+// For HOMELAND_PERF: one tick of the game's clock (CMainFrame::OnTimer) began at
+// llStart (QueryPerformanceCounter) and ends now.
+void SoftDrawPerfTick( LONGLONG llStart );

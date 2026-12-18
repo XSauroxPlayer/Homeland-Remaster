@@ -81,6 +81,8 @@ hard.</dd>
 <code>0</code> off.</dd>
 <dt><code>FastSpeed</code></dt><dd>How fast the <kbd>V</kbd> key's speed is, from <code>2</code> (the
 default) to <code>4</code>.</dd>
+<dt><code>FrameRate</code></dt><dd>Frames a second at most, from 16 to 240 (default 60); see
+<em>Smooth movement</em> in what's new.</dd>
 <dt><code>Sound</code>, <code>Midi</code></dt><dd>Sound effects and music volume; they can also be set in
 the game's options.</dd>
 <dt><code>Editor</code>, <code>World</code></dt><dd>The world editor, and the world new games start from
@@ -199,6 +201,11 @@ widescreen too, and scales the picture sharply; the scale decides how much of th
 window picks resolution, scale and HD graphics before the game begins (see <a href="#start">Starting and
 settings</a>); the same choices are in the game's options, where they apply at once. The game's windows
 (talk, inventories, trade) open in the middle of the map.</dd>
+<dt>Smooth movement</dt>
+<dd>The original game drew 16 frames a second, at uneven times. The Remaster draws up to 60, in step with
+your screen, so walking and scrolling are smooth; the game itself runs at the same speed as ever. On a
+slow computer or a very large screen, or to save power, lower <code>FrameRate</code> in
+<code>Homeland.ini</code> (16 is like the original).</dd>
 <dt>HD graphics</dt>
 <dd>Characters, monsters, items, floors, walls, portraits, icons, windows and lettering were redrawn at
 twice the original resolution, keeping the same colours and shapes. They work from scale 2x up. If you

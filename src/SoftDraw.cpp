@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "SoftDraw.h"
 #include "D3DPresent.h"
+#include "PixelRows.h"
 
 #include <dwmapi.h>
 #include <process.h>
@@ -65,10 +66,11 @@ Surface *g_pAll = NULL;         // every surface the game made, for dropping the
 // For tests: with HOMELAND_PERF=<file> in the environment, a line a second
 // goes to the file: the frames the game flipped, and the milliseconds it spent
 // in blits, in the twins' part of them (CopyHi) and in following its own
-// pixel writes on surfaces with twins (Lock, GetDC).
+// pixel writes on surfaces with twins (Lock, GetDC); then the ticks of the game's
+// clock and the milliseconds they took (SoftDrawPerfTick), the longest too.
 struct Perf {
-	LONGLONG llBlit = 0, llHi = 0, llFollow = 0, llSecond = 0;
-	DWORD dwFrames = 0;
+	LONGLONG llBlit = 0, llHi = 0, llFollow = 0, llSecond = 0, llTick = 0, llTickMax = 0;
+	DWORD dwFrames = 0, dwTicks = 0;
 	FILE *f = NULL;
 	bool bInit = false;
 } g_perf;
@@ -101,11 +103,12 @@ void PerfFrame() {
 	const LONGLONG now = PerfNow();
 	if (now - g_perf.llSecond < freq.QuadPart) return;
 	const double ms = 1000.0 / freq.QuadPart;
-	fprintf( g_perf.f, "frames %lu  blit %.1f  hi %.1f  follow %.1f  (ms in %.0f)\n", g_perf.dwFrames,
-		g_perf.llBlit * ms, g_perf.llHi * ms, g_perf.llFollow * ms, (now - g_perf.llSecond) * ms );
+	fprintf( g_perf.f, "frames %lu  blit %.1f  hi %.1f  follow %.1f  ticks %lu  tick %.1f  max %.1f  (ms in %.0f)\n",
+		g_perf.dwFrames, g_perf.llBlit * ms, g_perf.llHi * ms, g_perf.llFollow * ms, g_perf.dwTicks,
+		g_perf.llTick * ms, g_perf.llTickMax * ms, (now - g_perf.llSecond) * ms );
 	fflush( g_perf.f );
-	g_perf.llBlit = g_perf.llHi = g_perf.llFollow = 0;
-	g_perf.dwFrames = 0;
+	g_perf.llBlit = g_perf.llHi = g_perf.llFollow = g_perf.llTick = g_perf.llTickMax = 0;
+	g_perf.dwFrames = g_perf.dwTicks = 0;
 	g_perf.llSecond = now;
 }
 
@@ -782,6 +785,11 @@ private:
 		bool bStretch = dw != sw || dh != sh;
 		// rows overlapping on the same surface: copy bottom-up when moving down
 		bool bUp = pS == this && d.top > s.top;
+		// the common case, floors and sprites: 16 bit, keyed, same size (PixelRows.h)
+		const bool bKeyed16 = !bStretch && pKey && pS != this && pS->m_dwBpp == 16 && m_dwBpp == 16
+			&& pKey->dwColorSpaceLowValue <= 0xFFFF;
+		const WORD wLo = bKeyed16 ? (WORD) pKey->dwColorSpaceLowValue : 0;
+		const WORD wHi = bKeyed16 ? (WORD) min( pKey->dwColorSpaceHighValue, 0xFFFFUL ) : 0;
 		for (LONG i = 0; i < dh; i++) {
 			LONG row = bUp ? dh - 1 - i : i;
 			LONG sy = s.top + (bStretch ? row * sh / dh : row);
@@ -790,6 +798,10 @@ private:
 			if (!bStretch && !pKey && pS->m_dwBpp == m_dwBpp) {
 				DWORD bpp = m_dwBpp / 8;
 				::MoveMemory( pDst + d.left * bpp, pSrc + s.left * bpp, dw * bpp );
+				continue;
+			}
+			if (bKeyed16) {
+				KeyedRow16( (WORD *) pDst + d.left, (const WORD *) pSrc + s.left, dw, wLo, wHi );
 				continue;
 			}
 			for (LONG x = 0; x < dw; x++) {
@@ -1192,6 +1204,15 @@ SIZE SoftDrawGetView() {
 	UpdateView();
 	AutoLock lock;
 	return g_view;
+}
+
+void SoftDrawPerfTick( LONGLONG llStart ) {
+	if (g_perf.f == NULL) return;
+	AutoLock lock;
+	const LONGLONG ll = PerfNow() - llStart;
+	g_perf.llTick += ll;
+	g_perf.llTickMax = max( g_perf.llTickMax, ll );
+	g_perf.dwTicks++;
 }
 
 void SoftDrawSetEditor( bool bOn ) {

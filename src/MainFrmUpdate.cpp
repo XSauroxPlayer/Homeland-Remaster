@@ -44,6 +44,8 @@
 #include "MonsterGenerator.h"
 #include "HotKey.h"
 #include "pevent.h"
+#include "SoftDraw.h"
+#include "FrameClock.h"
 
 //#define MIDAS
 
@@ -649,11 +651,38 @@ void CALLBACK TimerProc(HWND hwnd, UINT uMsg, UINT idEvent, DWORD dwTime ) {
 
 static int iFlipSpeed;
 
+// remaster: smooth frames. The original added m_iDelTime (100 game ms) at each tick of a
+// 50 ms timer, which Windows' 15.6 ms timer steps stretched to 62.5 ms: so the game has
+// always run at 100 game ms per 62.5 real ms, 16 frames a second. Now the ticks come in
+// step with the display, up to FrameRate a second (FrameClock.h), and each adds the game
+// time that really passed, at that same pace: everything moves at its old speed, in
+// smaller steps. A tick adds at most one old tick's worth, so a slow frame slows the game
+// down, as it always did, instead of making it jump.
+static int GameStep( int iDelTime )
+{
+	const double OLD_TICK_MS = 62.5;
+	static LARGE_INTEGER s_freq, s_last;
+	static double s_dCarry;
+	LARGE_INTEGER now;
+	::QueryPerformanceCounter( &now );
+	if (s_freq.QuadPart == 0) ::QueryPerformanceFrequency( &s_freq );
+	double dMs = OLD_TICK_MS;
+	if (s_last.QuadPart != 0) dMs = min( OLD_TICK_MS, (now.QuadPart - s_last.QuadPart) * 1000.0 / s_freq.QuadPart );
+	s_last = now;
+	const double dStep = iDelTime * dMs / OLD_TICK_MS + s_dCarry;
+	const int iStep = (int) dStep;
+	s_dCarry = dStep - iStep;
+	return iStep;
+}
+
 void CMainFrame::OnTimer(UINT_PTR nIDEvent) 
 {
+	FrameClockTick tick;
+	LARGE_INTEGER llTickStart;
+	::QueryPerformanceCounter( &llTickStart );
 
 	CDMouse *pMouse = GetMouse();
-	int iDelTime = m_iDelTime;
+	int iDelTime = GameStep( m_iDelTime );
 	if (m_iDoubleTime) iDelTime *= 10;
 	// remaster: the V key's fast speed, out of fights (the clock runs faster, as the
 	// original's m_iDoubleTime on long walks does)
@@ -944,6 +973,7 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 	}
 
 	CFrameWnd::OnTimer(nIDEvent);
+	SoftDrawPerfTick( llTickStart.QuadPart );
 }
 
 int MakeTransparent( const int &iDx, const int &iDy, Object *pObj ) {

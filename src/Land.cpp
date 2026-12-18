@@ -293,6 +293,12 @@ int Land::LeaveLand() {
 }
 
 int Land::Do( unsigned long time ) {
+	// remaster: the clock ticks more often now (CMainFrame::OnTimer); the ambient sounds
+	// keep one roll of their chances per 100 game ms, as at the original ticks
+	static unsigned long s_iNextRoll = 0;
+	if (time + 1000 < s_iNextRoll || time > s_iNextRoll + 1000) s_iNextRoll = time;  // a load, a long pause
+	const bool bRoll = time >= s_iNextRoll;
+	if (bRoll) s_iNextRoll += 100;
 	// play a swampy sound
 	if (m_iLandType == FOREST) {
 		if (m_pSound[ SWAMP ] == NULL) {
@@ -305,7 +311,7 @@ int Land::Do( unsigned long time ) {
 		m_pSound[ SWAMP ]->Play( 0, -2000, 1 );
 
 		for (int i=OWL; i<=BIRDCALL; i++) {
-			if (::rand()%300==0) {
+			if (bRoll && ::rand()%300==0) {
 				m_pSound[ i ]->Play( -10000 + rand()%20000, -6000 + rand()%5000 );
 			}
 		}
@@ -318,7 +324,7 @@ int Land::Do( unsigned long time ) {
 
 		m_pSound[ DRIPS ]->Play( 0, -2500, 1 );
 		for (int i=DRIP; i<=BATS; i++) {
-			if (::rand()%300==0) {
+			if (bRoll && ::rand()%300==0) {
 				m_pSound[ i ]->Play( -10000 + rand()%20000, -6000 + rand()%5000 );
 			}
 		}
@@ -331,7 +337,7 @@ int Land::Do( unsigned long time ) {
 
 		m_pSound[ VOLCANO_SOUNDS ]->Play( 0, -1000, 1 );
 		for (int i=BUBBLE1; i<=BUBBLE2; i++) {
-			if (::rand()%100==0) {
+			if (bRoll && ::rand()%100==0) {
 				m_pSound[ i ]->Play( -10000 + rand()%20000, -6000 + rand()%5000 );
 			}
 		}
@@ -346,7 +352,7 @@ int Land::Do( unsigned long time ) {
 
 		m_pSound[ BLIZZARD_SOUNDS ]->Play( 0, -2000, 1 );
 		for (int i=ICE_BREAK; i<=GUST2; i++) {
-			if (::rand()%100==0) {
+			if (bRoll && ::rand()%100==0) {
 				m_pSound[ i ]->Play( -10000 + rand()%20000, -6000 + rand()%5000 );
 			}
 		}
@@ -360,7 +366,7 @@ int Land::Do( unsigned long time ) {
 
 		m_pSound[ TOMB_SOUNDS ]->Play( 0, -1000, 1 );
 		for (int i=MOAN; i<=WHISPER; i++) {
-			if (::rand()%75==0) {
+			if (bRoll && ::rand()%75==0) {
 				m_pSound[ i ]->Play( -10000 + rand()%20000, -5500 + rand()%5000 );
 			}
 		}
@@ -374,7 +380,7 @@ int Land::Do( unsigned long time ) {
 
 		m_pSound[ STORM_SOUNDS ]->Play( 0, -1000, 1 );
 		for (int i=THUNDER; i<=LIGHTNING2; i++) {
-			if (::rand()%100==0) {
+			if (bRoll && ::rand()%100==0) {
 				m_pSound[ i ]->Play( -10000 + rand()%20000, -5500 + rand()%5000 );
 			}
 		}
@@ -388,11 +394,11 @@ int Land::Do( unsigned long time ) {
 		m_pSound[ SWAMP ]->Play( 0, -2000, 1 );
 
 		for (int i=OWL; i<=TOAD; i++) {
-			if (::rand()%300==0) {
+			if (bRoll && ::rand()%300==0) {
 				m_pSound[ i ]->Play( -10000 + rand()%20000, -6000 + rand()%5000 );
 			}
 		}
-			if (::rand()%100==0) {
+			if (bRoll && ::rand()%100==0) {
 				m_pSound[ WOLVES ]->Play( -10000 + rand()%20000, -6000 + rand()%5000 );
 			}
 	}

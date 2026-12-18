@@ -49,6 +49,7 @@
 #include "Missile.h"
 #include "DDErrMsg.h"
 #include "SoftDraw.h"
+#include "FrameClock.h"
 
 
 //#define MIDAS
@@ -865,7 +866,7 @@ void CMainFrame::OnDestroy()
 	CFrameWnd::OnDestroy();
 	
 	// Kill the timer
-	KillTimer(m_uiTimerID);
+	FrameClockStop();  // remaster: was KillTimer (FrameClock.h)
 	
 }
 
@@ -1063,7 +1064,7 @@ void CMainFrame::OnActivateApp(BOOL bActive, DWORD hTask)
 	if (m_bActive) {
 	}
 	if (!m_bActive) {
-		KillTimer(m_uiTimerID);
+		FrameClockStop();  // remaster: was KillTimer (FrameClock.h)
 		m_uiTimerID = 0;
 		if (m_iGameStage!=INTRO_AVI) {
 		//EnableWindow( FALSE );
@@ -1079,7 +1080,7 @@ void CMainFrame::OnActivateApp(BOOL bActive, DWORD hTask)
 		ShowWindow( SW_RESTORE );
 		//PostMessage( WM_ACTIVATE, WA_ACTIVE, 0 );
 		if (m_uiTimerID == 0 && m_iGameStage==GAMEPLAY) 
-			m_uiTimerID = SetTimer(IDT_FLIP, 50, NULL);
+			m_uiTimerID = FrameClockStart( m_hWnd, IDT_FLIP );  // remaster: was SetTimer, 50 ms (FrameClock.h)
 		if (/*screen_mode == EXCLUSIVE && */m_iGameStage==INTRO_SETUP) {
 			RestartDirectDraw();
 			Load();
@@ -1569,7 +1570,7 @@ void CMainFrame::Start() {
 #endif
 
 	// Set the timer
-	m_uiTimerID = SetTimer(IDT_FLIP, 50, NULL);
+	m_uiTimerID = FrameClockStart( m_hWnd, IDT_FLIP );  // remaster: was SetTimer, 50 ms (FrameClock.h)
 	if (m_uiTimerID == 0) {
 		DestroyWindow();
 		PostQuitMessage( 3 );
